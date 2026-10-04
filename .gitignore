@@ -1,0 +1,17 @@
+.venv*/
+venv/
+carla-*/
+downloads/
+results/
+deliverables/
+__pycache__/
+*.py[cod]
+core
+core.*
+*.whl
+*.tar.gz
+*.zip
+.env
+.env.*
+*.pem
+*.key
