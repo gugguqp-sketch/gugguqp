@@ -1,0 +1,120 @@
+{
+  "status": "실패",
+  "scope": "동시 좌회전·우회전 접근·정지 후 차량별 공간 양보 협의·순차 통과",
+  "errors": [
+    "Traceback (most recent call last):\n  File \"/home/jm8973/autonomous-driving-sim/scripts/cross_turn_yield_trial.py\", line 154, in run\n    if reason:raise RuntimeError(reason)\nRuntimeError: B 도로 여유 미달\n"
+  ],
+  "cleanup": {
+    "PARKED_sensor": {
+      "cleanup_status": "성공",
+      "cleanup_method": "새 스냅샷에서 부재 확인",
+      "cleanup_before_frame": 384697,
+      "vehicle_absent_after_cleanup": true,
+      "vehicle_destroy_return": true,
+      "cleanup_wait_wall_s": 0.0005730110001422872,
+      "cleanup_checked_frame": 384699
+    },
+    "PARKED": {
+      "cleanup_status": "성공",
+      "cleanup_method": "새 스냅샷에서 부재 확인",
+      "cleanup_before_frame": 384699,
+      "vehicle_absent_after_cleanup": true,
+      "vehicle_destroy_return": true,
+      "cleanup_wait_wall_s": 0.0008592900003350223,
+      "cleanup_checked_frame": 384700
+    },
+    "B_sensor": {
+      "cleanup_status": "성공",
+      "cleanup_method": "새 스냅샷에서 부재 확인",
+      "cleanup_before_frame": 384700,
+      "vehicle_absent_after_cleanup": true,
+      "vehicle_destroy_return": true,
+      "cleanup_wait_wall_s": 0.0005225120003160555,
+      "cleanup_checked_frame": 384701
+    },
+    "B": {
+      "cleanup_status": "성공",
+      "cleanup_method": "새 스냅샷에서 부재 확인",
+      "cleanup_before_frame": 384701,
+      "vehicle_absent_after_cleanup": true,
+      "vehicle_destroy_return": true,
+      "cleanup_wait_wall_s": 0.0005423010002232331,
+      "cleanup_checked_frame": 384702
+    },
+    "A_sensor": {
+      "cleanup_status": "성공",
+      "cleanup_method": "새 스냅샷에서 부재 확인",
+      "cleanup_before_frame": 384702,
+      "vehicle_absent_after_cleanup": true,
+      "vehicle_destroy_return": true,
+      "cleanup_wait_wall_s": 0.0003906940000888426,
+      "cleanup_checked_frame": 384703
+    },
+    "A": {
+      "cleanup_status": "성공",
+      "cleanup_method": "새 스냅샷에서 부재 확인",
+      "cleanup_before_frame": 384703,
+      "vehicle_absent_after_cleanup": true,
+      "vehicle_destroy_return": true,
+      "cleanup_wait_wall_s": 0.0004108929997528321,
+      "cleanup_checked_frame": 384704
+    }
+  },
+  "collisions": [],
+  "initial_stop_events": {
+    "B": 15.173009191697929,
+    "A": 15.194644339673687
+  },
+  "agreement_sim_s": 41.30423771729693,
+  "agreement_messages": {
+    "A": {
+      "sender": "A",
+      "timestamp": 41.30423771729693,
+      "can_wait": true,
+      "peer_pass_gap_m": 0.6163778447190201,
+      "approach_speed_m_s": 0.49326860904693604,
+      "stop_distance_m": 0.045791309791599843,
+      "turn": "left"
+    },
+    "B": {
+      "sender": "B",
+      "timestamp": 41.30423771729693,
+      "can_wait": false,
+      "peer_pass_gap_m": 0.0,
+      "approach_speed_m_s": 0.3655146658420563,
+      "stop_distance_m": 0.026804592152862128,
+      "turn": "right"
+    }
+  },
+  "proposals": {
+    "A": "B",
+    "B": "B"
+  },
+  "settings_before": {
+    "synchronous_mode": false,
+    "no_rendering_mode": false,
+    "fixed_delta_seconds": null,
+    "substepping": true,
+    "max_substep_delta_time": 0.01,
+    "max_substeps": 10,
+    "max_culling_distance": 0.0,
+    "deterministic_ragdolls": true
+  },
+  "settings_after": {
+    "synchronous_mode": false,
+    "no_rendering_mode": false,
+    "fixed_delta_seconds": null,
+    "substepping": true,
+    "max_substep_delta_time": 0.01,
+    "max_substeps": 10,
+    "max_culling_distance": 0.0,
+    "deterministic_ragdolls": true
+  },
+  "source_project_path": "results/cross-turn-live-_iksj8y6/yield-02",
+  "rows": 5022,
+  "last_recorded_sim_s": 53.03442982339766,
+  "last_recorded_wall_s": 53.039533722000215,
+  "minimum_sampled_pair_gap_m": 0.49344701600670987,
+  "actor_ids_restored": true,
+  "summary_note": "원본 summary.json에서 필요한 항목만 추출. 전체 원본은 Ubuntu 프로젝트에 보존."
+}

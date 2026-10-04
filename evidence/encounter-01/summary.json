@@ -1,0 +1,109 @@
+{
+  "status": "성공",
+  "scope": "두 차량 동시 회전 중 마주침·정지; 통과 협의 미구현",
+  "errors": [],
+  "cleanup": {
+    "PARKED_sensor": {
+      "cleanup_status": "성공",
+      "cleanup_method": "새 스냅샷에서 부재 확인",
+      "cleanup_before_frame": 99036,
+      "vehicle_absent_after_cleanup": true,
+      "vehicle_destroy_return": true,
+      "cleanup_wait_wall_s": 0.0005505130000074132,
+      "cleanup_checked_frame": 99038
+    },
+    "PARKED": {
+      "cleanup_status": "성공",
+      "cleanup_method": "새 스냅샷에서 부재 확인",
+      "cleanup_before_frame": 99038,
+      "vehicle_absent_after_cleanup": true,
+      "vehicle_destroy_return": true,
+      "cleanup_wait_wall_s": 0.0007379339999715739,
+      "cleanup_checked_frame": 99039
+    },
+    "B_sensor": {
+      "cleanup_status": "성공",
+      "cleanup_method": "새 스냅샷에서 부재 확인",
+      "cleanup_before_frame": 99039,
+      "vehicle_absent_after_cleanup": true,
+      "vehicle_destroy_return": true,
+      "cleanup_wait_wall_s": 0.00045594599987452966,
+      "cleanup_checked_frame": 99040
+    },
+    "B": {
+      "cleanup_status": "성공",
+      "cleanup_method": "새 스냅샷에서 부재 확인",
+      "cleanup_before_frame": 99040,
+      "vehicle_absent_after_cleanup": true,
+      "vehicle_destroy_return": true,
+      "cleanup_wait_wall_s": 0.0006179739998515288,
+      "cleanup_checked_frame": 99041
+    },
+    "A_sensor": {
+      "cleanup_status": "성공",
+      "cleanup_method": "새 스냅샷에서 부재 확인",
+      "cleanup_before_frame": 99041,
+      "vehicle_absent_after_cleanup": true,
+      "vehicle_destroy_return": true,
+      "cleanup_wait_wall_s": 0.0004355320002105145,
+      "cleanup_checked_frame": 99042
+    },
+    "A": {
+      "cleanup_status": "성공",
+      "cleanup_method": "새 스냅샷에서 부재 확인",
+      "cleanup_before_frame": 99042,
+      "vehicle_absent_after_cleanup": true,
+      "vehicle_destroy_return": true,
+      "cleanup_wait_wall_s": 0.00044144200001028366,
+      "cleanup_checked_frame": 99043
+    }
+  },
+  "collisions": [],
+  "trial_sim_s": 41.7691051819711,
+  "trial_wall_s": 41.77959991099988,
+  "initial_stop_events": {
+    "B": 15.45166342461016,
+    "A": 15.515242317691445
+  },
+  "encounters": {
+    "A": {
+      "phase": "WAIT",
+      "detected_at": 40.681729094532784,
+      "approach_speed": 0.4809373617172241,
+      "stop_since": 40.764251436281484
+    },
+    "B": {
+      "phase": "WAIT",
+      "detected_at": 40.681729094532784,
+      "approach_speed": 0.3629092276096344,
+      "stop_since": 40.72286916227313
+    }
+  },
+  "settings_before": {
+    "synchronous_mode": false,
+    "no_rendering_mode": false,
+    "fixed_delta_seconds": null,
+    "substepping": true,
+    "max_substep_delta_time": 0.01,
+    "max_substeps": 10,
+    "max_culling_distance": 0.0,
+    "deterministic_ragdolls": true
+  },
+  "settings_after": {
+    "synchronous_mode": false,
+    "no_rendering_mode": false,
+    "fixed_delta_seconds": null,
+    "substepping": true,
+    "max_substep_delta_time": 0.01,
+    "max_substeps": 10,
+    "max_culling_distance": 0.0,
+    "deterministic_ragdolls": true
+  },
+  "source_project_path": "results/cross-turn-live-_iksj8y6/encounter-01",
+  "rows": 3960,
+  "last_recorded_sim_s": 41.7691051819711,
+  "last_recorded_wall_s": 41.77941815700001,
+  "minimum_sampled_pair_gap_m": 1.348011144690404,
+  "actor_ids_restored": true,
+  "summary_note": "원본 summary.json에서 필요한 항목만 추출. 전체 원본은 Ubuntu 프로젝트에 보존."
+}

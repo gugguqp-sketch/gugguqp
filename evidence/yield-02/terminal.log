@@ -1,0 +1,15 @@
+파란 A·주황 B 모두 20초 후 출발. 정지 표지 대기 후 좌회전·우회전 중 거리·속도 기준으로 제동합니다.
+0.0초 A:APPROACH B:APPROACH 차체간격:22.48m
+10.0초 A:APPROACH B:APPROACH 차체간격:16.48m
+양쪽 정지 표지 정지 완료. 동시에 회전 접근 시작.
+20.0초 A:APPROACH B:APPROACH 차체간격:12.23m
+30.0초 A:APPROACH B:APPROACH 차체간격:6.48m
+40.0초 A:APPROACH B:APPROACH 차체간격:1.44m
+양쪽 제안 일치: A 양보, B 먼저 통과. 예측 최소간격 0.616m
+50.1초 A:YIELD B:PASS 차체간격:1.01m
+Traceback (most recent call last):
+  File "/home/jm8973/autonomous-driving-sim/scripts/cross_turn_yield_trial.py", line 154, in run
+    if reason:raise RuntimeError(reason)
+RuntimeError: B 도로 여유 미달
+
+실패 results/cross-turn-live-_iksj8y6/yield-02

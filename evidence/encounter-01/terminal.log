@@ -1,0 +1,9 @@
+파란 A·주황 B 모두 20초 후 출발. 정지 표지 대기 후 좌회전·우회전 중 거리·속도 기준으로 제동합니다.
+0.0초 A:APPROACH B:APPROACH 차체간격:22.48m
+10.0초 A:APPROACH B:APPROACH 차체간격:16.55m
+양쪽 정지 표지 정지 완료. 동시에 회전 접근 시작.
+20.0초 A:APPROACH B:APPROACH 차체간격:12.38m
+30.0초 A:APPROACH B:APPROACH 차체간격:6.67m
+40.0초 A:APPROACH B:APPROACH 차체간격:1.63m
+두 차량 모두 회전 후 상대 확인·정지 유지 완료. 15초 표시 후 정리.
+성공 results/cross-turn-live-_iksj8y6/encounter-01

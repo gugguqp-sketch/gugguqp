@@ -1,0 +1,28 @@
+{
+  "A": {
+    "progress": 17.247571004296937,
+    "heading_change": 13.089696496725082,
+    "peer_pass_gap_m": 0.5927496299545015,
+    "detect_distance_m": 5.194362690245844,
+    "approach_speed_m_s": 0.4809373617172241
+  },
+  "B": {
+    "progress": 15.06686545574498,
+    "heading_change": 12.518951416015625,
+    "peer_pass_gap_m": 0.0,
+    "detect_distance_m": 5.194362690245844,
+    "approach_speed_m_s": 0.3629092276096344
+  },
+  "min_pair_gap_m": 1.348011144690404,
+  "max_rear_error_m": 0.11317776296522936,
+  "cleanup": {
+    "PARKED_sensor": "성공",
+    "PARKED": "성공",
+    "B_sensor": "성공",
+    "B": "성공",
+    "A_sensor": "성공",
+    "A": "성공"
+  },
+  "settings_unchanged": true,
+  "actors_unchanged": true
+}

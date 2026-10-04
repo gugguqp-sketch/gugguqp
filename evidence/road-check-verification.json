@@ -1,0 +1,17 @@
+{
+  "A": {
+    "checked": 1321,
+    "failures": 0
+  },
+  "B": {
+    "checked": 536,
+    "failures": 0
+  },
+  "actual_stopped_samples": [
+    {
+      "vehicle": "B",
+      "sim_s": "52.93570620525861",
+      "boundary_checked": true
+    }
+  ]
+}
