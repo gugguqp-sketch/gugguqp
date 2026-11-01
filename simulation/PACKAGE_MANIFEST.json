@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-01",
+  "date": "2026-11-02",
   "tested_python": "3.10.12",
   "tested_carla": "0.9.15",
   "files": [
@@ -20,18 +20,23 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 2922,
-      "sha256": "d9eba8d1d0c89b27b6297844d5c02f1aed72a3d8d808956980ba9c6b3244ac85"
+      "bytes": 3416,
+      "sha256": "df08e3fc093151dc65bb05c5eab0698fc3d8c650480d627f77be959f9e0da698"
     },
     {
       "path": "README.md",
-      "bytes": 3503,
-      "sha256": "a4c65e314b8811765ed147eb26802a3d1440bd34f6f54907d549060700465ddb"
+      "bytes": 4040,
+      "sha256": "2ef081aa96ef1a83ad03531f5c5958ef267ac127343e59bb82160f2838131fbf"
     },
     {
       "path": "START_HERE_2026-11-01.md",
       "bytes": 1342,
       "sha256": "e3723fb403b075cacbdd9c856d371553af5d8514adec00fc435f05af58e88301"
+    },
+    {
+      "path": "START_HERE_2026-11-02.md",
+      "bytes": 1733,
+      "sha256": "9ec0b4339b03fad1db2c7a81f86c02ed9dddf62b02e8529fc5eb8090411245cc"
     },
     {
       "path": "configs/yongam/close-following-v1.json",
@@ -69,6 +74,16 @@
       "sha256": "97a0ca671bfc8de87627bd80ccbf7dcefda45722aeb54bd144f112b2bc76543f"
     },
     {
+      "path": "configs/yongam/complete-none-v15.json",
+      "bytes": 3945,
+      "sha256": "69179e5ba457879b3346b6f2b527e2972902b3cf45dadab6dae116ff3a131c52"
+    },
+    {
+      "path": "configs/yongam/complete-none-v16.json",
+      "bytes": 4033,
+      "sha256": "8e7a83eb4cb74ecc155d85725f6db7634f6c4d424c1917a1971202de3e5dd765"
+    },
+    {
       "path": "configs/yongam/complete-none-v5.json",
       "bytes": 2363,
       "sha256": "97b1311cca4ea4f2366c3471d719f1764857f36f07f1044e07212cca7a29caca"
@@ -92,6 +107,41 @@
       "path": "configs/yongam/complete-none-v9.json",
       "bytes": 3552,
       "sha256": "3201f70a0cab9d258996bfdd5402b65a12f52998b553ca36a7a1299514e9a407"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v1.json",
+      "bytes": 4210,
+      "sha256": "07d520810771b207ee523f590e966a8dc16c8503e259ac42c6400e893395f889"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v2.json",
+      "bytes": 4272,
+      "sha256": "03d9e1d8cd4cf42375726779933b21960e3f416d93d2621fcd65528c1913bd8c"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v3.json",
+      "bytes": 4312,
+      "sha256": "e26870105b13399d3b3bce34f38f9844a084df1ab3cccb42fc54c96de54cd122"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v4.json",
+      "bytes": 4296,
+      "sha256": "8b44726ea1d5dac92ed3c5b5fb07da78d4acabb8d5edaea52b5499f4babbce72"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v5.json",
+      "bytes": 4319,
+      "sha256": "f8624b4a491f7d26acd7a5e274a111f23d497efc12759bb6e27814f598a7938c"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v6.json",
+      "bytes": 4314,
+      "sha256": "3b21aab4a458e7a9316651048ab4aa445834d5b4c5213a5121a59cb67896ab27"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v7.json",
+      "bytes": 4320,
+      "sha256": "802e63b6413b988526ab624a2593acf46cc6200117c17fcd4ccfac5ae0afcbe8"
     },
     {
       "path": "configs/yongam/complete-v1.json",
@@ -122,6 +172,16 @@
       "path": "configs/yongam/complete-v14.json",
       "bytes": 3829,
       "sha256": "f166644fd990ddb0ee33571661a4779247d1038c56ffd4e9deddf18ced94c6a7"
+    },
+    {
+      "path": "configs/yongam/complete-v15.json",
+      "bytes": 3944,
+      "sha256": "5cbf1d3123276909d0541d5d6724802161ca719b7ce2e004d12e4b23b6c678bc"
+    },
+    {
+      "path": "configs/yongam/complete-v16.json",
+      "bytes": 4032,
+      "sha256": "541b26254f1a189561164ae55262a6ea3115a7c6780c90b3c18fa9521076c40b"
     },
     {
       "path": "configs/yongam/complete-v2.json",
@@ -270,18 +330,28 @@
     },
     {
       "path": "docs/GITHUB_SHARING.md",
-      "bytes": 4035,
-      "sha256": "ea7c79789e841181a0990873dff34e9a4ec56911b188a72cb1c36f133cc43bb9"
+      "bytes": 4083,
+      "sha256": "e5110ffff73049a0eb7207e588147629ded5798456cfa84e96c7832a338a58d6"
+    },
+    {
+      "path": "docs/T910_SIGNAL_DEMO.md",
+      "bytes": 6386,
+      "sha256": "6cdbef057d30bd572771db196599d90844d85b747394631b07b1bb8b25d74054"
     },
     {
       "path": "docs/TEAM_UBUNTU_SETUP.md",
-      "bytes": 8038,
-      "sha256": "707cedb5892e31921400624587666a1711b4ac7c331dcdef0cf683d1a197dc63"
+      "bytes": 9030,
+      "sha256": "f1de0203d59eb41d237f831ff98272b23cfc5d170980dc16f4b5a5eed2f2e05d"
     },
     {
       "path": "docs/archive/INITIAL_PROJECT_PLAN.md",
       "bytes": 4812,
       "sha256": "ed61b17283551694d1e4d5fe259de550eb3029c9b105950ed5fdba1e58ddf0d4"
+    },
+    {
+      "path": "docs/archive/latest-demo-2026-11-01.md",
+      "bytes": 4403,
+      "sha256": "a2cf8b9acf187affef2fd52ce4444f31deacaa56c1fe53b5f98aeb1e2493f99c"
     },
     {
       "path": "docs/b-truck-passage-first-run.md",
@@ -394,9 +464,14 @@
       "sha256": "e06a36c2c8ff31bef89ce496ff8e5c2ecdb413c6181c926c70a1d36ed6c9079c"
     },
     {
+      "path": "docs/history/2026-11-02.md",
+      "bytes": 4215,
+      "sha256": "63c0acae5f1332b7bbac0337ac9c2c9dcaaeb935cfb2cbf129dc15fc39e51421"
+    },
+    {
       "path": "docs/history/README.md",
-      "bytes": 885,
-      "sha256": "22ea5614418d89b28a35c44b8801dc76d904fe3ab99ee978b2b8459cc01bba63"
+      "bytes": 940,
+      "sha256": "fa13b74d20226bd9fd9aba5231bd02b0c98a0aa7baae3694507f5c90430b7bad"
     },
     {
       "path": "docs/history/UNDATED.md",
@@ -405,8 +480,8 @@
     },
     {
       "path": "docs/latest-demo.md",
-      "bytes": 4403,
-      "sha256": "a2cf8b9acf187affef2fd52ce4444f31deacaa56c1fe53b5f98aeb1e2493f99c"
+      "bytes": 3621,
+      "sha256": "7bc06a5f34c0fad5e2940c2d18ad8b334fdc744b286604494c43951758aa3c7f"
     },
     {
       "path": "docs/narrow-road-layout-draft.md",
@@ -415,8 +490,8 @@
     },
     {
       "path": "docs/next-session.md",
-      "bytes": 4364,
-      "sha256": "3abc7089538887b6ae6b565900b6662ac305b52575b6418a05b773764a22233a"
+      "bytes": 3461,
+      "sha256": "c84c5287b6aa70fa3a7a2b9981f0e59e20631d9a844ffe88a6e6a2d0993672f2"
     },
     {
       "path": "docs/presentation-plan-draft.html",
@@ -430,8 +505,8 @@
     },
     {
       "path": "docs/progress.md",
-      "bytes": 141244,
-      "sha256": "c64849b2e37ed3a4426ab1278a7cf8dde1fa74bc9786bdb9242676037afce5ae"
+      "bytes": 153081,
+      "sha256": "e8750a69b64b784305a972011ebe0dd1d685492cb456c10f1535464a67ddca3d"
     },
     {
       "path": "docs/repeatability.md",
@@ -879,9 +954,289 @@
       "sha256": "728dd643445f00b993696e98984dbaee74aa60f19755cb22eab611f0f9c8790e"
     },
     {
+      "path": "evidence/2026-11-02/README.md",
+      "bytes": 1649,
+      "sha256": "627db48b7580ae8722a318d2480211bdc50f90e35f952177ed3b04ac77570a7a"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/cleanup-stages.json",
+      "bytes": 12769,
+      "sha256": "d43360e552f23fe5b5c7a96c394773bb3e74e88eff5c53c934cba83c730c0c0c"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/evaluation-visibility.json",
+      "bytes": 793136,
+      "sha256": "82dca268f6ba73a85267f85b7239e9ad454d150068e99fac69cd552b60292c01"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_carla_trial_cleanup.py",
+      "bytes": 2523,
+      "sha256": "6ac8a01cb2cf12ef659ab14ad5db86fd7d6e2c03ccf4e98133957876452587af"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_lidar_tracking.py",
+      "bytes": 3367,
+      "sha256": "3419b500b54c1d2cd72e556314a8b47a136f0f52ccbce2c72b5951f78ebbd2e3"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_t_junction_fixture.py",
+      "bytes": 6659,
+      "sha256": "4ae76aea3b2f6aa2f22ecfe6ab4162552a51d96037a68c31ddefe8d9359a59a4"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_turn_route_follower.py",
+      "bytes": 3036,
+      "sha256": "79700dc22c53c0061bde2e5f42421defd68a1b96ed2159f01e39b836f33147d8"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_yongam_complete_support.py",
+      "bytes": 6973,
+      "sha256": "bcd2553c959e17abb98fb37a09a6c1ab29245a33e6d5dc79ae78377bbd16ac26"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_yongam_complete_trial.py",
+      "bytes": 50641,
+      "sha256": "e846ffe7f85f12ef9b14a3c1f9a1cece05081cd9e9ba82f4e576cda2aa1d58d3"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_yongam_entry_guard.py",
+      "bytes": 6684,
+      "sha256": "4a36dd7e20aee4dd93fd92cb6caf1976b50b83a18aa9151dab2761f8a7261011"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_yongam_extended_routes.py",
+      "bytes": 4597,
+      "sha256": "b6b0384ec5ac8a53ce787c23875558ccc97ff91899a0bf3bf764090ecd1fdbd1"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_yongam_intro_traffic.py",
+      "bytes": 8788,
+      "sha256": "35d5cb02458ded0f3afb396fffba967cf0d403f448a73a796cc733156ed5af48"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_yongam_lidar_follow.py",
+      "bytes": 5798,
+      "sha256": "2f8f1dffd46ad33c756ad580410d8f783a6ea57a222ff27490e27de2ff42482b"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_yongam_motorcycle.py",
+      "bytes": 4459,
+      "sha256": "68b49587217eb8a10b2053f00d59dfaa4e402104326423866c8dcd4d88c3eead"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_yongam_parallel.py",
+      "bytes": 13196,
+      "sha256": "ed27fbdab3cf13d65b5f146f7dbd08b20bc45068aead235c780896649d4f0b6e"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_yongam_parking.py",
+      "bytes": 3287,
+      "sha256": "c2e76333955d2e768655aee7c0985289a0a02ee5b7a7972240d8f105191ac6ac"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_yongam_pedestrian_guard.py",
+      "bytes": 6867,
+      "sha256": "910faf911863f49b3af4916064adbb498e01c82f490e9672cf405c139a5340fb"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_yongam_pressure_motorcycle.py",
+      "bytes": 1343,
+      "sha256": "36772bf2ebeaab8c1b5471d4b2c59093719d01b163a42b9febc0549b779b2cd0"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_yongam_routes.py",
+      "bytes": 5881,
+      "sha256": "9267b8f342a4096e50f55ad00718194a40df2554a23f261942d5165d84970c2c"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/executed_yongam_t_signal.py",
+      "bytes": 3887,
+      "sha256": "d48dd3ca8601988b55b1aed75be08fd5f145957cd2b9724f29c665d45ae6132e"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/frame-timings.json",
+      "bytes": 536804,
+      "sha256": "f85bc75aef202103e91182d4e8c9c81b5be8167edd5fd249e53daafec5ce75c2"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/intro-frame-timings.json",
+      "bytes": 68410,
+      "sha256": "32ca9cd6d4ccaf5ca9b30d25b60e4d07fadc93162962e275a63c9c6a2a5f7393"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/intro-summary.json",
+      "bytes": 1266,
+      "sha256": "f161143590a4471f6a78771773dd30a654bb1aa7361f4478d5b5b4e5fff9504c"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/intro-vehicles.csv",
+      "bytes": 294395,
+      "sha256": "2a7ad9f17569965532b32bff2102fcee189b248f40e4fc83a4936289f374414c"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/lidar-observations.json",
+      "bytes": 3820988,
+      "sha256": "550fa513d9acd0e577a6e0f4340c837af78a6620593fd794acc84fa8443c04fb"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/motion-checkpoint.json",
+      "bytes": 779330,
+      "sha256": "f783dbbe3c5e6fc64578df03e677bf1910ab34ca0b37592820f3927729b5c980"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/parallel-plan.json",
+      "bytes": 130142,
+      "sha256": "31164188cf1e68ec1f72a5dc57219aa47234f1ee96b02ad144959eb96768f809"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/parallel-summary.json",
+      "bytes": 777,
+      "sha256": "1e502ab6eb4ef7e432793fc45c7fdf4d8022b3b2677c7da8d5bf139c25dc641e"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/parallel-trace.csv",
+      "bytes": 214144,
+      "sha256": "c21db91f67209af7f778d3aaee42a8c9d1971ca852de006e42ed130cf77e5844"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/scenario-config.json",
+      "bytes": 4320,
+      "sha256": "802e63b6413b988526ab624a2593acf46cc6200117c17fcd4ccfac5ae0afcbe8"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/summary.json",
+      "bytes": 792687,
+      "sha256": "e90a694db3f5623669db6a3e7e8e7e832b02c55fb83f75368a4d4e89100a4526"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/t-signal-observations.json",
+      "bytes": 1941033,
+      "sha256": "45f041ae9dbcae6c7539e4eb6568d574db1f2d05bd6362db136261b3becc401e"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/vehicles.csv",
+      "bytes": 17283202,
+      "sha256": "d44869d40b0b32b31624c8977cefe36c3134f58f3c9ce82653302ea1dbf8ca11"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/verified-complete.json",
+      "bytes": 2357,
+      "sha256": "52e2dd025eb940fbffe90c883bff67a9eeff961c8b95e3aebd213e0703f12898"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/verified-entry-arrival.json",
+      "bytes": 705,
+      "sha256": "cde43b41e0865c5c08204973fcbc903281c1ac07c21a180b88e153cc4a49a1e9"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/verified-metrics.json",
+      "bytes": 1690,
+      "sha256": "6673c0ed76d67c758402655dd0a5081073dbfe3d6290ac7cbb0c3d43317b6e36"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/verified-parallel.json",
+      "bytes": 924,
+      "sha256": "825870859aca3c025beede42dd617262ad9de7c6a48f72432fcad8bfee917ee5"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/verified-retreat.json",
+      "bytes": 1664,
+      "sha256": "f6fa54a3e29739e049a1af64cd073c4cfb112ef550dd998e94cfaf806157be0e"
+    },
+    {
+      "path": "evidence/2026-11-02/complete-signal-20261102-08/verified-t-signal.json",
+      "bytes": 1519,
+      "sha256": "e0b4e6ce9d32cf361084b588e40e1ff94868e35e734306f6806467e85ddce59e"
+    },
+    {
+      "path": "evidence/2026-11-02/corner-signal-20261102-05/report.json",
+      "bytes": 1689,
+      "sha256": "63b0157aca7d7d5e5522e4b1a9c8d9178ca4e28542c5045f2f5de33237092afb"
+    },
+    {
+      "path": "evidence/2026-11-02/failed-complete-signal-20261102-05-summary/cleanup-stages.json",
+      "bytes": 12767,
+      "sha256": "a74031b30fe0bdf2000d146aed04c574c4176a3a158d578eda672e07bd2a4bac"
+    },
+    {
+      "path": "evidence/2026-11-02/failed-complete-signal-20261102-05-summary/scenario-config.json",
+      "bytes": 4319,
+      "sha256": "f8624b4a491f7d26acd7a5e274a111f23d497efc12759bb6e27814f598a7938c"
+    },
+    {
+      "path": "evidence/2026-11-02/failed-complete-signal-20261102-05-summary/summary.json",
+      "bytes": 782596,
+      "sha256": "d0802a9bb5ae1d06af145ecd7b064d9863055d7e59cf679a5ffffa7f51f73425"
+    },
+    {
+      "path": "evidence/2026-11-02/scene-signal-20261102-06/approach.png",
+      "bytes": 838836,
+      "sha256": "9206ddfb9cb55e648ef867cc8d238ad00e1afe1f39be4f7a087217506800a4bc"
+    },
+    {
+      "path": "evidence/2026-11-02/scene-signal-20261102-06/executed_yongam_outer_scenery.py",
+      "bytes": 12710,
+      "sha256": "c99d0a2fd3dc5dc025f554073f3610321c5e70824b957c366891e4736c70046d"
+    },
+    {
+      "path": "evidence/2026-11-02/scene-signal-20261102-06/executed_yongam_sidewalks.py",
+      "bytes": 7772,
+      "sha256": "e172f0d39ad74c14655f19c87ab4b53a6bca4e21345344e818ba95c002a81ad0"
+    },
+    {
+      "path": "evidence/2026-11-02/scene-signal-20261102-06/executed_yongam_urban_scene.py",
+      "bytes": 19569,
+      "sha256": "9b76eff415f2ecc0945f506528ad5a1939718b10166af8df64c36726a4e1c26c"
+    },
+    {
+      "path": "evidence/2026-11-02/scene-signal-20261102-06/junction.png",
+      "bytes": 687510,
+      "sha256": "18fe471061e6f2895c726332900f0d31b761eff2adb66aef473b7d97b0160aa5"
+    },
+    {
+      "path": "evidence/2026-11-02/scene-signal-20261102-06/manifest.json",
+      "bytes": 236933,
+      "sha256": "56d7b99e26e5d16e9874c3e34e19fea222945ad86798a08106a911b13272b231"
+    },
+    {
+      "path": "evidence/2026-11-02/scene-signal-20261102-06/overview.png",
+      "bytes": 1305705,
+      "sha256": "d3f855509ba46ce4ae5838155489eab8a89dd3677e06f18b1eba028777ebfcce"
+    },
+    {
+      "path": "evidence/2026-11-02/scene-signal-20261102-06/parking-left-gap-audit.json",
+      "bytes": 860,
+      "sha256": "4419d94aa5d85e0e4f5a1d37b9ae1219514678562fd3472b15c8a7498d65dd37"
+    },
+    {
+      "path": "evidence/2026-11-02/scene-signal-20261102-06/parking-left-spacing.png",
+      "bytes": 880803,
+      "sha256": "f65db309e8128aef508efe4e835bc87f1288cedaa7f032b3621713f72c8614bd"
+    },
+    {
+      "path": "evidence/2026-11-02/scene-signal-20261102-06/scene-config.json",
+      "bytes": 2151,
+      "sha256": "f2661d0e3e05331d385dc7e115800257c42d055a86d5260c51c028ab42f97ec7"
+    },
+    {
+      "path": "evidence/2026-11-02/scene-signal-20261102-06/west-street.png",
+      "bytes": 839358,
+      "sha256": "04aa4806b49f86f61939157818d98d41d9c25075e1ac7eec76171820817012a8"
+    },
+    {
+      "path": "evidence/2026-11-02/start-sidewalk-check/east-west-sidewalk-audit.json",
+      "bytes": 670,
+      "sha256": "9d9b222957275cdc3c052029e4c0eb04e64a46405e5f8e95a4f63113a8c4f54c"
+    },
+    {
+      "path": "evidence/2026-11-02/start-sidewalk-check/start-eastbound-fixed.png",
+      "bytes": 900300,
+      "sha256": "2700dfffe82275abf00368c1b0062be2359fded75f0cb1058031ef414fbe6b4e"
+    },
+    {
       "path": "evidence/README.md",
-      "bytes": 1085,
-      "sha256": "aab382a6a8ceb4cbf67e45156c83dae6313ca7711d158a262a2897cd2420fedd"
+      "bytes": 1566,
+      "sha256": "eb828206f4a55f19de8111665a7abed67274aff7f3356cb78e8463c5a3fb9dd6"
     },
     {
       "path": "maps/yongam-downhill-v1/verification.json",
@@ -949,9 +1304,34 @@
       "sha256": "fc68eaf4d792dd83b86c3f22089e7b831c6e204948cd7e0f6076a377d26fc936"
     },
     {
+      "path": "maps/yongam-parking-v3/korean-shops-signal-v1.json",
+      "bytes": 1596,
+      "sha256": "2e4e99f2987f41ff5677cfe15f16890c55e2405c64434dbcb820a1a5ea564e2c"
+    },
+    {
+      "path": "maps/yongam-parking-v3/korean-shops-signal-v2.json",
+      "bytes": 2027,
+      "sha256": "2ec990feab3958601e93af9a39c94a986175b4534d7549e048a9a8cbee868a6b"
+    },
+    {
+      "path": "maps/yongam-parking-v3/korean-shops-signal-v3.json",
+      "bytes": 2088,
+      "sha256": "a7e4cf4fe18c9692608f44d13071c90025d14a4765c0723c289761c541aaf5fc"
+    },
+    {
+      "path": "maps/yongam-parking-v3/korean-shops-signal-v4.json",
+      "bytes": 2151,
+      "sha256": "f2661d0e3e05331d385dc7e115800257c42d055a86d5260c51c028ab42f97ec7"
+    },
+    {
       "path": "maps/yongam-parking-v3/korean-shops-v13.json",
       "bytes": 1586,
       "sha256": "0b22575125629dfb227f1f093344b7166f1fe39e76dc96d385eaf99a3e3ff3a6"
+    },
+    {
+      "path": "maps/yongam-parking-v3/korean-shops-v14.json",
+      "bytes": 1601,
+      "sha256": "433134481a169dd047d1a3e3cb8d732895ed93a015dff33fd4b9a0ca5914c18c"
     },
     {
       "path": "maps/yongam-parking-v3/verification.json",
@@ -962,6 +1342,11 @@
       "path": "maps/yongam-parking-v3/yongam_map.xodr",
       "bytes": 97994,
       "sha256": "79965b9acf56e96014bf52e789ba8163abfc66d4d419e3546669f68b62db4f28"
+    },
+    {
+      "path": "maps/yongam-parking-v3/yongam_signal_map.xodr",
+      "bytes": 99642,
+      "sha256": "9775384e8dfdb0cc5f23a327a4df534281208edce2b761c9dc2158837a72277d"
     },
     {
       "path": "maps/yongam-sidewalk-v1/korean-shops-v6.json",
@@ -1150,8 +1535,8 @@
     },
     {
       "path": "run_demo.sh",
-      "bytes": 2306,
-      "sha256": "c3d42c04b5e60f6a8ab3f3c8cf06118eaaa2d1c301d0e1860e465a5ff8abb856"
+      "bytes": 2957,
+      "sha256": "74e59e41b4bd698a770e57dd078540ed3dfd85bbbf2d25a864bd2bc817eeac99"
     },
     {
       "path": "scripts/b_path_geometry.py",
@@ -1165,8 +1550,8 @@
     },
     {
       "path": "scripts/build_team_share.py",
-      "bytes": 3141,
-      "sha256": "7c7cd97f0a696570e99da7cf544bc5938b6e0b5a59f5f09fa4cfe00ff029c5bb"
+      "bytes": 3337,
+      "sha256": "b74285473d0f9dee4da013a6681c9be67f29874168279795277d7e49ab0ec66a"
     },
     {
       "path": "scripts/build_yongam_downhill_map.py",
@@ -1182,6 +1567,11 @@
       "path": "scripts/build_yongam_sidewalk_map.py",
       "bytes": 2242,
       "sha256": "aa2cf3a0afc1afa273c4fa70fadc292d284894115b79a7dbc9129687b497bf3d"
+    },
+    {
+      "path": "scripts/build_yongam_signal_map.py",
+      "bytes": 2511,
+      "sha256": "07c14c197a18a749d8021694be5b8b8aadbb7cf79cd045ebf442306b0c427d73"
     },
     {
       "path": "scripts/build_yongam_steeper_parking_map.py",
@@ -1350,8 +1740,8 @@
     },
     {
       "path": "scripts/team_check.py",
-      "bytes": 2336,
-      "sha256": "1569eee61a80183cf3c4d94b6e03d90ad3f48f0a081e66348013eb5e3423d7b9"
+      "bytes": 2673,
+      "sha256": "c0d6c98453ff22db050801c9cc3668cd97e93e59bf1ac9f71995ee4499bc6d59"
     },
     {
       "path": "scripts/test_b_passage_offline.py",
@@ -1420,8 +1810,8 @@
     },
     {
       "path": "scripts/test_yongam_entry_guard.py",
-      "bytes": 3235,
-      "sha256": "5c42fdf38d9d5b8c8f4666c86f36dbdf024f8c64f9ae4ed3df3652e86d113ce2"
+      "bytes": 3644,
+      "sha256": "473d34b991b8bee1c20a93aa71a1820ed91ee1401758ac51c990376e98b36a14"
     },
     {
       "path": "scripts/test_yongam_extended_routes.py",
@@ -1435,8 +1825,8 @@
     },
     {
       "path": "scripts/test_yongam_lidar_follow.py",
-      "bytes": 3314,
-      "sha256": "58724822dabffba9b0a03153415b7650b3afb188d4ede2a91841d08d37f34757"
+      "bytes": 3896,
+      "sha256": "c228edcf4a8858d489e1a8e1a14e2e9a7ea0f3eb13826cc4d9c5aec88705f539"
     },
     {
       "path": "scripts/test_yongam_motorcycle.py",
@@ -1460,8 +1850,8 @@
     },
     {
       "path": "scripts/test_yongam_pressure_motorcycle.py",
-      "bytes": 2618,
-      "sha256": "0f1c18676d78b7bbedc487cbedf32cfaf22ba5192d2d0844de2845d9b3b2ea83"
+      "bytes": 2982,
+      "sha256": "6c392ba53e9d144e346256fc9286282d7ddcb4359fc51ff25b4b7709ff94753c"
     },
     {
       "path": "scripts/test_yongam_routes.py",
@@ -1477,6 +1867,11 @@
       "path": "scripts/test_yongam_sidewalk_map.py",
       "bytes": 2080,
       "sha256": "f2d2bfce11fae3ba2cd50964942e6755f7605a358dbc6e4e2df51edb341d41fe"
+    },
+    {
+      "path": "scripts/test_yongam_t_signal.py",
+      "bytes": 2443,
+      "sha256": "70ce5f352eef7e6146bb042223f0907bae600c363a89a7f3c09c25e392dd62ef"
     },
     {
       "path": "scripts/truck_fixture.py",
@@ -1530,13 +1925,18 @@
     },
     {
       "path": "scripts/verify_yongam_complete.py",
-      "bytes": 6290,
-      "sha256": "e22ddbff5a773ea210308df0ae19184eb9935c12925fd4dd26157745e9ba4354"
+      "bytes": 7291,
+      "sha256": "3f9a60f44bef9768f69a224ad2821ee5eae26237a83223a60db1c5a676a67664"
     },
     {
       "path": "scripts/verify_yongam_cutin.py",
       "bytes": 3851,
       "sha256": "7df479c522f090f70471e414fd52d0dac906c99f1d166a3eccbee4e00cd60f6d"
+    },
+    {
+      "path": "scripts/verify_yongam_entry_arrival.py",
+      "bytes": 2506,
+      "sha256": "cc7e76f75f3201be2e480da23d6a1de334eae4cc24cc76e2b6299389e5bd1236"
     },
     {
       "path": "scripts/verify_yongam_motorcycle.py",
@@ -1554,19 +1954,24 @@
       "sha256": "760fa353817a096d339855d318010690064a56606b101acb6b9891e10245061d"
     },
     {
+      "path": "scripts/verify_yongam_t_signal.py",
+      "bytes": 3740,
+      "sha256": "82e55428d54b78a0f397bf0afd556b77ecff2b904dfd72432098977ccb07688f"
+    },
+    {
       "path": "scripts/yongam_basic_trial.py",
       "bytes": 11716,
       "sha256": "510984ca730337bc0fbf986295cd5278748c845d2d1396b5263fbdd928bb1b90"
     },
     {
       "path": "scripts/yongam_complete_support.py",
-      "bytes": 6668,
-      "sha256": "eaa322f53ae99addc377aec52856f069e9e5658a079a8e517f22ea369df8d83e"
+      "bytes": 6973,
+      "sha256": "bcd2553c959e17abb98fb37a09a6c1ab29245a33e6d5dc79ae78377bbd16ac26"
     },
     {
       "path": "scripts/yongam_complete_trial.py",
-      "bytes": 47973,
-      "sha256": "30e5144b5dde951d25a12c18a6f35035bb7a281b5f986c9ef23223f99164d05b"
+      "bytes": 50641,
+      "sha256": "e846ffe7f85f12ef9b14a3c1f9a1cece05081cd9e9ba82f4e576cda2aa1d58d3"
     },
     {
       "path": "scripts/yongam_corner_finish.py",
@@ -1580,8 +1985,8 @@
     },
     {
       "path": "scripts/yongam_entry_guard.py",
-      "bytes": 6460,
-      "sha256": "9c0917734a995acda1bb68ba446ee77e7893c3847b0955c9fc9c52db9ca07b06"
+      "bytes": 6684,
+      "sha256": "4a36dd7e20aee4dd93fd92cb6caf1976b50b83a18aa9151dab2761f8a7261011"
     },
     {
       "path": "scripts/yongam_extended_routes.py",
@@ -1600,8 +2005,8 @@
     },
     {
       "path": "scripts/yongam_lidar_follow.py",
-      "bytes": 5681,
-      "sha256": "8dd1b64483a1b4ae8efa9123cf55465b175851ea9ab43382a20c393cde2873b0"
+      "bytes": 5798,
+      "sha256": "2f8f1dffd46ad33c756ad580410d8f783a6ea57a222ff27490e27de2ff42482b"
     },
     {
       "path": "scripts/yongam_lowered_lidar_probe.py",
@@ -1625,8 +2030,8 @@
     },
     {
       "path": "scripts/yongam_outer_scenery.py",
-      "bytes": 8499,
-      "sha256": "443f09060ea9a850fa6c9082751aece3ff824455adba1d20a0dee5a6d8ccd4f4"
+      "bytes": 12710,
+      "sha256": "c99d0a2fd3dc5dc025f554073f3610321c5e70824b957c366891e4736c70046d"
     },
     {
       "path": "scripts/yongam_outer_trial.py",
@@ -1635,8 +2040,8 @@
     },
     {
       "path": "scripts/yongam_parallel.py",
-      "bytes": 11929,
-      "sha256": "bfb1450b91009c9d77c7db9d1c2057e83e8c721cd2716a4fce06450162f9c967"
+      "bytes": 13196,
+      "sha256": "ed27fbdab3cf13d65b5f146f7dbd08b20bc45068aead235c780896649d4f0b6e"
     },
     {
       "path": "scripts/yongam_parallel_trial.py",
@@ -1709,14 +2114,19 @@
       "sha256": "e172f0d39ad74c14655f19c87ab4b53a6bca4e21345344e818ba95c002a81ad0"
     },
     {
+      "path": "scripts/yongam_t_signal.py",
+      "bytes": 3887,
+      "sha256": "d48dd3ca8601988b55b1aed75be08fd5f145957cd2b9724f29c665d45ae6132e"
+    },
+    {
       "path": "scripts/yongam_three_vehicle_trial.py",
       "bytes": 18665,
       "sha256": "0bb9379304fe2ae5871a023c93a316c1104922795fefcf2c1766ccc8255cad55"
     },
     {
       "path": "scripts/yongam_urban_scene.py",
-      "bytes": 18044,
-      "sha256": "629f8f916d0bdde542093b8867cfcb63a0f123878ccecfc69471de1950340576"
+      "bytes": 19569,
+      "sha256": "9b76eff415f2ecc0945f506528ad5a1939718b10166af8df64c36726a4e1c26c"
     }
   ],
   "excluded": [
@@ -1728,5 +2138,5 @@
     ".git",
     "SSH 인증정보"
   ],
-  "evidence": "최신 출현/비출현 두 원본 사본. 팀원 PC 실제 실행 성공은 미검증."
+  "evidence": "11월2일 최신 신호/관측순서/주차 전체 기록과 배경 검사, 이전 공유 사본 보존. 최신 설정의 비출현 비교 및 팀원 PC 실제 실행은 미검증."
 }

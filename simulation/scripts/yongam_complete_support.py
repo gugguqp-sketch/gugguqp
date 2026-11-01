@@ -31,15 +31,19 @@ def expand(m,name,route,rear_x=-1.386,parallel=None):
     return route
 
 
-def outer_target(route,index,name,speeds=None):
-    i=min(index,len(route)-1);p=route[i];ahead=route[i:min(i+20,len(route))]
+def outer_target(route,index,name,speeds=None,own_speed=0.):
+    i=min(index,len(route)-1);p=route[i]
+    distance=5.
+    if speeds and speeds.get('anticipate_curves'):
+        turn=speeds.get('parking_turn_m_s',2.6);distance=max(5.,max(0.,own_speed**2-turn**2)/4+own_speed*.3+3.)
+    ahead=route[i:min(i+math.ceil(distance/.25),len(route))]
     if p['road_id'] not in (207,8) and not(p['road_id']==4 and p['s']>94):return None
     curve=any(abs((q['yaw']-p['yaw']+180)%360-180)>5 for q in ahead)
     grade=any(abs((q['pitch']+180)%360-180)>.5 for q in ahead)
     if speeds and name=='A':
-        if curve or p['road_id']==207:return speeds.get('parking_turn_m_s',2.6) if p['road_id']==8 else 2.6
-        if grade:return 4.5
-        if p['road_id']==8 and p['s']>100:return 2.6
+        if curve or p['road_id']==207:return speeds.get('parking_turn_m_s',2.6) if p['road_id']==8 else speeds.get('intersection_turn_m_s',2.6)
+        if grade:return speeds.get('downhill_m_s',4.5)
+        if p['road_id']==8 and p['s']>100:return speeds.get('settle_m_s',2.6)
         if p.get('parking_approach'):
             return 2.5 if p['s']<speeds.get('parking_slow_s',79.) else speeds.get('parking_approach_m_s',5.)
         return speeds.get('straight_m_s',9.)

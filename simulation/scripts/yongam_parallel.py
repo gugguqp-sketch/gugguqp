@@ -83,7 +83,22 @@ def forward_adjust_plan(start_u,start_v,rear_x=-1.386,goal_u=2.,radius=10.):
     return segments+[pts],radius
 
 
-def run(world,ego,geo,cfg,scans,eval_scans,collision,out,evaluate):
+def flow_plan(start_u,start_v,rear_x=-1.386,goal_u=2.):
+    """곡률이 연속인 한 전진 S 경로. 갓길 진입 중 조향 전환 정지가 없다."""
+    segments=[];end_u=start_u+10.3
+    for u0,v0,u1,v1,gear in [(start_u+rear_x,start_v,end_u+rear_x,2.72,1),(end_u+rear_x,2.72,goal_u+rear_x,2.85,-1)]:
+        dx=u1-u0;dy=v1-v0;count=math.ceil(abs(dx)/.025);pts=[];distance=0.
+        for i in range(count+1):
+            t=i/count;b=10*t**3-15*t**4+6*t**5;db=30*t*t-60*t**3+30*t**4
+            ru=u0+dx*t;rv=v0+dy*b;phi=math.atan2(gear*dy*db,gear*dx)
+            if pts:distance+=math.hypot(ru-pts[-1]['ru'],rv-pts[-1]['rv'])
+            pts.append(dict(ru=ru,rv=rv,u=ru-rear_x*math.cos(phi),v=rv-rear_x*math.sin(phi),phi=phi,distance=distance,curvature=0.))
+        for i in range(1,len(pts)-1):pts[i]['curvature']=(pts[i+1]['phi']-pts[i-1]['phi'])/(pts[i+1]['distance']-pts[i-1]['distance'])
+        segments.append(pts)
+    return segments,0.
+
+
+def run(world,ego,geo,cfg,scans,eval_scans,collision,out,evaluate,initial_observation=None):
     """evaluate는 평가 전용으로 매 프레임 호출하며 제어값을 반환하지 않는다."""
     m=world.get_map();surface=ParkingSurface(m);params=layout(cfg);frame=Frame(m,params['origin_s'])
     t=ego.get_transform();u,v=frame.local(t.location.x,t.location.y)
@@ -91,9 +106,13 @@ def run(world,ego,geo,cfg,scans,eval_scans,collision,out,evaluate):
     forward_mode=cfg['parallel_parking'].get('entry_mode')=='forward_adjust'
     segments,radius=forward_adjust_plan(u,v,geo['rear_x_m'],params['goal_u'],cfg['parallel_parking']['radius_m']) if forward_mode else arcs(u,v,params['goal_u'],params['goal_v'],geo['rear_x_m'])
     gears=[1,1,-1] if forward_mode else [-1,-1]
+    if cfg.get('flow_parking'):
+        segments,radius=flow_plan(u,v,geo['rear_x_m'],params['goal_u']);gears=[1,-1]
     (out/'parallel-plan.json').write_text(json.dumps(dict(frame=vars(frame),radius_m=radius,segments=segments),indent=2))
     rows=[];start=world.get_snapshot().timestamp.elapsed_seconds;wall=time.monotonic();latest=None;points=[]
+    if initial_observation is not None:latest,points=initial_observation
     seg=0;presteer_until=start+.65;low=None;travel=0.;last_xy=(t.location.x,t.location.y);minimum=1e9
+    if cfg.get('continuous_parking_entry'):presteer_until=start
     outcome=dict(completed=False,actor_id=ego.id,mode='전진 갓길 진입·짧은 후진 정렬' if forward_mode else '앞뒤 정차 차량 사이 후진 평행주차',radius_m=radius,
                  perception='일반 라이다 점군의 현재/짧은 미래 차체 점유 검사. 지도 지정 주차 공간; 빈 공간 탐색 아님')
     try:
@@ -127,7 +146,7 @@ def run(world,ego,geo,cfg,scans,eval_scans,collision,out,evaluate):
             lateral=-(rx-p['ru'])*math.sin(p['phi'])+(ry-p['rv'])*math.cos(p['phi'])
             steer=max(-.7,min(.7,(ff+gear*(2. if gear>0 else 1.5)*heading-.6*lateral)/math.radians(geo['max_angle_deg'])))
             phase=('전진 우측 진입' if seg==0 else '전진 반대 조향' if seg==1 else '짧은 후진 평행 정렬') if forward_mode else '우측 후진 진입' if seg==0 else '반대 조향 정렬'
-            target=min(1. if gear>0 else .65,math.sqrt(max(0.,1.2*(remaining-.04))))
+            target=min(cfg.get('parking_forward_m_s',1.) if gear>0 else .65,math.sqrt(max(0.,1.2*(remaining-.04))))
             brake=0.;throttle=0.
             # 현재와 0.4초 후 차체를 확장해 관측 점이 닿을 때 정지한다.
             sensor_clear=True

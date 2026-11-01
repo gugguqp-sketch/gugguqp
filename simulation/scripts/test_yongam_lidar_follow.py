@@ -68,4 +68,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(pts),1);self.assertAlmostEqual(pts[0][2],-.8)
 
 
+class NorthExtentTests(unittest.TestCase):
+    def test_longitudinal_vehicle_scan_window_is_not_dropped(self):
+        from yongam_lidar_follow import groups
+        points=[(-1.8+x*.2,-20.+y*.3,1.) for x in range(4) for y in range(21)]
+        self.assertEqual(groups(points),[])
+        self.assertEqual(len(groups(points,max_y_extent=7.)),1)
+
+    def test_long_wall_is_still_rejected(self):
+        from yongam_lidar_follow import groups
+        points=[(-1.8+x*.2,-20.+y*.3,1.) for x in range(4) for y in range(40)]
+        self.assertEqual(groups(points,max_y_extent=7.),[])
+
+
 if __name__=='__main__':unittest.main()

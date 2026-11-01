@@ -1,0 +1,81 @@
+{
+  "scope": "외곽 코너 실제 보도 바닥 확인·얇은 연석/줄눈 시각 연결",
+  "rays": [
+    {
+      "x": -5.0,
+      "y": 62.0,
+      "sidewalk_in_map": true,
+      "hits": [
+        {
+          "z": 0.15239989757537842,
+          "label": "NONE"
+        }
+      ],
+      "raised_surface_confirmed": true
+    },
+    {
+      "x": -6.0,
+      "y": 64.0,
+      "sidewalk_in_map": true,
+      "hits": [
+        {
+          "z": 0.15239989757537842,
+          "label": "NONE"
+        }
+      ],
+      "raised_surface_confirmed": true
+    },
+    {
+      "x": -8.0,
+      "y": 65.0,
+      "sidewalk_in_map": true,
+      "hits": [
+        {
+          "z": 0.15239989757537842,
+          "label": "NONE"
+        }
+      ],
+      "raised_surface_confirmed": true
+    },
+    {
+      "x": 5.0,
+      "y": 62.0,
+      "sidewalk_in_map": true,
+      "hits": [
+        {
+          "z": 0.15239989757537842,
+          "label": "NONE"
+        }
+      ],
+      "raised_surface_confirmed": true
+    },
+    {
+      "x": 6.0,
+      "y": 64.0,
+      "sidewalk_in_map": true,
+      "hits": [
+        {
+          "z": 0.1524002104997635,
+          "label": "NONE"
+        }
+      ],
+      "raised_surface_confirmed": true
+    },
+    {
+      "x": 8.0,
+      "y": 65.0,
+      "sidewalk_in_map": true,
+      "hits": [
+        {
+          "z": 0.15239989757537842,
+          "label": "NONE"
+        }
+      ],
+      "raised_surface_confirmed": true
+    }
+  ],
+  "lines": 1654,
+  "idle_server_fps_sample": 43.59287893119495,
+  "status": "실제 코너 보도 확인·시각 연결 완료",
+  "limitations": "짧은 대기 화면 FPS 표본. 주행 중 성능/개선율을 측정한 것이 아님."
+}

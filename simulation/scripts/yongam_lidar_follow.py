@@ -19,7 +19,7 @@ def world_points(transform,raw,roi=(-116.,-8.,-6.6,0.),ground_z=0.):
     return points
 
 
-def groups(points,cell=.45):
+def groups(points,cell=.45,max_y_extent=4.5):
     buckets={}
     for p in points:buckets.setdefault((math.floor(p[0]/cell),math.floor(p[1]/cell)),[]).append(p)
     remaining=set(buckets);detections=[]
@@ -33,17 +33,18 @@ def groups(points,cell=.45):
                     if n in remaining:remaining.remove(n);pending.append(n)
         if len(pts)<4:continue
         lo=[min(p[k] for p in pts) for k in range(3)];hi=[max(p[k] for p in pts) for k in range(3)]
-        if hi[0]-lo[0]>7 or hi[1]-lo[1]>4.5:continue
+        if hi[0]-lo[0]>7 or hi[1]-lo[1]>max_y_extent:continue
         detections.append(dict(centroid_m=[(lo[k]+hi[k])/2 for k in range(3)],bounds_min_m=lo,bounds_max_m=hi,point_count=len(pts),nearest_return_m=0.))
     return detections
 
 
 class WestLidar:
-    def __init__(self,roi=(-116.,-8.,-6.6,0.),max_velocity=5.,merge_gap=None,phase_delay_s=0.):
+    def __init__(self,roi=(-116.,-8.,-6.6,0.),max_velocity=5.,merge_gap=None,phase_delay_s=0.,max_group_y_m=4.5):
         self.roi=roi;self.max_velocity=max_velocity;self.merge_gap=merge_gap
         self.tracker=Tracker(expiry=1.,gate=1.5);self.window=[];self.history={};self.bounds={}
         self.tracks=[];self.latest=None;self.last_update=-1.;self.frames=0
         self.phase_delay_s=phase_delay_s;self.first_update_after=None
+        self.max_group_y_m=max_group_y_m
 
     def ingest(self,timestamp,transform,raw):
         return self.ingest_points(timestamp,world_points(transform,raw,self.roi))
@@ -57,7 +58,7 @@ class WestLidar:
         if timestamp+1e-6<self.first_update_after:return False
         if timestamp-self.last_update<.099:return False
         self.last_update=timestamp
-        detections=groups([p for _,pts in self.window for p in pts])
+        detections=groups([p for _,pts in self.window for p in pts],max_y_extent=self.max_group_y_m)
         if self.merge_gap is not None:detections=merge_fragments(detections,max_gap=self.merge_gap,max_extent=6.)
         tracks=self.tracker.update(timestamp,detections)
         result=[]

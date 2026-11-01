@@ -11,6 +11,15 @@ def north_track(lo_y=-23.,hi_y=-20.):
 
 
 class Tests(unittest.TestCase):
+    def test_observation_timestamp_requires_measured_motion(self):
+        g=EntryGuard();ego=dict(x=1.65,y=25.,speed=3.)
+        g.update(0.,ego,[dict(north_track(),vy=0.)],6.5)
+        self.assertIsNone(g.first_seen_at)
+        g.update(.1,ego,[north_track()],6.5)
+        self.assertAlmostEqual(g.first_seen_at,.1)
+        self.assertEqual(g.first_seen_ego['speed'],3.)
+        self.assertFalse(g.passed)
+
     def test_continues_approach_then_stops_at_entry(self):
         g=EntryGuard()
         a=g.update(0.,dict(x=1.65,y=30.,speed=3.),[north_track()],6.5)

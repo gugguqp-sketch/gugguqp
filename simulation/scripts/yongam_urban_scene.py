@@ -189,7 +189,7 @@ def run(out,config):
             for y in cfg.get('approach_stations',[-58,-45,45,58]):
                 spec=cfg.get('approach_building',specs[0]);asset=spec['asset'];a=mesh(asset,spec['scale'],'commercial')
                 ex,ey=a.bounding_box.extent.x,a.bounding_box.extent.y
-                place(a,sx*(8+ey),y,-90 if sx<0 else 90,.15,'commercial',asset)
+                place(a,sx*(8+cfg.get('approach_setback_m',0.)+ey),y,-90 if sx<0 else 90,.15,'commercial',asset)
         glyphs=json.loads((ROOT/'maps/yongam-v1/signs/text-spans.json').read_text())
         result['shop_signs']=[];result['facade_refurbishment']=[]
         buildings=[a for a in result['actors'] if a['kind']=='commercial']
@@ -264,6 +264,24 @@ def run(out,config):
         if abs(y)-ey<6.7 or (item['kind']=='commercial' and abs(x)-ex<5.9):bad.append(item['id'])
     result['road_overlap_ids']=bad
     if bad:result['errors'].append('배경 차도 중첩 검사 실패')
+    if cfg.get('audit_approach_footprints'):
+        audit=[];m=w.get_map()
+        for item in result['actors']:
+            if item['kind']!='commercial' or abs(item['yaw'])!=90:continue
+            x,y=item['center'];ex,ey=item['normalized_box']['extent'][:2];a=math.radians(item['yaw']);cc,ss=math.cos(a),math.sin(a)
+            # 바닥 둘레뿐 아니라 내부도 검사: 시작 동서 도로와의 겹침을 놓치지 않는다.
+            ex+=.3;ey+=.3;nu,nv=math.ceil(2*ex/.75),math.ceil(2*ey/.75);hits=[]
+            for i in range(nu+1):
+                for j in range(nv+1):
+                    u=-ex+2*ex*i/nu;v=-ey+2*ey*j/nv;xx=x+u*cc-v*ss;yy=y+u*ss+v*cc
+                    wp=m.get_waypoint(carla.Location(x=xx,y=yy),False,carla.LaneType.Driving|carla.LaneType.Sidewalk|carla.LaneType.Parking)
+                    if wp:hits.append(dict(x=xx,y=yy,road=wp.road_id,lane=wp.lane_id))
+            audit.append(dict(id=item['id'],center=[x,y],overlap_samples=len(hits),examples=hits[:3]))
+        result['approach_footprint_audit']=audit
+        if any(a['overlap_samples'] for a in audit):
+            result['errors'].append('남북 상가 바닥이 차도/보도/주차면과 겹침')
+            (out/'manifest.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+            raise RuntimeError(result['errors'][-1])
     if cfg.get('outer_environment'):
         from yongam_outer_scenery import install as install_outer
         result['outer_environment']=install_outer(w,c,cfg,mesh,place,paint_shop_sign,existing=result['actors'])
@@ -275,6 +293,7 @@ def run(out,config):
     result['position_audit']='배율 적용 중심 오프셋 계산, 최종 위치 직접 생성 후 실제 좌표 확인'
     (out/'manifest.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
     (out/'executed_yongam_urban_scene.py').write_bytes(Path(__file__).read_bytes())
+    if cfg.get('outer_environment'):(out/'executed_yongam_outer_scenery.py').write_bytes((ROOT/'scripts/yongam_outer_scenery.py').read_bytes())
     if cfg.get('pedestrian_environment'):(out/'executed_yongam_sidewalks.py').write_bytes((ROOT/'scripts/yongam_sidewalks.py').read_bytes())
     (out/'scene-config.json').write_text(config.read_text())
     views=[('approach',carla.Transform(carla.Location(x=1.65,y=29,z=5),carla.Rotation(pitch=-8,yaw=-90))),

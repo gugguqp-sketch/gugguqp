@@ -73,6 +73,16 @@ def verify(out):
             metrics['intro_criterion_scope']='짧은 출발: A15km/h 초과/실제 M 가속·근접 추종. 종전 긴 직선 최고속 차 비교와 별도.'
     if s['scenario_config'].get('rolling_handoff'):
         metrics['criteria']['no_artificial_handoff_stop']=s['intro'].get('handoff_speeds_m_s',{}).get('A',0)>1. and bool(rows) and float(rows[0]['speed_m_s'])>1.
+    if s['scenario_config'].get('continuous_parking_entry'):
+        limit=s['scenario_config']['outer_speed']['downhill_m_s']
+        metrics['downhill_limit_applied_samples']=sum(float(r['target_speed_m_s'])<=limit for r in grade)
+        metrics['final_parking_hold_s']=parking.get('final_hold_s',0)
+        metrics['criteria']['downhill_speed_bounded']=bool(grade) and metrics['downhill_peak_km_h']<=limit*3.6+1.5
+        metrics['criteria']['downhill_speed_control_active']=bool(grade) and sum(float(r['target_speed_m_s'])<=limit for r in grade)>=len(grade)*.8
+        metrics['criteria']['actual_parking_stop']=parking.get('speed_m_s',1e9)<.1 and parking.get('hand_brake_confirmed',False) and parking.get('final_hold_s',0)>=2.
+        approach=list(csv.DictReader((out/'parallel-trace.csv').open()))
+        metrics['criteria']['moving_parking_entry']=bool(approach) and float(approach[0]['speed_m_s'])>.15 and float(rows[-1]['speed_m_s'])>.15
+        metrics['downhill_target_limit_m_s']=limit
     metrics['all_criteria_passed']=all(metrics['criteria'].values())
     (out/'verified-complete.json').write_text(json.dumps(metrics,ensure_ascii=False,indent=2)+'\n');print(json.dumps(metrics,ensure_ascii=False,indent=2))
     return int(not metrics['all_criteria_passed'])

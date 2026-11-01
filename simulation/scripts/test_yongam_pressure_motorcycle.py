@@ -50,5 +50,12 @@ class Tests(unittest.TestCase):
                 self.assertIsNotNone(w);self.assertEqual((w.road_id,w.lane_id),(3,-1));checked+=1
         self.assertGreater(checked,100)
 
+    def test_stationary_A_has_margin_during_early_lateral_departure(self):
+        r=overtake(23.05,1.65,6.5,return_start_y=4.,return_end_y=-11.6)
+        for y in (16.18,16.66):
+            a=rectangle(dict(x=1.65,y=y,yaw=-90),(2.4,1.082))
+            minimum=min(polygon_distance(a,rectangle(p,(1.1,.38))) for p in r)
+            self.assertGreater(minimum,.8)
+
 
 if __name__=='__main__':unittest.main()

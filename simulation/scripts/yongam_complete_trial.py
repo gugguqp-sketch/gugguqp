@@ -56,10 +56,11 @@ def run(out,config_path=None,intro_only=False):
     result['scenario_config']=cfg;result['profiles']=profiles
     if config_path is not None:result['config_sha256']=hashlib.sha256(config_path.read_bytes()).hexdigest()
     world=None;original=None;camera=None;vehicles={};owned=[];rows=[];collision=queue.Queue();parked={};scans=queue.Queue(maxsize=128);drops=[];observations=[];images=queue.Queue(maxsize=2);saved_images=set();perception=WestLidar(roi=(-116.,-8.,-9.6,3.3));rear_perception=WestLidar(roi=(-8.,8.,-55.,50.),max_velocity=10.,merge_gap=.9);guard=ResponsiveTurnGuard() if cfg.get('responsive_turn_guard') else FastTurnGuard();entry_guard=EntryGuard();crossing_guard=RapidRetreatGuard() if cfg.get('responsive_walker_guard') else RetreatGuard();occlusion=OcclusionApproach(speed_cap=cfg.get('occlusion_speed_m_s',2.5));walker=None;walker_started=False;walker_finished=False;walker_start=None;walker_phase='WAIT';walker_look_at=None;walker_return_at=None;ramp=None;support_contacts=[];eval_scans=queue.Queue();eval_rows=[];W_returns=None;child_minimum=1e9;A_child_minimum=1e9;cross_state=dict(stop=False,passage_observed=False,reason='준비');last_cross_stop=False
+    rear_perception.max_group_y_m=cfg.get('north_group_max_y_m',4.5)
     dt=cfg.get('fixed_delta_s',.05);result['config']['fixed_delta_s']=dt
     if cfg.get('stagger_perception'):
         perception.phase_delay_s=dt;rear_perception.phase_delay_s=2*dt
-    frame_timings=[]
+    frame_timings=[];t_signal=None;M_post_pass_fast=False
     try:
         client=carla.Client('localhost',2000);client.set_timeout(10);world=client.get_world();m=world.get_map()
         expected=(ROOT/cfg.get('map_file','maps/yongam-v1/yongam_map.xodr')).read_text()
@@ -76,6 +77,9 @@ def run(out,config_path=None,intro_only=False):
         settings=world.get_settings();settings.synchronous_mode=True;settings.fixed_delta_seconds=dt
         settings.substepping=True;settings.max_substep_delta_time=.01;settings.max_substeps=10
         world.apply_settings(settings);routes={};followers={};boxes={};parking_surface=ParkingSurface(m);outer_perception=WestLidar(roi=(-160.,160.,-180.,100.))
+        if cfg.get('t_signal',{}).get('enabled'):
+            from yongam_t_signal import TSignal
+            t_signal=TSignal(world,cfg['t_signal'])
         for name,color in [('A','20,120,255'),('C','210,210,210'),('B','255,130,20'),('M','20,190,50')]:
             route=motorcycle_route(m,approach=True) if name=='M' else (build_cutin_route(m,profiles[name]['start_s'],profiles[name]['end_s'],cfg['merge_start_s'],cfg['merge_end_s']) if name=='B' else build_route(m,name,profiles[name]['start_s'],end_s_override=profiles[name].get('end_s')));routes[name]=route=pressure_approach(route) if name=='M' else expand(m,name,route,parallel=cfg.get('parallel_parking'));p=approach_with_body_margin(m,cfg.get('intro',{}).get('A_start_s',85.))[0] if name=='A' else motorcycle_intro_route(m,cfg.get('intro',{}).get('M_start_s',75.))[0] if name=='M' else route[0]
             bp=world.get_blueprint_library().find('vehicle.kawasaki.ninja' if name=='M' else 'vehicle.tesla.model3');bp.set_attribute('color',color);bp.set_attribute('role_name','yongam_cutin_'+name)
@@ -122,7 +126,7 @@ def run(out,config_path=None,intro_only=False):
             eval_lidar=world.spawn_actor(bp,carla.Transform(carla.Location(z=2.2)),attach_to=vehicles['A']);owned.append(('evaluation_semantic_lidar',eval_lidar))
             eval_lidar.listen(lambda d:eval_scans.put((d.frame,d.timestamp,bytes(d.raw_data))))
         bp=world.get_blueprint_library().find('sensor.lidar.ray_cast')
-        sensor_config=dict(channels='32',range='45',points_per_second='64000',rotation_frequency='10',upper_fov='5',lower_fov='-35',sensor_tick='0',noise_stddev='0',dropoff_general_rate='0.0')
+        sensor_config=dict(channels='32',range='45',points_per_second=str(cfg.get('lidar_points_per_second',64000)),rotation_frequency='10',upper_fov='5',lower_fov='-35',sensor_tick='0',noise_stddev='0',dropoff_general_rate='0.0')
         for k,value in sensor_config.items():bp.set_attribute(k,value)
         lidar=world.spawn_actor(bp,carla.Transform(carla.Location(z=2.2)),attach_to=vehicles['A']);owned.append(('A_lidar',lidar));result['lidar']=sensor_config
         def callback(d):
@@ -175,7 +179,7 @@ def run(out,config_path=None,intro_only=False):
                 world.tick(10);snap=world.get_snapshot();now=snap.timestamp.elapsed_seconds-first;tick_wall_s=time.monotonic()-frame_wall_start
                 if now>240:raise RuntimeError('시뮬레이션 시간 제한')
                 while not scans.empty():
-                    ts,transform,raw=scans.get_nowait();reference_ground_z=transform.location.z-2.2 if transform.location.z<2.1 else 0.;points=world_points(transform,raw,(-160.,160.,-180.,110.),ground_z=reference_ground_z);perception.ingest_points(ts,points);rear_perception.ingest_points(ts,points);outer_perception.ingest_points(ts,points)
+                    ts,transform,raw=scans.get_nowait();reference_ground_z=transform.location.z-2.2 if transform.location.z<2.1 else 0.;scan_points=world_points(transform,raw,(-160.,160.,-180.,110.),ground_z=reference_ground_z);perception.ingest_points(ts,scan_points);rear_perception.ingest_points(ts,scan_points);outer_perception.ingest_points(ts,scan_points)
                 while not eval_scans.empty():
                     ef,et,raw=eval_scans.get_nowait();W_returns=sum(p[4]==walker.id for p in struct.iter_unpack('<ffffII',raw))
                     eval_rows.append(dict(frame=ef,sim_s=et-first,W_returns=W_returns,started=walker_started,A_distance_m=vehicles['A'].get_location().distance(walker.get_location()),W_pose=pose(walker.get_transform())))
@@ -192,9 +196,9 @@ def run(out,config_path=None,intro_only=False):
                     infos[name]=info;max_error=max(max_error,info['rear_path_error_m'])
                     if info['rear_path_error_m']>.5 or speed>profiles[name].get('max_speed_m_s',result['config']['max_speed_m_s']):raise RuntimeError(name+' 경로/속도 제한 초과')
                     box=boxes[name];poly=rectangle(pose(tr),(box.extent.x,box.extent.y),(box.location.x,box.location.y));polys[name]=poly
-                    points=poly+[((a[0]+b[0])/2,(a[1]+b[1])/2) for a,b in zip(poly,poly[1:]+poly[:1])]
+                    body_samples=poly+[((a[0]+b[0])/2,(a[1]+b[1])/2) for a,b in zip(poly,poly[1:]+poly[:1])]
                     contains=paved_contains_for_overtaker if name=='M' else road_contains
-                    outside=[p for p in points if not (parking_surface.contains(*p) if name=='A' else contains(m,*p))]
+                    outside=[p for p in body_samples if not (parking_surface.contains(*p) if name=='A' else contains(m,*p))]
                     if outside:raise RuntimeError(name+' 차체 주행영역 이탈 '+str(outside))
                 pairs=[('A','B'),('A','C'),('B','C'),('A','M'),('B','M'),('C','M')]
                 for n,v in parked.items():
@@ -268,7 +272,15 @@ def run(out,config_path=None,intro_only=False):
                     u=carla.VehicleControl(brake=1)
                     desired=0.;following_gap=None;following_target=None;precaution_cap=None;sensor_reason='적용 구간 아님';sensor_gap=None;sensor_lead_speed=None
                     if permitted and not final and name not in done:
-                        desired=min(profiles[name]['cruise_m_s'],max(.45,.7*info['remaining_m']))
+                        if name=='M' and M_launched and not M_post_pass_fast and 'post_pass_shift_m_s' in profiles[name]:
+                            # 시험 M의 가속 연출 조건. A의 센서 판단에는 정답 차체를 전달하지 않는다.
+                            clearance=min(p[1] for p in polys['A'])-max(p[1] for p in polys['M'])
+                            if clearance>2.:
+                                M_post_pass_fast=True
+                                result['events'].append(dict(event='M 자율차 완전 통과 후 가속',sim_s=now,clearance_m=clearance,speed_m_s=state['speed']))
+                                print(f'{now:.1f}초: M 완전 통과 후 가속',flush=True)
+                        cruise=profiles[name].get('post_pass_cruise_m_s',profiles[name]['cruise_m_s']) if name=='M' and M_post_pass_fast else profiles[name]['cruise_m_s']
+                        desired=min(cruise,max(.45,.7*info['remaining_m']))
                         selected=routes[name][min(followers[name].index,len(routes[name])-1)]
                         if name=='A' and 'turn_m_s' in profiles[name]:
                             if selected['road_id']==102 or (selected['road_id']==1 and selected['s']<8) or (selected['road_id']==4 and selected['s']<2):
@@ -290,17 +302,18 @@ def run(out,config_path=None,intro_only=False):
                             obstacle_gap=min(p[0] for p in polys['B'])-max(p[0] for p in polys['P1'])
                             desired=min(desired,profiles[name]['merge_m_s'] if obstacle_gap>8. else profiles[name].get('blocked_merge_m_s',profiles[name]['merge_m_s']))
                         if name=='M' and M_launched and state['pose']['y']>result['M_overtake_route'][0]['y']-cfg.get('M_shift_length_m',15.5):
-                            desired=min(desired,profiles[name]['shift_m_s'])
+                            desired=min(desired,profiles[name].get('post_pass_shift_m_s',profiles[name]['shift_m_s']) if M_post_pass_fast else profiles[name]['shift_m_s'])
                         if name=='M' and M_launched:
                             mi=min(followers[name].index,len(routes[name])-1);ahead=routes[name][mi:mi+40]
-                            if any(abs((p['yaw']-routes[name][mi]['yaw']+180)%360-180)>4 for p in ahead):desired=min(desired,profiles[name]['shift_m_s'])
+                            if any(abs((p['yaw']-routes[name][mi]['yaw']+180)%360-180)>4 for p in ahead):desired=min(desired,profiles[name].get('post_pass_shift_m_s',profiles[name]['shift_m_s']) if M_post_pass_fast else profiles[name]['shift_m_s'])
                         if name=='M' and not M_launched:
                             # 시험 객체 M의 앞차 추종 조건. 이 정답 정보는 A 판단으로 전달하지 않는다.
                             following_gap=min(p[1] for p in polys['M'])-max(p[1] for p in polys['A'])
                             desired=min(desired,following_speed_target(following_gap,state['speed'],states['A']['speed'],standstill=3.,time_gap=.1))
-                        outer_cap=outer_target(routes[name],followers[name].index,name,cfg.get('outer_speed')) if name in ('A','B') else None
+                        outer_cap=outer_target(routes[name],followers[name].index,name,cfg.get('outer_speed'),state['speed']) if name in ('A','B') else None
                         if outer_cap is not None:
                             desired=min(outer_cap,max(.45,.7*info['remaining_m'])) if name=='A' and cfg.get('outer_speed') else min(desired,outer_cap)
+                            if name=='A' and cfg.get('flow_parking') and selected.get('parking_approach'):desired=min(outer_cap,max(1.2,.7*info['remaining_m']))
                             if name=='A' and cfg.get('outer_speed'):
                                 heading_error=abs((state['pose']['yaw']-selected['yaw']+180)%360-180)
                                 # 곡선을 빠져나온 차체가 아직 정렬되지 않았으면 가속을 미룬다.
@@ -309,7 +322,7 @@ def run(out,config_path=None,intro_only=False):
                                 phase='갓길 진입' if selected.get('parking') else '내리막 속도 제어' if abs((selected['pitch']+180)%360-180)>.5 else '외곽 주행'
                                 if selected.get('parking_approach'):
                                     if outer_perception.latest is None or snap.timestamp.elapsed_seconds-outer_perception.latest>.3:raise RuntimeError('주차 접근 라이다 측정 지연')
-                                    threat=observed_points_risk(dict(x=state['pose']['x'],y=state['pose']['y'],speed=state['speed']),routes[name],followers[name].index,points)
+                                    threat=observed_points_risk(dict(x=state['pose']['x'],y=state['pose']['y'],speed=state['speed']),routes[name],followers[name].index,scan_points)
                                 else:threat=observed_route_risk(dict(x=state['pose']['x'],y=state['pose']['y'],speed=state['speed']),routes[name],followers[name].index,outer_perception.tracks)
                                 if threat is not None:desired=0.;sensor_reason='외곽 관측 물체와 진행 경로 겹침'
                         if name=='A' and state['pose']['x']<-8 and -math.cos(math.radians(state['pose']['yaw']))>.7:
@@ -340,12 +353,18 @@ def run(out,config_path=None,intro_only=False):
                                 if guard.stop_at is not None:
                                     event='라이다 회전 위험 정지' if guard_state['stop'] else '라이다 통과 확인·회전 재개'
                                     result['events'].append(dict(event=event,sim_s=now,speed_m_s=state['speed'],**guard_state));print(f'{now:.1f}초: {event}',flush=True)
+                        if t_signal is not None and name in ('A','B'):
+                            if name=='A':t_signal.update(now,state,polys[name])
+                            desired,light,signal_gap,signal_applies=t_signal.limit(now,name,state,selected,polys[name],desired)
+                            if signal_applies and light!='Green':phase='T910 적색 신호 감속·정지';sensor_reason='지도 정지선 + CARLA 신호 상태'
                         u=carla.VehicleControl(steer=state['steer'],manual_gear_shift=name!='M',gear=1 if name!='M' else 0)
                         if desired<=0:u.brake=1
                         elif state['speed']>desired+.15:u.brake=min(.35,max(.08,.22*(state['speed']-desired)))
                         else:u.throttle=max(.06,min(.65 if name=='M' else .45,.45*(desired-state['speed'])))
                     else:followers[name].last_steer=0
                     v.apply_control(u)
+                    if name=='A' and cfg.get('continuous_parking_entry') and info['remaining_m']<.55 and .15<state['speed']<1.2:
+                        done.add('A')
                     if final and state['speed']<=.1:
                         stop_low.setdefault(name,now)
                         if now-stop_low[name]>=1:done.add(name)
@@ -388,7 +407,7 @@ def run(out,config_path=None,intro_only=False):
                                 gaps.append(polygon_distance(poly,q))
                             return dict(minimum_gap_m=min(gaps))
                         print('앞뒤 정차 차량 사이 후진 평행주차 시작',flush=True)
-                        parallel_result=parallel_run(world,vehicles['A'],result['steering_geometry']['A'],cfg,scans,eval_scans,collision,out,evaluate_parking)
+                        parallel_result=parallel_run(world,vehicles['A'],result['steering_geometry']['A'],cfg,scans,eval_scans,collision,out,evaluate_parking,initial_observation=(outer_perception.latest,scan_points) if cfg.get('continuous_parking_entry') else None)
                     vehicles['A'].apply_control(carla.VehicleControl(brake=1,hand_brake=True))
                     hold_origin=vehicles['A'].get_location()
                     for _ in range(math.ceil(2/dt)):
@@ -428,13 +447,17 @@ def run(out,config_path=None,intro_only=False):
             (out/'frame-timings.json').write_text(json.dumps(frame_timings,ensure_ascii=False))
         result['support_contacts']=support_contacts;result['crossing_guard']=dict(stop_at=crossing_guard.stop_at,resume_at=crossing_guard.resume_at,return_observed=crossing_guard.passed,retreat_observed=crossing_guard.retreat_seen);result['W_trial']=dict(start_at=walker_start,finished=walker_finished,final_pose=None if walker is None else pose(walker.get_transform()),return_at=walker_return_at,look_at=walker_look_at,walk_scope='중앙선을 넘지 않고 원래 보도로 복귀. 경사로 이용.');result['min_child_body_gap_m']=None if child_minimum==1e9 else child_minimum;result['min_A_child_gap_m']=None if A_child_minimum==1e9 else A_child_minimum
         (out/'evaluation-visibility.json').write_text(json.dumps(eval_rows,ensure_ascii=False))
-        result['entry_guard']=dict(seen=entry_guard.seen,passed=entry_guard.passed,stop_at=entry_guard.stop_at,allow_at=entry_guard.allow_at)
+        result['entry_guard']=dict(seen=entry_guard.seen,passed=entry_guard.passed,stop_at=entry_guard.stop_at,allow_at=entry_guard.allow_at,first_seen_at=entry_guard.first_seen_at,first_seen_ego=entry_guard.first_seen_ego)
         (out/'motion-checkpoint.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+        if t_signal is not None:
+            result['t_signal']={k:v for k,v in t_signal.report().items() if k!='rows'}
+            (out/'t-signal-observations.json').write_text(json.dumps(t_signal.report(),ensure_ascii=False,indent=2))
         server_available=True
         if world is not None and original is not None:
             try:
                 for v in vehicles.values():v.apply_control(carla.VehicleControl(brake=1))
                 result['cleanup']=cleanup_owned(client,world,owned,original,out/'cleanup-stages.json')
+                if t_signal is not None:t_signal.restore()
             except Exception:
                 server_available=False;result['errors'].append(traceback.format_exc())
         while not collision.empty():result['collisions'].append(collision.get_nowait())
@@ -449,7 +472,7 @@ def run(out,config_path=None,intro_only=False):
         (out/'lidar-observations.json').write_text(json.dumps(observations,ensure_ascii=False))
         if config_path is not None:(out/'scenario-config.json').write_text(config_path.read_text())
         (out/'summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
-        for name in ['yongam_complete_trial.py','yongam_complete_support.py','yongam_intro_traffic.py','yongam_pressure_motorcycle.py','yongam_parking.py','yongam_parallel.py','yongam_extended_routes.py','yongam_pedestrian_guard.py','carla_trial_cleanup.py','yongam_entry_guard.py','yongam_motorcycle.py','yongam_lidar_follow.py','yongam_routes.py','turn_route_follower.py','t_junction_fixture.py','lidar_tracking.py']:
+        for name in ['yongam_t_signal.py','yongam_complete_trial.py','yongam_complete_support.py','yongam_intro_traffic.py','yongam_pressure_motorcycle.py','yongam_parking.py','yongam_parallel.py','yongam_extended_routes.py','yongam_pedestrian_guard.py','carla_trial_cleanup.py','yongam_entry_guard.py','yongam_motorcycle.py','yongam_lidar_follow.py','yongam_routes.py','turn_route_follower.py','t_junction_fixture.py','lidar_tracking.py']:
             (out/('executed_'+name)).write_bytes((ROOT/'scripts'/name).read_bytes())
     print(result['status'],out,flush=True)
     return int(result['status']=='실패')

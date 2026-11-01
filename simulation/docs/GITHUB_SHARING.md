@@ -4,7 +4,7 @@
 
 ## 공유할 내용
 
-현재 실행 코드·모든 버전의 맵/설정·날짜별 기록·팀원 설명서·최신 대표 시험 두 개를 올린다. CARLA 본체, 개인 가상환경, 다운로드, SSH 개인키, 전체817MB 실행 기록은 제외한다. `.gitignore`가 이 파일들을 구분한다.
+현재 실행 코드·모든 버전의 맵/설정·날짜별 기록·팀원 설명서·11월2일 최신 실제 전체 주행과 배경 검사·이전 공유 사본을 올린다. CARLA 본체, 개인 가상환경, 다운로드, SSH 개인키, 전체817MB 실행 기록은 제외한다. `.gitignore`가 이 파일들을 구분한다.
 
 원격 저장소의 예전 기록은 지우지 않는다. 최신 코드는 `simulation/` 아래에 두고, 첫 화면 README에서 실행 설명서로 연결하는 구성을 사용한다. Git 커밋 날짜를 과거로 조작하지 않고, 작업 날짜는 CHANGELOG와 docs/history에 기록한다.
 
@@ -37,7 +37,7 @@ cd gugguqp
 git status
 git add simulation README.md
 git diff --cached --stat
-git commit -m "Share CARLA simulation and dated team handoff (2026-11-01)"
+git commit -m "Share CARLA simulation and dated team handoff (2026-11-02)"
 git push origin main
 ```
 
@@ -47,7 +47,7 @@ git push origin main
 
 ## 3. 인증이 당장 안 되면 ZIP으로 공유
 
-준비된 `carla-team-2026-11-01.zip`을 GitHub **Add file → Upload files**에서 업로드할 수 있다. `README_UPLOAD.md`도 함께 올리면 팀원이 ZIP 안에 무엇이 있는지 알 수 있다. 이 방식은 ZIP 내부 코드가 GitHub 화면에서 개별 파일로 보이지 않는 임시 대안이다. 나중에 인증을 연결하면 위 권장 구조로 게시한다.
+준비된 `carla-team-2026-11-02.zip`을 GitHub **Add file → Upload files**에서 업로드할 수 있다. `README_UPLOAD.md`도 함께 올리면 팀원이 ZIP 안에 무엇이 있는지 알 수 있다. 이 방식은 ZIP 내부 코드가 GitHub 화면에서 개별 파일로 보이지 않는 임시 대안이다. 나중에 인증을 연결하면 위 권장 구조로 게시한다.
 
 브라우저 업로드는 파일당25MiB, 일반 Git은100MiB 제한이 있다. 배포 ZIP 크기를 확인한 뒤 올린다. 전체 CARLA를 올리기 위해 파일을 억지로 나누거나 비공개 키를 넣지 않는다. [공식 업로드 제한](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository).
 

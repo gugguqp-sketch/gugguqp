@@ -9,10 +9,10 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 FOLDERS=('scripts','configs','maps','docs','evidence')
-FILES=('.gitattributes','.gitignore','AGENTS.md','README.md','CHANGELOG.md','requirements.txt','run_demo.sh','START_HERE_2026-11-01.md')
+FILES=('.gitattributes','.gitignore','AGENTS.md','README.md','CHANGELOG.md','requirements.txt','run_demo.sh','START_HERE_2026-11-01.md','START_HERE_2026-11-02.md')
 
 
-def build(out):
+def build(out,date='2026-11-02'):
     if not out.resolve().is_relative_to(ROOT):raise ValueError('출력은 프로젝트 안으로 지정하세요.')
     out.mkdir(parents=True,exist_ok=False);stage=out/'autonomous-driving-sim';stage.mkdir()
     candidates=[ROOT/p for p in FILES]
@@ -26,21 +26,21 @@ def build(out):
         if len(data)>25*1024*1024:raise ValueError('브라우저 업로드 크기 초과: '+str(rel))
         dest=stage/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,dest)
         entries.append(dict(path=rel.as_posix(),bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
-    manifest=dict(date='2026-11-01',tested_python='3.10.12',tested_carla='0.9.15',files=entries,
+    manifest=dict(date=date,tested_python='3.10.12',tested_carla='0.9.15',files=entries,
         excluded=['carla-0.9.15','downloads','.venv-carla','results','deliverables','.git','SSH 인증정보'],
-        evidence='최신 출현/비출현 두 원본 사본. 팀원 PC 실제 실행 성공은 미검증.')
+        evidence='11월2일 최신 신호/관측순서/주차 전체 기록과 배경 검사, 이전 공유 사본 보존. 최신 설정의 비출현 비교 및 팀원 PC 실제 실행은 미검증.')
     (stage/'PACKAGE_MANIFEST.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-    archive=out/'carla-team-2026-11-01.zip'
+    archive=out/('carla-team-'+date+'.zip')
     with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for p in sorted(stage.rglob('*')):
             if p.is_file():z.write(p,p.relative_to(out).as_posix())
     with zipfile.ZipFile(archive) as z:
         if z.testzip() is not None:raise RuntimeError('ZIP CRC 검사 실패')
-    shutil.copy2(ROOT/'START_HERE_2026-11-01.md',out/'START_HERE_2026-11-01.md')
+    shutil.copy2(ROOT/('START_HERE_'+date+'.md'),out/('START_HERE_'+date+'.md'))
     report=dict(files=len(entries)+1,uncompressed_bytes=sum(e['bytes'] for e in entries),zip_bytes=archive.stat().st_size,
         zip_sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),browser_upload_under_25MiB=archive.stat().st_size<25*1024*1024,stage=str(stage),zip_crc_passed=True)
     (out/'PACKAGE_VERIFICATION.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');print(json.dumps(report,ensure_ascii=False,indent=2))
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);build(p.parse_args().output)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--date',default='2026-11-02');args=p.parse_args();build(args.output,args.date)

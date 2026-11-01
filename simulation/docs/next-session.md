@@ -1,34 +1,21 @@
-# 현재는 시뮬레이션 중단·팀 공유 단계
+# 현재 개발 상태 — 2026-11-02
 
-사용자가 CARLA를 종료하고 공유를 요청했다. CARLA를 다시 켜지 말 것. 최신 출현/비출현 두 조건 모두 전체 검증 true. 원격 main의 기존10월4일 이력을 별도 clone으로 이어받아 simulation/에 최신본을 추가한다. 실행·설치 안내는 TEAM_UBUNTU_SETUP.md, 날짜별 기록은 history/와 CHANGELOG.md. 아래 개발 인계는 시뮬레이션 재개 시 참고하는 보존 기록이다.
+CARLA0.9.15 실행 중. 사용자는 재개 후 T자 신호 시연을 승인했고, 이후 북쪽 차량 관측 순서·보도 침범·건물 간격까지 수정했고, 마지막 요청은 오늘 내용을 GitHub에 공유하는 것이다. 주차는 좋다고 확인했으므로 별도 요청 없이 경로/제어를 다시 바꾸지 않는다.
 
-# 최신 인계 — 2026-11-01
+최신 로컬 시연: `configs/yongam/complete-signal-v7.json`, 맵 `maps/yongam-parking-v3/yongam_signal_map.xodr`, 배경 `maps/yongam-parking-v3/korean-shops-signal-v4.json`. 재생 `bash run_demo.sh signal`. 맵을 새로 준비할 때만 `bash run_demo.sh prepare-signal`. 전체 검증은 `bash run_demo.sh verify-arrival 결과폴더`. 설명은 `docs/T910_SIGNAL_DEMO.md`.
 
-## 현재 결과
+v7 실제 시험 `results/complete-signal-20261102-07`: 전체143.27초, 충돌/오류0, 기존 위험 대응·M 정상 북쪽 차로·T910 적색 정지/녹색 재출발·내리막·차량 사이 주차 및 관측순서 검사통과(`verified-entry-arrival.json`). 북쪽 차량 첫관측3.167초/A속도2.685m/s → 첫정지3.933초. 일반 라이다128,000points/s, C/B 출발3초 앞당김/시작 위치16m 전진. M측방 이동길이6.5m로정지A옆여유확보. M복귀구간 최고24.69km/h, 완전 통과 차체 간격2m 후에만 가속. 회귀81개통과. 최종 배경v4 전체 재주행 `results/complete-signal-20261102-08`도 141.97초/오류0/충돌0, `verified-entry-arrival.json` 전체통과. 이08이 최신 실제 성공 근거다.
 
-사용자가 확인한 새 시작 위치는 ‘첫 좌회전 직전’이다. A는 road5/-1 s140, M은 s130에서 출발한다. 현재 실행 설정은 `configs/yongam/complete-v14.json`, 비출현 비교는 `complete-none-v14.json`이다. 맵/배경은 `maps/yongam-parking-v3/korean-shops-v13.json`. 사용자 최신 요청으로 팀 공유를 준비한다.
+배경 `results/scene-signal-20261102-06`:350개 객체, 차도 중첩 없음. 시작 보도 침범은 x이동만으로 안됐고 남쪽 상가y57→53/y40→35로 고쳐 실제 전체바닥0.3m여유 격자 중첩0. 동서 시작 보도 y64의 네 곳에서 실제15cm 표면 확인(`scene-signal-20261102-05/east-west-sidewalk-audit.json`). 내리막 외측2개/주차쪽 뒤 빈땅2개 새상가. 주차 왼쪽 상가 크기75%, 최단 건물간격3.485~5.622m(외곽7개 검사). `parking-left-gap-audit.json`/`parking-left-spacing.png` 확인. 코너최신`corner-signal-20261102-05`. 신호등은 실제3개 native 객체. A는 지도 정지선과CARLA 신호 API 상태를 사용하며 영상 인식/무선 통신은 아님. 기존 중앙 교차로는 비신호 유지. 상세 기록은 `docs/progress.md`.
 
-`results/complete-20261101-18/verified-parallel.json`과 `verified-complete.json` 모두 true. 전체138.03초, 같은 A, 차량 충돌0, 실제3m 내리막, 정상 북쪽 차로 M 표본8418개/역방향0, 실제 후진0.959m/주차 최소간격0.612m/주차브레이크2초. W 최소간격3.164m. 알려진 보행 경사로 지지접촉2건은 별도 기록한다. 비출현 `complete-none-20261101-07`도 전체 기준을 통과했다(133.43초).
+## 직전 GitHub 공유 이력
 
-## 최신 동작
+실제 업로드: https://github.com/gugguqp-sketch/gugguqp
+main 커밋: 77819f2e075e724545966d032c83ce7aa7dc8ff1
+최신 폴더: simulation/
+Git 작업 clone: /home/jm8973/autonomous-driving-sim/deliverables/github-publish-20261101
+현재 소스 작업 루트와 Git clone은 별개다. 다음 수정 후 위 clone의 simulation과 동기화하여 커밋해야 한다. 원래 소스 루트에서 무심코 git add . 하지 않는다.
 
-- 첫 좌회전 목표3.8m/s, 실제 약12~13km/h. 마지막 road8 우회전 목표3.4m/s. 직선/주차 접근은9/5m/s 목표이며, 곡선 출구는 s100까지 안정화하고 정렬·작은 조향을 확인한 뒤 가속한다. 마지막 약7m는2.5m/s로 낮춘다.
-- 출발 시험 끝에서 강제 정지하던 연결을 제거했다. A가 약7.69m/s 상태로 다음 구간에 이어 달린다. A의 다음 기준 경로는5m 겹치며 M도 현재 실제 위치부터 기준 경로를 만든다. 위치 덮어쓰기 없음.
-- 카메라는 전체에서12m뒤/6m높이/아래23도 설정을 유지하고 실제 차량 방향만 따른다. `--intro-only` 단독 재생은 별도 정상 정지·정리하며 전체 연결 방식과 구분한다.
-- M은 직진 목표11m/s, 추월 이동4.5m/s, 최초 좌측 이동길이10m. 교차로 안 y+4~-11.6에서 북쪽 정상3/-1 차로로 복귀한다.
-- 전진 갓길 진입 후 약1m만 후진해 정렬한다. 주차 이웃 PF/PR/PR2/PR3을 처음부터 배치한다. 지도 지정 공간이며 빈 자리 탐색 아님.
-- 첫 출발을 약27m 전으로 단축했으므로 출발 검사는 A15km/h 초과·실제 M 가속·근접 간격으로 분리했다. 긴 출발의25km/h/최고속차 조건과 동일 비교가 아니다.
+원격에 공유된 것은11월1일v14/배경v13 스냅샷이다. 이번11월2일 공유 대상으로 위 최신 설정·근거를 준비했다. 실제 게시 커밋은 원격 Git 기록으로 확인한다. 날짜별 기록과 팀원Ubuntu설명서가 원격에 있다. 로컬백업ZIP은deliverables/team-share-20261101-03. SSH키는이미NJM521595에등록되어있었고사용자가직접잠금을해제하여업로드했다. 개인키/암호변경이나공유는하지않았다.
 
-## 센서와 성능
-
-일반 라이다32채널/64000점/s, 추적10Hz, 제어30Hz. 시작 구간 관측은 자기 앞 경로25m와 여유3m를 포함하도록 한정했다. 이후 세 추적기의 계산을 서로 다른 프레임으로 나눈다. 큰 물체/빠른 종방향 물체 근처의 분리 군집과 정차차 반사점 흔들림을 횡단 물체로 잘못 취급하지 않도록 보완했다. 종류 분류기가 아니며 Semantic ID는 평가용이다.
-
-최신 전체 시험 처리 평균28.37ms/p9554.05ms, 출발 평균33.80ms/p9557.50ms. 30Hz 설정과 항상30FPS를 혼동하지 않는다. 사용자는 초반 단독 재생에서 끊김이 없었다고 관찰했지만 전체 무끊김 보장은 아직 아니다.
-
-## 실행/보존
-
-실행 명령은 `docs/latest-demo.md`. CARLA가 이미 실행 중이면 중복 실행하지 말고 다른 동기식 작업과 객체부터 확인한다. 맵을 다시 적용하면 `yongam_corner_finish.py`도 적용한다. 현재 배경344개, 출발 건물 최소 이격7.10m, 갓길 흰 실선50m, 정면 간판 약국/독서실이다.
-
-`cleanup_owned`의 센서정지/제거→차량/보행자 제거 확인→월드 설정 복원 순서를 유지한다. 이 순서가 과거 native SIGSEGV를 해결했다. 서버 로그 `results/carla-20261101-5d8wtHK6/server.log`.
-
-실패04~16과 이전 성공 버전은 모두 보존한다. 특히 v7 complete10은 주차 완주했지만 B 합류 속도 기준 미달로 전체false였으므로 전체 성공으로 인용하지 않는다. 최신 v14는 전체true다. 결과마다 실행 코드/설정/센서 기록이 저장된다. 새 파일 다수가 untracked이므로 무심코 git add . 하지 않는다.
+팀원은자기Ubuntu/Python3.10환경과CARLA0.9.15를준비하고simulation/docs/TEAM_UBUNTU_SETUP.md대로진행한다. 팀원PC실주행은아직검증하지않았다.

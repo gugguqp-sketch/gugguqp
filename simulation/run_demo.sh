@@ -15,6 +15,7 @@ if [[ "$ACTION" == "server" ]]; then
 fi
 if [[ "$ACTION" == "help" ]]; then
     echo '사용법: bash run_demo.sh check|check-server|server|prepare|demo|empty|intro|verify 결과폴더'
+    echo 'T910 신호 시연: prepare-signal → signal → verify-arrival 결과폴더'
     exit 0
 fi
 if [[ ! -x "$DEMO_PYTHON" ]]; then
@@ -24,21 +25,27 @@ RUN_TAG="$(date +%Y%m%d-%H%M%S)-$$"
 case "$ACTION" in
     check) exec "$DEMO_PYTHON" -B scripts/team_check.py ;;
     check-server) exec "$DEMO_PYTHON" -B scripts/team_check.py --server ;;
-    prepare)
+    prepare|prepare-signal)
         "$DEMO_PYTHON" -B scripts/team_check.py --server
         mkdir -p results
-        "$DEMO_PYTHON" -B scripts/yongam_urban_scene.py --config maps/yongam-parking-v3/korean-shops-v13.json --output "results/team-scene-$RUN_TAG"
+        SCENE_CONFIG=maps/yongam-parking-v3/korean-shops-v13.json
+        if [[ "$ACTION" == "prepare-signal" ]]; then SCENE_CONFIG=maps/yongam-parking-v3/korean-shops-signal-v4.json; fi
+        "$DEMO_PYTHON" -B scripts/yongam_urban_scene.py --config "$SCENE_CONFIG" --output "results/team-scene-$RUN_TAG"
         exec "$DEMO_PYTHON" -B scripts/yongam_corner_finish.py --output "results/team-corner-$RUN_TAG" ;;
-    demo|empty|intro)
+    demo|empty|intro|signal)
         "$DEMO_PYTHON" -B scripts/team_check.py --server
         mkdir -p results
         DEMO_CONFIG=configs/yongam/complete-v14.json
         if [[ "$ACTION" == "empty" ]]; then DEMO_CONFIG=configs/yongam/complete-none-v14.json; fi
+        if [[ "$ACTION" == "signal" ]]; then DEMO_CONFIG=configs/yongam/complete-signal-v7.json; fi
         ARGS=()
         if [[ "$ACTION" == "intro" ]]; then ARGS+=(--intro-only); fi
         exec "$DEMO_PYTHON" -B scripts/yongam_complete_trial.py --config "$DEMO_CONFIG" --output "results/team-$ACTION-$RUN_TAG" "${ARGS[@]}" ;;
-    verify)
+    verify|verify-signal|verify-arrival)
         if [[ -z "${2:-}" ]]; then echo '검증할 결과 폴더를 지정하세요.'; exit 1; fi
-        exec "$DEMO_PYTHON" -B scripts/verify_yongam_parallel.py "$2" ;;
+        VERIFY_SCRIPT=scripts/verify_yongam_parallel.py
+        if [[ "$ACTION" == "verify-signal" ]]; then VERIFY_SCRIPT=scripts/verify_yongam_t_signal.py; fi
+        if [[ "$ACTION" == "verify-arrival" ]]; then VERIFY_SCRIPT=scripts/verify_yongam_entry_arrival.py; fi
+        exec "$DEMO_PYTHON" -B "$VERIFY_SCRIPT" "$2" ;;
     *) echo '알 수 없는 명령입니다. bash run_demo.sh help'; exit 1 ;;
 esac

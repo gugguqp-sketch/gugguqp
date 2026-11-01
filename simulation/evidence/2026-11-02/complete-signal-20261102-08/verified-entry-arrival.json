@@ -1,0 +1,19 @@
+{
+  "all_criteria_passed": true,
+  "criteria": {
+    "previous_full_scenario_passed": true,
+    "moving_north_vehicle_before_A_arrival": true,
+    "observed_before_stop": true,
+    "A_still_moving_when_observed": true,
+    "observation_precedes_entry_stop_position": true,
+    "observation_is_fresh": true
+  },
+  "metrics": {
+    "first_observed_s": 3.2000001668930054,
+    "first_stopped_s": 3.9333335384726524,
+    "own_speed_at_observation_m_s": 2.635911703109741,
+    "north_speed_when_A_arrives_m_s": 3.1544928550720215,
+    "north_y_when_A_arrives_m": -19.476516723632812
+  },
+  "scope": "실제 C 위치/속도는 평가에만 사용. A 판단은 일반 라이다 후보·자기 상태·지도."
+}

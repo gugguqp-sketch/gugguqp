@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "prior_complete": true,
+    "parallel_completed": true,
+    "same_A": true,
+    "actual_reverse": true,
+    "between_two_parked": true,
+    "minimum_clearance": true,
+    "fresh_lidar": true,
+    "parallel_heading": true,
+    "handbrake": true,
+    "forward_entry": true,
+    "two_extra_parked_cars": true,
+    "steeper_downhill": true,
+    "M_correct_north_lane": true
+  },
+  "all_criteria_passed": true,
+  "actual_reverse_distance_m": 1.6692005579582896,
+  "M_north_samples": 10418,
+  "M_wrong_north_samples": 0,
+  "actual_forward_distance_m": 10.680077043641898,
+  "final_gaps": {
+    "front_m": 2.5139491194668855,
+    "rear_m": 6.7847669714084065
+  },
+  "whole_sim_s": 141.9666740708053,
+  "turn_guard": {
+    "stop_at": 9.600000500679016,
+    "resume_at": 12.600000657141209,
+    "passage_observed": true,
+    "passage_line": -2.9874730757776504
+  },
+  "min_parallel_gap_m": 0.6295533519732904
+}

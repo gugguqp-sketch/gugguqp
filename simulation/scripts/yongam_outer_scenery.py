@@ -27,7 +27,8 @@ def install(world,client,cfg,mesh,place,sign,existing=()):
     for rid,stations in [(5,start_stations),(8,[25.,50.,75.,100.,145.])]:
         for lane in (-1,1):
             for index,ss in enumerate(stations):
-                spec=cfg['building_mix'][(index+(0 if lane<0 else 1))%len(cfg['building_mix'])]
+                spec=dict(cfg['building_mix'][(index+(0 if lane<0 else 1))%len(cfg['building_mix'])])
+                if rid==8 and lane==-1:spec['scale']*=cfg.get('parking_left_building_scale_factor',1.)
                 a=mesh(spec['asset'],spec['scale'],'outer_commercial')
                 ex,ey=a.bounding_box.extent.x,a.bounding_box.extent.y
                 x,y,yaw=point(rid,lane,ss,1.65+park_width(rid,lane,ss)+4.+1.2+ey)
@@ -36,10 +37,13 @@ def install(world,client,cfg,mesh,place,sign,existing=()):
                 body=rectangle(dict(x=x,y=y,yaw=yaw),(ex,ey))
                 if rid==5 and cfg.get('outer_building_gap_m') and any(polygon_distance(body,p)<cfg['outer_building_gap_m'] for p in occupied):
                     skipped.append(dict(road=rid,lane=lane,s=ss,reason='기존 상가와2m 이격 미달'));a.destroy();world.wait_for_tick(5);continue
+                if rid==8 and lane==-1 and cfg.get('parking_left_building_gap_m') and any(polygon_distance(body,p)<cfg['parking_left_building_gap_m'] for p in occupied):
+                    skipped.append(dict(road=rid,lane=lane,s=ss,reason='주차 구간 왼쪽 상가 최소 간격 미달'));a.destroy();world.wait_for_tick(5);continue
                 samples=[(x+u*co-v*si,y+u*si+v*co) for u in (-ex,0,ex) for v in (-ey,0,ey)]
                 if any(m.get_waypoint(carla.Location(x=xx,y=yy,z=0),project_to_road=False,lane_type=carla.LaneType.Driving|carla.LaneType.Sidewalk|carla.LaneType.Parking) for xx,yy in samples):
                     a.destroy();world.wait_for_tick(5);continue
-                place(a,x,y,yaw,.15,'outer_commercial',spec['asset']);buildings.append(dict(road=rid,lane=lane,s=ss,center=[x,y]))
+                minimum_gap=min((polygon_distance(body,p) for p in occupied),default=None)
+                place(a,x,y,yaw,.15,'outer_commercial',spec['asset']);buildings.append(dict(road=rid,lane=lane,s=ss,center=[x,y],half_extents=[ex,ey],yaw=yaw,minimum_existing_building_gap_m=minimum_gap))
                 occupied.append(body)
                 nx,ny=math.sin(rad),-math.cos(rad);front=[x+nx*(ey+.15),y+ny*(ey+.15)]
                 for floor in range(2):
@@ -54,6 +58,49 @@ def install(world,client,cfg,mesh,place,sign,existing=()):
             a.destroy();world.wait_for_tick(5);raise RuntimeError('서쪽 정면 건물 배치가 도로/보도와 겹침')
         place(a,x,y,yaw,.15,'west_frontage',spec['asset']);buildings.append(dict(road=4,center=[x,y],kind='west_frontage'))
         for floor,i in enumerate((10,4)):sign(world,glyphs[i],[x+ey+.15,y,2.8+3.1*floor],(1.,0.),min(8.5,2*ex-1),i)
+    if cfg.get('west_straight_buildings'):
+        # 동서 왕복4차로의 바깥 차로를 기준으로 보도 뒤에 배치한다.
+        for lane in (-2,2):
+            for index,ss in enumerate((68.,96.)):
+                spec=dict(cfg['building_mix'][2] if index==0 else cfg['building_mix'][0])
+                if index==1:spec['scale']=.6
+                a=mesh(spec['asset'],spec['scale'],'west_straight_commercial');ex,ey=a.bounding_box.extent.x,a.bounding_box.extent.y
+                x,y,yaw=point(4,lane,ss,1.65+4.+.6+ey);rad=math.radians(yaw)
+                body=rectangle(dict(x=x,y=y,yaw=yaw),(ex,ey))
+                if any(polygon_distance(body,p)<2. for p in occupied):
+                    skipped.append(dict(road=4,lane=lane,s=ss,reason='상가 간격2m 미달'));a.destroy();world.wait_for_tick(5);continue
+                samples=body+[(x,y)]
+                if any(m.get_waypoint(carla.Location(x=xx,y=yy),False,carla.LaneType.Driving|carla.LaneType.Sidewalk|carla.LaneType.Parking) for xx,yy in samples):
+                    a.destroy();world.wait_for_tick(5);raise RuntimeError('서쪽 직선 상가의 도로/보도 중첩')
+                place(a,x,y,yaw,.15,'west_straight_commercial',spec['asset']);occupied.append(body)
+                buildings.append(dict(road=4,lane=lane,s=ss,center=[x,y],kind='west_straight_commercial'))
+                nx,ny=math.sin(rad),-math.cos(rad)
+                names=(11,9) if lane<0 else (2,7)
+                for floor,i in enumerate(names):sign(world,glyphs[i],[x+nx*(ey+.15),y+ny*(ey+.15),2.8+3.1*floor],(nx,ny),min(8.,2*ex-1),i)
+    for index,spec in enumerate(cfg.get('outer_extra_buildings',[])):
+        rid,lane,ss=spec['road'],spec['lane'],spec['s']
+        asset=cfg['building_mix'][2]['asset'];a=mesh(asset,spec.get('scale',.35),'outer_extra_commercial')
+        ex,ey=a.bounding_box.extent.x,a.bounding_box.extent.y;found=None
+        for step in range(17):
+            setback=1.+step*1.5
+            x,y,yaw=point(rid,lane,ss,1.65+park_width(rid,lane,ss)+4.+setback+ey)
+            rad=math.radians(yaw);co,si=math.cos(rad),math.sin(rad)
+            body=rectangle(dict(x=x,y=y,yaw=yaw),(ex+.3,ey+.3))
+            minimum_gap=cfg.get('parking_left_building_gap_m',2.) if rid==8 and lane==-1 else 2.
+            if any(polygon_distance(body,p)<minimum_gap for p in occupied):continue
+            # 모서리9점만으로 놓치던 곡선 보도와의 겹침을1m 이하 격자로 확인한다.
+            nu,nv=math.ceil(2*(ex+.3)),math.ceil(2*(ey+.3))
+            samples=[(x+u*co-v*si,y+u*si+v*co) for u in [-ex-.3+2*(ex+.3)*i/nu for i in range(nu+1)] for v in [-ey-.3+2*(ey+.3)*i/nv for i in range(nv+1)]]
+            if any(m.get_waypoint(carla.Location(x=xx,y=yy),False,carla.LaneType.Driving|carla.LaneType.Sidewalk|carla.LaneType.Parking) for xx,yy in samples):continue
+            found=(x,y,yaw,body,setback);break
+        if found is None:
+            skipped.append(dict(road=rid,lane=lane,s=ss,reason='추가 상가의 보도/도로/기존 건물 이격 미확보'));a.destroy();world.wait_for_tick(5);continue
+        x,y,yaw,body,setback=found;place(a,x,y,yaw,.15,'outer_extra_commercial',asset);occupied.append(body)
+        buildings.append(dict(road=rid,lane=lane,s=ss,center=[x,y],kind='outer_extra_commercial',setback_m=setback,footprint_grid_clear=True))
+        rad=math.radians(yaw);nx,ny=math.sin(rad),-math.cos(rad)
+        for floor in range(2):
+            i=(index*3+floor+3)%len(glyphs)
+            sign(world,glyphs[i],[x+nx*(ey+.15),y+ny*(ey+.15),2.4+2.7*floor],(nx,ny),min(6.,2*ex-1),i)
     commands=[];records=[]
     for rid,stations in [(5,range(78,160,12)),(8,range(20,159,12))]:
         for lane in (-1,1):

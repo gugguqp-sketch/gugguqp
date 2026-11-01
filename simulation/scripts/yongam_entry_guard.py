@@ -13,6 +13,7 @@ class EntryGuard:
     def __init__(self,entry_y=13.6):
         self.entry_y=entry_y;self.origins={};self.chains={};self.seen=False;self.passed=False
         self.clear_since=None;self.allowed=False;self.stop_at=None;self.allow_at=None
+        self.first_seen_at=None;self.first_seen_ego=None
 
     def update(self,now,ego,tracks,free_speed):
         approaching=[]
@@ -31,7 +32,10 @@ class EntryGuard:
                 if t['observed']:
                     self.chains[t['id']]=dict(time=now,x=cx,y=cy,vx=t['vx'],vy=t['vy'],origin=self.origins[t['id']])
                 self.chains={i:p for i,p in self.chains.items() if now-p['time']<=2.5}
-                if t['lo'][1]<0:self.seen=True
+                if t['lo'][1]<0:
+                    self.seen=True
+                    if self.first_seen_at is None and t['observed']:
+                        self.first_seen_at=now;self.first_seen_ego=dict(ego)
                 if t['observed'] and self.origins[t['id']]<0 and t['lo'][1]>self.entry_y+1.:
                     self.passed=True
                 if t['lo'][1]<self.entry_y+1 and t['hi'][1]>-50:approaching.append(t['id'])

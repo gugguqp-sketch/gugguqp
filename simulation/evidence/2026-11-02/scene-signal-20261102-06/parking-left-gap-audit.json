@@ -1,0 +1,44 @@
+[
+  {
+    "id": 3089,
+    "s": 25.0,
+    "kind": "outer_commercial",
+    "nearest_building_gap_m": 4.077061159231208
+  },
+  {
+    "id": 3091,
+    "s": 50.0,
+    "kind": "outer_commercial",
+    "nearest_building_gap_m": 4.077061159231208
+  },
+  {
+    "id": 3093,
+    "s": 75.0,
+    "kind": "outer_commercial",
+    "nearest_building_gap_m": 5.622326751454038
+  },
+  {
+    "id": 3095,
+    "s": 100.0,
+    "kind": "outer_commercial",
+    "nearest_building_gap_m": 4.729112310038961
+  },
+  {
+    "id": 3097,
+    "s": 145.0,
+    "kind": "outer_commercial",
+    "nearest_building_gap_m": 3.8744156837463493
+  },
+  {
+    "id": 3115,
+    "s": 119.0,
+    "kind": "outer_extra_commercial",
+    "nearest_building_gap_m": 4.729112310038961
+  },
+  {
+    "id": 3117,
+    "s": 157.0,
+    "kind": "outer_extra_commercial",
+    "nearest_building_gap_m": 3.4850137215874306
+  }
+]

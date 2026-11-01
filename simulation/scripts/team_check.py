@@ -16,6 +16,8 @@ def check(server=False):
     if platform.system()!='Linux' or platform.machine() not in ('x86_64','AMD64'):errors.append('이 묶음의 실제 검증은 Ubuntu x86_64에서 했습니다.')
     for name in ('scripts/yongam_complete_trial.py','scripts/yongam_urban_scene.py','maps/yongam-v1/load_map.py','maps/yongam-v1/signs/text-spans.json','maps/yongam-sidewalk-v1/landscape-assets.json','maps/yongam-parking-v3/yongam_map.xodr','maps/yongam-parking-v3/korean-shops-v13.json','configs/yongam/complete-v14.json','configs/yongam/complete-none-v14.json'):
         if not (ROOT/name).is_file():errors.append('필수 파일 누락: '+name)
+    for name in ('scripts/yongam_t_signal.py','scripts/verify_yongam_entry_arrival.py','maps/yongam-parking-v3/yongam_signal_map.xodr','maps/yongam-parking-v3/korean-shops-signal-v4.json','configs/yongam/complete-signal-v7.json'):
+        if not (ROOT/name).is_file():errors.append('11월2일 신호 시연 필수 파일 누락: '+name)
     try:
         version=importlib.metadata.version('carla');print('CARLA Python API:',version)
         if version!='0.9.15':errors.append('서버와 API를0.9.15로 맞추세요.')

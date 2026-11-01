@@ -5,10 +5,10 @@
 ## 1. 무엇을 받는가
 
 - `scripts/`: 주행·센서·판단·검증 코드. 과거 개발 파일도 함께 보존했다.
-- `configs/yongam/complete-v14.json`: 현재 보행자 출현 시연 설정.
-- `configs/yongam/complete-none-v14.json`: 보행자 비출현 비교 설정.
+- `configs/yongam/complete-signal-v7.json`: 최신 신호·보행자 출현 전체 시연 설정.
+- `configs/yongam/complete-none-v14.json`: 이전11월1일 비출현 비교 설정. 최신 설정으로 재검증한 조건은 아니다.
 - `maps/`: OpenDRIVE 도로, 간판 문자, 배경 배치 설정. 현재는 parking-v3를 쓴다.
-- `evidence/`: 원래 PC에서 실제로 통과한 최신 시험 두 개. 팀원 PC의 성공 결과는 아니다.
+- `evidence/`: 원래 PC의 최신11월2일 시험과 배경 검사 및 이전 시험 사본. 팀원 PC의 성공 결과는 아니다.
 - `CHANGELOG.md`, `docs/history/`: 날짜별로 한 일과 성공·실패·미검증 기록.
 - `run_demo.sh`: 실행 명령을 짧게 묶은 파일.
 
@@ -96,15 +96,15 @@ CARLA 창이 열릴 때까지 기다린다. 이 터미널은 켜둔다. 서버�
 
 ```bash
 bash run_demo.sh check-server
-bash run_demo.sh prepare
-bash run_demo.sh demo
+bash run_demo.sh prepare-signal
+bash run_demo.sh signal
 ```
 
-`prepare`는 현재 월드를 용암 모티브 맵으로 교체하고 상가·보도·간판을 배치한다. 다른 시험이 실행 중일 때는 실행하지 않는다. 배경 준비에는 시간이 걸릴 수 있다. 콘솔에 완료가 나오기 전에 `demo`를 동시에 실행하지 않는다.
+`prepare-signal`은 현재 월드를 용암 모티브 맵으로 교체하고 상가·보도·간판을 배치한다. 다른 시험이 실행 중일 때는 실행하지 않는다. 배경 준비에는 시간이 걸릴 수 있다. 콘솔에 완료가 나오기 전에 `signal`을 동시에 실행하지 않는다.
 
-`demo`는 출발부터 어린이 대응·내리막·주차까지 실행한다. 같은 맵이 유지됐다면 다음 시연부터는 `prepare`를 반복하지 않아도 된다. 서버를 껐다 켰다면 다시 준비한다.
+`signal`은 출발부터 어린이 대응·T자 신호·내리막·주차까지 실행한다. 같은 맵이 유지됐다면 다음 시연부터는 `prepare-signal`을 반복하지 않아도 된다. 서버를 껐다 켰다면 다시 준비한다.
 
-추가 실행은 다음과 같다.
+이전11월1일 시연을 재생하려면 먼저 `bash run_demo.sh prepare`로 신호 없는 맵을 준비한다. 아래 명령은 이전 설정용이며 최신 신호 맵에서 바로 실행하지 않는다.
 
 ```bash
 # 출발/첫 좌회전만 한 번. 교차로 직전 정리하고 종료한다.
@@ -121,10 +121,10 @@ bash run_demo.sh empty
 콘솔 마지막 줄에 나온 결과 폴더로 검사한다. 아래의 폴더 이름은 예시이므로 실제 생성된 이름으로 바꾼다.
 
 ```bash
-bash run_demo.sh verify results/team-demo-실제이름
+bash run_demo.sh verify-arrival results/team-signal-실제이름
 ```
 
-`verified-parallel.json`의 `all_criteria_passed: true`와 `summary.json`의 오류·충돌·정리 상태를 함께 확인한다. 화면상 멈춰 있다고 전체 성공이 아니다. 어린이 대응 후 재출발하고 마지막 주차 정지 유지까지 완료해야 한다.
+`verified-entry-arrival.json`의 `all_criteria_passed: true`와 `summary.json`의 오류·충돌·정리 상태를 함께 확인한다. 화면상 멈춰 있다고 전체 성공이 아니다. 어린이 대응 후 재출발하고 마지막 주차 정지 유지까지 완료해야 한다.
 
 코드 회귀 검사는 CARLA 서버를 켜지 않고 실행한다. Python API는 설치돼 있어야 한다.
 
@@ -139,10 +139,16 @@ bash run_demo.sh verify results/team-demo-실제이름
 |---|---|
 | 저장소가404/권한 없음 | 비공개 저장소 초대 수락과 로그인 계정 |
 | `Connection refused`/timeout | 터미널 A의 CARLA가 켜졌는지, 포트2000, 서버 오류 |
-| 맵 SHA 확인 실패 | `prepare`를 끝까지 실행했는지 |
+| 맵 SHA 확인 실패 | `prepare-signal`을 끝까지 실행했는지 |
 | 다른 동기식 작업/객체 존재 | 기존 시험이 끝났는지. 함부로 남의 객체를 지우지 않기 |
 | 배경 누락/파란 빈 공간 | 공식0.9.15 패키지 자산과 prepare 완료 여부 |
 | 프레임 끊김 | Low/800×600, 다른 무거운 프로그램, GPU·메모리 상황. 이 프로젝트는 항상30FPS를 보장하지 않음 |
 | 과거 스크립트가 results를 못 찾음 | 과거 개발 자료는 일부 원본 결과에 의존. 현재 실행은 위 wrapper를 사용 |
 
-원래 PC의 두 고정 조건 성공은 팀원 PC의 실행 성공이나 임의 도로에서의 안전 보증이 아니다. 팀원도 새 결과를 저장해 비교한다.
+원래 PC의 고정 조건 성공은 팀원 PC의 실행 성공이나 임의 도로에서의 안전 보증이 아니다. 팀원도 새 결과를 저장해 비교한다.
+
+## 기존 clone을 최신으로 받기
+
+이전에 받은 폴더가 있다면 프로젝트의 최상위 `gugguqp/`에서 `git status`로 본인이 수정한 파일부터 확인한다. 수정한 내용이 없다면 `git pull --ff-only origin main`을 실행하고 `cd simulation`으로 들어온다. 수정한 파일이 있으면 강제 초기화하지 말고 먼저 별도로 보관하거나 팀과 변경 내용을 합친다.
+
+서버를 켜기 전에 `bash run_demo.sh check`로 새 맵·설정이 모두 있는지 확인한다. [11월2일 요약](history/2026-11-02.md)과 [최신 시연 설명](latest-demo.md)을 읽고 신호 맵을 새로 준비한다.
