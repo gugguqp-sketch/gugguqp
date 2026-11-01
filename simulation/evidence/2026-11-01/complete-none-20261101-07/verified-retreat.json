@@ -1,0 +1,31 @@
+{
+  "trial": "complete-none-20261101-07",
+  "status": "보행자 비출현 비교 주행 완료",
+  "A_speed_before_emergence_km_h": null,
+  "W_stop_command_s": null,
+  "A_actual_stop_s": null,
+  "A_stop_distance_m": null,
+  "W_original_sidewalk_arrival_s": null,
+  "A_resume_s": null,
+  "A_recovered_speed_km_h": null,
+  "W_max_y": null,
+  "W_final_pose": null,
+  "min_A_child_body_gap_m": null,
+  "vehicle_or_other_collisions": 0,
+  "known_walking_ramp_contact_events": 0,
+  "visibility": null,
+  "previous_M_B_criteria": {
+    "motion_completed": true,
+    "M_sensor_stop_and_resume": true,
+    "B_sensor_brake_after_M_during_merge": true,
+    "B_not_waiting_for_A": true,
+    "clean_no_collision": true
+  },
+  "sim_s": 90.13333803415298,
+  "wall_s": 144.82783544399717,
+  "criteria": {
+    "previous_M_B_preserved": true,
+    "no_false_pedestrian_stop": true
+  },
+  "all_criteria_passed": true
+}

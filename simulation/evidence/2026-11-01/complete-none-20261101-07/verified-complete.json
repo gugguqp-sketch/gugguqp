@@ -1,0 +1,59 @@
+{
+  "trial": "complete-none-20261101-07",
+  "status": "보행자 비출현 비교 주행 완료",
+  "whole_sim_s": 133.43334029242396,
+  "intro_sim_s": 18.600000970065594,
+  "same_A_id": true,
+  "intro_peak_km_h": 27.812056159973146,
+  "downhill_samples": 200,
+  "downhill_peak_km_h": 15.644524383544923,
+  "downhill_brake_samples": 3,
+  "downhill_limit_applied_samples": 200,
+  "measured_drop_m": 2.9809470656327903,
+  "parking_pose": {
+    "x": -71.89940643310547,
+    "y": -76.11003112792969,
+    "z": -2.9982752799987793,
+    "pitch": 0.0012362641282379627,
+    "yaw": -21.925397872924805,
+    "roll": 0.0010124796535819769
+  },
+  "parking_speed_m_s": 1.6451745977974497e-05,
+  "stopped_hold_s": 3.2666668370366096,
+  "body_fully_inside_parking": true,
+  "prior_hazard_criteria": {
+    "previous_M_B_preserved": true,
+    "no_false_pedestrian_stop": true
+  },
+  "known_ramp_support_contacts": 0,
+  "outer_road8_body_samples": 5057,
+  "opposing_lane_samples": 0,
+  "opposing_examples": [],
+  "criteria": {
+    "prior_hazards_preserved": true,
+    "same_A_continuous": true,
+    "approach_completed": true,
+    "actual_downhill": true,
+    "downhill_speed_bounded": true,
+    "downhill_speed_control_active": true,
+    "parking_body_inside": true,
+    "actual_parking_stop": true,
+    "clean_restoration": true,
+    "outer_body_not_in_opposing_lane": true,
+    "all_vehicles_present_before_departure": true,
+    "parking_brake_held": true,
+    "faster_initial_A": true,
+    "M_accelerates_to_catch": true,
+    "pressure_after_normal_start": true,
+    "close_but_noncontact_intro": true,
+    "no_artificial_handoff_stop": true
+  },
+  "intro_peak_speeds_km_h": {
+    "A": 27.812056159973146,
+    "M": 37.405168533325195
+  },
+  "pressure_started_s": 5.76666696742177,
+  "min_moving_A_M_body_gap_m": 2.6866813845671507,
+  "intro_criterion_scope": "짧은 출발: A15km/h 초과/실제 M 가속·근접 추종. 종전 긴 직선 최고속 차 비교와 별도.",
+  "all_criteria_passed": true
+}

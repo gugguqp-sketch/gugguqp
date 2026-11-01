@@ -1,0 +1,436 @@
+[
+  {
+    "stage": "정리 시작",
+    "wall_s": 53855.437233779
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.437405081,
+    "name": "A_collision",
+    "actor_id": 2338
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.437565352,
+    "name": "C_collision",
+    "actor_id": 2340
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.446220589,
+    "name": "B_collision",
+    "actor_id": 2342
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.446505464,
+    "name": "M_collision",
+    "actor_id": 2344
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.446736428,
+    "name": "P1_collision",
+    "actor_id": 2346
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.446890518,
+    "name": "P2_collision",
+    "actor_id": 2348
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.446981529,
+    "name": "P3_collision",
+    "actor_id": 2350
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.447121431,
+    "name": "P4_collision",
+    "actor_id": 2352
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.447270461,
+    "name": "P5_collision",
+    "actor_id": 2354
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.447367764,
+    "name": "P6_collision",
+    "actor_id": 2356
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.447485425,
+    "name": "P7_collision",
+    "actor_id": 2358
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.447612704,
+    "name": "PF_collision",
+    "actor_id": 2360
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.447759119,
+    "name": "PR_collision",
+    "actor_id": 2362
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.447888612,
+    "name": "PR2_collision",
+    "actor_id": 2364
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.448021131,
+    "name": "PR3_collision",
+    "actor_id": 2366
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 53855.448161004,
+    "name": "A_lidar",
+    "actor_id": 2368
+  },
+  {
+    "stage": "수신 중지 후 프레임 완료",
+    "wall_s": 53855.451686496,
+    "frame": 368402
+  },
+  {
+    "stage": "센서 제거 요청",
+    "wall_s": 53855.452135309,
+    "actor_ids": [
+      2338,
+      2340,
+      2342,
+      2344,
+      2346,
+      2348,
+      2350,
+      2352,
+      2354,
+      2356,
+      2358,
+      2360,
+      2362,
+      2364,
+      2366,
+      2368
+    ]
+  },
+  {
+    "stage": "센서 제거 확인",
+    "wall_s": 53855.478587555,
+    "frame": 368404,
+    "items": {
+      "A_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2338,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "C_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2340,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "B_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2342,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "M_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2344,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "P1_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2346,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "P2_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2348,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "P3_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2350,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "P4_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2352,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "P5_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2354,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "P6_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2356,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "P7_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2358,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "PF_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2360,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "PR_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2362,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "PR2_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2364,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "PR3_collision": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2366,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      },
+      "A_lidar": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2368,
+        "confirmed_frame": 368404,
+        "absent": true,
+        "rpc_error": null
+      }
+    }
+  },
+  {
+    "stage": "차량과 보행자 제거 요청",
+    "wall_s": 53855.479465854,
+    "actor_ids": [
+      2337,
+      2339,
+      2341,
+      2343,
+      2345,
+      2347,
+      2349,
+      2351,
+      2353,
+      2355,
+      2357,
+      2359,
+      2361,
+      2363,
+      2365,
+      2367
+    ]
+  },
+  {
+    "stage": "차량과 보행자 제거 확인",
+    "wall_s": 53855.530136611,
+    "frame": 368406,
+    "items": {
+      "A": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2337,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "C": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2339,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "B": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2341,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "M": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2343,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "P1": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2345,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "P2": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2347,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "P3": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2349,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "P4": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2351,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "P5": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2353,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "P6": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2355,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "P7": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2357,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "PF": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2359,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "PR": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2361,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "PR2": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2363,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "PR3": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2365,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      },
+      "walker_ramp": {
+        "cleanup_status": "성공",
+        "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+        "actor_id": 2367,
+        "confirmed_frame": 368406,
+        "absent": true,
+        "rpc_error": null
+      }
+    }
+  },
+  {
+    "stage": "모드 복원 전 모든 소유 객체 부재 확인",
+    "wall_s": 53855.592180659,
+    "remaining": []
+  },
+  {
+    "stage": "원래 월드 설정 복원",
+    "wall_s": 53855.619864389
+  },
+  {
+    "stage": "복원 후 서버 응답 확인",
+    "wall_s": 53855.621684708,
+    "version": "0.9.15",
+    "frame": 368409
+  }
+]

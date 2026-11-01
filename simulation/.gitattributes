@@ -1,0 +1,7 @@
+# 코드/실행 스크립트는 Linux 줄바꿈. 측정 원본과 맵은 해시가 바뀌지 않게 보존.
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.csv -text -diff
+*.xodr -text -whitespace
+evidence/** -text
