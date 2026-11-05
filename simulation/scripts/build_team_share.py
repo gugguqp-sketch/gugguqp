@@ -8,15 +8,19 @@ import shutil
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-FOLDERS=('scripts','configs','maps','docs','evidence')
+FOLDERS=('scripts','configs','maps','docs','evidence','ui')
 FILES=('.gitattributes','.gitignore','AGENTS.md','README.md','CHANGELOG.md','requirements.txt','run_demo.sh','START_HERE_2026-11-01.md','START_HERE_2026-11-02.md')
 
 
-def build(out,date='2026-11-02'):
+def build(out,date='2026-11-02',email=False):
     if not out.resolve().is_relative_to(ROOT):raise ValueError('출력은 프로젝트 안으로 지정하세요.')
     out.mkdir(parents=True,exist_ok=False);stage=out/'autonomous-driving-sim';stage.mkdir()
     candidates=[ROOT/p for p in FILES]
-    for name in FOLDERS:candidates.extend(p for p in (ROOT/name).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ('.pyc','.pyo'))
+    if email:candidates.extend([ROOT/('START_HERE_'+date+'.md'),ROOT/'run_email_demo.sh',ROOT/'EMAIL_BODY_2026-11-04.txt'])
+    for name in FOLDERS:
+        folder=ROOT/name
+        if email and name=='evidence':folder=folder/date
+        candidates.extend(p for p in folder.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ('.pyc','.pyo'))
     entries=[]
     patterns=[rb'-----BEGIN (?:OPENSSH|RSA|EC|DSA) PRIVATE KEY-----',rb'gh[pousr]_[A-Za-z0-9]{30,}',rb'github_pat_[A-Za-z0-9_]{30,}',rb'AKIA[0-9A-Z]{16}']
     for p in sorted(set(candidates)):
@@ -28,7 +32,7 @@ def build(out,date='2026-11-02'):
         entries.append(dict(path=rel.as_posix(),bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
     manifest=dict(date=date,tested_python='3.10.12',tested_carla='0.9.15',files=entries,
         excluded=['carla-0.9.15','downloads','.venv-carla','results','deliverables','.git','SSH 인증정보'],
-        evidence='11월2일 최신 신호/관측순서/주차 전체 기록과 배경 검사, 이전 공유 사본 보존. 최신 설정의 비출현 비교 및 팀원 PC 실제 실행은 미검증.')
+        evidence=('11월3일 v18 실제15 완주/충돌0, 우회전 전 잠깐 제동으로 무정차 기준 실패. v19 모니터 통합 실제 주행 미검증. 팀원 PC 미검증.' if email else '11월2일 최신 신호/관측순서/주차 전체 기록과 배경 검사, 이전 공유 사본 보존. 최신 설정의 비출현 비교 및 팀원 PC 실제 실행은 미검증.'))
     (stage/'PACKAGE_MANIFEST.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
     archive=out/('carla-team-'+date+'.zip')
     with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
@@ -43,4 +47,4 @@ def build(out,date='2026-11-02'):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--date',default='2026-11-02');args=p.parse_args();build(args.output,args.date)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--date',default='2026-11-02');p.add_argument('--email',action='store_true');args=p.parse_args();build(args.output,args.date,args.email)

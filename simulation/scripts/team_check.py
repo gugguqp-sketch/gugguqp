@@ -18,7 +18,15 @@ def check(server=False):
         if not (ROOT/name).is_file():errors.append('필수 파일 누락: '+name)
     for name in ('scripts/yongam_t_signal.py','scripts/verify_yongam_entry_arrival.py','maps/yongam-parking-v3/yongam_signal_map.xodr','maps/yongam-parking-v3/korean-shops-signal-v4.json','configs/yongam/complete-signal-v7.json'):
         if not (ROOT/name).is_file():errors.append('11월2일 신호 시연 필수 파일 누락: '+name)
+    for name in ('scripts/yongam_background_traffic.py','scripts/verify_yongam_flow.py','scripts/verify_yongam_stopline.py','maps/yongam-parking-v3/korean-shops-signal-v9.json','maps/yongam-parking-v3/outer-shop-signs-v1.json','configs/yongam/complete-signal-v15.json'):
+        if not (ROOT/name).is_file():errors.append('11월3일 연속 주행 필수 파일 누락: '+name)
+    for name in ('scripts/yongam_direction_markings.py','maps/yongam-parking-v3/direction-markings-v2.json'):
+        if not (ROOT/name).is_file():errors.append('방향 노면표시 필수 파일 누락: '+name)
+    for name in ('configs/yongam/complete-signal-v19.json','maps/yongam-parking-v3/korean-shops-signal-v13.json','maps/yongam-parking-v3/yongam_t_leftonly_map.xodr','maps/yongam-parking-v3/direction-markings-v5.json','scripts/yongam_t_lane_scenario.py','scripts/yongam_t_crosswalks.py','scripts/yongam_telemetry.py','scripts/serve_yongam_monitor.py','ui/telemetry.html'):
+        if not (ROOT/name).is_file():errors.append('11월4일 최신 시연 필수 파일 누락: '+name)
     try:
+        for name in ('configs/yongam/complete-signal-v20.json','scripts/yongam_monitor_analysis.py','scripts/yongam_experiments.py','scripts/yongam_distance_baseline.py'):
+            if not (ROOT/name).is_file():errors.append('중간발표 버전 필수 파일 누락: '+name)
         version=importlib.metadata.version('carla');print('CARLA Python API:',version)
         if version!='0.9.15':errors.append('서버와 API를0.9.15로 맞추세요.')
         import carla

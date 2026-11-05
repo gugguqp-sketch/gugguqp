@@ -98,7 +98,7 @@ def flow_plan(start_u,start_v,rear_x=-1.386,goal_u=2.):
     return segments,0.
 
 
-def run(world,ego,geo,cfg,scans,eval_scans,collision,out,evaluate,initial_observation=None):
+def run(world,ego,geo,cfg,scans,eval_scans,collision,out,evaluate,initial_observation=None,background_step=None,telemetry=None,telemetry_origin=0.):
     """evaluate는 평가 전용으로 매 프레임 호출하며 제어값을 반환하지 않는다."""
     m=world.get_map();surface=ParkingSurface(m);params=layout(cfg);frame=Frame(m,params['origin_s'])
     t=ego.get_transform();u,v=frame.local(t.location.x,t.location.y)
@@ -118,6 +118,7 @@ def run(world,ego,geo,cfg,scans,eval_scans,collision,out,evaluate,initial_observ
     try:
         while time.monotonic()-wall<90:
             loop=time.monotonic();world.tick(10);absolute=world.get_snapshot().timestamp.elapsed_seconds;now=absolute-start
+            if background_step is not None:background_step()
             while not scans.empty():
                 ts,tr,raw=scans.get_nowait();latest=ts
                 points=world_points(tr,raw,(-160.,160.,-180.,110.),ground_z=tr.location.z-2.2)
@@ -168,6 +169,11 @@ def run(world,ego,geo,cfg,scans,eval_scans,collision,out,evaluate,initial_observ
             rows.append(dict(sim_s=now,absolute_sim_s=absolute,actor_id=ego.id,**pp,u=u,v=v,speed_m_s=speed,
                 segment=seg,phase=phase,remaining_m=remaining,rear_error_m=error,throttle=throttle,brake=brake,steer=steer,reverse=gear<0,
                 sensor_age_s=absolute-latest,sensor_clear=sensor_clear,**metrics))
+            if telemetry is not None:
+                display=dict(rows[-1],frame=world.get_snapshot().frame,sim_s=absolute-telemetry_origin,state=phase,
+                    target_speed_m_s=target,lidar_age_s=absolute-latest,sensor_reason='주차 진행공간 관측 확인' if sensor_clear else '주차 진행공간 점유')
+                telemetry.publish(display,points,[],[],0,decision=dict(active=not sensor_clear,ids=[],kind='parking',label='주차 측정점 점유',source='원시 측정점'),
+                    evaluation=dict(telemetry.evaluation,parking_min_body_gap_m=minimum))
             cam_yaw=math.radians(pp['yaw']) if cfg.get('fixed_camera') else frame.yaw;back=12 if cfg.get('fixed_camera') else 7
             world.get_spectator().set_transform(carla.Transform(carla.Location(x=t.location.x-back*math.cos(cam_yaw),y=t.location.y-back*math.sin(cam_yaw),z=t.location.z+6),carla.Rotation(yaw=math.degrees(cam_yaw),pitch=-23 if cfg.get('fixed_camera') else -32)))
             if remaining<.075 and speed<.06:

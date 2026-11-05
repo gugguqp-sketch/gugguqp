@@ -1,37 +1,39 @@
 # CARLA 자율주행 팀 프로젝트
 
-## 최신 실행본 — 2026-11-02
+**최신 실행 코드는 [simulation/](simulation/README.md)에 있습니다.** 2026-11-05 중간발표 준비본: 주행v20/배경v13/CARLA0.9.15/Python3.10/Ubuntu22.04입니다. 이전 이력과 루트의 과거 자료는 보존했습니다.
 
-**현재 코드는 [simulation/](simulation/)에 있습니다.** 처음 받는 팀원은 [Ubuntu 설치·실행 안내](simulation/docs/TEAM_UBUNTU_SETUP.md)부터 읽어주세요.
+## 지금까지 한 것
 
-- [오늘 변경·실패·검증 정리](simulation/docs/history/2026-11-02.md)
-- [날짜별 개발 요약](simulation/CHANGELOG.md)
-- [날짜별 상세 작업 기록](simulation/docs/history/README.md)
-- [현재 시연과 실행 명령](simulation/docs/latest-demo.md)
-- [실제 검증 근거](simulation/evidence/2026-11-02/README.md)
+일반 LiDAR 관측을 이용해 교차로 맞은편 직진 차량과 추월 오토바이,정차 차량 뒤 보행자 돌발 진입에 대응하고 재출발합니다. 같은 차량으로 T자 우회전·내리막·갓길 주차까지 연결합니다. 브라우저에서 실제 후보·위험 판단·속도·제동·반응 시간표·지도·평가·저장 측정을 확인합니다.
 
-첫 좌회전 전 출발 → 북쪽 직진차 관측 후 양보 → 오토바이 추월 대응 → 차로 변경 대응 → 가려진 어린이 대응·재출발 → T자 신호 대기·출발 → 내리막 → 차량 사이 전진 진입·짧은 후진 정렬 주차를 같은 A로 연결했습니다.
+최종 기본 주행126.53초/오류·충돌0/전체 검사 통과,코드 회귀132개 통과입니다. 고정 정상·비출현·단일 기능 제거8회는 모두 통과했고,보행자 거리 기준4회는 장시간 대기로 실패했습니다. 단일 기능 제거에서도 성공해 이번 조건에서 해당 기능의 우월성이 입증됐다고 주장하지 않습니다. 센서 점 누락30% 실패는 남아 있습니다.
 
-11월2일에는 주차 전 연결을 부드럽게 하고, 실제 T자 신호등3개·추월 후 가속·북쪽 차량의 관측 순서를 보완했습니다. 시작 보도 위에 겹치던 건물을 옮기고 내리막 주변 상가를 추가했으며 마지막 주차 구간 왼쪽 건물 사이 간격을 확보했습니다.
+## 먼저 볼 자료
 
-최신 원래 PC 시험은 **141.97초 / 오류·충돌0 / 전체 검사 통과**입니다. 북쪽 차 첫관측3.200초, A첫정지3.933초로 실제 관측이 먼저였습니다. 코드 회귀81개도 통과했습니다. 최신 설정의 어린이 비출현 비교와 팀원 PC 실제 실행은 아직 확인하지 않았습니다.
+- [실행·설치 안내](simulation/docs/TEAM_UBUNTU_SETUP.md)
+- [발표 영상3개와 그래프](simulation/presentation/2026-11-05/README.md)
+- [선별 원본과 재검사 방법](simulation/evidence/2026-11-05/README.md)
+- [고정12회 결과와 한계](simulation/docs/MIDTERM_FROZEN_RESULTS_20261104.md)
+- [발표 구성과 계획 변경](simulation/docs/MIDTERM_PRESENTATION_PLAN.md)
+- [날짜별 개발 정리](simulation/docs/history/2026-11-05.md)
+- [남은 작업과 재개 절차](simulation/docs/next-session.md)
 
-기존 환경을 준비했다면 터미널 A에서 CARLA 서버를 켜고, 터미널 B에서 아래 순서로 실행합니다.
+## 실행
+
+설명서대로 CARLA 서버와 Python환경을 준비한 뒤,simulation 폴더에서 실행합니다.
 
 ```bash
 cd simulation
 bash run_demo.sh check-server
 bash run_demo.sh prepare-signal
-bash run_demo.sh signal
-bash run_demo.sh verify-arrival results/실제생성된결과폴더
 ```
 
-CARLA 서버/API0.9.15, Python3.10, Ubuntu22.04에서 검증했습니다. CARLA 본체·가상환경·다운로드·개인 인증키는 공유하지 않습니다. 팀원 PC에 맞춰 설명서대로 별도 준비합니다. 신호는 CARLA API 상태를 사용하며 카메라 인식이 아닙니다. 30Hz 설정은 모든 프레임에서30FPS나 일반적인 안전 성공률을 보장한다는 뜻이 아닙니다.
+별도 터미널에서 `bash run_demo.sh monitor` 실행 후 http://127.0.0.1:8765 를 열고,주행 터미널에서 `bash run_demo.sh signal`을 실행합니다. 결과는 `bash run_demo.sh verify-stopline results/실제결과폴더`로 검사합니다. 서버 재시작 후에는 맵/배경을 준비해야 합니다.
 
-## 예전 기록 보존
+CARLA본체·가상환경·인증정보·대량 원본 기록은 포함하지 않습니다. 시나리오 객체는 설정된 규칙으로 움직이고,A는 일반 LiDAR 후보·자기 상태·지도 경로로 판단합니다. 물체 종류 분류·카메라AI·Radar·V2X·ROS2·Autoware는 현재 미사용입니다. 작은 지도는 시뮬레이터 자기 상태이며 LiDAR 위치 추정 성과가 아닙니다.
 
-루트의 기존 scripts/configs/evidence는10월4일 당시 자료입니다. 신규 실행은 반드시 `simulation/`에서 시작하세요. 이전11월1일 공유본과11월2일 수정본은 날짜별 기록과 Git 이력으로 구별합니다. v14의 주차 접근 점군 변수 오류는 수정했으며 과거 해당 판단을 최신 검증 근거로 쓰지 않습니다.
+## 다음 할 일
 
-- [11월1일 공유본](https://github.com/gugguqp-sketch/gugguqp/tree/77819f2e075e724545966d032c83ce7aa7dc8ff1)
-- [10월4일 버전](https://github.com/gugguqp-sketch/gugguqp/tree/2e026b1)
-- [당시 README 원문](archive/2026-10-04/README.original.md)
+PPT 구성·발표 PC 영상 재생·팀원 PC 재현과 실제 기여 확인이 우선입니다. 이후 점 누락30% 추적/대기 정책,더 구분력 있는 조건과 반복 수,연구 사례 대응·라이선스 검토를 보완합니다. Autoware는 중간발표 이후 별도 검토합니다.
+
+루트 scripts/configs/evidence는 예전 공유본입니다. 최신 실행은 simulation/에서 시작하세요. 원격 이력은 강제로 덮어쓰지 않았습니다.

@@ -1,11 +1,13 @@
 # 팀원 Ubuntu에서 실행하기
 
+11월4일 로컬 최신 실행은 주행v19/배경v13이다. 최근 실제 검증은 [현재 시연 설명](latest-demo.md)을 참고한다. 이메일 ZIP은 11월4일 수정 전 스냅샷이므로 그 ZIP 안의 START_HERE 안내를 우선한다. 모니터는 별도 터미널에서 `bash run_demo.sh monitor` 후 http://127.0.0.1:8765 를 연다.
+
 이 문서는 현재 시연을 처음 받는 팀원을 위한 순서다. **Ubuntu 22.04 / Python 3.10 / CARLA 서버와 API 모두 0.9.15**가 실제 검증 환경이다. ROS 2, Autoware, Unreal 소스 빌드는 필요하지 않다.
 
 ## 1. 무엇을 받는가
 
 - `scripts/`: 주행·센서·판단·검증 코드. 과거 개발 파일도 함께 보존했다.
-- `configs/yongam/complete-signal-v7.json`: 최신 신호·보행자 출현 전체 시연 설정.
+- `configs/yongam/complete-signal-v19.json`: 11월4일 최신 LiDAR 모니터·T자 차로 변경·보행자 전체 설정.
 - `configs/yongam/complete-none-v14.json`: 이전11월1일 비출현 비교 설정. 최신 설정으로 재검증한 조건은 아니다.
 - `maps/`: OpenDRIVE 도로, 간판 문자, 배경 배치 설정. 현재는 parking-v3를 쓴다.
 - `evidence/`: 원래 PC의 최신11월2일 시험과 배경 검사 및 이전 시험 사본. 팀원 PC의 성공 결과는 아니다.

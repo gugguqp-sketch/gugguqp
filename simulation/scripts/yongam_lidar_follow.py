@@ -39,12 +39,13 @@ def groups(points,cell=.45,max_y_extent=4.5):
 
 
 class WestLidar:
-    def __init__(self,roi=(-116.,-8.,-6.6,0.),max_velocity=5.,merge_gap=None,phase_delay_s=0.,max_group_y_m=4.5):
+    def __init__(self,roi=(-116.,-8.,-6.6,0.),max_velocity=5.,merge_gap=None,phase_delay_s=0.,max_group_y_m=4.5,bootstrap_association=False):
         self.roi=roi;self.max_velocity=max_velocity;self.merge_gap=merge_gap
         self.tracker=Tracker(expiry=1.,gate=1.5);self.window=[];self.history={};self.bounds={}
         self.tracks=[];self.latest=None;self.last_update=-1.;self.frames=0
         self.phase_delay_s=phase_delay_s;self.first_update_after=None
         self.max_group_y_m=max_group_y_m
+        self.bootstrap_association=bootstrap_association
 
     def ingest(self,timestamp,transform,raw):
         return self.ingest_points(timestamp,world_points(transform,raw,self.roi))
@@ -68,15 +69,21 @@ class WestLidar:
                 d=min(detections,key=lambda d:math.dist(d['centroid_m'][:2],t['xy']))
                 self.bounds[i]=(d['bounds_min_m'],d['bounds_max_m'])
                 h=self.history.setdefault(i,[]);h.append((timestamp,*t['xy']));self.history[i]=h=[p for p in h if timestamp-p[0]<=.8]
-                if len(h)>3 and h[-1][0]-h[0][0]>.25:
+                confirmed_velocity=len(h)>3 and h[-1][0]-h[0][0]>.25
+                if confirmed_velocity:
                     mt=sum(p[0] for p in h)/len(h);den=sum((p[0]-mt)**2 for p in h)
                     velocity=[max(-self.max_velocity,min(self.max_velocity,sum((p[0]-mt)*p[k+1] for p in h)/den)) for k in range(2)]
                 else:velocity=[0.,0.]
+                # 초기 연결에만 Tracker의 약한 속도 추정을 유지한다. 제어기로
+                # 내보내는 속도는 여전히4회 관측 회귀가 확인되기 전에는0이다.
+                association_velocity=velocity if confirmed_velocity or not self.bootstrap_association else [max(-self.max_velocity,min(self.max_velocity,v)) for v in t['velocity']]
                 t['velocity']=velocity
-                self.tracker.tracks[i]['velocity']=velocity
-            lo,hi=self.bounds[i];dt=t['age_s'];vx,vy=t['velocity']
+                self.tracker.tracks[i]['velocity']=association_velocity
+            lo,hi=self.bounds[i];dt=t['age_s'];h=self.history.get(i,[])
+            confirmed_velocity=len(h)>3 and h[-1][0]-h[0][0]>.25
+            vx,vy=t['velocity'] if confirmed_velocity or not self.bootstrap_association else (0.,0.)
             result.append(dict(id=i,lo=[lo[0]+vx*dt,lo[1]+vy*dt,lo[2]],hi=[hi[0]+vx*dt,hi[1]+vy*dt,hi[2]],
-                               vx=vx,vy=vy,hits=t['hits'],age_s=dt,observed=t['observed']))
+                               vx=vx,vy=vy,hits=t['hits'],age_s=dt,observed=t['observed'],velocity_confirmed=confirmed_velocity))
         self.tracks=result
         active={t['id'] for t in tracks};self.history={i:h for i,h in self.history.items() if i in active};self.bounds={i:b for i,b in self.bounds.items() if i in active}
         return True

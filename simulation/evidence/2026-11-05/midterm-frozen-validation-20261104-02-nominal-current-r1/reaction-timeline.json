@@ -1,0 +1,47 @@
+[
+  {
+    "kind": "entry",
+    "label": "맞은편 관측 양보",
+    "risk_at": 19.866667702794075,
+    "brake_at": 19.866667702794075,
+    "stopped_at": 20.300001058727503,
+    "clear_at": 23.466667890548706,
+    "resumed_at": 24.066667921841145,
+    "source": "교차로 추적",
+    "candidate_ids": [
+      27
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 0.6000000312924385
+  },
+  {
+    "kind": "turn",
+    "label": "추월 물체 회전 경로 위험",
+    "risk_at": 26.266668036580086,
+    "brake_at": 26.266668036580086,
+    "stopped_at": 26.866668067872524,
+    "clear_at": 28.566668156534433,
+    "resumed_at": 28.866668172180653,
+    "source": "교차로 추적",
+    "candidate_ids": [
+      8
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 0.30000001564621925
+  },
+  {
+    "kind": "crossing",
+    "label": "횡방향 진입 위험",
+    "risk_at": 50.50000263378024,
+    "brake_at": 50.50000263378024,
+    "stopped_at": 50.83333598449826,
+    "clear_at": 54.70000285282731,
+    "resumed_at": 54.96666953340173,
+    "source": "서쪽 추적",
+    "candidate_ids": [
+      76
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 0.2666666805744171
+  }
+]

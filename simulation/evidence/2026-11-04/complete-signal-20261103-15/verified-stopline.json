@@ -1,0 +1,19 @@
+{
+  "all_criteria_passed": false,
+  "criteria": {
+    "previous_full_scenario_passed": false,
+    "bumper_never_crosses_stop_line_while_waiting": true,
+    "actual_stop_just_before_line": true,
+    "whole_body_before_crosswalk": true,
+    "north_vehicles_approach_before_main_segment": true
+  },
+  "stop_line_y": 20.049999237060547,
+  "first_stopped_front_gap_m": 0.1033579011213277,
+  "min_waiting_front_gap_m": 0.10274945690746051,
+  "north_prestart_peak_m_s": {
+    "C": 4.101207733154297,
+    "B": 2.9854066371917725
+  },
+  "first_seen_at": 2.3000001199543476,
+  "stop_at": 2.7333334758877754
+}

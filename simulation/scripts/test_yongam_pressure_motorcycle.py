@@ -1,16 +1,50 @@
 """근접 추종 출발 배치와 추월 경로의 실제 차체/포장 경계 검사."""
 import math
+import json
 from pathlib import Path
 import unittest
 import carla
 from yongam_intro_traffic import motorcycle_intro_route
 from yongam_extended_routes import approach_with_body_margin
-from yongam_pressure_motorcycle import overtake
+from yongam_pressure_motorcycle import overtake,diagonal_shift
 from yongam_routes import rectangle,road_contains,paved_contains_for_overtaker
 from t_junction_fixture import polygon_distance
 
 
 class Tests(unittest.TestCase):
+    def test_latest_fast_northbound_pass_has_paved_body_and_stop_clearance(self):
+        root=Path(__file__).resolve().parents[1]
+        cfg=json.loads((root/'configs/yongam/complete-signal-v15.json').read_text())
+        r=overtake(28.21476,1.65943,cfg['M_shift_length_m'],**cfg['M_return'])
+        a=rectangle(dict(x=1.65,y=15.5543,yaw=-90),(2.4,1.082))
+        self.assertGreater(min(polygon_distance(a,rectangle(p,(1.1,.38))) for p in r),.5)
+        self.assertGreater(min(p['x'] for p in r),-.8)
+        self.assertLess(max(abs(p['yaw']+90) for p in r),20.)
+        for p in r:self.assertTrue(all(paved_contains_for_overtaker(self.m,*q) for q in rectangle(p,(1.1,.38))))
+
+    def test_close_diagonal_pass_clears_stopped_turning_car_and_recovers_lane(self):
+        r=overtake(28.2,1.65,8.,return_start_y=14.,return_end_y=-11.6,
+                   shift_style='diagonal',pass_x=-.7)
+        a=rectangle(dict(x=1.72,y=10.2,yaw=-88.43),(2.4,1.082))
+        self.assertGreater(min(polygon_distance(a,rectangle(p,(1.1,.38))) for p in r),.5)
+        self.assertGreater(min(p['x'] for p in r),-1.)
+        for p in r:
+            self.assertTrue(all(paved_contains_for_overtaker(self.m,*q) for q in rectangle(p,(1.1,.38))))
+            if p['y']<-15:
+                self.assertAlmostEqual(p['x'],1.65)
+
+    def test_diagonal_middle_is_straight_and_both_ends_are_smooth(self):
+        self.assertEqual(diagonal_shift(0.,8.,-3.3,2.),(0.,0.))
+        end,slope=diagonal_shift(8.,8.,-3.3,2.)
+        self.assertAlmostEqual(end,-3.3);self.assertAlmostEqual(slope,0.)
+        slopes=[diagonal_shift(d,8.,-3.3,2.)[1] for d in (2.,3.,4.,5.,6.)]
+        self.assertLess(max(slopes)-min(slopes),1e-9)
+        self.assertLess(math.degrees(math.atan(abs(slopes[0]))),30.)
+
+    def test_diagonal_overtake_body_stays_on_pavement(self):
+        r=overtake(28.2,1.65,8.,return_start_y=4.,return_end_y=-11.6,shift_style='diagonal')
+        for p in r:self.assertTrue(all(paved_contains_for_overtaker(self.m,*q) for q in rectangle(p,(1.1,.38))))
+
     @classmethod
     def setUpClass(cls):
         cls.m=carla.Map('pressure-test',(Path(__file__).resolve().parents[1]/'maps/yongam-parking-v2/yongam_map.xodr').read_text())

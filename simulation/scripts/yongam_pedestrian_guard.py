@@ -20,7 +20,7 @@ class OcclusionApproach:
 class CrossingGuard:
     def __init__(self):
         self.origins={};self.blocked=False;self.passed=False;self.threat_id=None
-        self.clear_since=None;self.stop_at=None;self.resume_at=None;self.allow_opposite_side_release=True;self.noncompact_tracks=set()
+        self.clear_since=None;self.stop_at=None;self.resume_at=None;self.allow_opposite_side_release=True;self.noncompact_tracks=set();self.clear_hold_s=.6
 
     def near_large_track(self,t,tracks):
         for other in tracks:
@@ -49,7 +49,7 @@ class CrossingGuard:
             self.blocked=True;self.threat_id=threat['id'];self.clear_since=None
         if self.blocked and self.passed and threat is None:
             if self.clear_since is None:self.clear_since=now
-            if now-self.clear_since>=.6:self.blocked=False;self.resume_at=now
+            if now-self.clear_since>=self.clear_hold_s:self.blocked=False;self.resume_at=now
         return dict(stop=self.blocked,passage_observed=self.passed,threat_id=self.threat_id,
                     reason='관측 횡단 물체의 진로 접근으로 정지' if self.blocked else '관측 횡단 통과·추가 위험 해소 확인' if self.resume_at is not None else '횡단 위험 관측 없음')
 
@@ -86,7 +86,9 @@ class RapidRetreatGuard(RetreatGuard):
     속도 추정기가4회 관측을 채우기 전이라도 일관된 횡방향 변위가 있으면 대응.
     물체 종류/실제 보행자 위치/출발 시각을 읽지 않는다.
     """
-    def __init__(self):super().__init__();self.first_observations={}
+    def __init__(self,clear_hold_s=.6):
+        if not math.isfinite(clear_hold_s) or clear_hold_s<.2:raise ValueError('보도 복귀 후 확인 시간은0.2초 이상 필요')
+        super().__init__();self.first_observations={};self.clear_hold_s=clear_hold_s
 
     def update(self,now,ego,tracks):
         for t in tracks:
@@ -101,3 +103,11 @@ class RapidRetreatGuard(RetreatGuard):
                 if not self.blocked:self.stop_at=now
                 self.blocked=True;self.threat_id=t['id'];self.clear_since=None
         return super().update(now,ego,tracks)
+
+
+def configured_crossing_guard(responsive,clear_hold_s):
+    """관측 대응 방식과 복귀 확인 시간을 독립적으로 설정한다."""
+    if not math.isfinite(clear_hold_s) or clear_hold_s<.2:raise ValueError('보도 복귀 후 확인 시간은0.2초 이상 필요')
+    guard=RapidRetreatGuard(clear_hold_s=clear_hold_s) if responsive else RetreatGuard()
+    guard.clear_hold_s=clear_hold_s
+    return guard

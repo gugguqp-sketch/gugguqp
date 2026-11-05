@@ -11,6 +11,14 @@ def north_track(lo_y=-23.,hi_y=-20.):
 
 
 class Tests(unittest.TestCase):
+    def test_configured_stop_line_keeps_bumper_before_crosswalk(self):
+        g=EntryGuard(stop_front_y=20.3)
+        self.assertGreater(g.update(0.,dict(x=1.65,y=26.,speed=3.),[north_track()],6.5)['target_m_s'],0.)
+        r=g.update(1.,dict(x=1.65,y=22.7,speed=0.),[north_track()],6.5)
+        self.assertEqual(r['target_m_s'],0.)
+        self.assertFalse(r['allowed'])
+        self.assertGreater(g.stop_front_y,20.05)
+
     def test_observation_timestamp_requires_measured_motion(self):
         g=EntryGuard();ego=dict(x=1.65,y=25.,speed=3.)
         g.update(0.,ego,[dict(north_track(),vy=0.)],6.5)

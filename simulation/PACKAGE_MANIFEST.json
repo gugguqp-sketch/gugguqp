@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-02",
+  "date": "2026-11-05",
   "tested_python": "3.10.12",
   "tested_carla": "0.9.15",
   "files": [
     {
       "path": ".gitattributes",
-      "bytes": 220,
-      "sha256": "cd324b4f53f8069ced1d2bdeff13ce2364ac4adaa948cde725dc728031d3ce56"
+      "bytes": 286,
+      "sha256": "f7fc4fbb5fbebd2524f96621f993cf51a77ce3cab2750cf83d7e0da937ad861b"
     },
     {
       "path": ".gitignore",
@@ -20,13 +20,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 3416,
-      "sha256": "df08e3fc093151dc65bb05c5eab0698fc3d8c650480d627f77be959f9e0da698"
+      "bytes": 4117,
+      "sha256": "7ada87497f6260bb1afe177d340ccae58fdd87e4ead74ac203ae7af35c90ee36"
     },
     {
       "path": "README.md",
-      "bytes": 4040,
-      "sha256": "2ef081aa96ef1a83ad03531f5c5958ef267ac127343e59bb82160f2838131fbf"
+      "bytes": 5048,
+      "sha256": "66818e477191e3d820e5347a6ad0201a11e4107ffd415fd0525bf9bccd02c9e8"
     },
     {
       "path": "START_HERE_2026-11-01.md",
@@ -37,6 +37,11 @@
       "path": "START_HERE_2026-11-02.md",
       "bytes": 1733,
       "sha256": "9ec0b4339b03fad1db2c7a81f86c02ed9dddf62b02e8529fc5eb8090411245cc"
+    },
+    {
+      "path": "START_HERE_2026-11-04.md",
+      "bytes": 5374,
+      "sha256": "2e3855e8e366f06a3db6adc841d823a66bc70dc5847a3bae944ceddd49189aa7"
     },
     {
       "path": "configs/yongam/close-following-v1.json",
@@ -114,9 +119,64 @@
       "sha256": "07d520810771b207ee523f590e966a8dc16c8503e259ac42c6400e893395f889"
     },
     {
+      "path": "configs/yongam/complete-signal-v10.json",
+      "bytes": 4531,
+      "sha256": "240b5dd0e04e68b92982b3ac2bbe53e0796c5bf50e269ed0c164c0a1019b73f8"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v11.json",
+      "bytes": 4546,
+      "sha256": "8ed26a5327923334516fb908d1979de7d1cc732d140dc5da59db6259bc14ea6e"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v12.json",
+      "bytes": 4626,
+      "sha256": "2bf0eec9762c6b4e2501c29abb905a873218b28bf7c64fd5925faaabcb6239df"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v13.json",
+      "bytes": 4667,
+      "sha256": "8c0133e85e668f371657d30a5293d731c70848d40acd6eff96fc80aed6b2e32a"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v14.json",
+      "bytes": 4637,
+      "sha256": "71ad3d59c3e6430fc7da7498e60478b1687bbd41047726bfca958ff9f33901f8"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v15.json",
+      "bytes": 4659,
+      "sha256": "bb23cbe37a5d66375fd86eab31727f68f8680b817117536906ea2a81bc1052e6"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v16.json",
+      "bytes": 4813,
+      "sha256": "1bde29c3d50a8a950e6e98874dc422d6ae525c55ba14d74a899ec4b620dcb981"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v17.json",
+      "bytes": 4854,
+      "sha256": "f1822dc3c96cf5587c1632ea9b79ca8ea5975a258e1645e7a4647e1261b620a8"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v18.json",
+      "bytes": 4921,
+      "sha256": "6d9679b33665f5f40fe53eaad2e3658fa624d089812fd6e482354558aee81558"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v19.json",
+      "bytes": 5028,
+      "sha256": "cf65008e3ccdbe36e3ce252c4b1d441a4139c6bcc97476b0ed30647458be577a"
+    },
+    {
       "path": "configs/yongam/complete-signal-v2.json",
       "bytes": 4272,
       "sha256": "03d9e1d8cd4cf42375726779933b21960e3f416d93d2621fcd65528c1913bd8c"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v20.json",
+      "bytes": 4974,
+      "sha256": "f8d9152428ada5cc0f39af5ee66f693e6859a62befdf35c1906888070c0ac3d1"
     },
     {
       "path": "configs/yongam/complete-signal-v3.json",
@@ -142,6 +202,16 @@
       "path": "configs/yongam/complete-signal-v7.json",
       "bytes": 4320,
       "sha256": "802e63b6413b988526ab624a2593acf46cc6200117c17fcd4ccfac5ae0afcbe8"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v8.json",
+      "bytes": 4438,
+      "sha256": "dbbe2c130c095dcee63c3ee5f7b1e7326e8e6e005b3653cdb053a0c1ad2b8a81"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v9.json",
+      "bytes": 4549,
+      "sha256": "a7acb8ddf59962dbbef57572047c59a29724bf2235898567aa96f405981b1a3e"
     },
     {
       "path": "configs/yongam/complete-v1.json",
@@ -329,19 +399,99 @@
       "sha256": "04184825325e008b024e25d30b3afedff56e8d57eef6d976f82f164f1d2a282c"
     },
     {
+      "path": "docs/DIRECTION_MARKINGS.md",
+      "bytes": 2650,
+      "sha256": "0f8b78ee4e003f7ac2dcab6c4aefc97ed275f204420f00a4d454aab1325cba73"
+    },
+    {
       "path": "docs/GITHUB_SHARING.md",
       "bytes": 4083,
       "sha256": "e5110ffff73049a0eb7207e588147629ded5798456cfa84e96c7832a338a58d6"
     },
     {
+      "path": "docs/MIDTERM_EXPERIMENT_PROTOCOL.md",
+      "bytes": 4188,
+      "sha256": "597a792ff74b2f4dafa6e867864a7fb51aad0f8dcb1befa3447d7113331fc26f"
+    },
+    {
+      "path": "docs/MIDTERM_FROZEN_RESULTS_20261104.csv",
+      "bytes": 4468,
+      "sha256": "7bf68b65aba26bf6a80a8e8279efa7deb721b2fe64a6695e677123e1346c3549"
+    },
+    {
+      "path": "docs/MIDTERM_FROZEN_RESULTS_20261104.json",
+      "bytes": 39961,
+      "sha256": "7978b0ec5d060e9a026bfdb03a20c7174a4e46b390c5816611ea9b3bffa9ed2c"
+    },
+    {
+      "path": "docs/MIDTERM_FROZEN_RESULTS_20261104.md",
+      "bytes": 4862,
+      "sha256": "c883e796660e52b09fa3c3a5ad89a6f3993be0bfe027b95fd48c5da78eff0df2"
+    },
+    {
+      "path": "docs/MIDTERM_PRESENTATION_PLAN.md",
+      "bytes": 6023,
+      "sha256": "ba7c7aa1dad2bfb448738cdc924873e2f28120676927e1916db0f3cd267bb0ca"
+    },
+    {
+      "path": "docs/MIDTERM_QA.md",
+      "bytes": 3770,
+      "sha256": "37550c1e249a23c5711238796d64b12fe39ae77aec3a6a356ba67201e62c194d"
+    },
+    {
+      "path": "docs/MIDTERM_RESULTS_20261104.csv",
+      "bytes": 17807,
+      "sha256": "237028a854073facfd9c2ae593ac4c75a002d3102d6cd94d84ed4956732ebdfc"
+    },
+    {
+      "path": "docs/MIDTERM_RESULTS_20261104.json",
+      "bytes": 153082,
+      "sha256": "f087e0629f4bd630367e737ac104589f7fc6e3d7647ff64654893e331f383ef6"
+    },
+    {
+      "path": "docs/MIDTERM_RESULTS_20261104.md",
+      "bytes": 11215,
+      "sha256": "11e8bc54e0bfeb6611f538a882b4b4f1e92a7507edb7d1845b08b86ddeafc515"
+    },
+    {
+      "path": "docs/MIDTERM_STATUS_20261104.md",
+      "bytes": 3829,
+      "sha256": "936ecfd7e045f9738b27fe07bb0f6334c53998b80e8961add134a3d91171c5a4"
+    },
+    {
+      "path": "docs/MIDTERM_TARGETS.md",
+      "bytes": 5486,
+      "sha256": "d4830d85b9e85c09113359e5692260a568da22e437cefeb5f1f38ef8731c36c6"
+    },
+    {
+      "path": "docs/MIDTERM_VIDEO_GUIDE.md",
+      "bytes": 4604,
+      "sha256": "1d011db7510c8028217743ee3f50c644535544905dc2be541a7640e754c2fbb7"
+    },
+    {
+      "path": "docs/MONITOR_GUIDE.md",
+      "bytes": 4106,
+      "sha256": "64dc1364aa40115ffa621f8ed94007d3912408aef5e388a07b0c3c027f87b04c"
+    },
+    {
+      "path": "docs/RESEARCH_SCOPE.md",
+      "bytes": 5948,
+      "sha256": "46b5f8484a325607a198c73f1d25ddbad92ca04f02b6a79c00615e1ce94b9cb7"
+    },
+    {
+      "path": "docs/SAFETY_AND_LICENSE_NOTES.md",
+      "bytes": 2304,
+      "sha256": "3cd4232fc3067baa76e97b74c55b7a0aa7e6a769e321f4c687e303a5e0a2bc84"
+    },
+    {
       "path": "docs/T910_SIGNAL_DEMO.md",
-      "bytes": 6386,
-      "sha256": "6cdbef057d30bd572771db196599d90844d85b747394631b07b1bb8b25d74054"
+      "bytes": 1499,
+      "sha256": "674e6b8c7b7f149bbf3dbb1c02e26d3d8b715c331af198abb46a47917f5eb818"
     },
     {
       "path": "docs/TEAM_UBUNTU_SETUP.md",
-      "bytes": 9030,
-      "sha256": "f1de0203d59eb41d237f831ff98272b23cfc5d170980dc16f4b5a5eed2f2e05d"
+      "bytes": 9406,
+      "sha256": "a9c8422bb8a958b3a3a53ec2075c6d1b18bbd1c5aec4e441ef890fe1787d0047"
     },
     {
       "path": "docs/archive/INITIAL_PROJECT_PLAN.md",
@@ -469,9 +619,19 @@
       "sha256": "63c0acae5f1332b7bbac0337ac9c2c9dcaaeb935cfb2cbf129dc15fc39e51421"
     },
     {
+      "path": "docs/history/2026-11-05.md",
+      "bytes": 2869,
+      "sha256": "a4219a7423770243487aa180be963d35bb446ca3d728eb496f3b8e4154852148"
+    },
+    {
       "path": "docs/history/README.md",
-      "bytes": 940,
-      "sha256": "fa13b74d20226bd9fd9aba5231bd02b0c98a0aa7baae3694507f5c90430b7bad"
+      "bytes": 993,
+      "sha256": "197d3e3529f2b2dd7e223a3a79355d8aac597f5d7ba4127ba3a5927038d7da78"
+    },
+    {
+      "path": "docs/history/T910_SIGNAL_DEMO-before-20261104.md",
+      "bytes": 6386,
+      "sha256": "6cdbef057d30bd572771db196599d90844d85b747394631b07b1bb8b25d74054"
     },
     {
       "path": "docs/history/UNDATED.md",
@@ -480,8 +640,8 @@
     },
     {
       "path": "docs/latest-demo.md",
-      "bytes": 3621,
-      "sha256": "7bc06a5f34c0fad5e2940c2d18ad8b334fdc744b286604494c43951758aa3c7f"
+      "bytes": 4068,
+      "sha256": "8cc09cef3610404b96131151bee3b4f8102e3b9de34adc1d79fbb7d422c59fcf"
     },
     {
       "path": "docs/narrow-road-layout-draft.md",
@@ -490,8 +650,8 @@
     },
     {
       "path": "docs/next-session.md",
-      "bytes": 3461,
-      "sha256": "c84c5287b6aa70fa3a7a2b9981f0e59e20631d9a844ffe88a6e6a2d0993672f2"
+      "bytes": 21208,
+      "sha256": "2d2c4d3de5db130d2b27cbe48e2bafd15d5e28f56c4ba0dccbecf69ed616a4ea"
     },
     {
       "path": "docs/presentation-plan-draft.html",
@@ -504,9 +664,14 @@
       "sha256": "ceb877412439280df1f86c5b71b353be49dbab26cff2daa560d4283eab239159"
     },
     {
+      "path": "docs/professor-feedback-audit-20261103.md",
+      "bytes": 8998,
+      "sha256": "c39b6a53dc68946161e42bc24d57da4696e012c078e3ab29bd105944f93a0232"
+    },
+    {
       "path": "docs/progress.md",
-      "bytes": 153081,
-      "sha256": "e8750a69b64b784305a972011ebe0dd1d685492cb456c10f1535464a67ddca3d"
+      "bytes": 175023,
+      "sha256": "db8920cf855fdd742c05c998d3a0d3a9bb08e974ba24df425da263885a2d045a"
     },
     {
       "path": "docs/repeatability.md",
@@ -1234,6 +1399,2276 @@
       "sha256": "2700dfffe82275abf00368c1b0062be2359fded75f0cb1058031ef414fbe6b4e"
     },
     {
+      "path": "evidence/2026-11-04/README.md",
+      "bytes": 340,
+      "sha256": "afed709a7c522be822171ee528da1e1dd85c7f01aa3c39449ac22e7f61c47cbe"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/frame-timings.json",
+      "bytes": 457388,
+      "sha256": "79d87ed4edd3eff9b216c27bce19bc1efdda4cdc105f9d1f433433f3abb6c923"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/intro-summary.json",
+      "bytes": 1259,
+      "sha256": "9658d5f3f1d7b63fb090d675b6c09f45bd4ee51e1a6add5c7854080c62f29fdc"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/intro-vehicles.csv",
+      "bytes": 294351,
+      "sha256": "44daac3b4a20f163598cb3da4fcf0613519057f7a6cac84b941ad73e245777a6"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/north-prestart.csv",
+      "bytes": 27502,
+      "sha256": "f43db4c1d276b198220cc978f70e230344a6095150bdb06549da46aa2d5a40c0"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/parallel-summary.json",
+      "bytes": 772,
+      "sha256": "757eafc2ca8bade755733e575032804985a511a7d9301eea43173bc36172c281"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/parallel-trace.csv",
+      "bytes": 212559,
+      "sha256": "8946a393f661fbf11d836e94fb6f46d9567d30e46539e7f143805d333e82369a"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/scenario-config.json",
+      "bytes": 4921,
+      "sha256": "6d9679b33665f5f40fe53eaad2e3658fa624d089812fd6e482354558aee81558"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/summary.json",
+      "bytes": 651914,
+      "sha256": "33576331bd0e97ea8f39570ef2bc96a8c448df1df13fb682783a8a179dd131cd"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/t-signal-observations.json",
+      "bytes": 2254480,
+      "sha256": "af11e82e82193097d77b67b96b2a8f764d976a316ac0b3ab073c3f3c58e67c93"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/vehicles.csv",
+      "bytes": 14724257,
+      "sha256": "1ddd9c89ff923fec7ff7871b4d2852386117e451401e57853960c9e840cc662b"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/verified-complete.json",
+      "bytes": 2357,
+      "sha256": "0db09492b7694a75032d6b4655311a40370dad0e98e1896c8abcb3fe45917d66"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/verified-entry-arrival.json",
+      "bytes": 706,
+      "sha256": "88a326a9508b202b28e8d9064b97b8f59262ceb7a5281e8b66af340697c16798"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/verified-flow.json",
+      "bytes": 890,
+      "sha256": "72f809d8f22e8aecbfb356b71bced5167f0a75840f5b46cac568a8606ec3dd29"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/verified-metrics.json",
+      "bytes": 1693,
+      "sha256": "2e009c723a6b8e14fe83b551fee1e83ac35077a94d96d9804521506a16b2fff2"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/verified-parallel.json",
+      "bytes": 920,
+      "sha256": "2252d82d6f901bd45a9c4b883c1d20741c19d841aaac248b5007b3cc920d582d"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/verified-retreat.json",
+      "bytes": 1661,
+      "sha256": "c6034e02929bd38b8891acfc09c7813dc96a637252f967b5d7eed79520ca51ab"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/verified-stopline.json",
+      "bytes": 599,
+      "sha256": "f7710f7a06dbe1c755f591aa4b1c673def9bc2ce670da14ce8d15f18506e03aa"
+    },
+    {
+      "path": "evidence/2026-11-04/complete-signal-20261103-15/verified-t-signal.json",
+      "bytes": 1775,
+      "sha256": "beeac9ec6a97e298d85dcf595a9d11e7182eb073b594bc67b64dc46317a9133c"
+    },
+    {
+      "path": "evidence/2026-11-05/README.md",
+      "bytes": 1634,
+      "sha256": "d6e5692a53ab5b6b094c86a0c3003754bf45b3e1611e07706746ff537ea50ab9"
+    },
+    {
+      "path": "evidence/2026-11-05/browser-verification/monitor.png",
+      "bytes": 259051,
+      "sha256": "45dd38b2b51fda1614a1957576e4cb3789b2eea481b49a743f9041fc8652d9a9"
+    },
+    {
+      "path": "evidence/2026-11-05/browser-verification/verification.json",
+      "bytes": 668,
+      "sha256": "70a0c420526ed11d456cc68c33b6dba8176b2faffc7325acf9e2b872667d9b5f"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/comparison.csv",
+      "bytes": 1309,
+      "sha256": "0017a4197881b11cc71ddc0b5284f2356ff4bf351e9eeb716dc414813bfe1744"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/comparison.json",
+      "bytes": 5204,
+      "sha256": "95758d15082f782bba85de1a5de1b18ca92fba86e3e15f4c73cf79eb18fcf77f"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/no-ped-distance-r1.json",
+      "bytes": 5142,
+      "sha256": "cf040b5d14e56cf392790016491c8f43ab9d34d44d390d4525f50b828206f4b8"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/no-ped-distance-r1.log",
+      "bytes": 1656,
+      "sha256": "f8c54bcec1149a937d08b5559baebd2aa9c913f79dc62934c01b0bdb9a3293d1"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/no-ped-distance-r2.json",
+      "bytes": 5142,
+      "sha256": "bc68cd86b642251fe9f3230ebf3c4612ba403c7ee1bafb8beac3fb2b386f60bb"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/no-ped-distance-r2.log",
+      "bytes": 1656,
+      "sha256": "e17000b95183abf789c8ae6373d8c3babf2e3404ca6cd9a42fa5bc40debec296"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/nominal-distance-r1.json",
+      "bytes": 5142,
+      "sha256": "5b144e5981d02efc4a76167778e706810df656fe41a9b235390de0f10f4d72fd"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/nominal-distance-r1.log",
+      "bytes": 1877,
+      "sha256": "38ee730fb5df6073973edac1aeceecbb31cb1177a4d1de0f8961681338a2b131"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/nominal-distance-r2.json",
+      "bytes": 5142,
+      "sha256": "28758aef19d29d781ef214806e6c6a2d8ef2b9e1b5e212ff9ef8638a7579e3f7"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/nominal-distance-r2.log",
+      "bytes": 1877,
+      "sha256": "44150c0889a04e0bd6832de635308600cb41bc2336297af355ae14e410a55c56"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/plan.json",
+      "bytes": 16125,
+      "sha256": "9ae65cd1523ca2480d800aa39e301fefd3cccfaf87457fd2b0b43ba4f3bb5bde"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/recomputed-comparison.json",
+      "bytes": 14484,
+      "sha256": "72bc957c0301da6cf77d9ac8ba99f82d063f035f8becccf9051d2d4e5f3b69c9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/audit_midterm_baseline.py",
+      "bytes": 2647,
+      "sha256": "66e3fc9d1ee0d3bc4155eb3a4ecf534fd838771209352e93b3fdacf5dbac19cf"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/b_path_geometry.py",
+      "bytes": 507,
+      "sha256": "7caebfdf0860e2bd99a8f981b767a9d5282f6f3f61398dabd5d183af7efbc157"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/b_truck_passage_test.py",
+      "bytes": 33893,
+      "sha256": "79e364b3a213d9f85af6b35e6805093271efdbda48582bf02d8adba0a02d02a1"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/build_team_share.py",
+      "bytes": 3804,
+      "sha256": "1ff81c158324537fcbedcca2fe26ffecd7d70c7352b95ea04588785121b6169b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/build_yongam_downhill_map.py",
+      "bytes": 3849,
+      "sha256": "74361967952189d1a5b80f42200768c005fd59e86d8d32f1781083cfcf31df14"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/build_yongam_outer_signs.py",
+      "bytes": 2038,
+      "sha256": "703943d16f954d255daaf81a022d0e570edf4c5e4a9f057ac97a846aea005c36"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/build_yongam_parking_map.py",
+      "bytes": 3379,
+      "sha256": "082269a10e0624ff8e43be847762948391b0bb26c58f5fb09d6901e63e8b69b7"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/build_yongam_sidewalk_map.py",
+      "bytes": 2242,
+      "sha256": "aa2cf3a0afc1afa273c4fa70fadc292d284894115b79a7dbc9129687b497bf3d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/build_yongam_signal_map.py",
+      "bytes": 2511,
+      "sha256": "07c14c197a18a749d8021694be5b8b8aadbb7cf79cd045ebf442306b0c427d73"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/build_yongam_steeper_parking_map.py",
+      "bytes": 875,
+      "sha256": "0dcb3ed5480de7bff356912ec7eef69a0eafd025f23ee95c748a639e172cdba1"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/build_yongam_t_lane_map.py",
+      "bytes": 1656,
+      "sha256": "7115e4e489558d6041cdd035ed33a14e4b02084775d18fb497815b8e03d9c086"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/carla_cleanup_stability_trial.py",
+      "bytes": 4384,
+      "sha256": "c62561ad86e30eb05117d5f62d860fdb7dc4707e82ade5dde100421ca3fc63aa"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/carla_trial_cleanup.py",
+      "bytes": 2523,
+      "sha256": "6ac8a01cb2cf12ef659ab14ad5db86fd7d6e2c03ccf4e98133957876452587af"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/check_turn_encounter_geometry.py",
+      "bytes": 5000,
+      "sha256": "866a1acddbeeddde20d17f436c431d126c1aa83f2f70e144f50311e5008f38c2"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/compare_drive_stop.py",
+      "bytes": 8817,
+      "sha256": "a4c3702a40409f381fdc407902e96d6b91befe5633f3290206d5bc8f9c1dc805"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/convert_demo_video.py",
+      "bytes": 4401,
+      "sha256": "03e821896238c9e08b01c2e91c3aa742cfe5db1a5523e10382b3f0b79728b060"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/cross_turn_encounter_trial.py",
+      "bytes": 13554,
+      "sha256": "82b965d4aa1cea315faec6e4a33628db9c1864beef759f2dd70b39d008ac3cdb"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/cross_turn_yield_trial.py",
+      "bytes": 16077,
+      "sha256": "48e9272991e39b5ad4b04e771867528f3b39fd017250375ea0baddb68cfd66b8"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/crossroad_policy.py",
+      "bytes": 1736,
+      "sha256": "e69fb3f7e5e8dbdf72aee6960d6733282825a5a08a63cc8b19f9466d31f740d0"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/crossroad_trial.py",
+      "bytes": 10298,
+      "sha256": "f621b8f9136be21b37ec30f995e706c9fd6ca1e6646c350e835da4fba2678598"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/design_cross_turn_curve.py",
+      "bytes": 3436,
+      "sha256": "4fe87839f3f7766314ef38e81bcdd2efbb94aa69e195044b43c06ce3b6e90603"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/encounter_observation.py",
+      "bytes": 1630,
+      "sha256": "f643c447f563f3c4201fcd645db34d66567de217450ba8711dd4b8c33852e9f5"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/freeze_midterm_release.py",
+      "bytes": 2351,
+      "sha256": "69b17350722c82876f4e9350b96715b4a1b3262ddf1398453f2bf7a2bf0b675c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/inspect_truck_layout.py",
+      "bytes": 5441,
+      "sha256": "f78f3c8e6dfce1eaf66fc7cc12400d9f6acb6308a9866cadde6cd71eb78d6559"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/inspect_yongam_assets.py",
+      "bytes": 3018,
+      "sha256": "cc57d59b09b98838db17bd078afae266a665a1844b7e4caa120e540a7d8d81d7"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/left_turn_lidar_probe.py",
+      "bytes": 15714,
+      "sha256": "5d75ff9a2603d483f603533b6d1ccc3ef560b857feecb9bb44363d8866f4baba"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/lidar_brake_trial.py",
+      "bytes": 10496,
+      "sha256": "8bdc6d8c052a91eace0081490f1239b8485099c505be53d7091597db2516de88"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/lidar_candidates.py",
+      "bytes": 2151,
+      "sha256": "577829f763db48bf4e4b282952d571ea486be6f65f97e75d345fd5ca1fc9f43a"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/lidar_crossing_trial.py",
+      "bytes": 11170,
+      "sha256": "7381617f0fc08a9c411b192ecc0471011bf85a6cfaee505c40388c9d2e962058"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/lidar_tracking.py",
+      "bytes": 3367,
+      "sha256": "3419b500b54c1d2cd72e556314a8b47a136f0f52ccbce2c72b5951f78ebbd2e3"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/lidar_wait_guard.py",
+      "bytes": 747,
+      "sha256": "a82a6f9fbbc7fcbd7d48e1ffe128127d5325afad273803a7faf0ffc74602861c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/minimal_drive_stop.py",
+      "bytes": 19918,
+      "sha256": "50be18da3adac21732da26e7f1bd329a6488ce253093e7b2c899a4e29d5aa1d9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/path_tracking_geometry.py",
+      "bytes": 5134,
+      "sha256": "fe10aed342e7adde5842a3680634a455b7dd40963004cc6ec23150fe3cb30df9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/plan_cross_turn.py",
+      "bytes": 4318,
+      "sha256": "4c4a25370b240313777f7f27bcddbe22f5295d87871ecae4116821ebef727a5f"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/prepare_crossroad.py",
+      "bytes": 2376,
+      "sha256": "a309d1cc6053c8bc3d76f6e81f32b42b294f3d088338c9d1a111fa536cef3405"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/prepare_single_vehicle_path.py",
+      "bytes": 7951,
+      "sha256": "f1ae2a9fad7d4353ef7a95a2023dd6a843d04f789666cc545cccf9a4d378f9fe"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/preview_cross_turn.py",
+      "bytes": 4492,
+      "sha256": "95a263a5cce4f8464b14fad4562baa9dbb4defadb232dfa9b0d49742fbdc5bd7"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/preview_turn_encounter.py",
+      "bytes": 5886,
+      "sha256": "bc58c8f7ca2d6b8e90b7505394557eed90c5811a5f07adfa0cafd58dffd29e95"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/probe_yongam_ground.py",
+      "bytes": 1536,
+      "sha256": "6b8758e893ae97790b603ea7a9997020515131dbdb8dd697cfc613ecc78fcd26"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/probe_yongam_ground_visibility.py",
+      "bytes": 866,
+      "sha256": "50f5750b88e67eea7f8faa2d406711f2c77838514c0a0a8eaae12bef4e386ba6"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/probe_yongam_right_clear.py",
+      "bytes": 2294,
+      "sha256": "6e786ffa34d8f1208b4b6897dac865795420235bace80d013c95fa53c696e295"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/probe_yongam_right_moving.py",
+      "bytes": 2682,
+      "sha256": "6ad2fc9d30f74a65fb4f41cb6f136e458bc44de1ee4f0208662c839320998c12"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/refine_turn_routes.py",
+      "bytes": 6218,
+      "sha256": "ccc817a9c9209decada1f47081f9784a6e041b84d6a3fcbec7da121e82891ea3"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/search_turn_encounter_layout.py",
+      "bytes": 5796,
+      "sha256": "eac90382d69037d353573468aa5413c978e23c469773d7ffa5532e7f4f2fb825"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/serve_yongam_monitor.py",
+      "bytes": 4257,
+      "sha256": "1042b4eb9078e0675d6d0eb47f67d3fede4ff44ab6e4d73b458dccc31a28272a"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/single_vehicle_path_test.py",
+      "bytes": 31461,
+      "sha256": "78d7b208b11e82efede134982430b19924bdb3ea61f66db1cae3d8f4881f080b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/stop_line_test.py",
+      "bytes": 26624,
+      "sha256": "fe267bb1b9704116f333a48b54a956cd34fb2cdc6cd666c8899686e9c7836184"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/summarize_midterm_results.py",
+      "bytes": 8662,
+      "sha256": "6801ca4351be9eed6ee1515ef2011c47322ed9378940e22d397f34c7a02121eb"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/t_junction_fixture.py",
+      "bytes": 6659,
+      "sha256": "4ae76aea3b2f6aa2f22ecfe6ab4162552a51d96037a68c31ddefe8d9359a59a4"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/t_junction_geometry.py",
+      "bytes": 5147,
+      "sha256": "05576f7bbb5b0a9e5c9980023cdbc1fe03ae0c8fc954ef581f0e8704643e50a9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/t_junction_passage_test.py",
+      "bytes": 33460,
+      "sha256": "5fa4088a5b28783077bff8401b9735f5e17bcad6c1a9a4da47544b8023aea73a"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/team_check.py",
+      "bytes": 3740,
+      "sha256": "3c0e1f6fc933f49cb8e9a1f3f623ce341c8fc35187e5037281445d028f736d61"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_b_passage_offline.py",
+      "bytes": 2630,
+      "sha256": "bda2a253c5ef11b630227df2d4fdca0d5d614df70710e1e970c3d678bcd216c0"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_crossroad_policy.py",
+      "bytes": 1326,
+      "sha256": "6a3d0ed548c6cf9fe243d3399c78629268c2cbe4d587972a780325ef7c3ba21c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_encounter_observation.py",
+      "bytes": 1181,
+      "sha256": "8096f7f32b44563e9966a733b611f9967626957c7f6c954d7962cb7a4b212a11"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_lidar_candidates.py",
+      "bytes": 1270,
+      "sha256": "94edeb9ec076747bbd54fffc93bfc924c5c2d2e6229f0c49748d558bdc417ab0"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_lidar_passage_evidence.py",
+      "bytes": 925,
+      "sha256": "e7f87bbf15c9af82e681655ce62d4e6180e3f513fc8238f66a63857b77d25001"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_lidar_tracking.py",
+      "bytes": 1218,
+      "sha256": "7694426fb1331a785122f8bf6543741c225091554bee29cb513b02f13a80c886"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_lidar_wait_guard.py",
+      "bytes": 548,
+      "sha256": "f41cfd320608f594a12381ff60a63a5fe662eb45994d4ad4d8c7b97f388b04d6"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_path_tracking_offline.py",
+      "bytes": 3775,
+      "sha256": "613e8e300a438de68202bfc8d7312f874ccd86e57dc1be9bd1ecfe5eef73f763"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_stop_line_offline.py",
+      "bytes": 10774,
+      "sha256": "a265b93f0a4d900b3ddc0c3835c3b34b7051dc9821b400be696dd83d2114b766"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_t_junction_offline.py",
+      "bytes": 2178,
+      "sha256": "e4730e2aad9235853c9ecfe84b1407d032f912aea432f09a1e8d631f5120d9ef"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_truck_fixture_offline.py",
+      "bytes": 2086,
+      "sha256": "7674f5bc542656b0b6b6ecff3be324d906a9de818af251660611b6b21d045f2b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_turn_yield_agreement.py",
+      "bytes": 833,
+      "sha256": "59f536ee0579c379ae94467a145263c1c0f39a68fdcff5c9d0c21f62c407aef0"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_validated_road_surface.py",
+      "bytes": 2099,
+      "sha256": "69c0f7d3e388904523b501ccce2f1e0a31852f0473bfc96bd42bfabf68e2679c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_background_traffic.py",
+      "bytes": 1165,
+      "sha256": "55a215303887e3257d624460a27789aa3b2562e37000b4cd18c91936853eca4b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_direction_markings.py",
+      "bytes": 2839,
+      "sha256": "b8f337d406fa6e8e9c37c25c2ceafdea4436d39a050c9aa7a6703f513a4ae50c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_entry_guard.py",
+      "bytes": 4067,
+      "sha256": "d6c99701142ca33aeeb8cf7a3fd1f7d993de7da9c09b79777ed30a4934a4d41b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_extended_routes.py",
+      "bytes": 2390,
+      "sha256": "b6fc9e8c70ad2b83e81298f3c8a6f077b2c62b1194d67c1189a9ff536a5cdf37"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_following.py",
+      "bytes": 1098,
+      "sha256": "984b41abe14a4fa82074e83b845c9175d58be4c704d12a8dee2d097ac848a424"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_lidar_follow.py",
+      "bytes": 3896,
+      "sha256": "c228edcf4a8858d489e1a8e1a14e2e9a7ea0f3eb13826cc4d9c5aec88705f539"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_monitor_analysis.py",
+      "bytes": 11564,
+      "sha256": "b13f66d5c36760391a2dcaf5e4c7730b06a7fee9a56a408db4dfde325a46af6b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_motorcycle.py",
+      "bytes": 2470,
+      "sha256": "1ee1a403436a1b4258530090536c08aa52330c142a590df28da207bc805a4259"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_parallel.py",
+      "bytes": 2513,
+      "sha256": "fec09da9f29d8af1ef99376675e7fb9ab57caefb89001812202cee3759a4dc9d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_parking.py",
+      "bytes": 4640,
+      "sha256": "768071430ef86371cb4bbecddcba25a24f78e0f64c23361265776ce7a3ea5ab1"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_pedestrian_guard.py",
+      "bytes": 5281,
+      "sha256": "ab09962c65addb8c499cee2be157193009f4398641ff1bc7759337c762c20500"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_pressure_motorcycle.py",
+      "bytes": 5040,
+      "sha256": "c79d3e6000042520890cba1cdfdf97c6b82ec0f0abdc3c263456211a8b8e092c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_routes.py",
+      "bytes": 2011,
+      "sha256": "758c9175d5b547c501664176cd76c30ab1320b4eca389d4d371a66d107fdff2b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_sidewalk_layout.py",
+      "bytes": 1866,
+      "sha256": "e7593f505c8e910858d5cfb35b44effdbc125c6128930395aee17ba5bfcd0764"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_sidewalk_map.py",
+      "bytes": 2080,
+      "sha256": "f2d2bfce11fae3ba2cd50964942e6755f7605a358dbc6e4e2df51edb341d41fe"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_signal_binding.py",
+      "bytes": 1684,
+      "sha256": "626e5aeb26c48ebd123e17244f210c049b8b20f15c390d806e78d5a1f98b8bf1"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_t_crosswalks.py",
+      "bytes": 1515,
+      "sha256": "ca41d3e35715744a5a84baec73b873711ab00c455cc6d03ba655b4d91a047419"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_t_lane_scenario.py",
+      "bytes": 7188,
+      "sha256": "5725e2e558e51fac55156c863b04ab638724fbbc9dc133648305efd34786269d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_t_signal.py",
+      "bytes": 2443,
+      "sha256": "70ce5f352eef7e6146bb042223f0907bae600c363a89a7f3c09c25e392dd62ef"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/test_yongam_telemetry.py",
+      "bytes": 2383,
+      "sha256": "7a52ce20eef49aac83fb1a71e6ec718a0623c06343e0f4bb591ea4f493486e2c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/truck_fixture.py",
+      "bytes": 6562,
+      "sha256": "68d8d76a3ae504e413a806c9dcdcce73f4438eba0e7ab1c83ff841b1a9916830"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/truck_passage_test.py",
+      "bytes": 32753,
+      "sha256": "c80e154b2abc75b9b087772bf38181edebaeefb550b6360ae2ae50df69eb0a6f"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/turn_route_follower.py",
+      "bytes": 3036,
+      "sha256": "79700dc22c53c0061bde2e5f42421defd68a1b96ed2159f01e39b836f33147d8"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/turn_single_vehicle_test.py",
+      "bytes": 11920,
+      "sha256": "00ef1c3ea9d0eee43d3e77f249ebfa86c49dae39fbbb3213b778cbc863a0fc74"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/turn_yield_agreement.py",
+      "bytes": 1008,
+      "sha256": "505ee5846bba1fcf38ac03abb510bcbd733a7fc8d3542004c62cd7040dc12458"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/two_turn_encounter.py",
+      "bytes": 12193,
+      "sha256": "3a4b75f85d0b940d0153fa3345ecf20f5d8a49215f4c9bed26ddeec2b8958d31"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/two_vehicle_sequential_test.py",
+      "bytes": 26481,
+      "sha256": "0070827574f34567ae4bc32c1bc1b7447870539652813f3d9cba6c159a7cc5c6"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/validate_turn_route_model.py",
+      "bytes": 3098,
+      "sha256": "345e1e113c2d809f5c252002ca2d4cd96207df7113ab16d4d790da76253a8dbe"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/validated_road_surface.py",
+      "bytes": 2776,
+      "sha256": "f5cd025f2438ef428a2cac2b7a04ce993572d9f18347d84d869c8990f95179af"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/verify_team_share.py",
+      "bytes": 970,
+      "sha256": "4af8529ca083c9105cbef6432c704a0a8606a0725a2d530c3c45f1e02edc91cc"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/verify_yongam_complete.py",
+      "bytes": 7291,
+      "sha256": "3f9a60f44bef9768f69a224ad2821ee5eae26237a83223a60db1c5a676a67664"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/verify_yongam_cutin.py",
+      "bytes": 3851,
+      "sha256": "7df479c522f090f70471e414fd52d0dac906c99f1d166a3eccbee4e00cd60f6d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/verify_yongam_entry_arrival.py",
+      "bytes": 2506,
+      "sha256": "cc7e76f75f3201be2e480da23d6a1de334eae4cc24cc76e2b6299389e5bd1236"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/verify_yongam_flow.py",
+      "bytes": 5249,
+      "sha256": "0dbd8bef9caa9600a3f9f08416df9adbbf34a19d745ac2176ffe19738866fb19"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/verify_yongam_monitor_browser.py",
+      "bytes": 6530,
+      "sha256": "3f1b09f2f9cc95bb8f01c60271b9e4215d5259b00528ad3e7f438a2a892d47f9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/verify_yongam_motorcycle.py",
+      "bytes": 3980,
+      "sha256": "8b5047c59eeef2a860f70a7712bac152370961f2638c6ab474b9cb780c965080"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/verify_yongam_parallel.py",
+      "bytes": 3956,
+      "sha256": "48b52224a6c68972fc99630e78aac7807bca277dc4552aa444bea6eae3d83ff9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/verify_yongam_retreat.py",
+      "bytes": 3717,
+      "sha256": "760fa353817a096d339855d318010690064a56606b101acb6b9891e10245061d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/verify_yongam_stopline.py",
+      "bytes": 2319,
+      "sha256": "ebd8a74f30f7176d33ec3fb164e2f3cafce7c980fff3aa39d2281b56d8b25015"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/verify_yongam_t_signal.py",
+      "bytes": 7613,
+      "sha256": "d9660763bd6ad8c1c88965d2fbfd46be38f185eccc6d14fe7b9d5367026ff94b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_background_traffic.py",
+      "bytes": 7388,
+      "sha256": "b31d2678ad838a00d54b6dd505fc31299566a7bef9bc4e7a65bac5d77afa34b8"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_basic_trial.py",
+      "bytes": 11716,
+      "sha256": "510984ca730337bc0fbf986295cd5278748c845d2d1396b5263fbdd928bb1b90"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_compare_sensor_replay.py",
+      "bytes": 2265,
+      "sha256": "4b681dbbc2cda73913fe70b4e45651da06215117a8bf916e2542e557d600321b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_complete_support.py",
+      "bytes": 8088,
+      "sha256": "2011e59b16dd05874a3f074d50357f1cf0565c8b82c6be0bbd4eebd5466c1427"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_complete_trial.py",
+      "bytes": 61529,
+      "sha256": "d0e8c7057a5f2679388a2a83b09d408e55f6f5d93e83a6e0dfc6d0b7ff558e03"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_corner_finish.py",
+      "bytes": 4448,
+      "sha256": "48111a251516e59431193cc412626b26eb447cc43c0f05a2948587965f43f4e0"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_cutin_trial.py",
+      "bytes": 23159,
+      "sha256": "a763a349ad658a16ff72afbf6cb49a831b20e6133ba6c65e4436d4eb150e90bf"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_direction_markings.py",
+      "bytes": 4181,
+      "sha256": "cb13a64a80227469161860a1357bc41c8e2345e401014250790428ad6ba5ee82"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_distance_baseline.py",
+      "bytes": 2670,
+      "sha256": "27992eec2753d8504cc3e28627d8d696e6d99bca07ddcb045d0f8eda4f088be4"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_empty_entry_trial.py",
+      "bytes": 9966,
+      "sha256": "30061a9978a1f87da3527e90faa660bdfb6305e61a43a2d86cf923595109fe03"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_entry_guard.py",
+      "bytes": 8124,
+      "sha256": "31a237db99c8fe4ccb650c303ea8112517546ae44f346c5b79d3f72b99324cae"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_experiments.py",
+      "bytes": 11065,
+      "sha256": "cfe7f2c9dc73c54511ac2139a7339aeadf2f10c18a78e13662d8520cd5ee2859"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_extended_routes.py",
+      "bytes": 4597,
+      "sha256": "b6b0384ec5ac8a53ce787c23875558ccc97ff91899a0bf3bf764090ecd1fdbd1"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_geometry_check.py",
+      "bytes": 3152,
+      "sha256": "f3c9b32913cf62a2489506473523b7db2d8ba0a68b1d444670503782b468cb52"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_intro_traffic.py",
+      "bytes": 9725,
+      "sha256": "162ab48dbe7de2f6cb0c48cd35a09a5275730a123d3444bb690f17b778e1043f"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_lidar_follow.py",
+      "bytes": 6542,
+      "sha256": "753ae9d0a0066f1d417ba6a2139ca959d78a856b4f07fd4dfda7d943a4f2e96d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_lowered_lidar_probe.py",
+      "bytes": 4106,
+      "sha256": "413d7ed6ef4089be0516dce1b953574593cd8900de89b53df0dd07f4eb7a8917"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_monitor_analysis.py",
+      "bytes": 3080,
+      "sha256": "13965dd17bc85cdfc6cbabb4d0ef1076ce0bd9c869af99e848795652295f1898"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_motorcycle.py",
+      "bytes": 4740,
+      "sha256": "2165e604471a0bb4cbb78ba8c0a59db58ea4b29e3a4290b9621d039db9dc48b7"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_motorcycle_trial.py",
+      "bytes": 28047,
+      "sha256": "6cd80a42a68da458620be60dfe9ce954806340bdbf94fed2e1e63ea2278cedc7"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_outer_preview.py",
+      "bytes": 1285,
+      "sha256": "39cb8dbe1d261cb36ebc2509177c1e81b5423c5ae0aad2e6a8469f0c386f28ce"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_outer_scenery.py",
+      "bytes": 13485,
+      "sha256": "6e86e2a3d1ce5ebb4a55a2d76762e4e7b681b9a466533c14ba7291cefbf0f0d8"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_outer_trial.py",
+      "bytes": 9294,
+      "sha256": "bc959d55f27a3f36fb7cd520e5eab0010b4697ac79d90fa0d2eda0c203d11e0d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_parallel.py",
+      "bytes": 13907,
+      "sha256": "9cf16d44d9017b208b2de9328e8e5bb8e28a9e7e80072f742f5df5e73e8398a7"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_parallel_trial.py",
+      "bytes": 4744,
+      "sha256": "144206af65d77405c46f296da0eee3964abb07830bfe7a0b923acd6bcb98907d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_parking.py",
+      "bytes": 3773,
+      "sha256": "3b47eb6930e29e1fd05aa8c03bd378f84de4cfa59d6879789f31480d11ff81a4"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_parking_edge.py",
+      "bytes": 799,
+      "sha256": "f3ce1f548662e867e8b74de90837ce13c0a4f9ba9ce886d7491d2f04bde7cf9c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_pedestrian_guard.py",
+      "bytes": 7517,
+      "sha256": "5944d4e1c55a738ea3c135ad3e07f873de848382b6ae0bd88a9803f987ed69d9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_pedestrian_probe.py",
+      "bytes": 7908,
+      "sha256": "5be95d80c128d62bf10d6f9e6bd267cbb2a5359dd2729c79dda33a3a399973c9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_pedestrian_trial.py",
+      "bytes": 35665,
+      "sha256": "6f5151f3056b3bb90069a9d7b64eec22c85bfa6204db116235bab1f59463b989"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_pressure_motorcycle.py",
+      "bytes": 2204,
+      "sha256": "bf41426d986f2a65f0975f484f97fcbe244b4f44f5ac59db88d9884e1551e88a"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_retreat_probe.py",
+      "bytes": 9715,
+      "sha256": "a1d23587984c48b391c6c12c239e09a90f0311bb21084c8d7f0169ea32ca2fb4"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_retreat_trial.py",
+      "bytes": 38635,
+      "sha256": "97d0c5740f3d01b7591b0ef86ba01e27c3aae433daabf2e481aa9693a838acd1"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_routes.py",
+      "bytes": 5881,
+      "sha256": "9267b8f342a4096e50f55ad00718194a40df2554a23f261942d5165d84970c2c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_scene.py",
+      "bytes": 6285,
+      "sha256": "bffe35f0e7e264d0f2ec5c3504f1839e06b860c4ebe905c44ecea86bd6ef8b1e"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_scene_height.py",
+      "bytes": 1135,
+      "sha256": "5008ad5c609d253b6503a0d009bf779fb5f93429fbc701d5203a76aaed462b2d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_sensor_entry_trial.py",
+      "bytes": 28413,
+      "sha256": "132d2a860681ca150a7fc87ccf78710636c27081f22fcbeb2a5894347d376309"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_sidewalks.py",
+      "bytes": 7772,
+      "sha256": "e172f0d39ad74c14655f19c87ab4b53a6bca4e21345344e818ba95c002a81ad0"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_t_crosswalks.py",
+      "bytes": 2149,
+      "sha256": "4a19c10349514ad020b790e8a4cb37c6db3d2664bee67c6456f3a64d75a36f2c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_t_lane_scenario.py",
+      "bytes": 9904,
+      "sha256": "dc703566fd3809d7bf1ba7c4267f58d4b665456ddd370814af73cdb1ce51e997"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_t_signal.py",
+      "bytes": 4805,
+      "sha256": "339b76e338ab40b58e202f5b37edcd342ac01ee959147be67180f43f50121758"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_telemetry.py",
+      "bytes": 6095,
+      "sha256": "f2e93799e12ca43f765882ca797c7ce5772a4be539a5c839c8bb16a0d7268fe9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_three_vehicle_trial.py",
+      "bytes": 18665,
+      "sha256": "0bb9379304fe2ae5871a023c93a316c1104922795fefcf2c1766ccc8255cad55"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01/source/yongam_urban_scene.py",
+      "bytes": 21277,
+      "sha256": "92bde69616618d055e91c355e0fbc9cb82f66d8cd614bac0ea58386cdc655257"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01-no-ped-distance-r1/reaction-timeline.json",
+      "bytes": 1572,
+      "sha256": "282822eab02d67ebf10186ff818b9523dab77f4e9c877002fea6e996ab24420e"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01-no-ped-distance-r1/scenario-config.json",
+      "bytes": 5142,
+      "sha256": "cf040b5d14e56cf392790016491c8f43ab9d34d44d390d4525f50b828206f4b8"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01-no-ped-distance-r1/summary.json",
+      "bytes": 648256,
+      "sha256": "02f7b66609f9e674b867c133be98dd6b5360cb8864a3cb93b1a2073bc0829877"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01-no-ped-distance-r2/reaction-timeline.json",
+      "bytes": 1572,
+      "sha256": "282822eab02d67ebf10186ff818b9523dab77f4e9c877002fea6e996ab24420e"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01-no-ped-distance-r2/scenario-config.json",
+      "bytes": 5142,
+      "sha256": "bc68cd86b642251fe9f3230ebf3c4612ba403c7ee1bafb8beac3fb2b386f60bb"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01-no-ped-distance-r2/summary.json",
+      "bytes": 648253,
+      "sha256": "ef40d6135431ae904fbc35b90a18d0d225a9214dde0806eaf2f90b3c7510cd72"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01-nominal-distance-r1/reaction-timeline.json",
+      "bytes": 2366,
+      "sha256": "1ec483cabc3ccef94bfffb047072cc4f0157bd38df86ba2f0066290ad33263e5"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01-nominal-distance-r1/scenario-config.json",
+      "bytes": 5142,
+      "sha256": "5b144e5981d02efc4a76167778e706810df656fe41a9b235390de0f10f4d72fd"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01-nominal-distance-r1/summary.json",
+      "bytes": 652543,
+      "sha256": "90f9f41189d1f27ebe4852a55a60ed3815d616965bb00655714a57c814986f45"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01-nominal-distance-r2/reaction-timeline.json",
+      "bytes": 2363,
+      "sha256": "9c600f43406796bcb1a1fa75ba23a891726e7e90bbed5795d409b30e03daf926"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01-nominal-distance-r2/scenario-config.json",
+      "bytes": 5142,
+      "sha256": "28758aef19d29d781ef214806e6c6a2d8ef2b9e1b5e212ff9ef8638a7579e3f7"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-baseline-20261104-01-nominal-distance-r2/summary.json",
+      "bytes": 652275,
+      "sha256": "014991bc73f2daac8a1f6f91d156dc08df8182dd68994ddf33d6985940bfc5a1"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/comparison.csv",
+      "bytes": 2918,
+      "sha256": "a6b439b9dce52194764af09b3ceeef4f72b5927ae2ea7b1e06246688a266b400"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/comparison.json",
+      "bytes": 11613,
+      "sha256": "91dc5217216fe940be3b69b25e9f7ce5c1a32ee2b82567c5975de1de7b2ae137"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-early-response-current-r1-verification.log",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-early-response-current-r1.json",
+      "bytes": 5144,
+      "sha256": "0135824f68ce97f315e6a81a56c5c5dbe6c5436fbc284a941300f4ce52b903fe"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-early-response-current-r1.log",
+      "bytes": 1727,
+      "sha256": "897315c00ed725df62a835b6bce5388dd81eef0697cf81d5e15a7e3fb2874239"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-early-response-current-r2-verification.log",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-early-response-current-r2.json",
+      "bytes": 5144,
+      "sha256": "cfe50f6f2e5a01c4d89181aeba5febd71a0fdd5e0c2b5f9e51f5413c19f7e138"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-early-response-current-r2.log",
+      "bytes": 1727,
+      "sha256": "3cacf4418132e7219c635bac1e0b5fbc124cd82bc68ece81c146cfce2c0f7f02"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-occlusion-current-r1-verification.log",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-occlusion-current-r1.json",
+      "bytes": 5168,
+      "sha256": "11de7d2830c4e5c3c703971bb9b691103f65515fa1f4b99b8b48d0f39ad01e70"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-occlusion-current-r1.log",
+      "bytes": 1722,
+      "sha256": "bb884a47065f55a34e0154f005c6c783966207c7e6160a2d2ca7e3b2ce662900"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-occlusion-current-r2-verification.log",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-occlusion-current-r2.json",
+      "bytes": 5168,
+      "sha256": "43d930ea5fb7d46413d0b842583e3fa200a1c816ede5f4419d4d1f610543ad1d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-occlusion-current-r2.log",
+      "bytes": 1722,
+      "sha256": "9477e9e124873ec3c6a89510a6b1803d60ee0aca186e62982e01f7accf871d8a"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-ped-current-r1-verification.log",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-ped-current-r1.json",
+      "bytes": 5133,
+      "sha256": "513e5ac38aad94f6871d338aab0a0195a4739844417cc019e4aac0a030d4ec82"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-ped-current-r1.log",
+      "bytes": 1487,
+      "sha256": "3d1bf6617891e9aac257674d21d11dbd299e58591673669a2f2912d0f823442f"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-ped-current-r2-verification.log",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-ped-current-r2.json",
+      "bytes": 5133,
+      "sha256": "aec32d2ef48899ac5d26d162f345472e1efe8752b1cb9330b5e1eb13a52d1ca9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/no-ped-current-r2.log",
+      "bytes": 1487,
+      "sha256": "cc4c24a1bffc02bbb8517701cdf621c60b41b6a45177365415d26ee33b3892a3"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/nominal-current-r1-verification.log",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/nominal-current-r1.json",
+      "bytes": 5133,
+      "sha256": "49aa73d980dc65dea62cf7f24f547e1359413a26b3ec8770579eb3a0e0685f63"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/nominal-current-r1.log",
+      "bytes": 1717,
+      "sha256": "f708fceb61979a079309435a80daea2d7ca0fc8c9447a4e6b9da1d2c5749df61"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/nominal-current-r2-verification.log",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/nominal-current-r2.json",
+      "bytes": 5133,
+      "sha256": "5e4c8d18afc7aacf888a706ec9fdc231127c47ca1ff475378c6ad9d6c1c01f5b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/nominal-current-r2.log",
+      "bytes": 1717,
+      "sha256": "660a289c15c8901f9db87689b1e513ba5ca41e69501ebdc4a25b2eb55f833b49"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/plan.json",
+      "bytes": 16837,
+      "sha256": "6f7332b9fa49929cab04cbeedd3e6c6a94d7914c7671a7f61542074af85e0cfd"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/recomputed-comparison.json",
+      "bytes": 29989,
+      "sha256": "bbadaa44d1b16a66a9f4f7cc0e0e2f714871252365cb36e89a1275a1c0a015b5"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/audit_midterm_baseline.py",
+      "bytes": 2647,
+      "sha256": "66e3fc9d1ee0d3bc4155eb3a4ecf534fd838771209352e93b3fdacf5dbac19cf"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/b_path_geometry.py",
+      "bytes": 507,
+      "sha256": "7caebfdf0860e2bd99a8f981b767a9d5282f6f3f61398dabd5d183af7efbc157"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/b_truck_passage_test.py",
+      "bytes": 33893,
+      "sha256": "79e364b3a213d9f85af6b35e6805093271efdbda48582bf02d8adba0a02d02a1"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/build_team_share.py",
+      "bytes": 3804,
+      "sha256": "1ff81c158324537fcbedcca2fe26ffecd7d70c7352b95ea04588785121b6169b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/build_yongam_downhill_map.py",
+      "bytes": 3849,
+      "sha256": "74361967952189d1a5b80f42200768c005fd59e86d8d32f1781083cfcf31df14"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/build_yongam_outer_signs.py",
+      "bytes": 2038,
+      "sha256": "703943d16f954d255daaf81a022d0e570edf4c5e4a9f057ac97a846aea005c36"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/build_yongam_parking_map.py",
+      "bytes": 3379,
+      "sha256": "082269a10e0624ff8e43be847762948391b0bb26c58f5fb09d6901e63e8b69b7"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/build_yongam_sidewalk_map.py",
+      "bytes": 2242,
+      "sha256": "aa2cf3a0afc1afa273c4fa70fadc292d284894115b79a7dbc9129687b497bf3d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/build_yongam_signal_map.py",
+      "bytes": 2511,
+      "sha256": "07c14c197a18a749d8021694be5b8b8aadbb7cf79cd045ebf442306b0c427d73"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/build_yongam_steeper_parking_map.py",
+      "bytes": 875,
+      "sha256": "0dcb3ed5480de7bff356912ec7eef69a0eafd025f23ee95c748a639e172cdba1"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/build_yongam_t_lane_map.py",
+      "bytes": 1656,
+      "sha256": "7115e4e489558d6041cdd035ed33a14e4b02084775d18fb497815b8e03d9c086"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/carla_cleanup_stability_trial.py",
+      "bytes": 4384,
+      "sha256": "c62561ad86e30eb05117d5f62d860fdb7dc4707e82ade5dde100421ca3fc63aa"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/carla_trial_cleanup.py",
+      "bytes": 2523,
+      "sha256": "6ac8a01cb2cf12ef659ab14ad5db86fd7d6e2c03ccf4e98133957876452587af"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/check_turn_encounter_geometry.py",
+      "bytes": 5000,
+      "sha256": "866a1acddbeeddde20d17f436c431d126c1aa83f2f70e144f50311e5008f38c2"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/compare_drive_stop.py",
+      "bytes": 8817,
+      "sha256": "a4c3702a40409f381fdc407902e96d6b91befe5633f3290206d5bc8f9c1dc805"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/convert_demo_video.py",
+      "bytes": 4401,
+      "sha256": "03e821896238c9e08b01c2e91c3aa742cfe5db1a5523e10382b3f0b79728b060"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/cross_turn_encounter_trial.py",
+      "bytes": 13554,
+      "sha256": "82b965d4aa1cea315faec6e4a33628db9c1864beef759f2dd70b39d008ac3cdb"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/cross_turn_yield_trial.py",
+      "bytes": 16077,
+      "sha256": "48e9272991e39b5ad4b04e771867528f3b39fd017250375ea0baddb68cfd66b8"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/crossroad_policy.py",
+      "bytes": 1736,
+      "sha256": "e69fb3f7e5e8dbdf72aee6960d6733282825a5a08a63cc8b19f9466d31f740d0"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/crossroad_trial.py",
+      "bytes": 10298,
+      "sha256": "f621b8f9136be21b37ec30f995e706c9fd6ca1e6646c350e835da4fba2678598"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/design_cross_turn_curve.py",
+      "bytes": 3436,
+      "sha256": "4fe87839f3f7766314ef38e81bcdd2efbb94aa69e195044b43c06ce3b6e90603"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/encounter_observation.py",
+      "bytes": 1630,
+      "sha256": "f643c447f563f3c4201fcd645db34d66567de217450ba8711dd4b8c33852e9f5"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/freeze_midterm_release.py",
+      "bytes": 2351,
+      "sha256": "69b17350722c82876f4e9350b96715b4a1b3262ddf1398453f2bf7a2bf0b675c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/inspect_truck_layout.py",
+      "bytes": 5441,
+      "sha256": "f78f3c8e6dfce1eaf66fc7cc12400d9f6acb6308a9866cadde6cd71eb78d6559"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/inspect_yongam_assets.py",
+      "bytes": 3018,
+      "sha256": "cc57d59b09b98838db17bd078afae266a665a1844b7e4caa120e540a7d8d81d7"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/left_turn_lidar_probe.py",
+      "bytes": 15714,
+      "sha256": "5d75ff9a2603d483f603533b6d1ccc3ef560b857feecb9bb44363d8866f4baba"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/lidar_brake_trial.py",
+      "bytes": 10496,
+      "sha256": "8bdc6d8c052a91eace0081490f1239b8485099c505be53d7091597db2516de88"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/lidar_candidates.py",
+      "bytes": 2151,
+      "sha256": "577829f763db48bf4e4b282952d571ea486be6f65f97e75d345fd5ca1fc9f43a"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/lidar_crossing_trial.py",
+      "bytes": 11170,
+      "sha256": "7381617f0fc08a9c411b192ecc0471011bf85a6cfaee505c40388c9d2e962058"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/lidar_tracking.py",
+      "bytes": 3367,
+      "sha256": "3419b500b54c1d2cd72e556314a8b47a136f0f52ccbce2c72b5951f78ebbd2e3"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/lidar_wait_guard.py",
+      "bytes": 747,
+      "sha256": "a82a6f9fbbc7fcbd7d48e1ffe128127d5325afad273803a7faf0ffc74602861c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/minimal_drive_stop.py",
+      "bytes": 19918,
+      "sha256": "50be18da3adac21732da26e7f1bd329a6488ce253093e7b2c899a4e29d5aa1d9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/path_tracking_geometry.py",
+      "bytes": 5134,
+      "sha256": "fe10aed342e7adde5842a3680634a455b7dd40963004cc6ec23150fe3cb30df9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/plan_cross_turn.py",
+      "bytes": 4318,
+      "sha256": "4c4a25370b240313777f7f27bcddbe22f5295d87871ecae4116821ebef727a5f"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/prepare_crossroad.py",
+      "bytes": 2376,
+      "sha256": "a309d1cc6053c8bc3d76f6e81f32b42b294f3d088338c9d1a111fa536cef3405"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/prepare_single_vehicle_path.py",
+      "bytes": 7951,
+      "sha256": "f1ae2a9fad7d4353ef7a95a2023dd6a843d04f789666cc545cccf9a4d378f9fe"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/preview_cross_turn.py",
+      "bytes": 4492,
+      "sha256": "95a263a5cce4f8464b14fad4562baa9dbb4defadb232dfa9b0d49742fbdc5bd7"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/preview_turn_encounter.py",
+      "bytes": 5886,
+      "sha256": "bc58c8f7ca2d6b8e90b7505394557eed90c5811a5f07adfa0cafd58dffd29e95"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/probe_yongam_ground.py",
+      "bytes": 1536,
+      "sha256": "6b8758e893ae97790b603ea7a9997020515131dbdb8dd697cfc613ecc78fcd26"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/probe_yongam_ground_visibility.py",
+      "bytes": 866,
+      "sha256": "50f5750b88e67eea7f8faa2d406711f2c77838514c0a0a8eaae12bef4e386ba6"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/probe_yongam_right_clear.py",
+      "bytes": 2294,
+      "sha256": "6e786ffa34d8f1208b4b6897dac865795420235bace80d013c95fa53c696e295"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/probe_yongam_right_moving.py",
+      "bytes": 2682,
+      "sha256": "6ad2fc9d30f74a65fb4f41cb6f136e458bc44de1ee4f0208662c839320998c12"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/refine_turn_routes.py",
+      "bytes": 6218,
+      "sha256": "ccc817a9c9209decada1f47081f9784a6e041b84d6a3fcbec7da121e82891ea3"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/search_turn_encounter_layout.py",
+      "bytes": 5796,
+      "sha256": "eac90382d69037d353573468aa5413c978e23c469773d7ffa5532e7f4f2fb825"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/serve_yongam_monitor.py",
+      "bytes": 4257,
+      "sha256": "1042b4eb9078e0675d6d0eb47f67d3fede4ff44ab6e4d73b458dccc31a28272a"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/single_vehicle_path_test.py",
+      "bytes": 31461,
+      "sha256": "78d7b208b11e82efede134982430b19924bdb3ea61f66db1cae3d8f4881f080b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/stop_line_test.py",
+      "bytes": 26624,
+      "sha256": "fe267bb1b9704116f333a48b54a956cd34fb2cdc6cd666c8899686e9c7836184"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/summarize_midterm_results.py",
+      "bytes": 8662,
+      "sha256": "6801ca4351be9eed6ee1515ef2011c47322ed9378940e22d397f34c7a02121eb"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/t_junction_fixture.py",
+      "bytes": 6659,
+      "sha256": "4ae76aea3b2f6aa2f22ecfe6ab4162552a51d96037a68c31ddefe8d9359a59a4"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/t_junction_geometry.py",
+      "bytes": 5147,
+      "sha256": "05576f7bbb5b0a9e5c9980023cdbc1fe03ae0c8fc954ef581f0e8704643e50a9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/t_junction_passage_test.py",
+      "bytes": 33460,
+      "sha256": "5fa4088a5b28783077bff8401b9735f5e17bcad6c1a9a4da47544b8023aea73a"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/team_check.py",
+      "bytes": 3740,
+      "sha256": "3c0e1f6fc933f49cb8e9a1f3f623ce341c8fc35187e5037281445d028f736d61"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_b_passage_offline.py",
+      "bytes": 2630,
+      "sha256": "bda2a253c5ef11b630227df2d4fdca0d5d614df70710e1e970c3d678bcd216c0"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_crossroad_policy.py",
+      "bytes": 1326,
+      "sha256": "6a3d0ed548c6cf9fe243d3399c78629268c2cbe4d587972a780325ef7c3ba21c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_encounter_observation.py",
+      "bytes": 1181,
+      "sha256": "8096f7f32b44563e9966a733b611f9967626957c7f6c954d7962cb7a4b212a11"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_lidar_candidates.py",
+      "bytes": 1270,
+      "sha256": "94edeb9ec076747bbd54fffc93bfc924c5c2d2e6229f0c49748d558bdc417ab0"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_lidar_passage_evidence.py",
+      "bytes": 925,
+      "sha256": "e7f87bbf15c9af82e681655ce62d4e6180e3f513fc8238f66a63857b77d25001"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_lidar_tracking.py",
+      "bytes": 1218,
+      "sha256": "7694426fb1331a785122f8bf6543741c225091554bee29cb513b02f13a80c886"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_lidar_wait_guard.py",
+      "bytes": 548,
+      "sha256": "f41cfd320608f594a12381ff60a63a5fe662eb45994d4ad4d8c7b97f388b04d6"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_path_tracking_offline.py",
+      "bytes": 3775,
+      "sha256": "613e8e300a438de68202bfc8d7312f874ccd86e57dc1be9bd1ecfe5eef73f763"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_stop_line_offline.py",
+      "bytes": 10774,
+      "sha256": "a265b93f0a4d900b3ddc0c3835c3b34b7051dc9821b400be696dd83d2114b766"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_t_junction_offline.py",
+      "bytes": 2178,
+      "sha256": "e4730e2aad9235853c9ecfe84b1407d032f912aea432f09a1e8d631f5120d9ef"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_truck_fixture_offline.py",
+      "bytes": 2086,
+      "sha256": "7674f5bc542656b0b6b6ecff3be324d906a9de818af251660611b6b21d045f2b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_turn_yield_agreement.py",
+      "bytes": 833,
+      "sha256": "59f536ee0579c379ae94467a145263c1c0f39a68fdcff5c9d0c21f62c407aef0"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_validated_road_surface.py",
+      "bytes": 2099,
+      "sha256": "69c0f7d3e388904523b501ccce2f1e0a31852f0473bfc96bd42bfabf68e2679c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_background_traffic.py",
+      "bytes": 1165,
+      "sha256": "55a215303887e3257d624460a27789aa3b2562e37000b4cd18c91936853eca4b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_direction_markings.py",
+      "bytes": 2839,
+      "sha256": "b8f337d406fa6e8e9c37c25c2ceafdea4436d39a050c9aa7a6703f513a4ae50c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_entry_guard.py",
+      "bytes": 4067,
+      "sha256": "d6c99701142ca33aeeb8cf7a3fd1f7d993de7da9c09b79777ed30a4934a4d41b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_extended_routes.py",
+      "bytes": 2390,
+      "sha256": "b6fc9e8c70ad2b83e81298f3c8a6f077b2c62b1194d67c1189a9ff536a5cdf37"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_following.py",
+      "bytes": 1098,
+      "sha256": "984b41abe14a4fa82074e83b845c9175d58be4c704d12a8dee2d097ac848a424"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_lidar_follow.py",
+      "bytes": 3896,
+      "sha256": "c228edcf4a8858d489e1a8e1a14e2e9a7ea0f3eb13826cc4d9c5aec88705f539"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_monitor_analysis.py",
+      "bytes": 11564,
+      "sha256": "b13f66d5c36760391a2dcaf5e4c7730b06a7fee9a56a408db4dfde325a46af6b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_motorcycle.py",
+      "bytes": 2470,
+      "sha256": "1ee1a403436a1b4258530090536c08aa52330c142a590df28da207bc805a4259"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_parallel.py",
+      "bytes": 2513,
+      "sha256": "fec09da9f29d8af1ef99376675e7fb9ab57caefb89001812202cee3759a4dc9d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_parking.py",
+      "bytes": 4640,
+      "sha256": "768071430ef86371cb4bbecddcba25a24f78e0f64c23361265776ce7a3ea5ab1"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_pedestrian_guard.py",
+      "bytes": 5281,
+      "sha256": "ab09962c65addb8c499cee2be157193009f4398641ff1bc7759337c762c20500"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_pressure_motorcycle.py",
+      "bytes": 5040,
+      "sha256": "c79d3e6000042520890cba1cdfdf97c6b82ec0f0abdc3c263456211a8b8e092c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_routes.py",
+      "bytes": 2011,
+      "sha256": "758c9175d5b547c501664176cd76c30ab1320b4eca389d4d371a66d107fdff2b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_sidewalk_layout.py",
+      "bytes": 1866,
+      "sha256": "e7593f505c8e910858d5cfb35b44effdbc125c6128930395aee17ba5bfcd0764"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_sidewalk_map.py",
+      "bytes": 2080,
+      "sha256": "f2d2bfce11fae3ba2cd50964942e6755f7605a358dbc6e4e2df51edb341d41fe"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_signal_binding.py",
+      "bytes": 1684,
+      "sha256": "626e5aeb26c48ebd123e17244f210c049b8b20f15c390d806e78d5a1f98b8bf1"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_t_crosswalks.py",
+      "bytes": 1515,
+      "sha256": "ca41d3e35715744a5a84baec73b873711ab00c455cc6d03ba655b4d91a047419"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_t_lane_scenario.py",
+      "bytes": 7188,
+      "sha256": "5725e2e558e51fac55156c863b04ab638724fbbc9dc133648305efd34786269d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_t_signal.py",
+      "bytes": 2443,
+      "sha256": "70ce5f352eef7e6146bb042223f0907bae600c363a89a7f3c09c25e392dd62ef"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/test_yongam_telemetry.py",
+      "bytes": 2383,
+      "sha256": "7a52ce20eef49aac83fb1a71e6ec718a0623c06343e0f4bb591ea4f493486e2c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/truck_fixture.py",
+      "bytes": 6562,
+      "sha256": "68d8d76a3ae504e413a806c9dcdcce73f4438eba0e7ab1c83ff841b1a9916830"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/truck_passage_test.py",
+      "bytes": 32753,
+      "sha256": "c80e154b2abc75b9b087772bf38181edebaeefb550b6360ae2ae50df69eb0a6f"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/turn_route_follower.py",
+      "bytes": 3036,
+      "sha256": "79700dc22c53c0061bde2e5f42421defd68a1b96ed2159f01e39b836f33147d8"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/turn_single_vehicle_test.py",
+      "bytes": 11920,
+      "sha256": "00ef1c3ea9d0eee43d3e77f249ebfa86c49dae39fbbb3213b778cbc863a0fc74"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/turn_yield_agreement.py",
+      "bytes": 1008,
+      "sha256": "505ee5846bba1fcf38ac03abb510bcbd733a7fc8d3542004c62cd7040dc12458"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/two_turn_encounter.py",
+      "bytes": 12193,
+      "sha256": "3a4b75f85d0b940d0153fa3345ecf20f5d8a49215f4c9bed26ddeec2b8958d31"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/two_vehicle_sequential_test.py",
+      "bytes": 26481,
+      "sha256": "0070827574f34567ae4bc32c1bc1b7447870539652813f3d9cba6c159a7cc5c6"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/validate_turn_route_model.py",
+      "bytes": 3098,
+      "sha256": "345e1e113c2d809f5c252002ca2d4cd96207df7113ab16d4d790da76253a8dbe"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/validated_road_surface.py",
+      "bytes": 2776,
+      "sha256": "f5cd025f2438ef428a2cac2b7a04ce993572d9f18347d84d869c8990f95179af"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/verify_team_share.py",
+      "bytes": 970,
+      "sha256": "4af8529ca083c9105cbef6432c704a0a8606a0725a2d530c3c45f1e02edc91cc"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/verify_yongam_complete.py",
+      "bytes": 7291,
+      "sha256": "3f9a60f44bef9768f69a224ad2821ee5eae26237a83223a60db1c5a676a67664"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/verify_yongam_cutin.py",
+      "bytes": 3851,
+      "sha256": "7df479c522f090f70471e414fd52d0dac906c99f1d166a3eccbee4e00cd60f6d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/verify_yongam_entry_arrival.py",
+      "bytes": 2506,
+      "sha256": "cc7e76f75f3201be2e480da23d6a1de334eae4cc24cc76e2b6299389e5bd1236"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/verify_yongam_flow.py",
+      "bytes": 5249,
+      "sha256": "0dbd8bef9caa9600a3f9f08416df9adbbf34a19d745ac2176ffe19738866fb19"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/verify_yongam_monitor_browser.py",
+      "bytes": 6530,
+      "sha256": "3f1b09f2f9cc95bb8f01c60271b9e4215d5259b00528ad3e7f438a2a892d47f9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/verify_yongam_motorcycle.py",
+      "bytes": 3980,
+      "sha256": "8b5047c59eeef2a860f70a7712bac152370961f2638c6ab474b9cb780c965080"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/verify_yongam_parallel.py",
+      "bytes": 3956,
+      "sha256": "48b52224a6c68972fc99630e78aac7807bca277dc4552aa444bea6eae3d83ff9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/verify_yongam_retreat.py",
+      "bytes": 3717,
+      "sha256": "760fa353817a096d339855d318010690064a56606b101acb6b9891e10245061d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/verify_yongam_stopline.py",
+      "bytes": 2319,
+      "sha256": "ebd8a74f30f7176d33ec3fb164e2f3cafce7c980fff3aa39d2281b56d8b25015"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/verify_yongam_t_signal.py",
+      "bytes": 7613,
+      "sha256": "d9660763bd6ad8c1c88965d2fbfd46be38f185eccc6d14fe7b9d5367026ff94b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_background_traffic.py",
+      "bytes": 7388,
+      "sha256": "b31d2678ad838a00d54b6dd505fc31299566a7bef9bc4e7a65bac5d77afa34b8"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_basic_trial.py",
+      "bytes": 11716,
+      "sha256": "510984ca730337bc0fbf986295cd5278748c845d2d1396b5263fbdd928bb1b90"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_compare_sensor_replay.py",
+      "bytes": 2265,
+      "sha256": "4b681dbbc2cda73913fe70b4e45651da06215117a8bf916e2542e557d600321b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_complete_support.py",
+      "bytes": 8088,
+      "sha256": "2011e59b16dd05874a3f074d50357f1cf0565c8b82c6be0bbd4eebd5466c1427"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_complete_trial.py",
+      "bytes": 61529,
+      "sha256": "d0e8c7057a5f2679388a2a83b09d408e55f6f5d93e83a6e0dfc6d0b7ff558e03"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_corner_finish.py",
+      "bytes": 4448,
+      "sha256": "48111a251516e59431193cc412626b26eb447cc43c0f05a2948587965f43f4e0"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_cutin_trial.py",
+      "bytes": 23159,
+      "sha256": "a763a349ad658a16ff72afbf6cb49a831b20e6133ba6c65e4436d4eb150e90bf"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_direction_markings.py",
+      "bytes": 4181,
+      "sha256": "cb13a64a80227469161860a1357bc41c8e2345e401014250790428ad6ba5ee82"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_distance_baseline.py",
+      "bytes": 2670,
+      "sha256": "27992eec2753d8504cc3e28627d8d696e6d99bca07ddcb045d0f8eda4f088be4"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_empty_entry_trial.py",
+      "bytes": 9966,
+      "sha256": "30061a9978a1f87da3527e90faa660bdfb6305e61a43a2d86cf923595109fe03"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_entry_guard.py",
+      "bytes": 8124,
+      "sha256": "31a237db99c8fe4ccb650c303ea8112517546ae44f346c5b79d3f72b99324cae"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_experiments.py",
+      "bytes": 11065,
+      "sha256": "cfe7f2c9dc73c54511ac2139a7339aeadf2f10c18a78e13662d8520cd5ee2859"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_extended_routes.py",
+      "bytes": 4597,
+      "sha256": "b6b0384ec5ac8a53ce787c23875558ccc97ff91899a0bf3bf764090ecd1fdbd1"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_geometry_check.py",
+      "bytes": 3152,
+      "sha256": "f3c9b32913cf62a2489506473523b7db2d8ba0a68b1d444670503782b468cb52"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_intro_traffic.py",
+      "bytes": 9725,
+      "sha256": "162ab48dbe7de2f6cb0c48cd35a09a5275730a123d3444bb690f17b778e1043f"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_lidar_follow.py",
+      "bytes": 6542,
+      "sha256": "753ae9d0a0066f1d417ba6a2139ca959d78a856b4f07fd4dfda7d943a4f2e96d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_lowered_lidar_probe.py",
+      "bytes": 4106,
+      "sha256": "413d7ed6ef4089be0516dce1b953574593cd8900de89b53df0dd07f4eb7a8917"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_monitor_analysis.py",
+      "bytes": 3080,
+      "sha256": "13965dd17bc85cdfc6cbabb4d0ef1076ce0bd9c869af99e848795652295f1898"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_motorcycle.py",
+      "bytes": 4740,
+      "sha256": "2165e604471a0bb4cbb78ba8c0a59db58ea4b29e3a4290b9621d039db9dc48b7"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_motorcycle_trial.py",
+      "bytes": 28047,
+      "sha256": "6cd80a42a68da458620be60dfe9ce954806340bdbf94fed2e1e63ea2278cedc7"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_outer_preview.py",
+      "bytes": 1285,
+      "sha256": "39cb8dbe1d261cb36ebc2509177c1e81b5423c5ae0aad2e6a8469f0c386f28ce"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_outer_scenery.py",
+      "bytes": 13485,
+      "sha256": "6e86e2a3d1ce5ebb4a55a2d76762e4e7b681b9a466533c14ba7291cefbf0f0d8"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_outer_trial.py",
+      "bytes": 9294,
+      "sha256": "bc959d55f27a3f36fb7cd520e5eab0010b4697ac79d90fa0d2eda0c203d11e0d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_parallel.py",
+      "bytes": 13907,
+      "sha256": "9cf16d44d9017b208b2de9328e8e5bb8e28a9e7e80072f742f5df5e73e8398a7"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_parallel_trial.py",
+      "bytes": 4744,
+      "sha256": "144206af65d77405c46f296da0eee3964abb07830bfe7a0b923acd6bcb98907d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_parking.py",
+      "bytes": 3773,
+      "sha256": "3b47eb6930e29e1fd05aa8c03bd378f84de4cfa59d6879789f31480d11ff81a4"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_parking_edge.py",
+      "bytes": 799,
+      "sha256": "f3ce1f548662e867e8b74de90837ce13c0a4f9ba9ce886d7491d2f04bde7cf9c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_pedestrian_guard.py",
+      "bytes": 7517,
+      "sha256": "5944d4e1c55a738ea3c135ad3e07f873de848382b6ae0bd88a9803f987ed69d9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_pedestrian_probe.py",
+      "bytes": 7908,
+      "sha256": "5be95d80c128d62bf10d6f9e6bd267cbb2a5359dd2729c79dda33a3a399973c9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_pedestrian_trial.py",
+      "bytes": 35665,
+      "sha256": "6f5151f3056b3bb90069a9d7b64eec22c85bfa6204db116235bab1f59463b989"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_pressure_motorcycle.py",
+      "bytes": 2204,
+      "sha256": "bf41426d986f2a65f0975f484f97fcbe244b4f44f5ac59db88d9884e1551e88a"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_retreat_probe.py",
+      "bytes": 9715,
+      "sha256": "a1d23587984c48b391c6c12c239e09a90f0311bb21084c8d7f0169ea32ca2fb4"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_retreat_trial.py",
+      "bytes": 38635,
+      "sha256": "97d0c5740f3d01b7591b0ef86ba01e27c3aae433daabf2e481aa9693a838acd1"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_routes.py",
+      "bytes": 5881,
+      "sha256": "9267b8f342a4096e50f55ad00718194a40df2554a23f261942d5165d84970c2c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_scene.py",
+      "bytes": 6285,
+      "sha256": "bffe35f0e7e264d0f2ec5c3504f1839e06b860c4ebe905c44ecea86bd6ef8b1e"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_scene_height.py",
+      "bytes": 1135,
+      "sha256": "5008ad5c609d253b6503a0d009bf779fb5f93429fbc701d5203a76aaed462b2d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_sensor_entry_trial.py",
+      "bytes": 28413,
+      "sha256": "132d2a860681ca150a7fc87ccf78710636c27081f22fcbeb2a5894347d376309"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_sidewalks.py",
+      "bytes": 7772,
+      "sha256": "e172f0d39ad74c14655f19c87ab4b53a6bca4e21345344e818ba95c002a81ad0"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_t_crosswalks.py",
+      "bytes": 2149,
+      "sha256": "4a19c10349514ad020b790e8a4cb37c6db3d2664bee67c6456f3a64d75a36f2c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_t_lane_scenario.py",
+      "bytes": 9904,
+      "sha256": "dc703566fd3809d7bf1ba7c4267f58d4b665456ddd370814af73cdb1ce51e997"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_t_signal.py",
+      "bytes": 4805,
+      "sha256": "339b76e338ab40b58e202f5b37edcd342ac01ee959147be67180f43f50121758"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_telemetry.py",
+      "bytes": 6095,
+      "sha256": "f2e93799e12ca43f765882ca797c7ce5772a4be539a5c839c8bb16a0d7268fe9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_three_vehicle_trial.py",
+      "bytes": 18665,
+      "sha256": "0bb9379304fe2ae5871a023c93a316c1104922795fefcf2c1766ccc8255cad55"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02/source/yongam_urban_scene.py",
+      "bytes": 21277,
+      "sha256": "92bde69616618d055e91c355e0fbc9cb82f66d8cd614bac0ea58386cdc655257"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-early-response-current-r1/reaction-timeline.json",
+      "bytes": 1197,
+      "sha256": "b95d3aaefb39fc9350cce39f45f47e55224a06cbf5a802c58fd7ca353d091d27"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-early-response-current-r1/scenario-config.json",
+      "bytes": 5144,
+      "sha256": "0135824f68ce97f315e6a81a56c5c5dbe6c5436fbc284a941300f4ce52b903fe"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-early-response-current-r1/summary.json",
+      "bytes": 654806,
+      "sha256": "17a5dad5b76ae158963d8733e666bc2b8c5756fa3b0427d33a8b8d5c5d59111a"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-early-response-current-r1/verified-stopline.json",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-early-response-current-r2/reaction-timeline.json",
+      "bytes": 1199,
+      "sha256": "806573671b2dd46631315624aa226f8ce2f28bf34adffb21ae8b09538cb37329"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-early-response-current-r2/scenario-config.json",
+      "bytes": 5144,
+      "sha256": "cfe50f6f2e5a01c4d89181aeba5febd71a0fdd5e0c2b5f9e51f5413c19f7e138"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-early-response-current-r2/summary.json",
+      "bytes": 654807,
+      "sha256": "8fd0181cf41bb5679b2fb11694c7acdd8f9af1663b1a174d5a9fadd333f85488"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-early-response-current-r2/verified-stopline.json",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-occlusion-current-r1/reaction-timeline.json",
+      "bytes": 1585,
+      "sha256": "9cc351b42e007197c5359adffac7174e8e82d94cd62d4813423b901a4c7cff3f"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-occlusion-current-r1/scenario-config.json",
+      "bytes": 5168,
+      "sha256": "11de7d2830c4e5c3c703971bb9b691103f65515fa1f4b99b8b48d0f39ad01e70"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-occlusion-current-r1/summary.json",
+      "bytes": 654448,
+      "sha256": "079071e7ce86182288a1da26884e047b281b0a141b496f20313dbfa2fec56e0f"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-occlusion-current-r1/verified-stopline.json",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-occlusion-current-r2/reaction-timeline.json",
+      "bytes": 1543,
+      "sha256": "2808f05a3fbe740906ef19460fa4cca2ac32b3a68d4e7b90ef6f40dc0204b4ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-occlusion-current-r2/scenario-config.json",
+      "bytes": 5168,
+      "sha256": "43d930ea5fb7d46413d0b842583e3fa200a1c816ede5f4419d4d1f610543ad1d"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-occlusion-current-r2/summary.json",
+      "bytes": 654449,
+      "sha256": "db25bdae9ecb0a1b7e504b4e5fd11ea244d116d0de0e305f2cc6a19f6bf3f3c3"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-occlusion-current-r2/verified-stopline.json",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-ped-current-r1/reaction-timeline.json",
+      "bytes": 806,
+      "sha256": "9412c67078987eb35dff8b886d642b1c2559f667f87e1f0bf224fc07d42a6916"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-ped-current-r1/scenario-config.json",
+      "bytes": 5133,
+      "sha256": "513e5ac38aad94f6871d338aab0a0195a4739844417cc019e4aac0a030d4ec82"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-ped-current-r1/summary.json",
+      "bytes": 650214,
+      "sha256": "9fbd729286efcc39bf1c157933dcf6f730b70c31056648a935333a04f0dbc660"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-ped-current-r1/verified-stopline.json",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-ped-current-r2/reaction-timeline.json",
+      "bytes": 806,
+      "sha256": "9412c67078987eb35dff8b886d642b1c2559f667f87e1f0bf224fc07d42a6916"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-ped-current-r2/scenario-config.json",
+      "bytes": 5133,
+      "sha256": "aec32d2ef48899ac5d26d162f345472e1efe8752b1cb9330b5e1eb13a52d1ca9"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-ped-current-r2/summary.json",
+      "bytes": 650220,
+      "sha256": "0bc22e43cf80e06096002236fca5b00448bcc72d0981023503bf09419b4ca1be"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-no-ped-current-r2/verified-stopline.json",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-nominal-current-r1/reaction-timeline.json",
+      "bytes": 1198,
+      "sha256": "b8cd0892c70b00d207c6aa9b7a8b00cac5bbbb9b444d29d5a536154daee2df4c"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-nominal-current-r1/scenario-config.json",
+      "bytes": 5133,
+      "sha256": "49aa73d980dc65dea62cf7f24f547e1359413a26b3ec8770579eb3a0e0685f63"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-nominal-current-r1/summary.json",
+      "bytes": 654515,
+      "sha256": "9bb0e7ee1b13b16ce769505a3e2444c5c0c9a121dbededba5b280cab166ddd04"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-nominal-current-r1/verified-stopline.json",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-nominal-current-r2/reaction-timeline.json",
+      "bytes": 1200,
+      "sha256": "bbc05f3972c245502f4fb24406e98ad1f5d0d350d0ba8c4385e7bbd9ebeb1e79"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-nominal-current-r2/scenario-config.json",
+      "bytes": 5133,
+      "sha256": "5e4c8d18afc7aacf888a706ec9fdc231127c47ca1ff475378c6ad9d6c1c01f5b"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-nominal-current-r2/summary.json",
+      "bytes": 654520,
+      "sha256": "00945dc081b079bb3d6fc134f9f1d6739ebbd9ba47ec6361361562eb6b4a89a6"
+    },
+    {
+      "path": "evidence/2026-11-05/midterm-frozen-validation-20261104-02-nominal-current-r2/verified-stopline.json",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/cleanup-stages.json",
+      "bytes": 12798,
+      "sha256": "7ec83b622e9f614a8c15b374296591a0e256d3b82fca28978b728e1da8955f7c"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/evaluation-visibility.json",
+      "bytes": 672584,
+      "sha256": "26baad581c579f5793b79799c97b73a88d3850871b45bb0981a8ed772daf6542"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_carla_trial_cleanup.py",
+      "bytes": 2523,
+      "sha256": "6ac8a01cb2cf12ef659ab14ad5db86fd7d6e2c03ccf4e98133957876452587af"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_lidar_tracking.py",
+      "bytes": 3367,
+      "sha256": "3419b500b54c1d2cd72e556314a8b47a136f0f52ccbce2c72b5951f78ebbd2e3"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_t_junction_fixture.py",
+      "bytes": 6659,
+      "sha256": "4ae76aea3b2f6aa2f22ecfe6ab4162552a51d96037a68c31ddefe8d9359a59a4"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_turn_route_follower.py",
+      "bytes": 3036,
+      "sha256": "79700dc22c53c0061bde2e5f42421defd68a1b96ed2159f01e39b836f33147d8"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_background_traffic.py",
+      "bytes": 7388,
+      "sha256": "b31d2678ad838a00d54b6dd505fc31299566a7bef9bc4e7a65bac5d77afa34b8"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_complete_support.py",
+      "bytes": 8088,
+      "sha256": "2011e59b16dd05874a3f074d50357f1cf0565c8b82c6be0bbd4eebd5466c1427"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_complete_trial.py",
+      "bytes": 61529,
+      "sha256": "d0e8c7057a5f2679388a2a83b09d408e55f6f5d93e83a6e0dfc6d0b7ff558e03"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_distance_baseline.py",
+      "bytes": 2670,
+      "sha256": "27992eec2753d8504cc3e28627d8d696e6d99bca07ddcb045d0f8eda4f088be4"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_entry_guard.py",
+      "bytes": 8124,
+      "sha256": "31a237db99c8fe4ccb650c303ea8112517546ae44f346c5b79d3f72b99324cae"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_extended_routes.py",
+      "bytes": 4597,
+      "sha256": "b6b0384ec5ac8a53ce787c23875558ccc97ff91899a0bf3bf764090ecd1fdbd1"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_intro_traffic.py",
+      "bytes": 9725,
+      "sha256": "162ab48dbe7de2f6cb0c48cd35a09a5275730a123d3444bb690f17b778e1043f"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_lidar_follow.py",
+      "bytes": 6542,
+      "sha256": "753ae9d0a0066f1d417ba6a2139ca959d78a856b4f07fd4dfda7d943a4f2e96d"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_monitor_analysis.py",
+      "bytes": 3080,
+      "sha256": "13965dd17bc85cdfc6cbabb4d0ef1076ce0bd9c869af99e848795652295f1898"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_motorcycle.py",
+      "bytes": 4740,
+      "sha256": "2165e604471a0bb4cbb78ba8c0a59db58ea4b29e3a4290b9621d039db9dc48b7"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_parallel.py",
+      "bytes": 13907,
+      "sha256": "9cf16d44d9017b208b2de9328e8e5bb8e28a9e7e80072f742f5df5e73e8398a7"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_parking.py",
+      "bytes": 3773,
+      "sha256": "3b47eb6930e29e1fd05aa8c03bd378f84de4cfa59d6879789f31480d11ff81a4"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_pedestrian_guard.py",
+      "bytes": 7517,
+      "sha256": "5944d4e1c55a738ea3c135ad3e07f873de848382b6ae0bd88a9803f987ed69d9"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_pressure_motorcycle.py",
+      "bytes": 2204,
+      "sha256": "bf41426d986f2a65f0975f484f97fcbe244b4f44f5ac59db88d9884e1551e88a"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_routes.py",
+      "bytes": 5881,
+      "sha256": "9267b8f342a4096e50f55ad00718194a40df2554a23f261942d5165d84970c2c"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_t_lane_scenario.py",
+      "bytes": 9904,
+      "sha256": "dc703566fd3809d7bf1ba7c4267f58d4b665456ddd370814af73cdb1ce51e997"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_t_signal.py",
+      "bytes": 4805,
+      "sha256": "339b76e338ab40b58e202f5b37edcd342ac01ee959147be67180f43f50121758"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/executed_yongam_telemetry.py",
+      "bytes": 6095,
+      "sha256": "f2e93799e12ca43f765882ca797c7ce5772a4be539a5c839c8bb16a0d7268fe9"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/frame-timings.json",
+      "bytes": 450604,
+      "sha256": "38f408f345254791087f4c7af5f06018a04d27363c453e0fe9afa3c00ad6d709"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/intro-frame-timings.json",
+      "bytes": 68913,
+      "sha256": "84f1a75f59bc88c5adcba6b76437b3d7b97af83ff5427c607e7822fcdd226428"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/intro-summary.json",
+      "bytes": 1264,
+      "sha256": "afd880ce83f4d347482a9141476192fa82970451a8e63ab13c280db8fe7903c4"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/intro-vehicles.csv",
+      "bytes": 294388,
+      "sha256": "b32d8ddcbb25af45e31bc79c3c0508c7df7323f296e8fb9fc94dcda656b7464c"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/lidar-observations.json",
+      "bytes": 3680445,
+      "sha256": "720f46aa998a937cf78f980e1890276fbada4c2089bbfd747b863a1152ca1ea3"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/monitor-history.json",
+      "bytes": 948012,
+      "sha256": "bbac40b1b718ed15e67750ffe3e2256455bc6800f27f27e5467fc97ff81ca109"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/motion-checkpoint.json",
+      "bytes": 640448,
+      "sha256": "2707cedd78ccceec212b7f1abf2b170cb57233c80099945746d29bf27026cc27"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/north-prestart.csv",
+      "bytes": 27502,
+      "sha256": "f43db4c1d276b198220cc978f70e230344a6095150bdb06549da46aa2d5a40c0"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/parallel-plan.json",
+      "bytes": 130178,
+      "sha256": "050dd4154d2e9768e1974b8318b60a5ce8af342f4be09150ac1dbc90fa114f65"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/parallel-summary.json",
+      "bytes": 776,
+      "sha256": "f811977b4e642525c5692bf461f156ce5211cbe63cd0e44bc956ba2eca2af064"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/parallel-trace.csv",
+      "bytes": 217155,
+      "sha256": "58100c88f744c1e3adaa2d2eecbedf3f92f9bb0c65267c9ba74d63b610764e66"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/reaction-timeline.json",
+      "bytes": 1202,
+      "sha256": "c1d69255bb8e946c1f5c6396e7eecfe908acd6cb252b74a8392fb525eec523b3"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/rear-observations.json",
+      "bytes": 1691805,
+      "sha256": "f8cf8d67e17d2c04a05d476663240f67e5430f4d3eb64e8d66867d1a26b8eec3"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/scenario-config.json",
+      "bytes": 4974,
+      "sha256": "f8d9152428ada5cc0f39af5ee66f693e6859a62befdf35c1906888070c0ac3d1"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/summary.json",
+      "bytes": 654347,
+      "sha256": "ad138fd188e4ede7867875b5a964f9ea6b26b40e267e9c28659714b2229ea821"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/t-signal-observations.json",
+      "bytes": 2237789,
+      "sha256": "e6f7d5fa3246e604f32213ae4dc58930022aeb0787cb5acba83abaaa1625f78c"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/telemetry-latest.json",
+      "bytes": 38458,
+      "sha256": "93c9b6fd4b5fa6b5df4f4feb56beccf546224f804b0f7cc9b97f73e40695475d"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/vehicles.csv",
+      "bytes": 14614279,
+      "sha256": "ab07bfd642c28115c01b2b89f57c081e0f2d677efff8a51148d8b65e71e4211f"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/verified-complete.json",
+      "bytes": 2364,
+      "sha256": "009fa86d92158cb5ca183769d4ed9df12f07dd10eb57c10c712a6840c8cf5d67"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/verified-entry-arrival.json",
+      "bytes": 704,
+      "sha256": "c4eb20b58b257391b098d91c07aff84b97aa2a19da349e3192772bddfc2571c5"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/verified-flow.json",
+      "bytes": 912,
+      "sha256": "61b4a4d2ad100f5ab77e35fc9fe60fc14e2e34f7d5e8c91b280bb8d580db84ff"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/verified-metrics.json",
+      "bytes": 1699,
+      "sha256": "376d0fd42e613965baadef2e6d70c6598b5cb66a636f4071160cd3a564df7ded"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/verified-parallel.json",
+      "bytes": 922,
+      "sha256": "70983203d7a9a019d920f89143d2d29785206184d7beaa9bda1e96443021ec92"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/verified-retreat.json",
+      "bytes": 1670,
+      "sha256": "e15883edb218296a093a84d7f1da6648f3bd0d042670a258a2f1fa7fc2d6399a"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/verified-stopline.json",
+      "bytes": 597,
+      "sha256": "b45469cb22b287e7afb1eec7b08e98105b45a2965605430fd855bbb5844643ca"
+    },
+    {
+      "path": "evidence/2026-11-05/team-signal-20261104-234759-75364/verified-t-signal.json",
+      "bytes": 1756,
+      "sha256": "f297e3072fefeadd8706e91dd32c7992d9f8a978c5b65e3d11c556754fd147c3"
+    },
+    {
       "path": "evidence/README.md",
       "bytes": 1566,
       "sha256": "eb828206f4a55f19de8111665a7abed67274aff7f3356cb78e8463c5a3fb9dd6"
@@ -1304,9 +3739,54 @@
       "sha256": "fc68eaf4d792dd83b86c3f22089e7b831c6e204948cd7e0f6076a377d26fc936"
     },
     {
+      "path": "maps/yongam-parking-v3/direction-markings-v1.json",
+      "bytes": 1775,
+      "sha256": "b15e2452bdf438a3e604506a3cfdfebc194183be1a2cc3a510d0f4c0555e611c"
+    },
+    {
+      "path": "maps/yongam-parking-v3/direction-markings-v2.json",
+      "bytes": 1480,
+      "sha256": "2d88631863fbf5cee23ce3821bffc1b5fa2580a4943dbc6129282ad3b0d2568f"
+    },
+    {
+      "path": "maps/yongam-parking-v3/direction-markings-v3.json",
+      "bytes": 2097,
+      "sha256": "dd11f1cde2bf95a451977cdc56f9392e6e8a8cffbdd75d48e754a8438be0cdc8"
+    },
+    {
+      "path": "maps/yongam-parking-v3/direction-markings-v4.json",
+      "bytes": 1744,
+      "sha256": "cc050489df87571fb438ab348fb63085800a143d4302ab5a8fa3d5c28de9bb61"
+    },
+    {
+      "path": "maps/yongam-parking-v3/direction-markings-v5.json",
+      "bytes": 1388,
+      "sha256": "58aff9b8177515e1bbc6a01a59c4545efcdb7e7f3cec0c3446ec756209301162"
+    },
+    {
       "path": "maps/yongam-parking-v3/korean-shops-signal-v1.json",
       "bytes": 1596,
       "sha256": "2e4e99f2987f41ff5677cfe15f16890c55e2405c64434dbcb820a1a5ea564e2c"
+    },
+    {
+      "path": "maps/yongam-parking-v3/korean-shops-signal-v10.json",
+      "bytes": 2545,
+      "sha256": "35423b37cbc1a64b0a6066bf5b2fece8bc0d3d28a792b57adfa2aaa803a0a3ab"
+    },
+    {
+      "path": "maps/yongam-parking-v3/korean-shops-signal-v11.json",
+      "bytes": 2567,
+      "sha256": "2264a56636543dfb2419cf419b494ee2d8d5339ad5e27d69147130ca69e128e7"
+    },
+    {
+      "path": "maps/yongam-parking-v3/korean-shops-signal-v12.json",
+      "bytes": 2779,
+      "sha256": "b7821bbe2b85498554cb796702a06cc121cbe6853b3c7c90dbbd12de63e87663"
+    },
+    {
+      "path": "maps/yongam-parking-v3/korean-shops-signal-v13.json",
+      "bytes": 2793,
+      "sha256": "39f20a5acdafca9d57aa4541c69b0ba9418b7955b6da598e7b53f92a656ffa3b"
     },
     {
       "path": "maps/yongam-parking-v3/korean-shops-signal-v2.json",
@@ -1324,6 +3804,31 @@
       "sha256": "f2661d0e3e05331d385dc7e115800257c42d055a86d5260c51c028ab42f97ec7"
     },
     {
+      "path": "maps/yongam-parking-v3/korean-shops-signal-v5.json",
+      "bytes": 2238,
+      "sha256": "f458453b4e9bddb8aa40ba4439ecd4bb270c9767c6e912a42203b23075b7153d"
+    },
+    {
+      "path": "maps/yongam-parking-v3/korean-shops-signal-v6.json",
+      "bytes": 2325,
+      "sha256": "e09d8673476214e6507417b0882c89dc4250673bf01003478fcbf840b3e4cf7a"
+    },
+    {
+      "path": "maps/yongam-parking-v3/korean-shops-signal-v7.json",
+      "bytes": 2551,
+      "sha256": "0c4c54068c25c24ae48ab1246b0ef31325b2609baea324ad708c8ba3606e7625"
+    },
+    {
+      "path": "maps/yongam-parking-v3/korean-shops-signal-v8.json",
+      "bytes": 2667,
+      "sha256": "08f380d9d85c6c0fd4feacbc7d45cf593323dd0e83f0e423415c29becd4026c8"
+    },
+    {
+      "path": "maps/yongam-parking-v3/korean-shops-signal-v9.json",
+      "bytes": 2708,
+      "sha256": "46d49d2374dcf2e78bd42cf65a38fc5a8da0140de1b2cf3542efda57fdcbc03b"
+    },
+    {
       "path": "maps/yongam-parking-v3/korean-shops-v13.json",
       "bytes": 1586,
       "sha256": "0b22575125629dfb227f1f093344b7166f1fe39e76dc96d385eaf99a3e3ff3a6"
@@ -1332,6 +3837,11 @@
       "path": "maps/yongam-parking-v3/korean-shops-v14.json",
       "bytes": 1601,
       "sha256": "433134481a169dd047d1a3e3cb8d732895ed93a015dff33fd4b9a0ca5914c18c"
+    },
+    {
+      "path": "maps/yongam-parking-v3/outer-shop-signs-v1.json",
+      "bytes": 101464,
+      "sha256": "f62f92ab1dfce618d605165edc4f90971f33de75668bd125ebdb1318722a045b"
     },
     {
       "path": "maps/yongam-parking-v3/verification.json",
@@ -1347,6 +3857,16 @@
       "path": "maps/yongam-parking-v3/yongam_signal_map.xodr",
       "bytes": 99642,
       "sha256": "9775384e8dfdb0cc5f23a327a4df534281208edce2b761c9dc2158837a72277d"
+    },
+    {
+      "path": "maps/yongam-parking-v3/yongam_t_lanes_map.xodr",
+      "bytes": 100585,
+      "sha256": "c340c3745ae5d3955c6a26142c1287513b15c298beb6a00c95c2f655500115e0"
+    },
+    {
+      "path": "maps/yongam-parking-v3/yongam_t_leftonly_map.xodr",
+      "bytes": 100318,
+      "sha256": "b6f028a78456534134510d43a5eb4b1c373faa99b6005ca6435d396b70f8d3bb"
     },
     {
       "path": "maps/yongam-sidewalk-v1/korean-shops-v6.json",
@@ -1410,8 +3930,8 @@
     },
     {
       "path": "maps/yongam-v1/load_map.py",
-      "bytes": 12669,
-      "sha256": "c2b1b8477268c64a4fe5d551735cb118d529bd2d4875c0414eb90e793d187f63"
+      "bytes": 13112,
+      "sha256": "f43a76a5adf99c1c9f46bf06039edbdbb19853cc71b15483645ef05f863207b0"
     },
     {
       "path": "maps/yongam-v1/make_yongam_map.py",
@@ -1529,14 +4049,169 @@
       "sha256": "06cb9bdce8c6bd1409c1955d0167e965078d30e81c95442ef4b5155178972b4b"
     },
     {
+      "path": "presentation/2026-11-05/README.md",
+      "bytes": 2229,
+      "sha256": "8d7efc9ab4bc5ee9e30746cf1acdd4abdaefd7beceab2a932e74cb05bd8f01bc"
+    },
+    {
+      "path": "presentation/2026-11-05/ablation.csv",
+      "bytes": 1427,
+      "sha256": "baf3083e2e726660f1bb5acf227456dc866240d59002ea79c84ef49cc1c42e72"
+    },
+    {
+      "path": "presentation/2026-11-05/ablation.pdf",
+      "bytes": 3813,
+      "sha256": "29044f2eef22d93b5c2bf241405b8443a5fbec7cce8cd5605c5a424f8f747d1e"
+    },
+    {
+      "path": "presentation/2026-11-05/ablation.png",
+      "bytes": 90125,
+      "sha256": "5e12910038488acd5bb4e43b8302ff4fe6a5676d6dfab2b516c047454578b333"
+    },
+    {
+      "path": "presentation/2026-11-05/ablation.svg",
+      "bytes": 8087,
+      "sha256": "2566aae49bf6e8891e0863906d421d6a11e9717c6fff295bb0b08cecfc84fa70"
+    },
+    {
+      "path": "presentation/2026-11-05/build_comparison.py",
+      "bytes": 4880,
+      "sha256": "0a836d1b7611df3ad847e55a3ce1b042c39a982e99dbe7a58d02f2e149bafc76"
+    },
+    {
+      "path": "presentation/2026-11-05/build_figures.py",
+      "bytes": 3810,
+      "sha256": "879b011d41cedd0c66277325d56209fbd25a7fe7bea1b7f1ce94c08a91caa0bb"
+    },
+    {
+      "path": "presentation/2026-11-05/comparison-source.json",
+      "bytes": 7966,
+      "sha256": "d8db4dc77a344ec90521b8061e11d890fe6f0c7acbac8ef60e8d7dd3ac4c94ae"
+    },
+    {
+      "path": "presentation/2026-11-05/crossing.csv",
+      "bytes": 3134,
+      "sha256": "fa031330ace560eb29d18026222e56376e3b005ad4d45993d92075e40d344c3b"
+    },
+    {
+      "path": "presentation/2026-11-05/crossing.pdf",
+      "bytes": 4759,
+      "sha256": "58aa39e18c32e108e090dbe2ec7a8dc93c1ee96144ca14da8fd3609a1a57bab0"
+    },
+    {
+      "path": "presentation/2026-11-05/crossing.png",
+      "bytes": 66913,
+      "sha256": "d58edb278e2b3116dbdcc43ea632494579017e6f7e8be22207876b74f1c9a265"
+    },
+    {
+      "path": "presentation/2026-11-05/crossing.svg",
+      "bytes": 12013,
+      "sha256": "2b2cfd7423ed4cbab9547befc549c33d81e8c79eb4f8cdcb2f300450a12947b6"
+    },
+    {
+      "path": "presentation/2026-11-05/figures-provenance.json",
+      "bytes": 702,
+      "sha256": "4458dcbd83e5418172ae9aab57ea3a8ebed2c926a94879aba3ca20f65a942dfb"
+    },
+    {
+      "path": "presentation/2026-11-05/full-drive-share.json",
+      "bytes": 522,
+      "sha256": "5d8891199cd53545b64facaaf9ad76bf7707a85aa7c9fd4b8dd67c0b4328e923"
+    },
+    {
+      "path": "presentation/2026-11-05/full-drive.mp4",
+      "bytes": 28699747,
+      "sha256": "61cce973a6b409fc4d3376f025538021fa4295d4fa71b31843804ebce2f7c8a1"
+    },
+    {
+      "path": "presentation/2026-11-05/intersection.json",
+      "bytes": 1160,
+      "sha256": "9710b0c4e2a0a66088b69997188a6e8355e5de5b8503f4a5429955e010ec60c3"
+    },
+    {
+      "path": "presentation/2026-11-05/intersection.mp4",
+      "bytes": 13010151,
+      "sha256": "9a91fcaa3c526ad338b748e9fafc9aef660a05e83738fa95786cbb62eac7f606"
+    },
+    {
+      "path": "presentation/2026-11-05/pedestrian.json",
+      "bytes": 1160,
+      "sha256": "a864004eeeae8ce63b016eaa21e6b9d6c5f0af842c246ee50e3e6c61a72e14f3"
+    },
+    {
+      "path": "presentation/2026-11-05/pedestrian.mp4",
+      "bytes": 9391373,
+      "sha256": "542076aa869e3b36873ca06aa7f400aa57a39168c145a5f259209f4581f64fc9"
+    },
+    {
+      "path": "presentation/2026-11-05/record_screen.py",
+      "bytes": 6761,
+      "sha256": "555c4226830a8f4d7b6c35e33e8d3cfe536842eb75d22877c63436974a449e1e"
+    },
+    {
+      "path": "presentation/2026-11-05/source-consistency.json",
+      "bytes": 928,
+      "sha256": "2ae5eaac43af9c006467e5f6bd9e7c1364d5704a99589822818bc8a912d701f2"
+    },
+    {
+      "path": "presentation/2026-11-05/turn.csv",
+      "bytes": 2183,
+      "sha256": "b3c1ba77b25a7acfd57a075ddb2f270206a32ec9eaca9d304985a43623446390"
+    },
+    {
+      "path": "presentation/2026-11-05/turn.pdf",
+      "bytes": 4616,
+      "sha256": "b1faaf2b5e0f61d8550f2a7e8a65e22b052b33b3cf4a334b70d8cf9dcdd4752a"
+    },
+    {
+      "path": "presentation/2026-11-05/turn.png",
+      "bytes": 73084,
+      "sha256": "ad52ba963850dd1bdbea4014104984a4502ae57e27a7d3f84477f5a45cafb37e"
+    },
+    {
+      "path": "presentation/2026-11-05/turn.svg",
+      "bytes": 12439,
+      "sha256": "12c23d41037409e2160502a2fddc8cb10521ef5dfdccc51157000e37504bbee1"
+    },
+    {
+      "path": "presentation/2026-11-05/whole.csv",
+      "bytes": 31196,
+      "sha256": "08dd232f58d524235cdcbac34c31530b03bdd38a860aa9957a510d1a979d990b"
+    },
+    {
+      "path": "presentation/2026-11-05/whole.pdf",
+      "bytes": 15870,
+      "sha256": "54ac4e3ea0561b9387bec3800c06e8290204ed3b28e8818606de7f0d12b9f7c9"
+    },
+    {
+      "path": "presentation/2026-11-05/whole.png",
+      "bytes": 111274,
+      "sha256": "69a081d9683291e7b9a78cb67955890b6d9906297071775873bd8e52cf758da2"
+    },
+    {
+      "path": "presentation/2026-11-05/whole.svg",
+      "bytes": 39561,
+      "sha256": "6034f7cd480ed0b796986b222b391a9b9c90db079336054dcd7067b8df43ed7b"
+    },
+    {
       "path": "requirements.txt",
       "bytes": 60,
       "sha256": "0ed4ba14d66907fcf146bfef58d2bc9d03d14a13f8a92bed06aa16c9f4eb1902"
     },
     {
       "path": "run_demo.sh",
-      "bytes": 2957,
-      "sha256": "74e59e41b4bd698a770e57dd078540ed3dfd85bbbf2d25a864bd2bc817eeac99"
+      "bytes": 3359,
+      "sha256": "315b2ba054b00a8e8726a44583faae99a77beecc1da3c6e3c5445f498c747752"
+    },
+    {
+      "path": "run_email_demo.sh",
+      "bytes": 1450,
+      "sha256": "4eebc6a07776b9c4811a85ec6ac889dd98c8e36ae95a3753f0c8bd8d5ca618fd"
+    },
+    {
+      "path": "scripts/audit_midterm_baseline.py",
+      "bytes": 2647,
+      "sha256": "66e3fc9d1ee0d3bc4155eb3a4ecf534fd838771209352e93b3fdacf5dbac19cf"
     },
     {
       "path": "scripts/b_path_geometry.py",
@@ -1550,13 +4225,18 @@
     },
     {
       "path": "scripts/build_team_share.py",
-      "bytes": 3337,
-      "sha256": "b74285473d0f9dee4da013a6681c9be67f29874168279795277d7e49ab0ec66a"
+      "bytes": 3804,
+      "sha256": "1ff81c158324537fcbedcca2fe26ffecd7d70c7352b95ea04588785121b6169b"
     },
     {
       "path": "scripts/build_yongam_downhill_map.py",
       "bytes": 3849,
       "sha256": "74361967952189d1a5b80f42200768c005fd59e86d8d32f1781083cfcf31df14"
+    },
+    {
+      "path": "scripts/build_yongam_outer_signs.py",
+      "bytes": 2038,
+      "sha256": "703943d16f954d255daaf81a022d0e570edf4c5e4a9f057ac97a846aea005c36"
     },
     {
       "path": "scripts/build_yongam_parking_map.py",
@@ -1579,6 +4259,11 @@
       "sha256": "0dcb3ed5480de7bff356912ec7eef69a0eafd025f23ee95c748a639e172cdba1"
     },
     {
+      "path": "scripts/build_yongam_t_lane_map.py",
+      "bytes": 1656,
+      "sha256": "7115e4e489558d6041cdd035ed33a14e4b02084775d18fb497815b8e03d9c086"
+    },
+    {
       "path": "scripts/carla_cleanup_stability_trial.py",
       "bytes": 4384,
       "sha256": "c62561ad86e30eb05117d5f62d860fdb7dc4707e82ade5dde100421ca3fc63aa"
@@ -1597,6 +4282,11 @@
       "path": "scripts/compare_drive_stop.py",
       "bytes": 8817,
       "sha256": "a4c3702a40409f381fdc407902e96d6b91befe5633f3290206d5bc8f9c1dc805"
+    },
+    {
+      "path": "scripts/convert_demo_video.py",
+      "bytes": 7962,
+      "sha256": "d85ab7537bd63231b092de221f5f5230cd2af00fcdf088a1c4bbe235b1177dfa"
     },
     {
       "path": "scripts/cross_turn_encounter_trial.py",
@@ -1627,6 +4317,11 @@
       "path": "scripts/encounter_observation.py",
       "bytes": 1630,
       "sha256": "f643c447f563f3c4201fcd645db34d66567de217450ba8711dd4b8c33852e9f5"
+    },
+    {
+      "path": "scripts/freeze_midterm_release.py",
+      "bytes": 2358,
+      "sha256": "54be6c2d962026182b61a2d941a2981219721166de56b80f11799c7b018a89ae"
     },
     {
       "path": "scripts/inspect_truck_layout.py",
@@ -1704,6 +4399,26 @@
       "sha256": "bc58c8f7ca2d6b8e90b7505394557eed90c5811a5f07adfa0cafd58dffd29e95"
     },
     {
+      "path": "scripts/probe_yongam_ground.py",
+      "bytes": 1536,
+      "sha256": "6b8758e893ae97790b603ea7a9997020515131dbdb8dd697cfc613ecc78fcd26"
+    },
+    {
+      "path": "scripts/probe_yongam_ground_visibility.py",
+      "bytes": 866,
+      "sha256": "50f5750b88e67eea7f8faa2d406711f2c77838514c0a0a8eaae12bef4e386ba6"
+    },
+    {
+      "path": "scripts/probe_yongam_right_clear.py",
+      "bytes": 2294,
+      "sha256": "6e786ffa34d8f1208b4b6897dac865795420235bace80d013c95fa53c696e295"
+    },
+    {
+      "path": "scripts/probe_yongam_right_moving.py",
+      "bytes": 2682,
+      "sha256": "6ad2fc9d30f74a65fb4f41cb6f136e458bc44de1ee4f0208662c839320998c12"
+    },
+    {
       "path": "scripts/refine_turn_routes.py",
       "bytes": 6218,
       "sha256": "ccc817a9c9209decada1f47081f9784a6e041b84d6a3fcbec7da121e82891ea3"
@@ -1714,6 +4429,11 @@
       "sha256": "eac90382d69037d353573468aa5413c978e23c469773d7ffa5532e7f4f2fb825"
     },
     {
+      "path": "scripts/serve_yongam_monitor.py",
+      "bytes": 4257,
+      "sha256": "1042b4eb9078e0675d6d0eb47f67d3fede4ff44ab6e4d73b458dccc31a28272a"
+    },
+    {
       "path": "scripts/single_vehicle_path_test.py",
       "bytes": 31461,
       "sha256": "78d7b208b11e82efede134982430b19924bdb3ea61f66db1cae3d8f4881f080b"
@@ -1722,6 +4442,11 @@
       "path": "scripts/stop_line_test.py",
       "bytes": 26624,
       "sha256": "fe267bb1b9704116f333a48b54a956cd34fb2cdc6cd666c8899686e9c7836184"
+    },
+    {
+      "path": "scripts/summarize_midterm_results.py",
+      "bytes": 8662,
+      "sha256": "6801ca4351be9eed6ee1515ef2011c47322ed9378940e22d397f34c7a02121eb"
     },
     {
       "path": "scripts/t_junction_fixture.py",
@@ -1740,8 +4465,8 @@
     },
     {
       "path": "scripts/team_check.py",
-      "bytes": 2673,
-      "sha256": "c0d6c98453ff22db050801c9cc3668cd97e93e59bf1ac9f71995ee4499bc6d59"
+      "bytes": 4018,
+      "sha256": "b7966208a6d80d6ecaa6f24c5d1dc28d2060fe0d9d2dc7724aba65b7be0dd6f3"
     },
     {
       "path": "scripts/test_b_passage_offline.py",
@@ -1809,9 +4534,19 @@
       "sha256": "69c0f7d3e388904523b501ccce2f1e0a31852f0473bfc96bd42bfabf68e2679c"
     },
     {
+      "path": "scripts/test_yongam_background_traffic.py",
+      "bytes": 1165,
+      "sha256": "55a215303887e3257d624460a27789aa3b2562e37000b4cd18c91936853eca4b"
+    },
+    {
+      "path": "scripts/test_yongam_direction_markings.py",
+      "bytes": 2839,
+      "sha256": "b8f337d406fa6e8e9c37c25c2ceafdea4436d39a050c9aa7a6703f513a4ae50c"
+    },
+    {
       "path": "scripts/test_yongam_entry_guard.py",
-      "bytes": 3644,
-      "sha256": "473d34b991b8bee1c20a93aa71a1820ed91ee1401758ac51c990376e98b36a14"
+      "bytes": 4067,
+      "sha256": "d6c99701142ca33aeeb8cf7a3fd1f7d993de7da9c09b79777ed30a4934a4d41b"
     },
     {
       "path": "scripts/test_yongam_extended_routes.py",
@@ -1827,6 +4562,11 @@
       "path": "scripts/test_yongam_lidar_follow.py",
       "bytes": 3896,
       "sha256": "c228edcf4a8858d489e1a8e1a14e2e9a7ea0f3eb13826cc4d9c5aec88705f539"
+    },
+    {
+      "path": "scripts/test_yongam_monitor_analysis.py",
+      "bytes": 11564,
+      "sha256": "b13f66d5c36760391a2dcaf5e4c7730b06a7fee9a56a408db4dfde325a46af6b"
     },
     {
       "path": "scripts/test_yongam_motorcycle.py",
@@ -1845,13 +4585,13 @@
     },
     {
       "path": "scripts/test_yongam_pedestrian_guard.py",
-      "bytes": 4542,
-      "sha256": "daa17e24fa0e2b4710a20a730916bf36cf3b2681b9793b28fc896c8a1258cbf7"
+      "bytes": 5281,
+      "sha256": "ab09962c65addb8c499cee2be157193009f4398641ff1bc7759337c762c20500"
     },
     {
       "path": "scripts/test_yongam_pressure_motorcycle.py",
-      "bytes": 2982,
-      "sha256": "6c392ba53e9d144e346256fc9286282d7ddcb4359fc51ff25b4b7709ff94753c"
+      "bytes": 5040,
+      "sha256": "c79d3e6000042520890cba1cdfdf97c6b82ec0f0abdc3c263456211a8b8e092c"
     },
     {
       "path": "scripts/test_yongam_routes.py",
@@ -1869,9 +4609,29 @@
       "sha256": "f2d2bfce11fae3ba2cd50964942e6755f7605a358dbc6e4e2df51edb341d41fe"
     },
     {
+      "path": "scripts/test_yongam_signal_binding.py",
+      "bytes": 1684,
+      "sha256": "626e5aeb26c48ebd123e17244f210c049b8b20f15c390d806e78d5a1f98b8bf1"
+    },
+    {
+      "path": "scripts/test_yongam_t_crosswalks.py",
+      "bytes": 1515,
+      "sha256": "ca41d3e35715744a5a84baec73b873711ab00c455cc6d03ba655b4d91a047419"
+    },
+    {
+      "path": "scripts/test_yongam_t_lane_scenario.py",
+      "bytes": 7188,
+      "sha256": "5725e2e558e51fac55156c863b04ab638724fbbc9dc133648305efd34786269d"
+    },
+    {
       "path": "scripts/test_yongam_t_signal.py",
       "bytes": 2443,
       "sha256": "70ce5f352eef7e6146bb042223f0907bae600c363a89a7f3c09c25e392dd62ef"
+    },
+    {
+      "path": "scripts/test_yongam_telemetry.py",
+      "bytes": 2383,
+      "sha256": "7a52ce20eef49aac83fb1a71e6ec718a0623c06343e0f4bb591ea4f493486e2c"
     },
     {
       "path": "scripts/truck_fixture.py",
@@ -1939,6 +4699,16 @@
       "sha256": "cc7e76f75f3201be2e480da23d6a1de334eae4cc24cc76e2b6299389e5bd1236"
     },
     {
+      "path": "scripts/verify_yongam_flow.py",
+      "bytes": 5249,
+      "sha256": "0dbd8bef9caa9600a3f9f08416df9adbbf34a19d745ac2176ffe19738866fb19"
+    },
+    {
+      "path": "scripts/verify_yongam_monitor_browser.py",
+      "bytes": 6530,
+      "sha256": "3f1b09f2f9cc95bb8f01c60271b9e4215d5259b00528ad3e7f438a2a892d47f9"
+    },
+    {
       "path": "scripts/verify_yongam_motorcycle.py",
       "bytes": 3980,
       "sha256": "8b5047c59eeef2a860f70a7712bac152370961f2638c6ab474b9cb780c965080"
@@ -1954,9 +4724,19 @@
       "sha256": "760fa353817a096d339855d318010690064a56606b101acb6b9891e10245061d"
     },
     {
+      "path": "scripts/verify_yongam_stopline.py",
+      "bytes": 2319,
+      "sha256": "ebd8a74f30f7176d33ec3fb164e2f3cafce7c980fff3aa39d2281b56d8b25015"
+    },
+    {
       "path": "scripts/verify_yongam_t_signal.py",
-      "bytes": 3740,
-      "sha256": "82e55428d54b78a0f397bf0afd556b77ecff2b904dfd72432098977ccb07688f"
+      "bytes": 7613,
+      "sha256": "d9660763bd6ad8c1c88965d2fbfd46be38f185eccc6d14fe7b9d5367026ff94b"
+    },
+    {
+      "path": "scripts/yongam_background_traffic.py",
+      "bytes": 7388,
+      "sha256": "b31d2678ad838a00d54b6dd505fc31299566a7bef9bc4e7a65bac5d77afa34b8"
     },
     {
       "path": "scripts/yongam_basic_trial.py",
@@ -1964,14 +4744,19 @@
       "sha256": "510984ca730337bc0fbf986295cd5278748c845d2d1396b5263fbdd928bb1b90"
     },
     {
+      "path": "scripts/yongam_compare_sensor_replay.py",
+      "bytes": 2265,
+      "sha256": "4b681dbbc2cda73913fe70b4e45651da06215117a8bf916e2542e557d600321b"
+    },
+    {
       "path": "scripts/yongam_complete_support.py",
-      "bytes": 6973,
-      "sha256": "bcd2553c959e17abb98fb37a09a6c1ab29245a33e6d5dc79ae78377bbd16ac26"
+      "bytes": 8088,
+      "sha256": "2011e59b16dd05874a3f074d50357f1cf0565c8b82c6be0bbd4eebd5466c1427"
     },
     {
       "path": "scripts/yongam_complete_trial.py",
-      "bytes": 50641,
-      "sha256": "e846ffe7f85f12ef9b14a3c1f9a1cece05081cd9e9ba82f4e576cda2aa1d58d3"
+      "bytes": 61529,
+      "sha256": "d0e8c7057a5f2679388a2a83b09d408e55f6f5d93e83a6e0dfc6d0b7ff558e03"
     },
     {
       "path": "scripts/yongam_corner_finish.py",
@@ -1984,9 +4769,29 @@
       "sha256": "a763a349ad658a16ff72afbf6cb49a831b20e6133ba6c65e4436d4eb150e90bf"
     },
     {
+      "path": "scripts/yongam_direction_markings.py",
+      "bytes": 4181,
+      "sha256": "cb13a64a80227469161860a1357bc41c8e2345e401014250790428ad6ba5ee82"
+    },
+    {
+      "path": "scripts/yongam_distance_baseline.py",
+      "bytes": 2670,
+      "sha256": "27992eec2753d8504cc3e28627d8d696e6d99bca07ddcb045d0f8eda4f088be4"
+    },
+    {
+      "path": "scripts/yongam_empty_entry_trial.py",
+      "bytes": 9966,
+      "sha256": "30061a9978a1f87da3527e90faa660bdfb6305e61a43a2d86cf923595109fe03"
+    },
+    {
       "path": "scripts/yongam_entry_guard.py",
-      "bytes": 6684,
-      "sha256": "4a36dd7e20aee4dd93fd92cb6caf1976b50b83a18aa9151dab2761f8a7261011"
+      "bytes": 8124,
+      "sha256": "31a237db99c8fe4ccb650c303ea8112517546ae44f346c5b79d3f72b99324cae"
+    },
+    {
+      "path": "scripts/yongam_experiments.py",
+      "bytes": 11065,
+      "sha256": "cfe7f2c9dc73c54511ac2139a7339aeadf2f10c18a78e13662d8520cd5ee2859"
     },
     {
       "path": "scripts/yongam_extended_routes.py",
@@ -2000,13 +4805,13 @@
     },
     {
       "path": "scripts/yongam_intro_traffic.py",
-      "bytes": 8788,
-      "sha256": "35d5cb02458ded0f3afb396fffba967cf0d403f448a73a796cc733156ed5af48"
+      "bytes": 9725,
+      "sha256": "162ab48dbe7de2f6cb0c48cd35a09a5275730a123d3444bb690f17b778e1043f"
     },
     {
       "path": "scripts/yongam_lidar_follow.py",
-      "bytes": 5798,
-      "sha256": "2f8f1dffd46ad33c756ad580410d8f783a6ea57a222ff27490e27de2ff42482b"
+      "bytes": 6542,
+      "sha256": "753ae9d0a0066f1d417ba6a2139ca959d78a856b4f07fd4dfda7d943a4f2e96d"
     },
     {
       "path": "scripts/yongam_lowered_lidar_probe.py",
@@ -2014,9 +4819,14 @@
       "sha256": "413d7ed6ef4089be0516dce1b953574593cd8900de89b53df0dd07f4eb7a8917"
     },
     {
+      "path": "scripts/yongam_monitor_analysis.py",
+      "bytes": 3080,
+      "sha256": "13965dd17bc85cdfc6cbabb4d0ef1076ce0bd9c869af99e848795652295f1898"
+    },
+    {
       "path": "scripts/yongam_motorcycle.py",
-      "bytes": 4459,
-      "sha256": "68b49587217eb8a10b2053f00d59dfaa4e402104326423866c8dcd4d88c3eead"
+      "bytes": 4740,
+      "sha256": "2165e604471a0bb4cbb78ba8c0a59db58ea4b29e3a4290b9621d039db9dc48b7"
     },
     {
       "path": "scripts/yongam_motorcycle_trial.py",
@@ -2030,8 +4840,8 @@
     },
     {
       "path": "scripts/yongam_outer_scenery.py",
-      "bytes": 12710,
-      "sha256": "c99d0a2fd3dc5dc025f554073f3610321c5e70824b957c366891e4736c70046d"
+      "bytes": 13485,
+      "sha256": "6e86e2a3d1ce5ebb4a55a2d76762e4e7b681b9a466533c14ba7291cefbf0f0d8"
     },
     {
       "path": "scripts/yongam_outer_trial.py",
@@ -2040,8 +4850,8 @@
     },
     {
       "path": "scripts/yongam_parallel.py",
-      "bytes": 13196,
-      "sha256": "ed27fbdab3cf13d65b5f146f7dbd08b20bc45068aead235c780896649d4f0b6e"
+      "bytes": 13907,
+      "sha256": "9cf16d44d9017b208b2de9328e8e5bb8e28a9e7e80072f742f5df5e73e8398a7"
     },
     {
       "path": "scripts/yongam_parallel_trial.py",
@@ -2050,8 +4860,8 @@
     },
     {
       "path": "scripts/yongam_parking.py",
-      "bytes": 3287,
-      "sha256": "c2e76333955d2e768655aee7c0985289a0a02ee5b7a7972240d8f105191ac6ac"
+      "bytes": 3773,
+      "sha256": "3b47eb6930e29e1fd05aa8c03bd378f84de4cfa59d6879789f31480d11ff81a4"
     },
     {
       "path": "scripts/yongam_parking_edge.py",
@@ -2060,8 +4870,8 @@
     },
     {
       "path": "scripts/yongam_pedestrian_guard.py",
-      "bytes": 6867,
-      "sha256": "910faf911863f49b3af4916064adbb498e01c82f490e9672cf405c139a5340fb"
+      "bytes": 7517,
+      "sha256": "5944d4e1c55a738ea3c135ad3e07f873de848382b6ae0bd88a9803f987ed69d9"
     },
     {
       "path": "scripts/yongam_pedestrian_probe.py",
@@ -2075,8 +4885,8 @@
     },
     {
       "path": "scripts/yongam_pressure_motorcycle.py",
-      "bytes": 1343,
-      "sha256": "36772bf2ebeaab8c1b5471d4b2c59093719d01b163a42b9febc0549b779b2cd0"
+      "bytes": 2204,
+      "sha256": "bf41426d986f2a65f0975f484f97fcbe244b4f44f5ac59db88d9884e1551e88a"
     },
     {
       "path": "scripts/yongam_retreat_probe.py",
@@ -2114,9 +4924,24 @@
       "sha256": "e172f0d39ad74c14655f19c87ab4b53a6bca4e21345344e818ba95c002a81ad0"
     },
     {
+      "path": "scripts/yongam_t_crosswalks.py",
+      "bytes": 2149,
+      "sha256": "4a19c10349514ad020b790e8a4cb37c6db3d2664bee67c6456f3a64d75a36f2c"
+    },
+    {
+      "path": "scripts/yongam_t_lane_scenario.py",
+      "bytes": 9904,
+      "sha256": "dc703566fd3809d7bf1ba7c4267f58d4b665456ddd370814af73cdb1ce51e997"
+    },
+    {
       "path": "scripts/yongam_t_signal.py",
-      "bytes": 3887,
-      "sha256": "d48dd3ca8601988b55b1aed75be08fd5f145957cd2b9724f29c665d45ae6132e"
+      "bytes": 4805,
+      "sha256": "339b76e338ab40b58e202f5b37edcd342ac01ee959147be67180f43f50121758"
+    },
+    {
+      "path": "scripts/yongam_telemetry.py",
+      "bytes": 6095,
+      "sha256": "f2e93799e12ca43f765882ca797c7ce5772a4be539a5c839c8bb16a0d7268fe9"
     },
     {
       "path": "scripts/yongam_three_vehicle_trial.py",
@@ -2125,18 +4950,21 @@
     },
     {
       "path": "scripts/yongam_urban_scene.py",
-      "bytes": 19569,
-      "sha256": "9b76eff415f2ecc0945f506528ad5a1939718b10166af8df64c36726a4e1c26c"
+      "bytes": 21277,
+      "sha256": "92bde69616618d055e91c355e0fbc9cb82f66d8cd614bac0ea58386cdc655257"
+    },
+    {
+      "path": "ui/telemetry.html",
+      "bytes": 21625,
+      "sha256": "78378af781743e18f7ef97dc70c2fd491caed7976f2408b59e698cdde61a0b19"
     }
   ],
   "excluded": [
-    "carla-0.9.15",
-    "downloads",
-    ".venv-carla",
-    "results",
-    "deliverables",
-    ".git",
-    "SSH 인증정보"
+    "CARLA본체",
+    "개인가상환경",
+    "인증정보",
+    "전체results",
+    "원본데스크톱녹화"
   ],
-  "evidence": "11월2일 최신 신호/관측순서/주차 전체 기록과 배경 검사, 이전 공유 사본 보존. 최신 설정의 비출현 비교 및 팀원 PC 실제 실행은 미검증."
+  "evidence": "최종126.53초/충돌0/전체검사 통과,고정8완주/거리기준4실패,개별기능우월성미입증,누락30%미해결,팀원PC/PPT재생미검증"
 }

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1200" height="675" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1200" height="675"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-675)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1200" height="675" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="40" y="630" style="font-family: HYSMyeongJo-Medium; font-size: 26px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,1260) scale(1,-1)">단일 기능 제거 비교 / 고정 버전, 조건당 2회</text>
+			<text x="40" y="593" style="font-family: HYSMyeongJo-Medium; font-size: 17px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,1186) scale(1,-1)">가림 감속 또는 초기 관측 대응만 제거 / 보도 복귀 후 확인 시간은 동일</text>
+			<g transform="">
+				<g transform="">
+					<rect x="118.33333333333333" y="245.0" width="133.33333333333331" height="241.66666666666663" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,55%,56%); fill-rule: evenodd;"/>
+					<rect x="451.66666666666663" y="245.0" width="133.33333333333337" height="241.652378367962" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,55%,56%); fill-rule: evenodd;"/>
+					<rect x="785.0" y="245.0" width="133.33333333333326" height="241.66502911589555" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(8%,55%,56%); fill-rule: evenodd;"/>
+					<rect x="251.66666666666663" y="245.0" width="133.33333333333331" height="241.66320035674698" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(50%,60%,72%); fill-rule: evenodd;"/>
+					<rect x="585.0" y="245.0" width="133.33333333333326" height="241.65293709265796" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(50%,60%,72%); fill-rule: evenodd;"/>
+					<rect x="918.3333333333333" y="245.0" width="133.33333333333326" height="241.6665180189823" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(50%,60%,72%); fill-rule: evenodd;"/>
+					<g transform=""/>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 85,245 L 1085,245 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 85,245 L 85,240 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 418.333333,245 L 418.333333,240 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 751.666667,245 L 751.666667,240 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 1085,245 L 1085,240 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,251.666667,240)">
+							<text x="-34.664" y="-16.0" style="font-family: HYSMyeongJo-Medium; font-size: 16px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-32) scale(1,-1)">현재 방식</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,585,240)">
+							<text x="-53.328" y="-16.0" style="font-family: HYSMyeongJo-Medium; font-size: 16px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-32) scale(1,-1)">가림 감속 제거</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,918.333333,240)">
+							<text x="-53.328" y="-16.0" style="font-family: HYSMyeongJo-Medium; font-size: 16px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-32) scale(1,-1)">초기 대응 제거</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 85,245 L 85,535 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 85,245 L 80,245 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 85,301.006783 L 80,301.006783 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 85,357.013566 L 80,357.013566 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 85,413.020349 L 80,413.020349 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 85,469.027132 L 80,469.027132 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 85,525.033915 L 80,525.033915 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,80,245)">
+							<text x="-6.5" y="-5.2" style="font-family: Times-Roman; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-10) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,80,301.006783)">
+							<text x="-6.5" y="-5.2" style="font-family: Times-Roman; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-10) scale(1,-1)">1</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,80,357.013566)">
+							<text x="-6.5" y="-5.2" style="font-family: Times-Roman; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-10) scale(1,-1)">2</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,80,413.020349)">
+							<text x="-6.5" y="-5.2" style="font-family: Times-Roman; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-10) scale(1,-1)">3</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,80,469.027132)">
+							<text x="-6.5" y="-5.2" style="font-family: Times-Roman; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-10) scale(1,-1)">4</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,80,525.033915)">
+							<text x="-6.5" y="-5.2" style="font-family: Times-Roman; font-size: 13px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-10) scale(1,-1)">5</text>
+						</g>
+					</g>
+				</g>
+			</g>
+			<text x="45" y="555" style="font-family: HYSMyeongJo-Medium; font-size: 16px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,1110) scale(1,-1)">A와 보행자의 최소 실제 차체 간격 (m)</text>
+			<text x="800" y="200" style="font-family: HYSMyeongJo-Medium; font-size: 14px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,400) scale(1,-1)">초록: 1회 / 회색: 2회</text>
+			<text x="45" y="170" style="font-family: HYSMyeongJo-Medium; font-size: 15px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,340) scale(1,-1)">현재 방식: 완주 2/2, 충돌 0건, 보행자 최소 간격 4.315m, 4.315m</text>
+			<text x="45" y="142" style="font-family: HYSMyeongJo-Medium; font-size: 15px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,284) scale(1,-1)">가림 감속 제거: 완주 2/2, 충돌 0건, 보행자 최소 간격 4.315m, 4.315m</text>
+			<text x="45" y="114" style="font-family: HYSMyeongJo-Medium; font-size: 15px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,228) scale(1,-1)">초기 대응 제거: 완주 2/2, 충돌 0건, 보행자 최소 간격 4.315m, 4.315m</text>
+			<text x="45" y="49" style="font-family: HYSMyeongJo-Medium; font-size: 13px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,98) scale(1,-1)">소수 반복의 지정 조건 확인입니다. 전체 성공률이나 통계적 우월성을 뜻하지 않습니다.</text>
+			<text x="45" y="25" style="font-family: HYSMyeongJo-Medium; font-size: 13px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,50) scale(1,-1)">완주와 안전 중단을 구분하고, 실패한 반복도 수치와 원본 기록에 포함합니다.</text>
+		</g>
+	</g>
+</svg>

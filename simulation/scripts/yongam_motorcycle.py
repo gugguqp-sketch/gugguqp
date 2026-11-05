@@ -41,7 +41,7 @@ def motorcycle_geometry(vehicle):
     return candidates[0]
 
 
-def predicted_gap(ego,track,route,index,plan_speed):
+def predicted_gap(ego,track,route,index,plan_speed,witness=None):
     """관측 이동과 자기 예정 경로의 시간별 점유 영역을 비교한다."""
     future=[];distance=0.;last=(ego['x'],ego['y'])
     for p in route[max(0,index-1):]:
@@ -52,14 +52,16 @@ def predicted_gap(ego,track,route,index,plan_speed):
         lo=[track['lo'][k]+track[('vx','vy')[k]]*t-.25 for k in range(2)]
         hi=[track['hi'][k]+track[('vx','vy')[k]]*t+.25 for k in range(2)]
         obj=[(lo[0],lo[1]),(hi[0],lo[1]),(hi[0],hi[1]),(lo[0],hi[1])]
-        future.append(polygon_distance(own,obj))
+        gap=polygon_distance(own,obj);future.append(gap)
+        if witness is not None and (not witness or gap<witness[0]['gap_m']):
+            witness[:]=[dict(body=own,box=obj,arrival_s=t,gap_m=gap)]
     return min(future,default=1e9)
 
 
 class TurnGuard:
     def __init__(self):
         self.blocked=False;self.passed=False;self.start_y={};self.clear_since=None
-        self.threat_id=None;self.stop_at=None;self.resume_at=None;self.reason='회전 위험 관측 없음'
+        self.threat_id=None;self.stop_at=None;self.resume_at=None;self.reason='회전 위험 관측 없음';self.evidence=None
 
     def update(self,now,ego,tracks,route,index,free_speed):
         threat=None
@@ -69,8 +71,10 @@ class TurnGuard:
             if t['observed'] and self.start_y[t['id']]-t['hi'][1]>5 and t['hi'][1]<-6:
                 if self.blocked and t['id']==self.threat_id:self.passed=True
             if ego['x']<-6:continue
-            gap=predicted_gap(ego,t,route,index,max(ego['speed'],min(free_speed,1.5),.7))
-            if gap<.5:threat=t
+            witness=[]
+            gap=predicted_gap(ego,t,route,index,max(ego['speed'],min(free_speed,1.5),.7),witness)
+            if gap<.5:
+                threat=t;self.evidence=witness[0] if witness else None
         if threat is not None and self.resume_at is None:
             if not self.blocked:self.stop_at=now
             self.threat_id=threat['id']

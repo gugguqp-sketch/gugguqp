@@ -1,0 +1,26 @@
+[
+  {
+    "record": "team-signal-20261104-234759-75364",
+    "kind": "turn",
+    "start_s": 23,
+    "end_s": 32,
+    "recorded_samples": 43,
+    "source_sha256": "bbac40b1b718ed15e67750ffe3e2256455bc6800f27f27e5467fc97ff81ca109"
+  },
+  {
+    "record": "team-signal-20261104-234759-75364",
+    "kind": "crossing",
+    "start_s": 46,
+    "end_s": 59,
+    "recorded_samples": 63,
+    "source_sha256": "bbac40b1b718ed15e67750ffe3e2256455bc6800f27f27e5467fc97ff81ca109"
+  },
+  {
+    "record": "team-signal-20261104-234759-75364",
+    "kind": null,
+    "start_s": 0,
+    "end_s": 130,
+    "recorded_samples": 583,
+    "source_sha256": "bbac40b1b718ed15e67750ffe3e2256455bc6800f27f27e5467fc97ff81ca109"
+  }
+]

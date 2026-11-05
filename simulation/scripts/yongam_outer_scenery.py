@@ -16,6 +16,18 @@ def install(world,client,cfg,mesh,place,sign,existing=()):
     dims=json.loads((Path(__file__).resolve().parents[1]/'maps/yongam-sidewalk-v1/landscape-assets.json').read_text())
     hedge=next(d for d in dims if 'SM_hedge_T03_24' in d['asset']);tree=next(d for d in dims if 'SM_Maple_S_v7' in d['asset'])
     glyphs=json.loads((Path(__file__).resolve().parents[1]/'maps/yongam-v1/signs/text-spans.json').read_text())
+    custom_glyphs=None;custom_signs=[]
+    if cfg.get('outer_road8_signs'):
+        custom_glyphs=json.loads((Path(__file__).resolve().parents[1]/cfg['outer_road8_signs']).read_text())
+        names=[g['text'] for g in custom_glyphs]
+        if len(names)!=len(set(names)):raise ValueError('외곽 상호 중복')
+    def road_sign(rid,glyph,center,normal,width,index):
+        if rid==8 and custom_glyphs is not None:
+            n=len(custom_signs)
+            if n>=len(custom_glyphs):raise RuntimeError('외곽 전용 상호 수가 부족함')
+            record=sign(world,custom_glyphs[n],center,normal,width,(n+1)%8)
+            custom_signs.append(record);return record
+        return sign(world,glyph,center,normal,width,index)
     def point(rid,lane,s,offset):
         t=m.get_waypoint_xodr(rid,lane,s).transform;a=math.radians(t.rotation.yaw)
         return t.location.x-math.sin(a)*offset,t.location.y+math.cos(a)*offset,t.rotation.yaw
@@ -48,7 +60,7 @@ def install(world,client,cfg,mesh,place,sign,existing=()):
                 nx,ny=math.sin(rad),-math.cos(rad);front=[x+nx*(ey+.15),y+ny*(ey+.15)]
                 for floor in range(2):
                     i=(index*5+(4 if lane>0 else 0)+floor+rid)%len(glyphs)
-                    sign(world,glyphs[i],[front[0],front[1],2.8+3.1*floor],(nx,ny),min(8.5,2*ex-1),i)
+                    road_sign(rid,glyphs[i],[front[0],front[1],2.8+3.1*floor],(nx,ny),min(8.5,2*ex-1),i)
     if cfg.get('west_frontage'):
         # 서쪽 도로 진행 정면을 채우되 외곽 T 교차로의 보도/차도를 침범하지 않는다.
         spec=cfg['building_mix'][2];a=mesh(spec['asset'],spec['scale'],'west_frontage')
@@ -100,7 +112,7 @@ def install(world,client,cfg,mesh,place,sign,existing=()):
         rad=math.radians(yaw);nx,ny=math.sin(rad),-math.cos(rad)
         for floor in range(2):
             i=(index*3+floor+3)%len(glyphs)
-            sign(world,glyphs[i],[x+nx*(ey+.15),y+ny*(ey+.15),2.4+2.7*floor],(nx,ny),min(6.,2*ex-1),i)
+            road_sign(rid,glyphs[i],[x+nx*(ey+.15),y+ny*(ey+.15),2.4+2.7*floor],(nx,ny),min(6.,2*ex-1),i)
     commands=[];records=[]
     for rid,stations in [(5,range(78,160,12)),(8,range(20,159,12))]:
         for lane in (-1,1):
@@ -151,5 +163,5 @@ def install(world,client,cfg,mesh,place,sign,existing=()):
             ss=45+i*.5
             x,y,_=point(8,1,ss,1.65);xx,yy,_=point(8,1,ss+.5,1.65)
             world.debug.draw_line(carla.Location(x=x,y=y,z=.035),carla.Location(x=xx,y=yy,z=.035),.065,carla.Color(1,1,1),0,True);draws+=1
-    return dict(buildings=buildings,objects=objects,visual_lines=draws,walkway_width_m=4.,parking_entry_clear=True,skipped_buildings=skipped,
+    return dict(buildings=buildings,objects=objects,visual_lines=draws,walkway_width_m=4.,parking_entry_clear=True,skipped_buildings=skipped,custom_road8_signs=custom_signs,
         reference='서울시 가로 설계 자료의 보행공간/시설물 공간 분리 및 가로수·띠녹지·벤치 구성 참고. 규격 인증 아님')

@@ -60,7 +60,7 @@ class Road:
                 if rm is not None:
                     self.marks[lid] = rm.get("type")
         self.crosswalks = [(float(o.get("s")), float(o.get("width")), float(o.get("length")) / 2)
-                           for o in el.iter("object") if o.get("type") == "crosswalk"]
+                           for o in el.iter("object") if o.get("type") == "crosswalk" and o.get("name") != "T910_crosswalk"]
 
     def pose(self, s):
         s = min(max(s, 0.0), self.length)
@@ -116,10 +116,11 @@ def parse_roads(xodr_text):
 class Painter:
     """폭이 있는 선을 가는 디버그 선 여러 줄로 채워 그린다 (굵은 선은 카메라를 향해 세워지므로)."""
 
-    def __init__(self, world, life_time=0.0):
+    def __init__(self, world, life_time=0.0, clear_ranges=None):
         self.dbg = world.debug
         self.life = life_time
         self.calls = 0
+        self.clear_ranges = clear_ranges or {}
 
     def _loc(self, p):
         return carla.Location(x=p[0], y=-p[1], z=PAINT_Z)          # xodr -> carla
@@ -131,6 +132,12 @@ class Painter:
 
     def band(self, road, s0, s1, t_center, width, color):
         """도로 기준선을 따라 (t_center 중심, 폭 width) 띠를 칠한다."""
+        spans=[(s0,s1)]
+        for lo,hi in self.clear_ranges.get(str(road.id),[]):
+            spans=[part for a,b in spans for part in ((a,min(b,lo)),(max(a,hi),b)) if part[1]>part[0]]
+        if spans!=[(s0,s1)]:
+            for a,b in spans:self.band(road,a,b,t_center,width,color)
+            return
         n = max(1, int(round(width / 0.05)))
         st = road.stations(s0, s1)
         for i in range(n):
@@ -145,9 +152,9 @@ class Painter:
             self.polyline([road.xy(s, t0), road.xy(s, t1)], color)
 
 
-def paint_markings(world, xodr_text, life_time=0.0):
+def paint_markings(world, xodr_text, life_time=0.0, clear_ranges=None):
     roads, _ = parse_roads(xodr_text)
-    p = Painter(world, life_time)
+    p = Painter(world, life_time, clear_ranges)
     for r in roads.values():
         if r.junction != -1:
             continue

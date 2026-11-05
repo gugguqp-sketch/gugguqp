@@ -1,0 +1,31 @@
+0.0초: T910 CROSS_GREEN
+외곽 출발 1.4초: 처음부터 배치된 A/M 주행, B/C 대기
+5.8초: M 급가속 후 근접 추종 시작
+외곽 출발 11.4초: 처음부터 배치된 A/M 주행, B/C 대기
+15.6초: 북쪽 C/B가 A 도착 전 선행 접근 시작
+통합 시험: A 좌회전 시작 시 M 왼쪽 추월. A는 라이다 경로 겹침 예측으로 정지 후 회전 재개.
+0.0초: 완료 [], A대기 True, 최소간격 3.87m
+C 교차로 진입 0.90초 / 5.18m/s
+B 교차로 진입 3.60초 / 3.01m/s
+6.2초: 센서로 맞은편 통과 확인, 초입에서 좌회전 출발
+7.4초: C를 보낸 뒤 M 추월 시작
+8.7초: 라이다 회전 위험 정지
+10.3초: B 정차 대기 없이 차로 변경 시작
+10.9초: M 완전 통과 후 가속
+11.0초: 라이다 통과 확인·회전 재개
+20.0초: 완료 ['C', 'M'], A대기 False, 최소간격 0.69m
+20.3초: 일반 라이다 거리 기준 정지 요청
+22.5초: B 차로 변경 완료
+23.9초: 일반 라이다 거리 기준 회랑 해소·재출발
+31.0초: P4 뒤 어린이 횡단 시작
+32.7초: 일반 라이다 거리 기준 정지 요청
+33.7초: 어린이가 A를 보고 원래 보도로 돌아감
+35.8초: 일반 라이다 거리 기준 회랑 해소·재출발
+40.0초: 완료 ['C', 'M'], A대기 False, 최소간격 0.69m
+42.4초: 일반 라이다 거리 기준 정지 요청
+Traceback (most recent call last):
+  File "/home/jm8973/autonomous-driving-sim/scripts/yongam_complete_trial.py", line 380, in run
+    if crossing_guard.stop_at is not None and crossing_guard.resume_at is None and now-crossing_guard.stop_at>15:raise RuntimeError('보도 복귀 관측이 확인되지 않아 정지 유지 후 중단')
+RuntimeError: 보도 복귀 관측이 확인되지 않아 정지 유지 후 중단
+
+실패 /home/jm8973/autonomous-driving-sim/results/midterm-frozen-baseline-20261104-01-nominal-distance-r2

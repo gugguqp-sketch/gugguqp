@@ -114,7 +114,7 @@ def run(out,config):
         sun_azimuth_angle=120,sun_altitude_angle=55,fog_density=0,fog_distance=1000,fog_falloff=0)
     w.set_weather(weather)
     load_map.WHITE=carla.Color(1,1,1);load_map.YELLOW=carla.Color(1,1,0)
-    result['paint_calls']=load_map.paint_markings(w,text)
+    result['paint_calls']=load_map.paint_markings(w,text,clear_ranges=cfg.get('marking_clear_ranges'))
 
     def mesh(asset,scale,role,transform=None):
         bp=w.get_blueprint_library().find('static.prop.mesh')
@@ -159,8 +159,24 @@ def run(out,config):
 
     names_before=set(w.get_names_of_all_objects())
     ground_z=cfg.get('ground_z',-.12)
-    ground=mesh('/Engine/BasicShapes/Plane.Plane',2000,'ground',carla.Transform(carla.Location(x=0,y=-20,z=ground_z)))
-    result['actors'].append(dict(id=ground.id,kind='ground',asset='/Engine/BasicShapes/Plane.Plane',scale=2000,z=ground_z))
+    ground_asset=cfg.get('ground_asset','/Engine/BasicShapes/Plane.Plane')
+    ground_scale=cfg.get('ground_scale',2000)
+    # 콘크리트 판에는 두께가 있다. 설정 높이는 판의 윗면으로 유지한다.
+    # 가장 낮은 도로보다 아래에 두어 경사 도로/보도를 덮지 않는다.
+    ground_origin_z=ground_z
+    if cfg.get('ground_asset'):
+        probe=mesh(ground_asset,ground_scale,'ground_size')
+        _,_,oz=mesh_offset(probe.bounding_box,ground_scale)
+        ground_origin_z=ground_z-oz-probe.bounding_box.extent.z
+        if not probe.destroy():raise RuntimeError('바닥 치수 확인 객체 제거 실패')
+        w.wait_for_tick(5)
+    ground=mesh(ground_asset,ground_scale,'ground',carla.Transform(carla.Location(x=0,y=-20,z=ground_origin_z)))
+    if cfg.get('ground_visual_only'):
+        # 확대된 자산의 간소화 충돌체는 시각 면보다 위로 돌출한다.
+        # 배경 판은 장식만 담당하고 실제 도로/보도 충돌체를 사용한다.
+        ground.set_collisions(False)
+    result['actors'].append(dict(id=ground.id,kind='ground',asset=ground_asset,scale=ground_scale,z=ground_origin_z,top_z=ground_z,
+        visual_only=cfg.get('ground_visual_only',False)))
     names_after=set(w.get_names_of_all_objects())
     result['ground_texture_objects']=sorted(names_after-names_before)
     texture=carla.TextureColor(8,8)
@@ -288,14 +304,25 @@ def run(out,config):
     if cfg.get('pedestrian_environment'):
         from yongam_sidewalks import install
         result['pedestrian_environment']=install(w,c)
+    if cfg.get('t_crosswalks'):
+        from yongam_t_crosswalks import paint_crosswalks
+        result['t_crosswalks']=paint_crosswalks(w)
+    if cfg.get('direction_markings'):
+        from yongam_direction_markings import paint
+        result['direction_markings']=paint(w,ROOT/cfg['direction_markings'])
     result['status']='도시형 배경 구성 완료' if not result['errors'] else '검증 실패'
     result['total_actor_count']=len(result['actors'])+len(result.get('pedestrian_environment',{}).get('objects',[]))+len(result.get('outer_environment',{}).get('objects',[]))
     result['position_audit']='배율 적용 중심 오프셋 계산, 최종 위치 직접 생성 후 실제 좌표 확인'
     (out/'manifest.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
     (out/'executed_yongam_urban_scene.py').write_bytes(Path(__file__).read_bytes())
+    if cfg.get('t_crosswalks'):
+        (out/'executed_yongam_t_crosswalks.py').write_bytes((ROOT/'scripts/yongam_t_crosswalks.py').read_bytes())
+    if cfg.get('direction_markings'):
+        (out/'executed_yongam_direction_markings.py').write_bytes((ROOT/'scripts/yongam_direction_markings.py').read_bytes())
     if cfg.get('outer_environment'):(out/'executed_yongam_outer_scenery.py').write_bytes((ROOT/'scripts/yongam_outer_scenery.py').read_bytes())
     if cfg.get('pedestrian_environment'):(out/'executed_yongam_sidewalks.py').write_bytes((ROOT/'scripts/yongam_sidewalks.py').read_bytes())
     (out/'scene-config.json').write_text(config.read_text())
+    (out/'executed-map.xodr').write_text(text)
     views=[('approach',carla.Transform(carla.Location(x=1.65,y=29,z=5),carla.Rotation(pitch=-8,yaw=-90))),
            ('junction',carla.Transform(carla.Location(x=2,y=11,z=3),carla.Rotation(pitch=-3,yaw=-100))),
            ('west-street',carla.Transform(carla.Location(x=-16,y=-1.65,z=5),carla.Rotation(pitch=-8,yaw=180))),

@@ -1,0 +1,50 @@
+{
+  "trial": "complete-signal-20261103-15",
+  "status": "외곽 출발·위험 대응·내리막·갓길 주차 완료",
+  "A_speed_before_emergence_km_h": 14.49100456237793,
+  "W_stop_command_s": 33.03333505615592,
+  "A_actual_stop_s": 33.36666840687394,
+  "A_stop_distance_m": 0.5902900695800781,
+  "W_original_sidewalk_arrival_s": 37.06666859984398,
+  "A_resume_s": 37.23333527520299,
+  "A_recovered_speed_km_h": 14.545508766174317,
+  "W_max_y": -1.7499065399169922,
+  "W_final_pose": {
+    "x": -69.22484588623047,
+    "y": -7.296674728393555,
+    "z": 0.7238999605178833,
+    "pitch": 0.0,
+    "yaw": -89.99999237060547,
+    "roll": 0.0
+  },
+  "min_A_child_body_gap_m": 4.314960105290797,
+  "vehicle_or_other_collisions": 0,
+  "known_walking_ramp_contact_events": 2,
+  "visibility": {
+    "hidden_samples": 215,
+    "hidden_max_returns": 0,
+    "first_visible_sim_s": 32.10000167414546,
+    "labels_usage": "정답 ID는 가림 평가에만 사용. A 제어는 일반 라이다 후보."
+  },
+  "previous_M_B_criteria": {
+    "motion_completed": true,
+    "M_sensor_stop_and_resume": true,
+    "B_sensor_brake_after_M_during_merge": true,
+    "B_not_waiting_for_A": true,
+    "clean_no_collision": true
+  },
+  "sim_s": 88.13333792984486,
+  "wall_s": 110.0646387490001,
+  "criteria": {
+    "previous_M_B_preserved": true,
+    "hidden_before_emergence": true,
+    "actual_emergency_stop": true,
+    "no_centerline_crossing": true,
+    "physically_back_on_original_sidewalk": true,
+    "sensor_observed_return": true,
+    "resume_after_return": true,
+    "actual_reacceleration": true,
+    "measured_child_clearance": true
+  },
+  "all_criteria_passed": true
+}

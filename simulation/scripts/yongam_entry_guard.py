@@ -10,14 +10,22 @@ from t_junction_fixture import polygon_distance
 
 
 class EntryGuard:
-    def __init__(self,entry_y=13.6):
+    def __init__(self,entry_y=13.6,stop_front_y=None,empty_confirmation_s=None,remember_unconfirmed=False):
         self.entry_y=entry_y;self.origins={};self.chains={};self.seen=False;self.passed=False
         self.clear_since=None;self.allowed=False;self.stop_at=None;self.allow_at=None
         self.first_seen_at=None;self.first_seen_ego=None
+        self.stop_front_y=entry_y+.7 if stop_front_y is None else stop_front_y
+        self.empty_confirmation_s=empty_confirmation_s;self.empty_since=None;self.empty_confirmed=False
+        self.remember_unconfirmed=remember_unconfirmed
+        if empty_confirmation_s is not None and (not math.isfinite(empty_confirmation_s) or empty_confirmation_s<.3):raise ValueError('비출현 확인 시간은0.3초 이상 필요')
 
-    def update(self,now,ego,tracks,free_speed):
+    def update(self,now,ego,tracks,free_speed,observation_valid=True):
         approaching=[]
         for t in tracks:
+            # 약한 초기 관측의 위치는 기억하되, 움직임/위험 판단에는 기존 확인
+            # 횟수와 속도 조건을 그대로 요구한다. 같은 추적 ID의 과거 관측뿐이다.
+            if self.remember_unconfirmed and t['observed'] and -.6>(t['lo'][0]+t['hi'][0])/2>-3.4:
+                self.origins.setdefault(t['id'],t['lo'][1])
             if t['hits']<3 or not -.6>(t['lo'][0]+t['hi'][0])/2>-3.4:continue
             if t['vy']>.5:
                 self.origins.setdefault(t['id'],t['lo'][1])
@@ -32,21 +40,25 @@ class EntryGuard:
                 if t['observed']:
                     self.chains[t['id']]=dict(time=now,x=cx,y=cy,vx=t['vx'],vy=t['vy'],origin=self.origins[t['id']])
                 self.chains={i:p for i,p in self.chains.items() if now-p['time']<=2.5}
-                if t['lo'][1]<0:
+                if t['lo'][1]<0 or (self.remember_unconfirmed and self.origins[t['id']]<0):
                     self.seen=True
                     if self.first_seen_at is None and t['observed']:
                         self.first_seen_at=now;self.first_seen_ego=dict(ego)
                 if t['observed'] and self.origins[t['id']]<0 and t['lo'][1]>self.entry_y+1.:
                     self.passed=True
                 if t['lo'][1]<self.entry_y+1 and t['hi'][1]>-50:approaching.append(t['id'])
-        if self.allowed:return dict(target_m_s=free_speed,allowed=True,reason='센서로 맞은편 통과 확인',approaching_ids=approaching)
+        if self.empty_confirmation_s is not None and not self.seen and not approaching and observation_valid and 0<=ego['y']-2.4-self.stop_front_y<=2. and ego['speed']<3.:
+            if self.empty_since is None:self.empty_since=now
+            if now-self.empty_since>=self.empty_confirmation_s:self.allowed=True;self.allow_at=now;self.empty_confirmed=True
+        else:self.empty_since=None
+        if self.allowed:return dict(target_m_s=free_speed,allowed=True,reason='신선한 근거리 관측에서 접근 후보 없음 확인' if self.empty_confirmed else '센서로 맞은편 통과 확인',approaching_ids=approaching)
         if self.passed and not approaching:
             if self.clear_since is None:self.clear_since=now
             if now-self.clear_since>=.3:self.allowed=True;self.allow_at=now
         else:self.clear_since=None
         if self.allowed:return dict(target_m_s=free_speed,allowed=True,reason='센서로 맞은편 통과 확인',approaching_ids=approaching)
-        # A 앞 범퍼를 교차로 경계에서 약0.7m 앞에 정지. 미리 정해진 이동거리 정지 아님.
-        front_y=ego['y']-2.4;remaining=front_y-(self.entry_y+.7)
+        # 정지선이 지정되면 앞 범퍼가 그 앞에 머물게 한다. 통과 허가는 관측으로 판단한다.
+        front_y=ego['y']-2.4;remaining=front_y-self.stop_front_y
         cap=math.sqrt(max(0.,2*1.8*remaining))
         if remaining<.15:cap=0.
         if ego['speed']<.1 and cap==0. and self.stop_at is None:self.stop_at=now

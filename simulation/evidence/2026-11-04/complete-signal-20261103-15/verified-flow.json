@@ -1,0 +1,22 @@
+{
+  "all_criteria_passed": false,
+  "criteria": {
+    "previous_full_scenario_passed": false,
+    "return_confirmed_before_release": true,
+    "faster_relaunch": true,
+    "B_takes_left_connector": true,
+    "B_leaves_along_south_road": true
+  },
+  "metrics": {
+    "return_confirm_to_resume_s": 0.20000001043081284,
+    "speed_one_s_after_resume_m_s": 3.4715640544891357,
+    "time_to_two_m_s": 0.6666667014360428,
+    "B_background_samples": 0,
+    "B_background_min_speed_m_s": null,
+    "B_road7_checked_corners": 0,
+    "B_road7_wrong_lane_corners": 0,
+    "background_minimum_gap_m": null,
+    "B_mode": "T자 1차로 좌회전 대기 후 도로5로 출발. 이전 직진 연장과 다른 요청 조건."
+  },
+  "scope": "실측 속도·진행 경로·일반 라이다 복귀 확인 시각을 저장 기록으로 평가. 보행자 정답 정보는 A 제어에 전달하지 않음."
+}

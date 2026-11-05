@@ -1,0 +1,92 @@
+[
+  {
+    "kind": "entry",
+    "label": "맞은편 관측 양보",
+    "risk_at": 19.866667702794075,
+    "brake_at": 19.866667702794075,
+    "stopped_at": 20.300001058727503,
+    "clear_at": 23.433334555476904,
+    "resumed_at": 24.033334586769342,
+    "source": "교차로 추적",
+    "candidate_ids": [
+      27
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 0.6000000312924385
+  },
+  {
+    "kind": "turn",
+    "label": "추월 물체 회전 경로 위험",
+    "risk_at": 26.233334701508284,
+    "brake_at": 26.233334701508284,
+    "stopped_at": 26.833334732800722,
+    "clear_at": 28.566668156534433,
+    "resumed_at": 28.866668172180653,
+    "source": "교차로 추적",
+    "candidate_ids": [
+      8
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 0.30000001564621925
+  },
+  {
+    "kind": "crossing",
+    "label": "거리 기준 현재 회랑 점유",
+    "risk_at": 37.90000197663903,
+    "brake_at": 37.90000197663903,
+    "stopped_at": 38.266668662428856,
+    "clear_at": 41.40000215917826,
+    "resumed_at": 41.666668839752674,
+    "source": "서쪽 추적",
+    "candidate_ids": [
+      27
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 0.2666666805744171
+  },
+  {
+    "kind": "following",
+    "label": "선행 후보 간격 조절",
+    "risk_at": 49.60000258684158,
+    "brake_at": 49.60000258684158,
+    "stopped_at": null,
+    "clear_at": 50.00000260770321,
+    "resumed_at": 50.03333594277501,
+    "source": "서쪽 추적",
+    "candidate_ids": [
+      70
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 0.03333333507180214
+  },
+  {
+    "kind": "crossing",
+    "label": "거리 기준 현재 회랑 점유",
+    "risk_at": 50.30000262334943,
+    "brake_at": 50.30000262334943,
+    "stopped_at": 50.36666929349303,
+    "clear_at": 53.40000278502703,
+    "resumed_at": 53.63333613052964,
+    "source": "서쪽 추적",
+    "candidate_ids": [
+      70
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 0.23333334550261497
+  },
+  {
+    "kind": "crossing",
+    "label": "거리 기준 현재 회랑 점유",
+    "risk_at": 59.900003124028444,
+    "brake_at": 59.900003124028444,
+    "stopped_at": 60.400003150105476,
+    "clear_at": null,
+    "resumed_at": null,
+    "source": "서쪽 추적",
+    "candidate_ids": [
+      82
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": null
+  }
+]

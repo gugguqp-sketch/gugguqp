@@ -1,0 +1,17 @@
+{
+  "badge": "저장 기록",
+  "focus": "후보 78 · 8.9 m",
+  "tracker": "서쪽 추적",
+  "redPixels": 272,
+  "timeline": "횡방향 진입 위험 | 위험 50.7 → 제동 50.7 → 정지 — → 해소 — → 출발 — s추월 물체 회전 경로 위험 | 위험 26.2 → 제동 26.2 → 정지 26.8 → 해소 28.6 → 출발 28.9 s맞은편 관측 양보 | 위험 19.9 → 제동 19.9 → 정지 20.3 → 해소 23.5 → 출발 24.1 s",
+  "record": "team-signal-20261104-234759-75364",
+  "presentation": true,
+  "video": {
+    "readyState": 4,
+    "duration": 130,
+    "width": 1920,
+    "height": 1080,
+    "error": null
+  },
+  "all_checks_passed": true
+}

@@ -1,0 +1,12 @@
+{
+  "source": "results/midterm-presentation-20261104-01/full-drive.mp4",
+  "output": "results/github-share-20261105-01/full-drive.mp4",
+  "source_sha256": "96ee1b449af336b288233be1b18ef04a4f6dcdaf99d6fb5a91f46881b9ab42a8",
+  "output_sha256": "61cce973a6b409fc4d3376f025538021fa4295d4fa71b31843804ebce2f7c8a1",
+  "bytes": 28699747,
+  "duration_s": 130,
+  "width": 1920,
+  "height": 1080,
+  "bitrate_kbps": 1800,
+  "note": "GitHub 공유용 재인코딩 사본. 같은130초/화면 크기/재생속도. 원본은 보존."
+}

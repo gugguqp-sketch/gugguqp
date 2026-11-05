@@ -8,6 +8,18 @@ def target(y):
 
 
 class Tests(unittest.TestCase):
+    def test_shorter_return_confirmation_still_requires_observed_sidewalk(self):
+        g=RapidRetreatGuard(clear_hold_s=.2);ego=dict(x=-12.,speed=5.)
+        g.update(0.,ego,[target(-3.8)]);g.update(.5,ego,[target(-2.8)]);g.update(.8,ego,[target(-1.8)])
+        g.update(1.4,ego,[dict(target(-3.),vy=-2.)])
+        self.assertTrue(g.update(2.,ego,[])['stop'])
+        self.assertTrue(g.update(2.5,ego,[dict(target(-6.5),vy=-2.)])['stop'])
+        self.assertTrue(g.update(2.8,ego,[dict(target(-7.2),vy=-2.)])['stop'])
+        self.assertFalse(g.update(3.01,ego,[dict(target(-7.2),vy=0.)])['stop'])
+
+    def test_return_confirmation_cannot_be_disabled(self):
+        with self.assertRaises(ValueError):RapidRetreatGuard(clear_hold_s=0.)
+
     def test_late_visible_crossing_does_not_wait_for_velocity_fit(self):
         g=RapidRetreatGuard();ego=dict(x=-12.,speed=5.)
         self.assertFalse(g.update(0.,ego,[dict(target(-2.8),hits=1,vy=0.)])['stop'])

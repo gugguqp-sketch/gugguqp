@@ -18,7 +18,16 @@ def append_route(base,tail):
     base[-1]=tail[0];return base+tail[1:]
 
 
-def expand(m,name,route,rear_x=-1.386,parallel=None):
+def expand(m,name,route,rear_x=-1.386,parallel=None,continuous_b=False,t_lane_scenario=None):
+    if t_lane_scenario and name in ('A','B'):
+        base=[p for p in route if p['road_id']!=4 or p['s']<78.]
+        if name=='B':
+            from yongam_t_lane_scenario import left_turn_route
+            return append_route(base,left_turn_route(m,rear_x))
+        from yongam_parallel import layout
+        p=layout(dict(parallel_parking=parallel))
+        return append_route(base,outer_body_route(m,start_s=78.,end_s=p['origin_s']-p['stage_u'],park=False,
+            rear_x=rear_x,staging_offset=p['stage_v'],t_lane_scenario=t_lane_scenario))
     if name=='A':
         if parallel and parallel.get('enabled'):
             from yongam_parallel import layout
@@ -27,27 +36,34 @@ def expand(m,name,route,rear_x=-1.386,parallel=None):
         return append_route(route,exit_route(m,rear_x))
     if name=='B':
         base=[p for p in route if p['road_id']!=4 or p['s']<88.]
-        return base+outer_body_route(m,end_s=35.,park=False,rear_x=rear_x)
+        tail=outer_body_route(m,end_s=1. if continuous_b else 35.,park=False,rear_x=rear_x)
+        if continuous_b:
+            from yongam_background_traffic import continuation
+            tail=append_route(tail,continuation(m,rear_x))
+        return base+tail
     return route
 
 
 def outer_target(route,index,name,speeds=None,own_speed=0.):
     i=min(index,len(route)-1);p=route[i]
+    b_turn=speeds.get('B_turn_m_s',2.6) if speeds and name=='B' and p['road_id'] in (4,207,8) else 2.6
     distance=5.
+    if name=='B' and p['road_id'] in (235,7):distance=max(5.,max(0.,own_speed**2-2.6**2)/4+own_speed*.3+3.)
     if speeds and speeds.get('anticipate_curves'):
-        turn=speeds.get('parking_turn_m_s',2.6);distance=max(5.,max(0.,own_speed**2-turn**2)/4+own_speed*.3+3.)
+        turn=speeds.get('parking_turn_m_s',2.6) if name=='A' else b_turn;distance=max(5.,max(0.,own_speed**2-turn**2)/4+own_speed*.3+3.)
     ahead=route[i:min(i+math.ceil(distance/.25),len(route))]
-    if p['road_id'] not in (207,8) and not(p['road_id']==4 and p['s']>94):return None
+    if p.get('right_lane_change'):return 2.6
+    if p['road_id'] not in (201,202,207,8,235,7) and not(p['road_id']==4 and p['s']>94):return None
     curve=any(abs((q['yaw']-p['yaw']+180)%360-180)>5 for q in ahead)
     grade=any(abs((q['pitch']+180)%360-180)>.5 for q in ahead)
     if speeds and name=='A':
-        if curve or p['road_id']==207:return speeds.get('parking_turn_m_s',2.6) if p['road_id']==8 else speeds.get('intersection_turn_m_s',2.6)
+        if curve or p['road_id'] in (201,207):return speeds.get('parking_turn_m_s',2.6) if p['road_id']==8 else 2.6 if p['road_id']==201 else speeds.get('intersection_turn_m_s',2.6)
         if grade:return speeds.get('downhill_m_s',4.5)
         if p['road_id']==8 and p['s']>100:return speeds.get('settle_m_s',2.6)
         if p.get('parking_approach'):
             return 2.5 if p['s']<speeds.get('parking_slow_s',79.) else speeds.get('parking_approach_m_s',5.)
         return speeds.get('straight_m_s',9.)
-    return 2.5 if p.get('parking_approach') else 1.5 if p.get('parking') else 2.6 if curve or p['road_id']==207 else 4.5 if grade else 8.5 if name=='B' else 6.5
+    return 2.5 if p.get('parking_approach') else 1.5 if p.get('parking') else b_turn if curve or p['road_id']==207 else 4.5 if grade else 8.5 if name=='B' else 6.5
 
 
 def observed_route_risk(ego,route,index,tracks):

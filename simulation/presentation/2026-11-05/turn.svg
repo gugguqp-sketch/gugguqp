@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1200" height="675" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1200" height="675"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-675)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1200" height="675" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="45" y="635" style="font-family: HYSMyeongJo-Medium; font-size: 27px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,1270) scale(1,-1)">교차로 오토바이 추월 위험 대응</text>
+			<text x="45" y="605" style="font-family: HYSMyeongJo-Medium; font-size: 17px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,1210) scale(1,-1)">저장된 실제 측정 / 초록 실선: 실제 속도 / 회색 점선: 목표 속도</text>
+			<text x="45" y="565" style="font-family: HYSMyeongJo-Medium; font-size: 15px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,1130) scale(1,-1)">속도 (km/h)</text>
+			<g transform="">
+				<g transform="">
+					<g transform="">
+						<path d="M 80,345 L 1130,345 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 179.809736,345 L 179.809736,340 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 419.35345,345 L 419.35345,340 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 658.897163,345 L 658.897163,340 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 898.440877,345 L 898.440877,340 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,179.809736,340)">
+							<text x="-6.0" y="-12.0" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-24) scale(1,-1)">24</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,419.35345,340)">
+							<text x="-6.0" y="-12.0" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-24) scale(1,-1)">26</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,658.897163,340)">
+							<text x="-6.0" y="-12.0" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-24) scale(1,-1)">28</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,898.440877,340)">
+							<text x="-6.0" y="-12.0" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-24) scale(1,-1)">30</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 80,345 L 80,535 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 80,345 L 75,345 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,399.285714 L 75,399.285714 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,453.571429 L 75,453.571429 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,507.857143 L 75,507.857143 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,75,345)">
+							<text x="-6.0" y="-4.800000000000001" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-9) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,399.285714)">
+							<text x="-12.0" y="-4.800000000000001" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-9) scale(1,-1)">10</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,453.571429)">
+							<text x="-12.0" y="-4.800000000000001" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-9) scale(1,-1)">20</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,507.857143)">
+							<text x="-12.0" y="-4.800000000000001" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-9) scale(1,-1)">30</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<polyline points="80 345, 103.9544 345, 127.9087 345, 155.8555 345, 183.8023 350.5894, 211.749 361.6283, 235.7034 372.646, 259.6578 383.4132, 283.6122 393.4008, 307.5665 402.3642, 331.5209 410.5176, 355.4753 414.0953, 379.4297 414.8716, 403.384 414.8639, 431.3308 414.771, 455.2852 413.3063, 479.2395 398.2483, 503.1939 381.6838, 527.1483 345.0047, 551.1027 345.0028, 579.0494 345.0008, 603.0038 345.0003, 626.9582 345.0001, 650.9125 345, 674.8669 345, 698.8213 345, 714.7909 345, 738.7452 345, 762.6996 351.8708, 790.6464 363.8842, 814.6008 375.1664, 842.5475 387.4363, 870.4943 397.7939, 898.4411 408.2187, 926.3878 413.7556, 954.3346 414.8376, 978.289 414.8535, 1002.243 414.7813, 1030.19 414.6405, 1058.137 414.5384, 1082.091 414.5056, 1106.046 414.5203, 1130 414.5647" style="stroke: rgb(7%,55%,56%); stroke-linecap: round; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+					<polyline points="80 345, 103.9544 345, 127.9087 345, 155.8555 472.0286, 183.8023 472.0286, 211.749 472.0286, 235.7034 472.0286, 259.6578 472.0286, 283.6122 472.0286, 307.5665 423.1714, 331.5209 423.1714, 355.4753 423.1714, 379.4297 423.1714, 403.384 423.1714, 431.3308 423.1714, 455.2852 345, 479.2395 345, 503.1939 345, 527.1483 345, 551.1027 345, 579.0494 345, 603.0038 345, 626.9582 345, 650.9125 345, 674.8669 345, 698.8213 345, 714.7909 345, 738.7452 423.1714, 762.6996 423.1714, 790.6464 423.1714, 814.6008 423.1714, 842.5475 423.1714, 870.4943 423.1714, 898.4411 423.1714, 926.3878 423.1714, 954.3346 423.1714, 978.289 423.1714, 1002.243 423.1714, 1030.19 423.1714, 1058.137 423.1714, 1082.091 423.1714, 1106.046 423.1714, 1130 423.1714" style="stroke: rgb(38%,48%,61%); stroke-linecap: round; stroke-width: 1.5; fill: None; fill-rule: evenodd; stroke-dasharray: 5, 3;"/>
+				</g>
+			</g>
+			<text x="45" y="305" style="font-family: HYSMyeongJo-Medium; font-size: 15px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,610) scale(1,-1)">제동 명령 (0~1)</text>
+			<g transform="">
+				<g transform="">
+					<g transform="">
+						<path d="M 80,155 L 1130,155 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 179.809736,155 L 179.809736,150 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 419.35345,155 L 419.35345,150 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 658.897163,155 L 658.897163,150 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 898.440877,155 L 898.440877,150 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,179.809736,150)">
+							<text x="-6.0" y="-12.0" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-24) scale(1,-1)">24</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,419.35345,150)">
+							<text x="-6.0" y="-12.0" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-24) scale(1,-1)">26</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,658.897163,150)">
+							<text x="-6.0" y="-12.0" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-24) scale(1,-1)">28</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,898.440877,150)">
+							<text x="-6.0" y="-12.0" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-24) scale(1,-1)">30</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 80,155 L 80,275 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<path d="M 80,155 L 75,155 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,177.857143 L 75,177.857143 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,200.714286 L 75,200.714286 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,223.571429 L 75,223.571429 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,246.428571 L 75,246.428571 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+						<path d="M 80,269.285714 L 75,269.285714 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,75,155)">
+							<text x="-6.0" y="-4.800000000000001" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-9) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,177.857143)">
+							<text x="-15.0" y="-4.800000000000001" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-9) scale(1,-1)">0.2</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,200.714286)">
+							<text x="-15.0" y="-4.800000000000001" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-9) scale(1,-1)">0.4</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,223.571429)">
+							<text x="-15.0" y="-4.800000000000001" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-9) scale(1,-1)">0.6</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,246.428571)">
+							<text x="-15.0" y="-4.800000000000001" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-9) scale(1,-1)">0.8</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,75,269.285714)">
+							<text x="-6.0" y="-4.800000000000001" style="font-family: Times-Roman; font-size: 12px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,-9) scale(1,-1)">1</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<polyline points="80 269.2857, 103.9544 269.2857, 127.9087 269.2857, 155.8555 155, 183.8023 155, 211.749 155, 235.7034 155, 259.6578 155, 283.6122 155, 307.5665 155, 331.5209 155, 355.4753 155, 379.4297 155, 403.384 155, 431.3308 155, 455.2852 269.2857, 479.2395 269.2857, 503.1939 269.2857, 527.1483 269.2857, 551.1027 269.2857, 579.0494 269.2857, 603.0038 269.2857, 626.9582 269.2857, 650.9125 269.2857, 674.8669 269.2857, 698.8213 269.2857, 714.7909 269.2857, 738.7452 155, 762.6996 155, 790.6464 155, 814.6008 155, 842.5475 155, 870.4943 155, 898.4411 155, 926.3878 155, 954.3346 155, 978.289 155, 1002.243 155, 1030.19 155, 1058.137 155, 1082.091 155, 1106.046 155, 1130 155" style="stroke: rgb(7%,55%,56%); stroke-linecap: round; stroke-width: 2; fill: None; fill-rule: evenodd;"/>
+				</g>
+			</g>
+			<text x="920" y="124" style="font-family: HYSMyeongJo-Medium; font-size: 14px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,248) scale(1,-1)">전체 시뮬레이션 시각 (초)</text>
+			<text x="45" y="95" style="font-family: HYSMyeongJo-Medium; font-size: 13px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,190) scale(1,-1)">추월 물체 회전 경로 위험: 위험 26.23 → 제동 26.23 → 정지 26.83 → 해소 28.57 → 재출발 28.87</text>
+			<text x="45" y="25" style="font-family: HYSMyeongJo-Medium; font-size: 12px;fill: rgb(12%,18%,26%); stroke:none;" transform="translate(0,50) scale(1,-1)">위험과 제동 시각이 같아도 센서 전체 지연이나 물리 제동 반응이 0초라는 뜻은 아닙니다.</text>
+		</g>
+	</g>
+</svg>

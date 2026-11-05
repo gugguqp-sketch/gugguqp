@@ -5,3 +5,6 @@
 *.csv -text -diff
 *.xodr -text -whitespace
 evidence/** -text
+*.pdf -text -diff -whitespace
+*.png -text -diff
+*.mp4 -text -diff

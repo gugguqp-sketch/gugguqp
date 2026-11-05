@@ -7,11 +7,23 @@ import math
 import carla
 
 
+def bind_lights(world,expected):
+    """native ID가 없는 신호는 상태 제어를 보장할 수 없으므로 사용하지 않는다."""
+    lights={};binding={}
+    for actor in world.get_actors().filter('traffic.traffic_light'):
+        sid=actor.get_opendrive_id()
+        if not sid or sid not in expected or sid in lights:
+            raise RuntimeError('미등록/예상 밖/중복 native 신호 ID: '+repr(sid))
+        lights[sid]=actor;binding[sid]=dict(actor_id=actor.id,source='native_opendrive_id')
+    if set(lights)!=expected or len({a.id for a in lights.values()})!=len(expected):raise RuntimeError('신호등 1:1 대응 실패')
+    return lights,binding
+
+
 class TSignal:
     def __init__(self,world,cfg):
         self.world=world;self.cfg=cfg;self.events=[];self.rows=[];self.low=None;self.transition=None;self.stage=None
-        self.lights={a.get_opendrive_id():a for a in world.get_actors().filter('traffic.traffic_light')}
-        if set(self.lights)!={'91001','91002','91003'}:raise RuntimeError('T910 신호등 3개 생성 확인 실패: '+str(list(self.lights)))
+        expected={'91001','91002','91003','91004'} if cfg.get('right_green_signal') else {'91001','91002','91003'}
+        self.lights,self.signal_binding=bind_lights(world,expected)
         self.original={sid:(a.get_state(),a.is_frozen()) for sid,a in self.lights.items()}
         for a in self.lights.values():a.freeze(True)
         self.stop_x=world.get_map().get_waypoint_xodr(4,-1,cfg['stop_s']).transform.location.x
@@ -27,6 +39,9 @@ class TSignal:
         self.lights['91001'].set_state(carla.TrafficLightState.Green if green else carla.TrafficLightState.Red)
         for sid in ('91002','91003'):
             self.lights[sid].set_state(carla.TrafficLightState.Green if stage=='CROSS_GREEN' else carla.TrafficLightState.Yellow if stage=='CROSS_YELLOW' else carla.TrafficLightState.Red)
+        if self.cfg.get('right_green_signal'):
+            right_green=getattr(self,'right_clear',False) and stage not in ('CROSS_YELLOW','ALL_RED')
+            self.lights['91004'].set_state(carla.TrafficLightState.Green if right_green else carla.TrafficLightState.Red)
         e=dict(event='T910 신호 변경',sim_s=now,stage=stage)
         self.events.append(e);print(f'{now:.1f}초: T910 {stage}',flush=True)
 
@@ -64,4 +79,4 @@ class TSignal:
 
     def report(self):
         return dict(source='CARLA TrafficLight.get_state + 지도 정지선; 카메라 인식 아님',
-            actor_ids={sid:a.id for sid,a in self.lights.items()},stop_x=self.stop_x,events=self.events,rows=self.rows)
+            actor_ids={sid:a.id for sid,a in self.lights.items()},signal_binding=self.signal_binding,stop_x=self.stop_x,events=self.events,rows=self.rows)

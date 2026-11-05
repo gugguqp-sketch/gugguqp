@@ -1,0 +1,28 @@
+{
+  "same_frozen_python_sources": true,
+  "same_map_and_base_config": true,
+  "control_sources_unchanged_for_recording": {
+    "yongam_monitor_analysis.py": true,
+    "yongam_distance_baseline.py": true,
+    "yongam_telemetry.py": true,
+    "yongam_background_traffic.py": true,
+    "yongam_t_lane_scenario.py": true,
+    "yongam_t_signal.py": true,
+    "yongam_complete_trial.py": true,
+    "yongam_complete_support.py": true,
+    "yongam_intro_traffic.py": true,
+    "yongam_pressure_motorcycle.py": true,
+    "yongam_parking.py": true,
+    "yongam_parallel.py": true,
+    "yongam_extended_routes.py": true,
+    "yongam_pedestrian_guard.py": true,
+    "carla_trial_cleanup.py": true,
+    "yongam_entry_guard.py": true,
+    "yongam_motorcycle.py": true,
+    "yongam_lidar_follow.py": true,
+    "yongam_routes.py": true,
+    "turn_route_follower.py": true,
+    "t_junction_fixture.py": true,
+    "lidar_tracking.py": true
+  }
+}

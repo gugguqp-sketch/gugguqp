@@ -22,9 +22,10 @@ def motorcycle_intro_route(m,start_s=75.):
     return chain(m,[(5,-1),(214,-1),(1,1)],start_s,27.)
 
 
-def drive(world,vehicles,events,scans,eval_scans,out,ramp,support_contacts,walker,config=None):
+def drive(world,vehicles,events,scans,eval_scans,out,ramp,support_contacts,walker,config=None,north_traffic=None,telemetry=None):
     config=config or {}
     m=world.get_map();routes={'A':approach_with_body_margin(m,config.get('A_start_s',85.)),'M':motorcycle_intro_route(m,config.get('M_start_s',75.))}
+    if telemetry is not None:telemetry.configure(route=routes['A'])
     config=config or {};followers={};done=set();low={};rows=[];sensor=WestLidar(roi=(-160.,160.,-180.,110.));first=world.get_snapshot().timestamp.elapsed_seconds;wall=time.monotonic();minimum_gap=1e9;moving_gap=1e9;pressure=False;pressure_at=None
     ids={n:v.id for n,v in vehicles.items()};report=dict(status='진행 중',actor_id=ids['A'],actor_ids_at_start=ids,absolute_start_sim_s=first,objects_spawned_before_driving=True)
     for _ in range(40):world.tick(10)
@@ -79,16 +80,24 @@ def drive(world,vehicles,events,scans,eval_scans,out,ramp,support_contacts,walke
                 else:u.throttle=max(.05,min(.85 if catch_up else .65 if n=='M' else .45,.45*(target-speed)))
                 if speed>(12. if n=='M' else 10.):raise RuntimeError(n+' 출발 속도 초과')
                 v.apply_control(u);rows.append(dict(vehicle=n,sim_s=now,wall_s=time.monotonic()-wall,**pose(tr),speed_m_s=speed,target_m_s=target,throttle=u.throttle,brake=u.brake,steer=u.steer,observed_threat_id=threat,pressure_active=pressure,bumper_gap_m=gap,burst_acceleration=catch_up,**info))
+                if telemetry is not None and n=='A':
+                    display=dict(rows[-1],frame=world.get_snapshot().frame,state='출발·교차로 접근',target_speed_m_s=target,
+                        sensor_reason='진행 경로의 관측 공간 확인' if threat is None else '진행 경로의 관측 물체 때문에 감속',
+                        lidar_age_s=None if sensor.latest is None else world.get_snapshot().timestamp.elapsed_seconds-sensor.latest)
+                    telemetry.publish(display,lambda:[p for _,pts in sensor.window for p in pts],sensor.tracks,routes[n],i)
                 if info['remaining_m']<.35 and speed<.1:
                     low.setdefault(n,now)
                     if now-low[n]>=1:done.add(n)
                 else:low.pop(n,None)
+            if north_traffic is not None:north_traffic.update(now,progress['A']['remaining_m'])
             gap=polygon_distance(polys['A'],polys['M']);minimum_gap=min(minimum_gap,gap)
             if vehicles['A'].get_velocity().length()>2 and vehicles['M'].get_velocity().length()>2:moving_gap=min(moving_gap,gap)
             if gap<.5:raise RuntimeError('출발 A-M 간격0.5m 미달')
             t=vehicles['A'].get_transform();a=math.radians(t.rotation.yaw);back,height,pitch=(12,6,-23) if config.get('fixed_camera') else (16,7,-25)
             world.get_spectator().set_transform(carla.Transform(carla.Location(x=t.location.x-back*math.cos(a),y=t.location.y-back*math.sin(a),z=t.location.z+height),carla.Rotation(yaw=t.rotation.yaw,pitch=pitch)))
-            if now-last_log>=10:print(f'외곽 출발 {now:.1f}초: 처음부터 배치된 A/M 주행, B/C 대기',flush=True);last_log=now
+            if now-last_log>=10:
+                state='C/B 선행 접근' if north_traffic is not None and north_traffic.started_at is not None else 'B/C 대기'
+                print(f'외곽 출발 {now:.1f}초: 처음부터 배치된 A/M 주행, {state}',flush=True);last_log=now
             if done=={'A','M'} or (config.get('rolling_handoff') and progress['A']['remaining_m']<.7):
                 report['rolling_handoff']=config.get('rolling_handoff',False)
                 report['handoff_speeds_m_s']={n:v.get_velocity().length() for n,v in vehicles.items() if n in ('A','M')}

@@ -1,0 +1,42 @@
+{
+  "trial": "complete-signal-20261103-15",
+  "status": "외곽 출발·위험 대응·내리막·갓길 주차 완료",
+  "mode": "sensor_control_development",
+  "limitations": "지정 맵의 일반 라이다 후보·자기 상태·지도 경로 기반 판단. 범용 차량 분류/가림 전체/빈 교차로 통과 미검증. 어린이 시각 연출과 경로 대응 포함; 보행자 종류 분류 미구현; 경사로로 원래 보도 복귀",
+  "errors": [],
+  "collisions": [],
+  "sim_s": 88.13333792984486,
+  "wall_s": 110.0646387490001,
+  "min_body_gap_m": 0.5823996817835887,
+  "max_rear_error_m": 0.1817213981414696,
+  "M_stop_command_s": 8.666667118668556,
+  "M_resume_s": 11.000000573694706,
+  "M_passage_observed": true,
+  "A_min_speed_while_M_guard_m_s": 5.4059000831330195e-08,
+  "B_merge_complete_s": 22.500001173466444,
+  "after_M_B_interaction_samples": 136,
+  "A_sensor_brake_during_B_merge_samples": 38,
+  "A_peak_during_B_interaction_m_s": 3.5751802921295166,
+  "A_later_low_during_B_interaction_m_s": 0.8357413411140442,
+  "A_speed_drop_during_B_merge_m_s": 2.7394389510154724,
+  "A_recovery_after_B_merge_m_s": 4.0304999351501465,
+  "B_min_speed_while_merging_m_s": 1.2520924806594849,
+  "peak_speed_km_h": {
+    "A": 27.68210678100586,
+    "B": 20.998563766479492,
+    "C": 27.812883567810058,
+    "M": 35.41905326843262
+  },
+  "cleanup_success": true,
+  "settings_restored": true,
+  "actor_ids_restored": true,
+  "lidar_dropped": 0,
+  "criteria": {
+    "motion_completed": true,
+    "M_sensor_stop_and_resume": true,
+    "B_sensor_brake_after_M_during_merge": true,
+    "B_not_waiting_for_A": true,
+    "clean_no_collision": true
+  },
+  "all_criteria_passed": true
+}
