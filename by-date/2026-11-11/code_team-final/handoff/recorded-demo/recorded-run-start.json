@@ -1,0 +1,12 @@
+{
+  "wall_epoch_s": 1794291245.015433,
+  "command": [
+    "/home/jm8973/autonomous-driving-sim/.venv-carla/bin/python",
+    "-B",
+    "/home/jm8973/autonomous-driving-sim/scripts/yongam_complete_trial.py",
+    "--config",
+    "configs/yongam/complete-signal-v29-flow.json",
+    "--output",
+    "results/final-demo-recorded-flow-20261110-01"
+  ]
+}

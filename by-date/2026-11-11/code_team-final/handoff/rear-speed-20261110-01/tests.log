@@ -1,0 +1,26 @@
+........................................................계획만 작성: /home/jm8973/autonomous-driving-sim/results/tmp7zd2v8xo/plan 4
+.............................................................................0.0초: T910 CROSS_GREEN
+.0.0초: T910 CROSS_GREEN
+.0.0초: T910 CROSS_GREEN
+0.0초: A 우회전 녹색 화살표·관측 확인 후 무정차 진입
+.0.0초: T910 CROSS_GREEN
+9.0초: T910 CROSS_YELLOW
+11.1초: T910 ALL_RED
+12.2초: T910 EGO_GREEN
+.0.0초: T910 CROSS_GREEN
+0.0초: A 2차로 우회전 진행공간 관측 확인·계속 진행
+.0.0초: T910 CROSS_GREEN
+1.2초: A 적색 일시정지·관측 확인 후 2차로 우회전
+.0.0초: T910 CROSS_GREEN
+5.0초: T910 EGO_GREEN
+.0.0초: T910 CROSS_GREEN
+.0.0초: T910 CROSS_GREEN
+2.1초: T910 CROSS_YELLOW
+4.2초: T910 ALL_RED
+5.3초: T910 EGO_GREEN
+.0.0초: T910 CROSS_GREEN
+....
+----------------------------------------------------------------------
+Ran 146 tests in 3.792s
+
+OK

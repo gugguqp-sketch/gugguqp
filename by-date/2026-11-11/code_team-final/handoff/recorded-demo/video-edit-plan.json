@@ -1,0 +1,33 @@
+{
+  "source": "results/final-demo-recording-20261110-02/desktop.webm",
+  "output": "results/final-demo-video-20261110-01/발표용_주요구간_flow.mp4",
+  "run": "final-demo-recorded-flow-20261110-01",
+  "mode": "flow 고정조건, level0 출발계획; 단계1~3 랜덤시험 아님",
+  "segments": [
+    {
+      "label": "맞은편 양보와 후방 오토바이 대응",
+      "start_s": 81.766,
+      "end_s": 108.705
+    },
+    {
+      "label": "가림 보행자 대응과 재출발",
+      "start_s": 118.763,
+      "end_s": 135.053
+    },
+    {
+      "label": "신호 구간과 주행 연결",
+      "start_s": 152.521,
+      "end_s": 162.689
+    },
+    {
+      "label": "주차와 정지 유지",
+      "start_s": 177.857,
+      "end_s": 201.911
+    }
+  ],
+  "full_start_s": 75.0,
+  "full_end_s": 201.911,
+  "time_basis": "telemetry.wall_epoch_s를녹화첫프레임epoch에대응. CSV메인sim시각을영상초로직접사용하지않음",
+  "edited_duration_requested_s": 77.451,
+  "continuous_note": "준비 화면과 외곽 출발 앞부분 제외. 확인된75초부터201.911초까지는 중간 컷 없는 실제 연속 녹화."
+}

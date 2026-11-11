@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "description": "참고 사진의 중층 상가 교차로 분위기를 기존 CARLA 자산으로 근사",
+  "corner_glass": {
+    "asset": "/Game/Carla/Static/Building/SM_Skycraper01.SM_Skycraper01",
+    "scale": 0.7
+  },
+  "corner_midrise": {
+    "asset": "/Game/Carla/Static/Building/SM_Block10_1.SM_Block10_1",
+    "scale": 0.7
+  },
+  "street_midrise": {
+    "asset": "/Game/Carla/Static/Building/SM_Block10_1.SM_Block10_1",
+    "scale": 0.65
+  }
+}

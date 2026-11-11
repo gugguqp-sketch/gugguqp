@@ -1,0 +1,23 @@
+         53699 function calls (42819 primitive calls) in 0.014 seconds
+
+   Ordered by: cumulative time
+   List reduced from 33 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.014    0.014 /home/jm8973/autonomous-driving-sim/scripts/yongam_random_motorcycle.py:212(plan_launch)
+        2    0.000    0.000    0.012    0.006 /home/jm8973/autonomous-driving-sim/scripts/yongam_random_motorcycle.py:193(route_clearance)
+12861/1981    0.002    0.000    0.012    0.000 {built-in method builtins.min}
+      400    0.000    0.000    0.011    0.000 /home/jm8973/autonomous-driving-sim/scripts/yongam_random_motorcycle.py:208(<genexpr>)
+      320    0.001    0.000    0.011    0.000 /home/jm8973/autonomous-driving-sim/scripts/t_junction_fixture.py:26(polygon_distance)
+    10560    0.002    0.000    0.010    0.000 /home/jm8973/autonomous-driving-sim/scripts/t_junction_fixture.py:46(<genexpr>)
+    10240    0.006    0.000    0.007    0.000 /home/jm8973/autonomous-driving-sim/scripts/t_junction_fixture.py:40(point_segment)
+        2    0.001    0.001    0.002    0.001 /home/jm8973/autonomous-driving-sim/scripts/yongam_pressure_motorcycle.py:23(overtake)
+    12385    0.001    0.000    0.001    0.000 {built-in method builtins.max}
+      908    0.000    0.000    0.000    0.000 /home/jm8973/autonomous-driving-sim/scripts/yongam_motorcycle.py:10(smooth)
+       81    0.000    0.000    0.000    0.000 /home/jm8973/autonomous-driving-sim/scripts/yongam_routes.py:103(rectangle)
+      320    0.000    0.000    0.000    0.000 /home/jm8973/autonomous-driving-sim/scripts/t_junction_fixture.py:32(<listcomp>)
+      320    0.000    0.000    0.000    0.000 /home/jm8973/autonomous-driving-sim/scripts/t_junction_fixture.py:33(<listcomp>)
+       81    0.000    0.000    0.000    0.000 /home/jm8973/autonomous-driving-sim/scripts/yongam_routes.py:106(<listcomp>)
+      994    0.000    0.000    0.000    0.000 {built-in method math.cos}
+
+

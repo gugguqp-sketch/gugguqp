@@ -1,0 +1,6 @@
+{
+  "original_sha256": "76626a7323930675038118c82e8e2cdb72f26b43d07b51e066a22ea56376cff7",
+  "new_sha256": "8b9de86a2aa109b057b725959a6c13e963d5fc7bd7895fd989908c464aa750d1",
+  "driving_geometry_and_junction_links_unchanged": true,
+  "changes": "도로1·3 보도2.5→4.7m, 도로2·4 보도3→4.4m 및 이어지는 보도 폭 곡선 재생성. 차량 경로·건물 좌표 유지."
+}

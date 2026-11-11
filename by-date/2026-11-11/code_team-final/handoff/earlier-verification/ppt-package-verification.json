@@ -1,0 +1,24 @@
+{
+  "slides": 18,
+  "zip_crc_passed": true,
+  "all_xml_parsed": true,
+  "internal_relationships_passed": true,
+  "unchanged_slide_xml": [
+    1,
+    2,
+    9,
+    11,
+    12,
+    14,
+    16,
+    17,
+    18
+  ],
+  "all_original_media_preserved": true,
+  "video_placeholder_slide11_unchanged": true,
+  "pdf_export": false,
+  "visual_render_checked": false,
+  "reason": "사용자 요청으로 PDF 및 렌더링 검사 생략",
+  "source_ppt_sha256": "3084a3d0b0693c67406bfa53b2199ef14787d93d8ac01593e9f1d45dc30f46b6",
+  "output_ppt_sha256": "d45ea414950ba8adc0006dc3022dca85e938cbc70f06d92a56609fc4098201aa"
+}

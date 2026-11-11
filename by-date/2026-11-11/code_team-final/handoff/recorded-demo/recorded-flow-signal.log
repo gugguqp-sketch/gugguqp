@@ -1,0 +1,61 @@
+{
+  "all_criteria_passed": true,
+  "criteria": {
+    "previous_full_scenario_passed": true,
+    "native_three_lights": true,
+    "expected_phase_order": true,
+    "no_red_stop_line_violation": true,
+    "cross_yellow_clearance": true,
+    "all_red_clearance": true,
+    "green_does_not_override_hazard_braking": true,
+    "physical_trial_completed": true,
+    "B_waits_for_left_signal": true,
+    "B_crosses_only_on_green": true,
+    "A_uses_outer_right_connector": true,
+    "B_actual_left_turn": true,
+    "A_right_is_uncontrolled_and_observed_clear": true,
+    "A_right_from_outer_lane": true,
+    "A_no_staged_stop_before_right": true,
+    "all_three_native_lights_bound": true,
+    "M_accelerates_only_after_clearance": true,
+    "M_return_is_faster": true
+  },
+  "M_post_pass": {
+    "return_peak_km_h": 50.18825569152832,
+    "north_peak_km_h": 68.5672119140625,
+    "acceleration_events": [
+      {
+        "event": "M 자율차 완전 통과 후 가속",
+        "sim_s": 10.43333387747407,
+        "clearance_m": 2.158466036204746,
+        "speed_m_s": 12.748804092407227
+      }
+    ]
+  },
+  "A_red_stopped_s": 0.0,
+  "minimum_red_front_gap_m": -9.900734531056003,
+  "events": [
+    {
+      "event": "T910 신호 변경",
+      "sim_s": 0.0,
+      "stage": "CROSS_GREEN"
+    },
+    {
+      "event": "T910 신호 변경",
+      "sim_s": 62.400003254413605,
+      "stage": "CROSS_YELLOW"
+    },
+    {
+      "event": "T910 신호 변경",
+      "sim_s": 64.40000335872173,
+      "stage": "ALL_RED"
+    },
+    {
+      "event": "T910 신호 변경",
+      "sim_s": 65.4000034108758,
+      "stage": "EGO_GREEN"
+    }
+  ],
+  "whole_sim_s": 127.63333998993039,
+  "source": "CARLA TrafficLight.get_state + 지도 정지선; 카메라 인식 아님"
+}

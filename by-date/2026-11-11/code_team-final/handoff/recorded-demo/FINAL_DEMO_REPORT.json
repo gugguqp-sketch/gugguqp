@@ -1,0 +1,63 @@
+{
+  "runs": {
+    "기본v29": {
+      "run": "final-demo-v29-20261110-01",
+      "whole_sim_s": 126.40000659227371,
+      "collisions": 0,
+      "errors": 0,
+      "min_body_gap_m": 0.5823788722336742,
+      "crosswalk_overlap": {
+        "samples": 63,
+        "first_s": 8.700000453740358,
+        "definition": "초입 road1 횡단보도 XY 사각형과 A 평가 차체 사각형의 위험정지 중 겹침. 진입허가 이전 정지선 검사와 별도이며 법적 위반 판정은 아님"
+      },
+      "stopline_passed": true,
+      "t_signal_passed": true,
+      "code_sha256": "606fcdac2af0482d86123be22dc30108379db648e00aeb669bc8d7d843383738",
+      "config_sha256": "646d3db83fb5df52258cb1dfff5fc12b61082a655b25328cb7a32a41cc03dfe3"
+    },
+    "녹화flow": {
+      "run": "final-demo-recorded-flow-20261110-01",
+      "whole_sim_s": 127.63333998993039,
+      "collisions": 0,
+      "errors": 0,
+      "min_body_gap_m": 0.5823885178539284,
+      "crosswalk_overlap": {
+        "samples": 0,
+        "first_s": null,
+        "definition": "초입 road1 횡단보도 XY 사각형과 A 평가 차체 사각형의 위험정지 중 겹침. 진입허가 이전 정지선 검사와 별도이며 법적 위반 판정은 아님"
+      },
+      "stopline_passed": true,
+      "t_signal_passed": true,
+      "code_sha256": "606fcdac2af0482d86123be22dc30108379db648e00aeb669bc8d7d843383738",
+      "config_sha256": "0d27150729d1c1cef4cf154771473ff4435c045a6eaf52b08e3c17eb24389fcb"
+    }
+  },
+  "video_checks": {
+    "continuous": {
+      "all_checks_passed": true,
+      "video": {
+        "readyState": 4,
+        "duration": 126.9,
+        "width": 1920,
+        "height": 1080,
+        "error": null
+      }
+    },
+    "highlights": {
+      "all_checks_passed": true,
+      "video": {
+        "readyState": 4,
+        "duration": 77.366666,
+        "width": 1920,
+        "height": 1080,
+        "error": null
+      }
+    }
+  },
+  "recording": "results/final-demo-recording-20261110-02/desktop.webm",
+  "raw_recording_completed": true,
+  "source_control_changed": false,
+  "ppt_modified": false,
+  "presentation_pc_tested": false
+}

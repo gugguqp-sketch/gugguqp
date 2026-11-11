@@ -1,0 +1,114 @@
+[
+  {
+    "run": "flow-fast-20261110-03",
+    "status": "외곽 출발·위험 대응·내리막·갓길 주차 완료",
+    "errors": [],
+    "collisions": [],
+    "walker_config": {
+      "enabled": true,
+      "model": "walker.pedestrian.0009",
+      "parked_index": 3,
+      "front_offset_m": 5.0,
+      "start_y": -5.8,
+      "speed_m_s": 2.0,
+      "trigger_A_x": -53.0,
+      "turn_y": -1.85,
+      "look_s": 0.4,
+      "return_speed_m_s": 2.0,
+      "return_y": -7.2
+    },
+    "W_start_s": 31.03333495184779,
+    "guard_stop_s": 32.7333350405097,
+    "actual_stopped_s": 33.06666839122772,
+    "resume_s": 37.03333526477218,
+    "minimum_A_W_body_gap_m": 4.314949857864599,
+    "minimum_any_W_body_gap_m": 1.3833283440179973,
+    "start": {
+      "sim_s": "31.03333495184779",
+      "x": "-53.057373046875",
+      "speed_m_s": "4.0252838134765625",
+      "brake": "0.0",
+      "target_speed_m_s": "4.5",
+      "sensor_reason": "관측된 정차 물체 옆 가림 구역 사전 감속",
+      "eval_A_child_gap_m": "13.857138884553033"
+    },
+    "brake": {
+      "sim_s": "32.7333350405097",
+      "x": "-59.508636474609375",
+      "speed_m_s": "2.6557509899139404",
+      "brake": "1.0",
+      "target_speed_m_s": "0.0",
+      "sensor_reason": "관측 횡단 물체의 진로 접근으로 정지",
+      "eval_A_child_gap_m": "7.11653430604188"
+    },
+    "stopped": {
+      "sim_s": "33.06666839122772",
+      "x": "-60.09893035888672",
+      "speed_m_s": "0.00024144041526596993",
+      "brake": "1.0",
+      "target_speed_m_s": "0.0",
+      "sensor_reason": "관측 횡단 물체의 진로 접근으로 정지",
+      "eval_A_child_gap_m": "6.525964625928384"
+    },
+    "braking_time_s": 0.3333333507180214,
+    "braking_travel_m": 0.5902938842773438,
+    "mean_deceleration_m_s2": 7.966528233009199
+  },
+  {
+    "run": "pedestrian-surprise-20261110-01",
+    "status": "실패",
+    "errors": [
+      "Traceback (most recent call last):\n  File \"/home/jm8973/autonomous-driving-sim/scripts/yongam_complete_trial.py\", line 624, in run\n    if not hidden or max(r['W_returns'] for r in hidden)!=0:raise RuntimeError('이동 A의 W 사전 가림 검증 미달')\nRuntimeError: 이동 A의 W 사전 가림 검증 미달\n"
+    ],
+    "collisions": [],
+    "walker_config": {
+      "enabled": true,
+      "model": "walker.pedestrian.0009",
+      "parked_index": 3,
+      "front_offset_m": 5.0,
+      "start_y": -5.8,
+      "speed_m_s": 3.0,
+      "trigger_A_x": -58.0,
+      "turn_y": -1.85,
+      "look_s": 0.4,
+      "return_speed_m_s": 2.0,
+      "return_y": -7.2
+    },
+    "W_start_s": 32.23333501443267,
+    "guard_stop_s": 33.53333508223295,
+    "actual_stopped_s": 33.53333508223295,
+    "resume_s": 37.633335296064615,
+    "minimum_A_W_body_gap_m": 4.186002669132328,
+    "minimum_any_W_body_gap_m": 1.3833283499124023,
+    "start": {
+      "sim_s": "32.23333501443267",
+      "x": "-58.01801300048828",
+      "speed_m_s": "4.025277137756348",
+      "brake": "0.0",
+      "target_speed_m_s": "4.5",
+      "sensor_reason": "관측된 정차 물체 옆 가림 구역 사전 감속",
+      "eval_A_child_gap_m": "9.056548954326708"
+    },
+    "brake": {
+      "sim_s": "32.83333504572511",
+      "x": "-60.43324661254883",
+      "speed_m_s": "4.025277137756348",
+      "brake": "1.0",
+      "target_speed_m_s": "0.0",
+      "sensor_reason": "관측 물체와 간격 조절",
+      "eval_A_child_gap_m": "6.499506518588196"
+    },
+    "stopped": {
+      "sim_s": "33.53333508223295",
+      "x": "-62.267822265625",
+      "speed_m_s": "0.0001003472862066701",
+      "brake": "1.0",
+      "target_speed_m_s": "0.0",
+      "sensor_reason": "관측 횡단 물체의 진로 접근으로 정지",
+      "eval_A_child_gap_m": "4.357072982522182"
+    },
+    "braking_time_s": 0.7000000365078449,
+    "braking_travel_m": 1.8345756530761719,
+    "mean_deceleration_m_s2": 5.750252257915462
+  }
+]

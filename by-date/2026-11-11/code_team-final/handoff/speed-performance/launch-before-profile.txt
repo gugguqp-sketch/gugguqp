@@ -1,0 +1,20 @@
+         1301956 function calls (1036484 primitive calls) in 0.297 seconds
+
+   Ordered by: cumulative time
+   List reduced from 36 to 12 due to restriction <12>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.297    0.297 /home/jm8973/autonomous-driving-sim/scripts/yongam_random_motorcycle.py:263(launch_decision)
+        2    0.002    0.001    0.296    0.148 /home/jm8973/autonomous-driving-sim/scripts/yongam_random_motorcycle.py:212(plan_launch)
+       50    0.002    0.000    0.244    0.005 /home/jm8973/autonomous-driving-sim/scripts/yongam_random_motorcycle.py:193(route_clearance)
+312277/46805    0.039    0.000    0.242    0.000 {built-in method builtins.min}
+     9760    0.002    0.000    0.237    0.000 /home/jm8973/autonomous-driving-sim/scripts/yongam_random_motorcycle.py:208(<genexpr>)
+     7808    0.010    0.000    0.235    0.000 /home/jm8973/autonomous-driving-sim/scripts/t_junction_fixture.py:26(polygon_distance)
+   257664    0.048    0.000    0.201    0.000 /home/jm8973/autonomous-driving-sim/scripts/t_junction_fixture.py:46(<genexpr>)
+   249856    0.118    0.000    0.153    0.000 /home/jm8973/autonomous-driving-sim/scripts/t_junction_fixture.py:40(point_segment)
+       50    0.030    0.001    0.051    0.001 /home/jm8973/autonomous-driving-sim/scripts/yongam_pressure_motorcycle.py:23(overtake)
+   300686    0.021    0.000    0.021    0.000 {built-in method builtins.max}
+    21398    0.007    0.000    0.010    0.000 /home/jm8973/autonomous-driving-sim/scripts/yongam_motorcycle.py:10(smooth)
+     1953    0.002    0.000    0.004    0.000 /home/jm8973/autonomous-driving-sim/scripts/yongam_routes.py:103(rectangle)
+
+

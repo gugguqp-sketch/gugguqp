@@ -1,0 +1,313 @@
+{
+  "map": "melon_intersection.xodr",
+  "frame_note": "xodr: x=동, y=북, hdg 반시계. carla: y_carla=-y, yaw=-hdg(도). road/lane/s 로 carla.Map.get_waypoint_xodr(road_id, lane_id, s) 호출 가능.",
+  "roads": {
+    "south": 1,
+    "east": 2,
+    "north": 3,
+    "west": 4,
+    "junction": 900,
+    "A_left_turn": 102,
+    "B_right_turn": 107,
+    "B_right_turn_wide": 108,
+    "M_through": 101
+  },
+  "crosswalk_s_range": [
+    1.0,
+    5.0
+  ],
+  "stop_line_s": 6.0,
+  "points": {
+    "A_spawn": {
+      "desc": "자율주행차 A 출발 (남쪽 접근로, 북쪽으로 진행 후 서쪽 좌회전)",
+      "road_id": 1,
+      "lane_id": 1,
+      "s": 60.0,
+      "t": 1.75,
+      "xodr": {
+        "x": 1.75,
+        "y": -72.5,
+        "hdg_deg": 90.0
+      },
+      "carla": {
+        "x": 1.75,
+        "y": 72.5,
+        "z": 0.3,
+        "yaw": -90.0
+      }
+    },
+    "A_stop_line": {
+      "desc": "A 대기 위치 = 정지선 (앞범퍼 기준)",
+      "road_id": 1,
+      "lane_id": 1,
+      "s": 6.0,
+      "t": 1.75,
+      "xodr": {
+        "x": 1.75,
+        "y": -18.5,
+        "hdg_deg": 90.0
+      },
+      "carla": {
+        "x": 1.75,
+        "y": 18.5,
+        "z": 0.3,
+        "yaw": -90.0
+      }
+    },
+    "M_spawn": {
+      "desc": "추월 오토바이 M 출발 (A 뒤 20 m)",
+      "road_id": 1,
+      "lane_id": 1,
+      "s": 80.0,
+      "t": 1.75,
+      "xodr": {
+        "x": 1.75,
+        "y": -92.5,
+        "hdg_deg": 90.0
+      },
+      "carla": {
+        "x": 1.75,
+        "y": 92.5,
+        "z": 0.3,
+        "yaw": -90.0
+      }
+    },
+    "M_overtake_start": {
+      "desc": "M 중앙선 침범 시작 지점 (반대 차로)",
+      "road_id": 1,
+      "lane_id": -1,
+      "s": 35.0,
+      "t": -1.75,
+      "xodr": {
+        "x": -1.75,
+        "y": -47.5,
+        "hdg_deg": 90.0
+      },
+      "carla": {
+        "x": -1.75,
+        "y": 47.5,
+        "z": 0.3,
+        "yaw": -90.0
+      }
+    },
+    "M_overtake_end": {
+      "desc": "M 이 반대 차로로 교차로에 들어가는 지점",
+      "road_id": 1,
+      "lane_id": -1,
+      "s": 2.0,
+      "t": -1.75,
+      "xodr": {
+        "x": -1.75,
+        "y": -14.5,
+        "hdg_deg": 90.0
+      },
+      "carla": {
+        "x": -1.75,
+        "y": 14.5,
+        "z": 0.3,
+        "yaw": -90.0
+      }
+    },
+    "M_exit_through": {
+      "desc": "M 직진 출구 (북쪽)",
+      "road_id": 3,
+      "lane_id": -1,
+      "s": 30.0,
+      "t": -1.75,
+      "xodr": {
+        "x": 1.75,
+        "y": 42.5,
+        "hdg_deg": 90.0
+      },
+      "carla": {
+        "x": 1.75,
+        "y": -42.5,
+        "z": 0.3,
+        "yaw": -90.0
+      }
+    },
+    "M_exit_left": {
+      "desc": "M 좌회전 출구 (서쪽 1차로)",
+      "road_id": 4,
+      "lane_id": -1,
+      "s": 30.0,
+      "t": -1.625,
+      "xodr": {
+        "x": -39.25,
+        "y": 1.625,
+        "hdg_deg": 180.0
+      },
+      "carla": {
+        "x": -39.25,
+        "y": -1.625,
+        "z": 0.3,
+        "yaw": -180.0
+      }
+    },
+    "B_spawn": {
+      "desc": "수동 운전차 B 출발 (북쪽 접근로, 남쪽으로 진행 후 우회전)",
+      "road_id": 3,
+      "lane_id": 1,
+      "s": 50.0,
+      "t": 1.75,
+      "xodr": {
+        "x": -1.75,
+        "y": 62.5,
+        "hdg_deg": -90.0
+      },
+      "carla": {
+        "x": -1.75,
+        "y": -62.5,
+        "z": 0.3,
+        "yaw": 90.0
+      }
+    },
+    "B_stop_line": {
+      "desc": "B 정지선 (앞범퍼 기준)",
+      "road_id": 3,
+      "lane_id": 1,
+      "s": 6.0,
+      "t": 1.75,
+      "xodr": {
+        "x": -1.75,
+        "y": 18.5,
+        "hdg_deg": -90.0
+      },
+      "carla": {
+        "x": -1.75,
+        "y": -18.5,
+        "z": 0.3,
+        "yaw": 90.0
+      }
+    },
+    "B_exit": {
+      "desc": "B 출구 (P1 때문에 서쪽 1차로로 진입하는 경우)",
+      "road_id": 4,
+      "lane_id": -1,
+      "s": 100.0,
+      "t": -1.625,
+      "xodr": {
+        "x": -109.25,
+        "y": 1.625,
+        "hdg_deg": 180.0
+      },
+      "carla": {
+        "x": -109.25,
+        "y": -1.625,
+        "z": 0.3,
+        "yaw": -180.0
+      }
+    },
+    "P1": {
+      "desc": "④ 불법 정차 차량 P1 중심 (서쪽 2차로, 횡단보도 8 m 앞)",
+      "road_id": 4,
+      "lane_id": -2,
+      "s": 15.4,
+      "t": -5.25,
+      "xodr": {
+        "x": -24.65,
+        "y": 5.25,
+        "hdg_deg": 180.0
+      },
+      "carla": {
+        "x": -24.65,
+        "y": -5.25,
+        "z": 0.3,
+        "yaw": -180.0
+      }
+    },
+    "P2": {
+      "desc": "⑤ 정차 승합차 P2 중심 (서쪽 2차로, P1 에서 약 30 m)",
+      "road_id": 4,
+      "lane_id": -2,
+      "s": 50.95,
+      "t": -5.25,
+      "xodr": {
+        "x": -60.2,
+        "y": 5.25,
+        "hdg_deg": 180.0
+      },
+      "carla": {
+        "x": -60.2,
+        "y": -5.25,
+        "z": 0.3,
+        "yaw": -180.0
+      }
+    },
+    "child": {
+      "desc": "⑤ 어린이 C 대기 위치 (북쪽 보도, P2 앞범퍼 바로 앞)",
+      "road_id": 4,
+      "lane_id": -3,
+      "s": 54.55,
+      "t": -6.9,
+      "xodr": {
+        "x": -63.8,
+        "y": 6.9,
+        "hdg_deg": -90.0
+      },
+      "carla": {
+        "x": -63.8,
+        "y": -6.9,
+        "z": 1.0,
+        "yaw": 90.0
+      }
+    },
+    "conflict_point": {
+      "desc": "어린이 경로와 A 경로(서쪽 1차로 중심)가 만나는 점",
+      "road_id": 4,
+      "lane_id": -1,
+      "s": 54.55,
+      "t": -1.625,
+      "xodr": {
+        "x": -63.8,
+        "y": 1.625,
+        "hdg_deg": 180.0
+      },
+      "carla": {
+        "x": -63.8,
+        "y": -1.625,
+        "z": 1.0,
+        "yaw": -180.0
+      }
+    },
+    "A_goal": {
+      "desc": "A 목표 지점 (서쪽 1차로)",
+      "road_id": 4,
+      "lane_id": -1,
+      "s": 120.0,
+      "t": -1.625,
+      "xodr": {
+        "x": -129.25,
+        "y": 1.625,
+        "hdg_deg": 180.0
+      },
+      "carla": {
+        "x": -129.25,
+        "y": -1.625,
+        "z": 0.3,
+        "yaw": -180.0
+      }
+    }
+  },
+  "child_trigger": {
+    "note": "A 앞범퍼가 conflict_point 에 닿기 TTC 초 전에 어린이 출발. TTC = 이동거리 / 어린이 속도",
+    "child_distance_to_A_path_m": 4.33,
+    "examples": [
+      {
+        "child_speed_mps": 1.4,
+        "ttc_s": 3.09,
+        "A_30kmh_trigger_s_on_west_road": 28.8
+      },
+      {
+        "child_speed_mps": 2.0,
+        "ttc_s": 2.16,
+        "A_30kmh_trigger_s_on_west_road": 36.5
+      },
+      {
+        "child_speed_mps": 2.5,
+        "ttc_s": 1.73,
+        "A_30kmh_trigger_s_on_west_road": 40.1
+      }
+    ]
+  }
+}

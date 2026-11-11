@@ -1,0 +1,56 @@
+{
+  "source": "results/final-demo-recording-20261110-02/desktop.webm",
+  "source_sha256": "228fb9c3cad893894df767cddf10119f8c8a92549e1634373d89d6d8c0d36c99",
+  "output": "results/final-demo-video-20261110-01/발표용_주요구간_flow.mp4",
+  "output_sha256": "a0f76edbeff6e94a5de30df097238326b140f4557fb3894c22fecf05b68effff",
+  "segments": [
+    {
+      "label": "맞은편 양보와 후방 오토바이 대응",
+      "start_s": 81.766,
+      "end_s": 108.705,
+      "first_frame_s": 81.798,
+      "last_frame_s": 108.699,
+      "output_start_s": 0.0,
+      "output_end_s": 26.917,
+      "input_frames": 1160
+    },
+    {
+      "label": "가림 보행자 대응과 재출발",
+      "start_s": 118.763,
+      "end_s": 135.053,
+      "first_frame_s": 118.795,
+      "last_frame_s": 135.035,
+      "output_start_s": 26.917,
+      "output_end_s": 43.166,
+      "input_frames": 771
+    },
+    {
+      "label": "신호 구간과 주행 연결",
+      "start_s": 152.521,
+      "end_s": 162.689,
+      "first_frame_s": 152.553,
+      "last_frame_s": 162.685,
+      "output_start_s": 43.166,
+      "output_end_s": 53.331,
+      "input_frames": 465
+    },
+    {
+      "label": "주차와 정지 유지",
+      "start_s": 177.857,
+      "end_s": 201.911,
+      "first_frame_s": 177.889,
+      "last_frame_s": 201.893,
+      "output_start_s": 53.331,
+      "output_end_s": 77.37,
+      "input_frames": 1122
+    }
+  ],
+  "duration_s": 77.366666666,
+  "codec": "video/x-h264, stream-format=(string)avc, alignment=(string)au, level=(string)4, profile=(string)main, codec_data=(buffer)014d4028ffe1001e674d4028eca03c0113f2e02d40404050000003001000000303c8f183196001000468efbc80, width=(int)1920, height=(int)1080, framerate=(fraction)30/1, pixel-aspect-ratio=(fraction)1/1, colorimetry=(string)bt709",
+  "width": 1920,
+  "height": 1080,
+  "frames": 3518,
+  "playback_speed": 1.0,
+  "caption": "발췌 구간 연결·고정 flow, 센서와 CARLA의 실제동시녹화",
+  "audio": false
+}

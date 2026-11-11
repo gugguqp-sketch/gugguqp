@@ -1,0 +1,20 @@
+{
+  "source": "results/final-demo-recording-20261110-02/desktop.webm",
+  "source_sha256": "228fb9c3cad893894df767cddf10119f8c8a92549e1634373d89d6d8c0d36c99",
+  "output": "results/final-demo-video-20261110-01/발표용_연속시연_flow.mp4",
+  "output_sha256": "24dca1e38d5435f9d80f724fabc6e621fd1bee26859ef5b20f8978ca8592cae1",
+  "bytes": 93512034,
+  "duration_s": 126.9,
+  "width": 1920,
+  "height": 1080,
+  "codec": "video/x-h264, stream-format=(string)avc, alignment=(string)au, level=(string)4, profile=(string)main, codec_data=(buffer)014d4028ffe1001e674d4028eca03c0113f2e02d40404050000003001000000303c8f183196001000468efbc80, width=(int)1920, height=(int)1080, framerate=(fraction)30/1, pixel-aspect-ratio=(fraction)1/1, colorimetry=(string)bt709",
+  "conversion_wall_s": 41.86640349100003,
+  "audio": "무음 영상: 오디오 제외",
+  "segment": {
+    "start_requested_s": 75.0,
+    "end_requested_s": 201.911,
+    "first_source_frame_s": 75.032,
+    "input_frames": 5854
+  },
+  "note": "출력30fps는 인코딩 형식. 원래 측정/주행 속도를 바꾸거나 실제 렌더FPS를 의미하지 않음. 최종 PowerPoint 재생은 발표 PC에서 확인 필요."
+}

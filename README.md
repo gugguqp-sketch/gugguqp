@@ -1,5 +1,10 @@
 # CARLA 자율주행 팀 프로젝트
 
+> **2026-11-11 추가:** 날짜별 전체 자료와 최신 코드는 [by-date/](by-date/README.md)에 있습니다.
+> - 최신 코드: [팀원 최신본 + 무단횡단·카메라 차선 유지](by-date/2026-11-11/code_team-final), [우리 v29 + 키보드 오토바이 등](by-date/2026-11-11/code_v29-main)
+> - [날짜별 개선사항(CHANGELOG)](CHANGELOG.md) · [날짜별 이슈(ISSUES)](ISSUES.md)
+> - 아래 내용은 2026-11-05 중간발표 기준입니다.
+
 **최신 실행 코드는 [simulation/](simulation/README.md)에 있습니다.** 2026-11-05 중간발표 준비본: 주행v20/배경v13/CARLA0.9.15/Python3.10/Ubuntu22.04입니다. 이전 이력과 루트의 과거 자료는 보존했습니다.
 
 ## 지금까지 한 것

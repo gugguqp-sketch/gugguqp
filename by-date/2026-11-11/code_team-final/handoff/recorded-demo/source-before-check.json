@@ -1,0 +1,28 @@
+{
+  "changed_since_previous": [
+    "docs/next-session.md",
+    "docs/progress.md"
+  ],
+  "files": [
+    {
+      "path": "scripts/yongam_complete_trial.py",
+      "sha256": "606fcdac2af0482d86123be22dc30108379db648e00aeb669bc8d7d843383738"
+    },
+    {
+      "path": "scripts/yongam_entry_guard.py",
+      "sha256": "31a237db99c8fe4ccb650c303ea8112517546ae44f346c5b79d3f72b99324cae"
+    },
+    {
+      "path": "scripts/yongam_flow_guard.py",
+      "sha256": "1786c0053bbe9002a9de6d673558ff9f4f1039c1ab3f7524af7adcbc9c18e8d1"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v29.json",
+      "sha256": "646d3db83fb5df52258cb1dfff5fc12b61082a655b25328cb7a32a41cc03dfe3"
+    },
+    {
+      "path": "configs/yongam/complete-signal-v29-flow.json",
+      "sha256": "0d27150729d1c1cef4cf154771473ff4435c045a6eaf52b08e3c17eb24389fcb"
+    }
+  ]
+}

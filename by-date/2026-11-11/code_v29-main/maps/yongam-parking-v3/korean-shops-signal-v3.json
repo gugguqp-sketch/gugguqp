@@ -1,0 +1,95 @@
+{
+  "version": 7,
+  "layout": "korean-shops",
+  "description": "시작 동서 보도 침범 제거: 남쪽 건물 y53/35, 전체 바닥 검증·내리막/주차 배경",
+  "building_mix": [
+    {
+      "asset": "/Game/Carla/Static/Building/SM_Block10_3.SM_Block10_3",
+      "scale": 0.9
+    },
+    {
+      "asset": "/Game/Carla/Static/Building/SM_Block10_2.SM_Block10_2",
+      "scale": 0.6
+    },
+    {
+      "asset": "/Game/Carla/Static/Building/SM_Block10_1.SM_Block10_1",
+      "scale": 0.5
+    }
+  ],
+  "name_sources": [
+    "https://www.mega-mgccoffee.com/",
+    "https://www.genesiskorea.co.kr/company/summary.asp"
+  ],
+  "fictional_names": [
+    "오늘국밥",
+    "리셋 PC방",
+    "용암 당구클럽",
+    "포커스 독서실",
+    "골목포차",
+    "한결부동산",
+    "마음 영어학원",
+    "봄날 헤어",
+    "용암 약국",
+    "온기 식당"
+  ],
+  "refurbish": false,
+  "neutral_texture": false,
+  "side_signs": true,
+  "approach_building": {
+    "asset": "/Game/Carla/Static/Building/SM_Apartment02_1.SM_Apartment02_1",
+    "scale": 1.3
+  },
+  "approach_stations": [
+    -57,
+    -40,
+    35,
+    53
+  ],
+  "varied_sides": true,
+  "map_file": "maps/yongam-parking-v3/yongam_signal_map.xodr",
+  "pedestrian_environment": true,
+  "tree_asset": "/Game/Carla/Static/Vegetation/Trees/SM_Maple_S_v7.SM_Maple_S_v7",
+  "tree_scale": 0.85,
+  "elevation_aware": true,
+  "ground_z": -3.12,
+  "outer_environment": true,
+  "west_frontage": true,
+  "parking_edge_line": true,
+  "outer_start_stations": [
+    25.0,
+    55.0,
+    85.0,
+    120.0,
+    155.0
+  ],
+  "outer_building_gap_m": 2.0,
+  "west_straight_buildings": true,
+  "approach_setback_m": 3.0,
+  "outer_extra_buildings": [
+    {
+      "road": 8,
+      "lane": -1,
+      "s": 119.0,
+      "scale": 0.35
+    },
+    {
+      "road": 8,
+      "lane": -1,
+      "s": 157.0,
+      "scale": 0.35
+    },
+    {
+      "road": 8,
+      "lane": 1,
+      "s": 91.0,
+      "scale": 0.35
+    },
+    {
+      "road": 8,
+      "lane": 1,
+      "s": 62.0,
+      "scale": 0.35
+    }
+  ],
+  "audit_approach_footprints": true
+}

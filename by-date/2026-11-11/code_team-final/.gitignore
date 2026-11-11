@@ -1,0 +1,23 @@
+# CARLA/다운로드/개인 Python 환경은 각 PC에서 준비
+carla-*/
+downloads/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# 원본 실행 기록과 배포 생성물은 로컬 보존; 선별 근거는 evidence/에 별도 관리
+results/
+deliverables/
+*.zip
+*.tar.gz
+*.whl
+*.egg
+# 인증·개인 설정
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.credentials*
+.DS_Store

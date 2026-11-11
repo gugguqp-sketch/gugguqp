@@ -1,0 +1,1183 @@
+[
+  {
+    "first_telemetry_wall_time": "2026-11-10T08:51:45.439410+09:00",
+    "summary_written_time": "2026-11-10T08:53:51.319896+09:00",
+    "crosswalk_stationary_overlap": {
+      "samples": 63,
+      "first_s": 8.700000453740358,
+      "definition": "초입 road1 횡단보도 XY 사각형과 A 평가 차체 사각형의 위험정지 중 겹침. 진입허가 이전 정지선 검사와 별도이며 법적 위반 판정은 아님"
+    },
+    "label": "v29-01",
+    "run": "verify-team-20261110-v29-01",
+    "mode": "v29",
+    "config_sha256": "646d3db83fb5df52258cb1dfff5fc12b61082a655b25328cb7a32a41cc03dfe3",
+    "source_sha256": {
+      "yongam_monitor_analysis.py": "804f866f6babd979a283d7d01e21210ac99c7955ac808ae2296a05ccad1b5ad8",
+      "yongam_monitor_extras.py": "1c949ed172f84c5375704b7ee1b7c80c87036f8addeea26520357b32435144ed",
+      "yongam_distance_baseline.py": "27992eec2753d8504cc3e28627d8d696e6d99bca07ddcb045d0f8eda4f088be4",
+      "yongam_telemetry.py": "af19c785189cda25c7660731eec0f30e2bb5445c88e46311be298a5a9b7c08fa",
+      "yongam_background_traffic.py": "b31d2678ad838a00d54b6dd505fc31299566a7bef9bc4e7a65bac5d77afa34b8",
+      "yongam_t_lane_scenario.py": "dc703566fd3809d7bf1ba7c4267f58d4b665456ddd370814af73cdb1ce51e997",
+      "yongam_t_signal.py": "339b76e338ab40b58e202f5b37edcd342ac01ee959147be67180f43f50121758",
+      "yongam_complete_trial.py": "606fcdac2af0482d86123be22dc30108379db648e00aeb669bc8d7d843383738",
+      "yongam_complete_support.py": "2011e59b16dd05874a3f074d50357f1cf0565c8b82c6be0bbd4eebd5466c1427",
+      "yongam_intro_traffic.py": "30aa0850712cd898bf759b867b836a631850d3cd6dc0973df052863f1923cbbc",
+      "yongam_pressure_motorcycle.py": "d06c2a3f58a82f53af5548dd579d74b15fd0d183937e3be439af8ac4444cc8a8",
+      "yongam_parking.py": "3b47eb6930e29e1fd05aa8c03bd378f84de4cfa59d6879789f31480d11ff81a4",
+      "yongam_parallel.py": "9cf16d44d9017b208b2de9328e8e5bb8e28a9e7e80072f742f5df5e73e8398a7",
+      "yongam_extended_routes.py": "b6b0384ec5ac8a53ce787c23875558ccc97ff91899a0bf3bf764090ecd1fdbd1",
+      "yongam_pedestrian_guard.py": "5944d4e1c55a738ea3c135ad3e07f873de848382b6ae0bd88a9803f987ed69d9",
+      "carla_trial_cleanup.py": "6ac8a01cb2cf12ef659ab14ad5db86fd7d6e2c03ccf4e98133957876452587af",
+      "yongam_entry_guard.py": "31a237db99c8fe4ccb650c303ea8112517546ae44f346c5b79d3f72b99324cae",
+      "yongam_motorcycle.py": "2165e604471a0bb4cbb78ba8c0a59db58ea4b29e3a4290b9621d039db9dc48b7",
+      "yongam_lidar_follow.py": "4fdc8e3385c9165fa6e028230dac3cfe11b2d7bc0eba6c5754d50481ef55421f",
+      "yongam_routes.py": "9267b8f342a4096e50f55ad00718194a40df2554a23f261942d5165d84970c2c",
+      "turn_route_follower.py": "79700dc22c53c0061bde2e5f42421defd68a1b96ed2159f01e39b836f33147d8",
+      "t_junction_fixture.py": "4ae76aea3b2f6aa2f22ecfe6ab4162552a51d96037a68c31ddefe8d9359a59a4",
+      "lidar_tracking.py": "3419b500b54c1d2cd72e556314a8b47a136f0f52ccbce2c72b5951f78ebbd2e3",
+      "path_tracking_geometry.py": "fe10aed342e7adde5842a3680634a455b7dd40963004cc6ec23150fe3cb30df9"
+    },
+    "whole_sim_s": 126.36667325720191,
+    "main_sim_s": 87.3666712231934,
+    "exit_code": 0,
+    "status": "외곽 출발·위험 대응·내리막·갓길 주차 완료",
+    "motion_completed": true,
+    "collisions": 0,
+    "errors": [],
+    "min_body_gap_m": 0.5823807497782078,
+    "max_path_error_m": 0.36671352593337847,
+    "M_peak_raw_km_h": 72.27335357666016,
+    "M_cruise_target_m_s": 20.0,
+    "M_target": {
+      "start_s": 31.4,
+      "launch_s": 3.0,
+      "cruise_m_s": 20.0,
+      "max_speed_m_s": 24.0,
+      "shift_m_s": 14.0,
+      "post_pass_shift_m_s": 20.0,
+      "post_pass_cruise_m_s": 22.0
+    },
+    "M_level": null,
+    "M_seed": null,
+    "M_requested_conditions": null,
+    "M_runtime": null,
+    "M_blocked_since_s": null,
+    "M_candidate_evidence": {
+      "active_samples": 23,
+      "center_within_3m_samples": 23,
+      "remembered_position_reason_samples": 0,
+      "observed_modes": [
+        "stop"
+      ],
+      "configured_tracking_caps_m_s": [
+        30.0
+      ],
+      "definition": "같은 frame의 실제 M 위치와 위험 후보 중심의 거리<3m. 후보 종류 인식 결과가 아니며 기억 번호 승계의 작동 여부는 이 지표만으로 확정하지 않음"
+    },
+    "M_metrics": {
+      "frames": 2621,
+      "dt_mean_s": 0.03333333507180214,
+      "peak_speed_km_h": 71.52982929774694,
+      "max_long_acc_m_s2": 5.5544203177450004,
+      "max_long_dec_m_s2": 13.385076797878048,
+      "max_jerk_m_s3": 58.136755159125705,
+      "max_yaw_rate_deg_s": 23.60165142049492,
+      "max_lat_acc_m_s2": 6.3255805329365336,
+      "cut_back_y": -9.347098350524902,
+      "cut_back_sim_s": 12.066667295992374,
+      "min_A_M_body_gap_m": 0.7399844249359009,
+      "A_turn_guard_stopped": true,
+      "A_turn_guard_stop_s": 8.10000042244792,
+      "M_launch_sim_s": 8.433333773165941,
+      "M_launch_y": 35.50905990600586
+    },
+    "preentry": {
+      "enabled": false,
+      "command_samples": 0,
+      "actual_stop_pose": null
+    },
+    "entry": {
+      "seen": true,
+      "passed": true,
+      "stop_at": 2.7000001408159733,
+      "allow_at": 6.300000328570604,
+      "first_seen_at": 2.0000001043081284,
+      "first_seen_ego": {
+        "x": 1.6501013040542603,
+        "y": 21.027931213378906,
+        "speed": 2.875305414199829
+      }
+    },
+    "flow": null,
+    "actual_turn_stop_s": 8.700000453740358,
+    "first_zero_target_s": 8.10000042244792,
+    "full_legacy_check_passed": true,
+    "failed_checks": {},
+    "independent_motion_safety_passed": true,
+    "cleanup_confirmed": true,
+    "settings_restored": true,
+    "actors_restored": true
+  },
+  {
+    "first_telemetry_wall_time": "2026-11-10T08:54:18.261187+09:00",
+    "summary_written_time": "2026-11-10T08:56:29.130090+09:00",
+    "crosswalk_stationary_overlap": {
+      "samples": 162,
+      "first_s": 7.000000365078449,
+      "definition": "초입 road1 횡단보도 XY 사각형과 A 평가 차체 사각형의 위험정지 중 겹침. 진입허가 이전 정지선 검사와 별도이며 법적 위반 판정은 아님"
+    },
+    "label": "quick-01",
+    "run": "verify-team-20261110-quick-01",
+    "mode": "quick",
+    "config_sha256": "2e04172d4d92d9910f3211c5bfdab65c95b60b8b32b9752f2f78c807054300b1",
+    "source_sha256": {
+      "yongam_monitor_analysis.py": "804f866f6babd979a283d7d01e21210ac99c7955ac808ae2296a05ccad1b5ad8",
+      "yongam_monitor_extras.py": "1c949ed172f84c5375704b7ee1b7c80c87036f8addeea26520357b32435144ed",
+      "yongam_distance_baseline.py": "27992eec2753d8504cc3e28627d8d696e6d99bca07ddcb045d0f8eda4f088be4",
+      "yongam_telemetry.py": "af19c785189cda25c7660731eec0f30e2bb5445c88e46311be298a5a9b7c08fa",
+      "yongam_background_traffic.py": "b31d2678ad838a00d54b6dd505fc31299566a7bef9bc4e7a65bac5d77afa34b8",
+      "yongam_t_lane_scenario.py": "dc703566fd3809d7bf1ba7c4267f58d4b665456ddd370814af73cdb1ce51e997",
+      "yongam_t_signal.py": "339b76e338ab40b58e202f5b37edcd342ac01ee959147be67180f43f50121758",
+      "yongam_complete_trial.py": "606fcdac2af0482d86123be22dc30108379db648e00aeb669bc8d7d843383738",
+      "yongam_complete_support.py": "2011e59b16dd05874a3f074d50357f1cf0565c8b82c6be0bbd4eebd5466c1427",
+      "yongam_intro_traffic.py": "30aa0850712cd898bf759b867b836a631850d3cd6dc0973df052863f1923cbbc",
+      "yongam_pressure_motorcycle.py": "d06c2a3f58a82f53af5548dd579d74b15fd0d183937e3be439af8ac4444cc8a8",
+      "yongam_parking.py": "3b47eb6930e29e1fd05aa8c03bd378f84de4cfa59d6879789f31480d11ff81a4",
+      "yongam_parallel.py": "9cf16d44d9017b208b2de9328e8e5bb8e28a9e7e80072f742f5df5e73e8398a7",
+      "yongam_extended_routes.py": "b6b0384ec5ac8a53ce787c23875558ccc97ff91899a0bf3bf764090ecd1fdbd1",
+      "yongam_pedestrian_guard.py": "5944d4e1c55a738ea3c135ad3e07f873de848382b6ae0bd88a9803f987ed69d9",
+      "carla_trial_cleanup.py": "6ac8a01cb2cf12ef659ab14ad5db86fd7d6e2c03ccf4e98133957876452587af",
+      "yongam_entry_guard.py": "31a237db99c8fe4ccb650c303ea8112517546ae44f346c5b79d3f72b99324cae",
+      "yongam_motorcycle.py": "2165e604471a0bb4cbb78ba8c0a59db58ea4b29e3a4290b9621d039db9dc48b7",
+      "yongam_lidar_follow.py": "4fdc8e3385c9165fa6e028230dac3cfe11b2d7bc0eba6c5754d50481ef55421f",
+      "yongam_routes.py": "9267b8f342a4096e50f55ad00718194a40df2554a23f261942d5165d84970c2c",
+      "turn_route_follower.py": "79700dc22c53c0061bde2e5f42421defd68a1b96ed2159f01e39b836f33147d8",
+      "t_junction_fixture.py": "4ae76aea3b2f6aa2f22ecfe6ab4162552a51d96037a68c31ddefe8d9359a59a4",
+      "lidar_tracking.py": "3419b500b54c1d2cd72e556314a8b47a136f0f52ccbce2c72b5951f78ebbd2e3",
+      "yongam_quick_entry.py": "9f2a6447f2ddff371ee7523c34302cecb6a105cdec95e288a1ddedc3f49a3a5a",
+      "yongam_flow_guard.py": "24849557597cba2efe1d7ce4c8900cfa00a67b8da7935259000f93e289d67db9",
+      "yongam_random_motorcycle.py": "711eaca38d2ee6ab0334b3b897f396b845ccc42930e5e332c7e2164db6c654bd",
+      "path_tracking_geometry.py": "fe10aed342e7adde5842a3680634a455b7dd40963004cc6ec23150fe3cb30df9"
+    },
+    "whole_sim_s": 126.96667328849435,
+    "main_sim_s": 87.60000456869602,
+    "exit_code": 0,
+    "status": "외곽 출발·위험 대응·내리막·갓길 주차 완료",
+    "motion_completed": true,
+    "collisions": 0,
+    "errors": [],
+    "min_body_gap_m": 0.5823601261438519,
+    "max_path_error_m": 0.36671352593337847,
+    "M_peak_raw_km_h": 72.72293472290039,
+    "M_cruise_target_m_s": 20.0,
+    "M_target": {
+      "start_s": 31.4,
+      "launch_s": 3.0,
+      "cruise_m_s": 20.0,
+      "max_speed_m_s": 24.0,
+      "shift_m_s": 14.0,
+      "post_pass_shift_m_s": 20.0,
+      "post_pass_cruise_m_s": 22.0
+    },
+    "M_level": 0,
+    "M_seed": null,
+    "M_requested_conditions": {
+      "seed": null,
+      "level": 0,
+      "level_name": "v29 고정값 · 출발 계획만",
+      "launch_delay_s": 0.0,
+      "reference": "A 가 v29 보다 일찍 출발해 교차로 안쪽에 설 수 있으므로, M 이 A 실제 위치를 보고 출발·복귀 구간을 정하게 함(값은 v29 그대로)"
+    },
+    "M_runtime": {
+      "shift_length_m": 24.0,
+      "M_return": {
+        "return_start_y": 7.0,
+        "return_end_y": -14.5,
+        "shift_style": "smooth",
+        "shift_ramp_m": 8.0,
+        "pass_x": -1.4,
+        "end_y": -75.0
+      },
+      "planned_clearance_m": 1.2126608046405492,
+      "clearance_ok": true,
+      "adjusted": true,
+      "launch_y": 35.865501403808594,
+      "launch_sim_s": 8.466667108237743,
+      "A_released_sim_s": 5.100000265985727,
+      "A_pose": {
+        "x": 1.6496785879135132,
+        "y": 16.410480499267578,
+        "z": 0.0017320060869678855,
+        "pitch": -6.147169915493578e-05,
+        "yaw": -90.00884246826172,
+        "roll": -6.103514533606358e-05
+      },
+      "A_speed": 4.840972565034463e-07
+    },
+    "M_blocked_since_s": null,
+    "M_candidate_evidence": {
+      "active_samples": 55,
+      "center_within_3m_samples": 55,
+      "remembered_position_reason_samples": 0,
+      "observed_modes": [
+        "stop"
+      ],
+      "configured_tracking_caps_m_s": [
+        30.0
+      ],
+      "definition": "같은 frame의 실제 M 위치와 위험 후보 중심의 거리<3m. 후보 종류 인식 결과가 아니며 기억 번호 승계의 작동 여부는 이 지표만으로 확정하지 않음"
+    },
+    "M_metrics": {
+      "frames": 2628,
+      "dt_mean_s": 0.03333333507180214,
+      "peak_speed_km_h": 72.02642604282924,
+      "max_long_acc_m_s2": 6.3433923137760315,
+      "max_long_dec_m_s2": 13.208245736842823,
+      "max_jerk_m_s3": 55.55055166746721,
+      "max_yaw_rate_deg_s": 25.678602163925305,
+      "max_lat_acc_m_s2": 7.027070540246311,
+      "cut_back_y": -9.050810813903809,
+      "cut_back_sim_s": 13.733334049582481,
+      "min_A_M_body_gap_m": 1.0985109929660348,
+      "A_turn_guard_stopped": true,
+      "A_turn_guard_stop_s": 6.466667003929615,
+      "M_launch_sim_s": 8.466667108237743,
+      "M_launch_y": 35.865501403808594
+    },
+    "preentry": {
+      "enabled": false,
+      "command_samples": 0,
+      "actual_stop_pose": null
+    },
+    "entry": {
+      "seen": true,
+      "passed": true,
+      "stop_at": 2.7000001408159733,
+      "allow_at": 5.100000265985727,
+      "first_seen_at": 2.0000001043081284,
+      "first_seen_ego": {
+        "x": 1.6501013040542603,
+        "y": 21.027931213378906,
+        "speed": 2.875305414199829
+      }
+    },
+    "flow": null,
+    "actual_turn_stop_s": 7.000000365078449,
+    "first_zero_target_s": 6.466667003929615,
+    "full_legacy_check_passed": false,
+    "failed_checks": {
+      "verified-stopline.json": {
+        "previous_full_scenario_passed": false
+      },
+      "verified-entry-arrival.json": {
+        "previous_full_scenario_passed": false
+      },
+      "verified-parallel.json": {
+        "prior_complete": false
+      },
+      "verified-retreat.json": {
+        "previous_M_B_preserved": false
+      },
+      "verified-metrics.json": {
+        "B_sensor_brake_after_M_during_merge": false
+      },
+      "verified-t-signal.json": {
+        "previous_full_scenario_passed": false
+      },
+      "verified-complete.json": {
+        "prior_hazards_preserved": false
+      },
+      "verified-flow.json": {
+        "previous_full_scenario_passed": false
+      }
+    },
+    "independent_motion_safety_passed": true,
+    "cleanup_confirmed": true,
+    "settings_restored": true,
+    "actors_restored": true
+  },
+  {
+    "first_telemetry_wall_time": "2026-11-10T08:57:27.196511+09:00",
+    "summary_written_time": "2026-11-10T08:59:37.622346+09:00",
+    "crosswalk_stationary_overlap": {
+      "samples": 0,
+      "first_s": null,
+      "definition": "초입 road1 횡단보도 XY 사각형과 A 평가 차체 사각형의 위험정지 중 겹침. 진입허가 이전 정지선 검사와 별도이며 법적 위반 판정은 아님"
+    },
+    "label": "flow-01",
+    "run": "verify-team-20261110-flow-01",
+    "mode": "flow",
+    "config_sha256": "0d27150729d1c1cef4cf154771473ff4435c045a6eaf52b08e3c17eb24389fcb",
+    "source_sha256": {
+      "yongam_monitor_analysis.py": "804f866f6babd979a283d7d01e21210ac99c7955ac808ae2296a05ccad1b5ad8",
+      "yongam_monitor_extras.py": "1c949ed172f84c5375704b7ee1b7c80c87036f8addeea26520357b32435144ed",
+      "yongam_distance_baseline.py": "27992eec2753d8504cc3e28627d8d696e6d99bca07ddcb045d0f8eda4f088be4",
+      "yongam_telemetry.py": "af19c785189cda25c7660731eec0f30e2bb5445c88e46311be298a5a9b7c08fa",
+      "yongam_background_traffic.py": "b31d2678ad838a00d54b6dd505fc31299566a7bef9bc4e7a65bac5d77afa34b8",
+      "yongam_t_lane_scenario.py": "dc703566fd3809d7bf1ba7c4267f58d4b665456ddd370814af73cdb1ce51e997",
+      "yongam_t_signal.py": "339b76e338ab40b58e202f5b37edcd342ac01ee959147be67180f43f50121758",
+      "yongam_complete_trial.py": "606fcdac2af0482d86123be22dc30108379db648e00aeb669bc8d7d843383738",
+      "yongam_complete_support.py": "2011e59b16dd05874a3f074d50357f1cf0565c8b82c6be0bbd4eebd5466c1427",
+      "yongam_intro_traffic.py": "30aa0850712cd898bf759b867b836a631850d3cd6dc0973df052863f1923cbbc",
+      "yongam_pressure_motorcycle.py": "d06c2a3f58a82f53af5548dd579d74b15fd0d183937e3be439af8ac4444cc8a8",
+      "yongam_parking.py": "3b47eb6930e29e1fd05aa8c03bd378f84de4cfa59d6879789f31480d11ff81a4",
+      "yongam_parallel.py": "9cf16d44d9017b208b2de9328e8e5bb8e28a9e7e80072f742f5df5e73e8398a7",
+      "yongam_extended_routes.py": "b6b0384ec5ac8a53ce787c23875558ccc97ff91899a0bf3bf764090ecd1fdbd1",
+      "yongam_pedestrian_guard.py": "5944d4e1c55a738ea3c135ad3e07f873de848382b6ae0bd88a9803f987ed69d9",
+      "carla_trial_cleanup.py": "6ac8a01cb2cf12ef659ab14ad5db86fd7d6e2c03ccf4e98133957876452587af",
+      "yongam_entry_guard.py": "31a237db99c8fe4ccb650c303ea8112517546ae44f346c5b79d3f72b99324cae",
+      "yongam_motorcycle.py": "2165e604471a0bb4cbb78ba8c0a59db58ea4b29e3a4290b9621d039db9dc48b7",
+      "yongam_lidar_follow.py": "4fdc8e3385c9165fa6e028230dac3cfe11b2d7bc0eba6c5754d50481ef55421f",
+      "yongam_routes.py": "9267b8f342a4096e50f55ad00718194a40df2554a23f261942d5165d84970c2c",
+      "turn_route_follower.py": "79700dc22c53c0061bde2e5f42421defd68a1b96ed2159f01e39b836f33147d8",
+      "t_junction_fixture.py": "4ae76aea3b2f6aa2f22ecfe6ab4162552a51d96037a68c31ddefe8d9359a59a4",
+      "lidar_tracking.py": "3419b500b54c1d2cd72e556314a8b47a136f0f52ccbce2c72b5951f78ebbd2e3",
+      "yongam_quick_entry.py": "9f2a6447f2ddff371ee7523c34302cecb6a105cdec95e288a1ddedc3f49a3a5a",
+      "yongam_flow_guard.py": "24849557597cba2efe1d7ce4c8900cfa00a67b8da7935259000f93e289d67db9",
+      "yongam_random_motorcycle.py": "711eaca38d2ee6ab0334b3b897f396b845ccc42930e5e332c7e2164db6c654bd",
+      "path_tracking_geometry.py": "fe10aed342e7adde5842a3680634a455b7dd40963004cc6ec23150fe3cb30df9"
+    },
+    "whole_sim_s": 127.13333996385336,
+    "main_sim_s": 88.46667128056288,
+    "exit_code": 0,
+    "status": "외곽 출발·위험 대응·내리막·갓길 주차 완료",
+    "motion_completed": true,
+    "collisions": 0,
+    "errors": [],
+    "min_body_gap_m": 0.5823763517924315,
+    "max_path_error_m": 0.36671352593337847,
+    "M_peak_raw_km_h": 70.05235748291015,
+    "M_cruise_target_m_s": 20.0,
+    "M_target": {
+      "start_s": 31.4,
+      "launch_s": 3.0,
+      "cruise_m_s": 20.0,
+      "max_speed_m_s": 24.0,
+      "shift_m_s": 14.0,
+      "post_pass_shift_m_s": 20.0,
+      "post_pass_cruise_m_s": 22.0
+    },
+    "M_level": 0,
+    "M_seed": null,
+    "M_requested_conditions": {
+      "seed": null,
+      "level": 0,
+      "level_name": "v29 고정값 · 출발 계획만",
+      "launch_delay_s": 0.0,
+      "reference": "flow 판단은 A 가 v29 보다 교차로 안쪽에 설 수 있어, M 이 A 실제 위치를 보고 출발·복귀 구간을 정하게 함"
+    },
+    "M_runtime": {
+      "shift_length_m": 24.0,
+      "M_return": {
+        "return_start_y": 7.0,
+        "return_end_y": -14.5,
+        "shift_style": "smooth",
+        "shift_ramp_m": 8.0,
+        "pass_x": -1.6,
+        "end_y": -75.0
+      },
+      "planned_clearance_m": 1.2453731409438227,
+      "clearance_ok": true,
+      "adjusted": true,
+      "launch_y": 31.616220474243164,
+      "launch_sim_s": 7.900000412017107,
+      "A_released_sim_s": 5.100000265985727,
+      "A_pose": {
+        "x": 1.6501257419586182,
+        "y": 13.001813888549805,
+        "z": 0.0017293357523158193,
+        "pitch": 0.0003893207758665085,
+        "yaw": -89.99944305419922,
+        "roll": -6.103514533606358e-05
+      },
+      "A_speed": 3.56990385055542
+    },
+    "M_blocked_since_s": null,
+    "M_candidate_evidence": {
+      "active_samples": 35,
+      "center_within_3m_samples": 21,
+      "remembered_position_reason_samples": 0,
+      "observed_modes": [
+        "slow",
+        "stop"
+      ],
+      "configured_tracking_caps_m_s": [
+        30.0
+      ],
+      "definition": "같은 frame의 실제 M 위치와 위험 후보 중심의 거리<3m. 후보 종류 인식 결과가 아니며 기억 번호 승계의 작동 여부는 이 지표만으로 확정하지 않음"
+    },
+    "M_metrics": {
+      "frames": 2654,
+      "dt_mean_s": 0.03333333507180214,
+      "peak_speed_km_h": 69.37152786254883,
+      "max_long_acc_m_s2": 5.7228515034217535,
+      "max_long_dec_m_s2": 12.695253838922286,
+      "max_jerk_m_s3": 53.06199996699632,
+      "max_yaw_rate_deg_s": 24.581499180098156,
+      "max_lat_acc_m_s2": 5.961636083083508,
+      "cut_back_y": -9.457090377807617,
+      "cut_back_sim_s": 11.36666725948453,
+      "min_A_M_body_gap_m": 1.8712547323311584,
+      "A_turn_guard_stopped": true,
+      "A_turn_guard_stop_s": 8.800000458955765,
+      "M_launch_sim_s": 7.900000412017107,
+      "M_launch_y": 31.616220474243164
+    },
+    "preentry": {
+      "enabled": false,
+      "command_samples": 0,
+      "actual_stop_pose": null
+    },
+    "entry": {
+      "seen": true,
+      "passed": true,
+      "stop_at": 2.7000001408159733,
+      "allow_at": 5.100000265985727,
+      "first_seen_at": 2.0000001043081284,
+      "first_seen_ego": {
+        "x": 1.6501013040542603,
+        "y": 21.027931213378906,
+        "speed": 2.875305414199829
+      }
+    },
+    "flow": {
+      "entry_gap_accepted": false,
+      "entry_gap": null,
+      "entry_stop_at": 2.7000001408159733,
+      "turn_intervention_at": 5.600000292062759,
+      "turn_full_stop_at": 8.800000458955765,
+      "turn_emergency_at": 8.800000458955765,
+      "turn_min_target_m_s": 0.0,
+      "turn_restored_at": 13.800000719726086
+    },
+    "actual_turn_stop_s": 9.333333820104599,
+    "first_zero_target_s": 8.800000458955765,
+    "full_legacy_check_passed": true,
+    "failed_checks": {},
+    "independent_motion_safety_passed": true,
+    "cleanup_confirmed": true,
+    "settings_restored": true,
+    "actors_restored": true
+  },
+  {
+    "first_telemetry_wall_time": "2026-11-10T09:00:31.660650+09:00",
+    "summary_written_time": "2026-11-10T09:02:48.578655+09:00",
+    "crosswalk_stationary_overlap": {
+      "samples": 0,
+      "first_s": null,
+      "definition": "초입 road1 횡단보도 XY 사각형과 A 평가 차체 사각형의 위험정지 중 겹침. 진입허가 이전 정지선 검사와 별도이며 법적 위반 판정은 아님"
+    },
+    "label": "flow-L1-s7-01",
+    "run": "verify-team-20261110-flow-L1-s7-01",
+    "mode": "flow",
+    "config_sha256": "639afb7183d66df20ce8f935d3305f074c0b208cccbd9c57f78558211daa312d",
+    "source_sha256": {
+      "yongam_monitor_analysis.py": "804f866f6babd979a283d7d01e21210ac99c7955ac808ae2296a05ccad1b5ad8",
+      "yongam_monitor_extras.py": "1c949ed172f84c5375704b7ee1b7c80c87036f8addeea26520357b32435144ed",
+      "yongam_distance_baseline.py": "27992eec2753d8504cc3e28627d8d696e6d99bca07ddcb045d0f8eda4f088be4",
+      "yongam_telemetry.py": "af19c785189cda25c7660731eec0f30e2bb5445c88e46311be298a5a9b7c08fa",
+      "yongam_background_traffic.py": "b31d2678ad838a00d54b6dd505fc31299566a7bef9bc4e7a65bac5d77afa34b8",
+      "yongam_t_lane_scenario.py": "dc703566fd3809d7bf1ba7c4267f58d4b665456ddd370814af73cdb1ce51e997",
+      "yongam_t_signal.py": "339b76e338ab40b58e202f5b37edcd342ac01ee959147be67180f43f50121758",
+      "yongam_complete_trial.py": "606fcdac2af0482d86123be22dc30108379db648e00aeb669bc8d7d843383738",
+      "yongam_complete_support.py": "2011e59b16dd05874a3f074d50357f1cf0565c8b82c6be0bbd4eebd5466c1427",
+      "yongam_intro_traffic.py": "30aa0850712cd898bf759b867b836a631850d3cd6dc0973df052863f1923cbbc",
+      "yongam_pressure_motorcycle.py": "d06c2a3f58a82f53af5548dd579d74b15fd0d183937e3be439af8ac4444cc8a8",
+      "yongam_parking.py": "3b47eb6930e29e1fd05aa8c03bd378f84de4cfa59d6879789f31480d11ff81a4",
+      "yongam_parallel.py": "9cf16d44d9017b208b2de9328e8e5bb8e28a9e7e80072f742f5df5e73e8398a7",
+      "yongam_extended_routes.py": "b6b0384ec5ac8a53ce787c23875558ccc97ff91899a0bf3bf764090ecd1fdbd1",
+      "yongam_pedestrian_guard.py": "5944d4e1c55a738ea3c135ad3e07f873de848382b6ae0bd88a9803f987ed69d9",
+      "carla_trial_cleanup.py": "6ac8a01cb2cf12ef659ab14ad5db86fd7d6e2c03ccf4e98133957876452587af",
+      "yongam_entry_guard.py": "31a237db99c8fe4ccb650c303ea8112517546ae44f346c5b79d3f72b99324cae",
+      "yongam_motorcycle.py": "2165e604471a0bb4cbb78ba8c0a59db58ea4b29e3a4290b9621d039db9dc48b7",
+      "yongam_lidar_follow.py": "4fdc8e3385c9165fa6e028230dac3cfe11b2d7bc0eba6c5754d50481ef55421f",
+      "yongam_routes.py": "9267b8f342a4096e50f55ad00718194a40df2554a23f261942d5165d84970c2c",
+      "turn_route_follower.py": "79700dc22c53c0061bde2e5f42421defd68a1b96ed2159f01e39b836f33147d8",
+      "t_junction_fixture.py": "4ae76aea3b2f6aa2f22ecfe6ab4162552a51d96037a68c31ddefe8d9359a59a4",
+      "lidar_tracking.py": "3419b500b54c1d2cd72e556314a8b47a136f0f52ccbce2c72b5951f78ebbd2e3",
+      "yongam_quick_entry.py": "9f2a6447f2ddff371ee7523c34302cecb6a105cdec95e288a1ddedc3f49a3a5a",
+      "yongam_flow_guard.py": "24849557597cba2efe1d7ce4c8900cfa00a67b8da7935259000f93e289d67db9",
+      "yongam_random_motorcycle.py": "711eaca38d2ee6ab0334b3b897f396b845ccc42930e5e332c7e2164db6c654bd",
+      "path_tracking_geometry.py": "fe10aed342e7adde5842a3680634a455b7dd40963004cc6ec23150fe3cb30df9"
+    },
+    "whole_sim_s": 126.66667327284813,
+    "main_sim_s": 87.50000456348062,
+    "exit_code": 0,
+    "status": "외곽 출발·위험 대응·내리막·갓길 주차 완료",
+    "motion_completed": true,
+    "collisions": 0,
+    "errors": [],
+    "min_body_gap_m": 0.5823849325226347,
+    "max_path_error_m": 0.36671352593337847,
+    "M_peak_raw_km_h": 31.35149574279785,
+    "M_cruise_target_m_s": 16.116,
+    "M_target": {
+      "start_s": 31.4,
+      "launch_s": 3.0,
+      "cruise_m_s": 16.116,
+      "max_speed_m_s": 24.0,
+      "shift_m_s": 12.015,
+      "post_pass_shift_m_s": 18.015,
+      "post_pass_cruise_m_s": 18.116
+    },
+    "M_level": 1,
+    "M_seed": 7,
+    "M_requested_conditions": {
+      "seed": 7,
+      "level": 1,
+      "level_name": "보통",
+      "launch_delay_s": 0.194,
+      "planned": {
+        "ratio": 0.6980754992275218,
+        "shift_lat_m_s2": 2.822241557919942,
+        "return_lat_m_s2": 9.990793982026487,
+        "baseline_shift_lat_m_s2": 4.124006776466163,
+        "baseline_return_lat_m_s2": 14.311910378006571,
+        "planned_shift_length_m": 31.11985398707993
+      },
+      "reference": "김동범 외(2023) 대한공간정보학회지 31(4) 43-51 의 평가 항목(급가속·급회전) 참고, 단계는 v29 대비 상대 강도"
+    },
+    "M_runtime": {
+      "shift_length_m": 21.906,
+      "M_return": {
+        "return_start_y": 4.608,
+        "return_end_y": -17.586,
+        "shift_style": "smooth",
+        "shift_ramp_m": 8.0,
+        "pass_x": -1.632,
+        "end_y": -75.0
+      },
+      "planned_clearance_m": 1.4324942204765314,
+      "clearance_ok": true,
+      "adjusted": true,
+      "launch_y": 30.444293975830078,
+      "launch_sim_s": 8.066667087376118,
+      "A_released_sim_s": 5.100000265985727,
+      "A_pose": {
+        "x": 1.6502097845077515,
+        "y": 12.40707015991211,
+        "z": 0.0017308997921645641,
+        "pitch": 0.00012294339830987155,
+        "yaw": -89.99480438232422,
+        "roll": -0.0007934568566270173
+      },
+      "A_speed": 3.568700075149536
+    },
+    "M_blocked_since_s": null,
+    "M_candidate_evidence": {
+      "active_samples": 46,
+      "center_within_3m_samples": 35,
+      "remembered_position_reason_samples": 0,
+      "observed_modes": [
+        "slow",
+        "stop"
+      ],
+      "configured_tracking_caps_m_s": [
+        30.0
+      ],
+      "definition": "같은 frame의 실제 M 위치와 위험 후보 중심의 거리<3m. 후보 종류 인식 결과가 아니며 기억 번호 승계의 작동 여부는 이 지표만으로 확정하지 않음"
+    },
+    "M_metrics": {
+      "frames": 2625,
+      "dt_mean_s": 0.03333333507180214,
+      "peak_speed_km_h": 31.350984682355612,
+      "max_long_acc_m_s2": 1.9560976370649843,
+      "max_long_dec_m_s2": 6.226292694159555,
+      "max_jerk_m_s3": 15.817863236594004,
+      "max_yaw_rate_deg_s": 12.837201441556749,
+      "max_lat_acc_m_s2": 1.903508521669414,
+      "cut_back_y": -12.33965015411377,
+      "cut_back_sim_s": 13.500000704079866,
+      "min_A_M_body_gap_m": 1.0855820839459898,
+      "A_turn_guard_stopped": true,
+      "A_turn_guard_stop_s": 9.800000511109829,
+      "M_launch_sim_s": 8.066667087376118,
+      "M_launch_y": 30.444293975830078
+    },
+    "preentry": {
+      "enabled": false,
+      "command_samples": 0,
+      "actual_stop_pose": null
+    },
+    "entry": {
+      "seen": true,
+      "passed": true,
+      "stop_at": 2.7000001408159733,
+      "allow_at": 5.100000265985727,
+      "first_seen_at": 1.9666667692363262,
+      "first_seen_ego": {
+        "x": 1.6501058340072632,
+        "y": 21.12456512451172,
+        "speed": 2.9338290691375732
+      }
+    },
+    "flow": {
+      "entry_gap_accepted": false,
+      "entry_gap": null,
+      "entry_stop_at": 2.7000001408159733,
+      "turn_intervention_at": 5.600000292062759,
+      "turn_full_stop_at": 9.800000511109829,
+      "turn_emergency_at": 9.800000511109829,
+      "turn_min_target_m_s": 0.0,
+      "turn_restored_at": 12.400000646710396
+    },
+    "actual_turn_stop_s": 10.033333856612444,
+    "first_zero_target_s": 9.800000511109829,
+    "full_legacy_check_passed": true,
+    "failed_checks": {},
+    "independent_motion_safety_passed": true,
+    "cleanup_confirmed": true,
+    "settings_restored": true,
+    "actors_restored": true
+  },
+  {
+    "first_telemetry_wall_time": "2026-11-10T09:03:44.530577+09:00",
+    "summary_written_time": "2026-11-10T09:04:24.555420+09:00",
+    "crosswalk_stationary_overlap": {
+      "samples": 0,
+      "first_s": null,
+      "definition": "초입 road1 횡단보도 XY 사각형과 A 평가 차체 사각형의 위험정지 중 겹침. 진입허가 이전 정지선 검사와 별도이며 법적 위반 판정은 아님"
+    },
+    "label": "flow-L2-s7-01",
+    "run": "verify-team-20261110-flow-L2-s7-01",
+    "mode": "flow",
+    "config_sha256": "d11a1141d459bebd9a301a96064569862a45a3ea1d0acac149d8cc6b0d989a9f",
+    "source_sha256": {
+      "yongam_monitor_analysis.py": "804f866f6babd979a283d7d01e21210ac99c7955ac808ae2296a05ccad1b5ad8",
+      "yongam_monitor_extras.py": "1c949ed172f84c5375704b7ee1b7c80c87036f8addeea26520357b32435144ed",
+      "yongam_distance_baseline.py": "27992eec2753d8504cc3e28627d8d696e6d99bca07ddcb045d0f8eda4f088be4",
+      "yongam_telemetry.py": "af19c785189cda25c7660731eec0f30e2bb5445c88e46311be298a5a9b7c08fa",
+      "yongam_background_traffic.py": "b31d2678ad838a00d54b6dd505fc31299566a7bef9bc4e7a65bac5d77afa34b8",
+      "yongam_t_lane_scenario.py": "dc703566fd3809d7bf1ba7c4267f58d4b665456ddd370814af73cdb1ce51e997",
+      "yongam_t_signal.py": "339b76e338ab40b58e202f5b37edcd342ac01ee959147be67180f43f50121758",
+      "yongam_complete_trial.py": "606fcdac2af0482d86123be22dc30108379db648e00aeb669bc8d7d843383738",
+      "yongam_complete_support.py": "2011e59b16dd05874a3f074d50357f1cf0565c8b82c6be0bbd4eebd5466c1427",
+      "yongam_intro_traffic.py": "30aa0850712cd898bf759b867b836a631850d3cd6dc0973df052863f1923cbbc",
+      "yongam_pressure_motorcycle.py": "d06c2a3f58a82f53af5548dd579d74b15fd0d183937e3be439af8ac4444cc8a8",
+      "yongam_parking.py": "3b47eb6930e29e1fd05aa8c03bd378f84de4cfa59d6879789f31480d11ff81a4",
+      "yongam_parallel.py": "9cf16d44d9017b208b2de9328e8e5bb8e28a9e7e80072f742f5df5e73e8398a7",
+      "yongam_extended_routes.py": "b6b0384ec5ac8a53ce787c23875558ccc97ff91899a0bf3bf764090ecd1fdbd1",
+      "yongam_pedestrian_guard.py": "5944d4e1c55a738ea3c135ad3e07f873de848382b6ae0bd88a9803f987ed69d9",
+      "carla_trial_cleanup.py": "6ac8a01cb2cf12ef659ab14ad5db86fd7d6e2c03ccf4e98133957876452587af",
+      "yongam_entry_guard.py": "31a237db99c8fe4ccb650c303ea8112517546ae44f346c5b79d3f72b99324cae",
+      "yongam_motorcycle.py": "2165e604471a0bb4cbb78ba8c0a59db58ea4b29e3a4290b9621d039db9dc48b7",
+      "yongam_lidar_follow.py": "4fdc8e3385c9165fa6e028230dac3cfe11b2d7bc0eba6c5754d50481ef55421f",
+      "yongam_routes.py": "9267b8f342a4096e50f55ad00718194a40df2554a23f261942d5165d84970c2c",
+      "turn_route_follower.py": "79700dc22c53c0061bde2e5f42421defd68a1b96ed2159f01e39b836f33147d8",
+      "t_junction_fixture.py": "4ae76aea3b2f6aa2f22ecfe6ab4162552a51d96037a68c31ddefe8d9359a59a4",
+      "lidar_tracking.py": "3419b500b54c1d2cd72e556314a8b47a136f0f52ccbce2c72b5951f78ebbd2e3",
+      "yongam_quick_entry.py": "9f2a6447f2ddff371ee7523c34302cecb6a105cdec95e288a1ddedc3f49a3a5a",
+      "yongam_flow_guard.py": "24849557597cba2efe1d7ce4c8900cfa00a67b8da7935259000f93e289d67db9",
+      "yongam_random_motorcycle.py": "711eaca38d2ee6ab0334b3b897f396b845ccc42930e5e332c7e2164db6c654bd",
+      "path_tracking_geometry.py": "fe10aed342e7adde5842a3680634a455b7dd40963004cc6ec23150fe3cb30df9"
+    },
+    "whole_sim_s": null,
+    "main_sim_s": null,
+    "exit_code": 1,
+    "status": "실패",
+    "motion_completed": false,
+    "collisions": 0,
+    "errors": [
+      "Traceback (most recent call last):\n  File \"/home/jm8973/autonomous-driving-sim/scripts/yongam_complete_trial.py\", line 282, in run\n    if minimum<.5:raise RuntimeError('차체 간격0.5m 미달')\nRuntimeError: 차체 간격0.5m 미달\n"
+    ],
+    "min_body_gap_m": 0.3058277667014817,
+    "max_path_error_m": 0.36671352593337847,
+    "M_peak_raw_km_h": 40.67213859558105,
+    "M_cruise_target_m_s": 18.174,
+    "M_target": {
+      "start_s": 31.4,
+      "launch_s": 3.0,
+      "cruise_m_s": 18.174,
+      "max_speed_m_s": 24.0,
+      "shift_m_s": 14.015,
+      "post_pass_shift_m_s": 20.015,
+      "post_pass_cruise_m_s": 20.174
+    },
+    "M_level": 2,
+    "M_seed": 7,
+    "M_requested_conditions": {
+      "seed": 7,
+      "level": 2,
+      "level_name": "공격적",
+      "launch_delay_s": 0.194,
+      "planned": {
+        "ratio": 1.0107130159737094,
+        "shift_lat_m_s2": 4.099814408187803,
+        "return_lat_m_s2": 14.465234102500455,
+        "baseline_shift_lat_m_s2": 4.124006776466163,
+        "baseline_return_lat_m_s2": 14.311910378006571,
+        "planned_shift_length_m": 29.20747578431883
+      },
+      "reference": "김동범 외(2023) 대한공간정보학회지 31(4) 43-51 의 평가 항목(급가속·급회전) 참고, 단계는 v29 대비 상대 강도"
+    },
+    "M_runtime": {
+      "shift_length_m": 24.47115609658786,
+      "M_return": {
+        "return_start_y": 5.876,
+        "return_end_y": -14.319,
+        "shift_style": "smooth",
+        "shift_ramp_m": 8.0,
+        "pass_x": -1.432,
+        "end_y": -75.0
+      },
+      "planned_clearance_m": 1.20413100447564,
+      "clearance_ok": true,
+      "adjusted": true,
+      "launch_y": 30.119613647460938,
+      "launch_sim_s": 8.56666711345315,
+      "A_released_sim_s": 5.066666930913925,
+      "A_pose": {
+        "x": 1.7059890031814575,
+        "y": 10.551135063171387,
+        "z": 0.0017312049167230725,
+        "pitch": 7.51320767449215e-05,
+        "yaw": -88.45620727539062,
+        "roll": -0.004150390159338713
+      },
+      "A_speed": 3.5684006214141846
+    },
+    "M_blocked_since_s": 8.066667087376118,
+    "M_candidate_evidence": {
+      "active_samples": 36,
+      "center_within_3m_samples": 14,
+      "remembered_position_reason_samples": 0,
+      "observed_modes": [
+        "slow",
+        "stop"
+      ],
+      "configured_tracking_caps_m_s": [
+        30.0
+      ],
+      "definition": "같은 frame의 실제 M 위치와 위험 후보 중심의 거리<3m. 후보 종류 인식 결과가 아니며 기억 번호 승계의 작동 여부는 이 지표만으로 확정하지 않음"
+    },
+    "M_metrics": {
+      "frames": 362,
+      "dt_mean_s": 0.03333333507180214,
+      "peak_speed_km_h": 40.157290077209474,
+      "max_long_acc_m_s2": 6.98978660818314,
+      "max_long_dec_m_s2": 0.6169912444651099,
+      "max_jerk_m_s3": 36.70853617875291,
+      "max_yaw_rate_deg_s": 13.612905298382305,
+      "max_lat_acc_m_s2": 2.516890436818721,
+      "min_A_M_body_gap_m": 0.5292021404742788,
+      "A_turn_guard_stopped": true,
+      "A_turn_guard_stop_s": 10.700000558048487,
+      "M_launch_sim_s": 8.56666711345315,
+      "M_launch_y": 30.119613647460938
+    },
+    "preentry": {
+      "enabled": false,
+      "command_samples": 0,
+      "actual_stop_pose": null
+    },
+    "entry": {
+      "seen": true,
+      "passed": true,
+      "stop_at": 2.7000001408159733,
+      "allow_at": 5.066666930913925,
+      "first_seen_at": 1.9666667692363262,
+      "first_seen_ego": {
+        "x": 1.6501058340072632,
+        "y": 21.12456512451172,
+        "speed": 2.9338290691375732
+      }
+    },
+    "flow": {
+      "entry_gap_accepted": false,
+      "entry_gap": null,
+      "entry_stop_at": 2.7000001408159733,
+      "turn_intervention_at": 5.30000027641654,
+      "turn_full_stop_at": 10.700000558048487,
+      "turn_emergency_at": 11.300000589340925,
+      "turn_min_target_m_s": 0.0,
+      "turn_restored_at": 6.600000344216824
+    },
+    "actual_turn_stop_s": 11.266667254269123,
+    "first_zero_target_s": 10.700000558048487,
+    "full_legacy_check_passed": false,
+    "failed_checks": {},
+    "independent_motion_safety_passed": false,
+    "cleanup_confirmed": true,
+    "settings_restored": true,
+    "actors_restored": true
+  },
+  {
+    "first_telemetry_wall_time": "2026-11-10T09:10:48.348385+09:00",
+    "summary_written_time": "2026-11-10T09:13:12.959849+09:00",
+    "crosswalk_stationary_overlap": {
+      "samples": 152,
+      "first_s": 7.5333337262272835,
+      "definition": "초입 road1 횡단보도 XY 사각형과 A 평가 차체 사각형의 위험정지 중 겹침. 진입허가 이전 정지선 검사와 별도이며 법적 위반 판정은 아님"
+    },
+    "label": "flow-L2-s7-02",
+    "run": "verify-team-20261110-flow-L2-s7-02",
+    "mode": "flow",
+    "config_sha256": "9943deb9c401cc1a623ef6ec0da01d86b6ae027ff5b24dfe04c287d71ff8ba32",
+    "source_sha256": {
+      "yongam_monitor_analysis.py": "804f866f6babd979a283d7d01e21210ac99c7955ac808ae2296a05ccad1b5ad8",
+      "yongam_monitor_extras.py": "1c949ed172f84c5375704b7ee1b7c80c87036f8addeea26520357b32435144ed",
+      "yongam_distance_baseline.py": "27992eec2753d8504cc3e28627d8d696e6d99bca07ddcb045d0f8eda4f088be4",
+      "yongam_telemetry.py": "af19c785189cda25c7660731eec0f30e2bb5445c88e46311be298a5a9b7c08fa",
+      "yongam_background_traffic.py": "b31d2678ad838a00d54b6dd505fc31299566a7bef9bc4e7a65bac5d77afa34b8",
+      "yongam_t_lane_scenario.py": "dc703566fd3809d7bf1ba7c4267f58d4b665456ddd370814af73cdb1ce51e997",
+      "yongam_t_signal.py": "339b76e338ab40b58e202f5b37edcd342ac01ee959147be67180f43f50121758",
+      "yongam_complete_trial.py": "606fcdac2af0482d86123be22dc30108379db648e00aeb669bc8d7d843383738",
+      "yongam_complete_support.py": "2011e59b16dd05874a3f074d50357f1cf0565c8b82c6be0bbd4eebd5466c1427",
+      "yongam_intro_traffic.py": "30aa0850712cd898bf759b867b836a631850d3cd6dc0973df052863f1923cbbc",
+      "yongam_pressure_motorcycle.py": "d06c2a3f58a82f53af5548dd579d74b15fd0d183937e3be439af8ac4444cc8a8",
+      "yongam_parking.py": "3b47eb6930e29e1fd05aa8c03bd378f84de4cfa59d6879789f31480d11ff81a4",
+      "yongam_parallel.py": "9cf16d44d9017b208b2de9328e8e5bb8e28a9e7e80072f742f5df5e73e8398a7",
+      "yongam_extended_routes.py": "b6b0384ec5ac8a53ce787c23875558ccc97ff91899a0bf3bf764090ecd1fdbd1",
+      "yongam_pedestrian_guard.py": "5944d4e1c55a738ea3c135ad3e07f873de848382b6ae0bd88a9803f987ed69d9",
+      "carla_trial_cleanup.py": "6ac8a01cb2cf12ef659ab14ad5db86fd7d6e2c03ccf4e98133957876452587af",
+      "yongam_entry_guard.py": "31a237db99c8fe4ccb650c303ea8112517546ae44f346c5b79d3f72b99324cae",
+      "yongam_motorcycle.py": "2165e604471a0bb4cbb78ba8c0a59db58ea4b29e3a4290b9621d039db9dc48b7",
+      "yongam_lidar_follow.py": "4fdc8e3385c9165fa6e028230dac3cfe11b2d7bc0eba6c5754d50481ef55421f",
+      "yongam_routes.py": "9267b8f342a4096e50f55ad00718194a40df2554a23f261942d5165d84970c2c",
+      "turn_route_follower.py": "79700dc22c53c0061bde2e5f42421defd68a1b96ed2159f01e39b836f33147d8",
+      "t_junction_fixture.py": "4ae76aea3b2f6aa2f22ecfe6ab4162552a51d96037a68c31ddefe8d9359a59a4",
+      "lidar_tracking.py": "3419b500b54c1d2cd72e556314a8b47a136f0f52ccbce2c72b5951f78ebbd2e3",
+      "yongam_quick_entry.py": "9f2a6447f2ddff371ee7523c34302cecb6a105cdec95e288a1ddedc3f49a3a5a",
+      "yongam_flow_guard.py": "1786c0053bbe9002a9de6d673558ff9f4f1039c1ab3f7524af7adcbc9c18e8d1",
+      "yongam_random_motorcycle.py": "711eaca38d2ee6ab0334b3b897f396b845ccc42930e5e332c7e2164db6c654bd",
+      "path_tracking_geometry.py": "fe10aed342e7adde5842a3680634a455b7dd40963004cc6ec23150fe3cb30df9"
+    },
+    "whole_sim_s": 127.56667331978679,
+    "main_sim_s": 88.06667125970125,
+    "exit_code": 0,
+    "status": "외곽 출발·위험 대응·내리막·갓길 주차 완료",
+    "motion_completed": true,
+    "collisions": 0,
+    "errors": [],
+    "min_body_gap_m": 0.5823356658324023,
+    "max_path_error_m": 0.36671352593337847,
+    "M_peak_raw_km_h": 62.47346649169922,
+    "M_cruise_target_m_s": 18.174,
+    "M_target": {
+      "start_s": 31.4,
+      "launch_s": 3.0,
+      "cruise_m_s": 18.174,
+      "max_speed_m_s": 24.0,
+      "shift_m_s": 14.015,
+      "post_pass_shift_m_s": 20.015,
+      "post_pass_cruise_m_s": 20.174
+    },
+    "M_level": 2,
+    "M_seed": 7,
+    "M_requested_conditions": {
+      "seed": 7,
+      "level": 2,
+      "level_name": "공격적",
+      "launch_delay_s": 0.194,
+      "planned": {
+        "ratio": 1.0107130159737094,
+        "shift_lat_m_s2": 4.099814408187803,
+        "return_lat_m_s2": 14.465234102500455,
+        "baseline_shift_lat_m_s2": 4.124006776466163,
+        "baseline_return_lat_m_s2": 14.311910378006571,
+        "planned_shift_length_m": 29.20747578431883
+      },
+      "reference": "김동범 외(2023) 대한공간정보학회지 31(4) 43-51 의 평가 항목(급가속·급회전) 참고, 단계는 v29 대비 상대 강도"
+    },
+    "M_runtime": {
+      "shift_length_m": 25.207,
+      "M_return": {
+        "return_start_y": 5.876,
+        "return_end_y": -14.319,
+        "shift_style": "smooth",
+        "shift_ramp_m": 8.0,
+        "pass_x": -1.532,
+        "end_y": -75.0
+      },
+      "planned_clearance_m": 1.2123771958761465,
+      "clearance_ok": true,
+      "adjusted": true,
+      "launch_y": 34.510746002197266,
+      "launch_sim_s": 8.26666709780693,
+      "A_released_sim_s": 5.066666930913925,
+      "A_pose": {
+        "x": 1.6497840881347656,
+        "y": 14.907747268676758,
+        "z": 0.0017473793122917414,
+        "pitch": -0.002684264210984111,
+        "yaw": -89.96923065185547,
+        "roll": -6.103522173361853e-05
+      },
+      "A_speed": 1.199142661789665e-05
+    },
+    "M_blocked_since_s": null,
+    "M_candidate_evidence": {
+      "active_samples": 94,
+      "center_within_3m_samples": 74,
+      "remembered_position_reason_samples": 0,
+      "observed_modes": [
+        "slow",
+        "stop"
+      ],
+      "configured_tracking_caps_m_s": [
+        30.0
+      ],
+      "definition": "같은 frame의 실제 M 위치와 위험 후보 중심의 거리<3m. 후보 종류 인식 결과가 아니며 기억 번호 승계의 작동 여부는 이 지표만으로 확정하지 않음"
+    },
+    "M_metrics": {
+      "frames": 2642,
+      "dt_mean_s": 0.03333333507180214,
+      "peak_speed_km_h": 62.03825977870397,
+      "max_long_acc_m_s2": 5.115254668171864,
+      "max_long_dec_m_s2": 11.350703036710444,
+      "max_jerk_m_s3": 45.41733785173325,
+      "max_yaw_rate_deg_s": 24.23195225980224,
+      "max_lat_acc_m_s2": 5.74240749556739,
+      "cut_back_y": -9.60814380645752,
+      "cut_back_sim_s": 13.56666737422347,
+      "min_A_M_body_gap_m": 1.0888995972319642,
+      "A_turn_guard_stopped": true,
+      "A_turn_guard_stop_s": 6.966667030006647,
+      "M_launch_sim_s": 8.26666709780693,
+      "M_launch_y": 34.510746002197266
+    },
+    "preentry": {
+      "enabled": true,
+      "command_samples": 160,
+      "actual_stop_pose": {
+        "sim_s": 7.5333337262272835,
+        "x": 1.6497842073440552,
+        "y": 14.908413887023926,
+        "yaw": -89.96923065185547,
+        "speed_m_s": 0.0002484011638443917
+      }
+    },
+    "entry": {
+      "seen": true,
+      "passed": true,
+      "stop_at": 2.7000001408159733,
+      "allow_at": 5.066666930913925,
+      "first_seen_at": 1.9666667692363262,
+      "first_seen_ego": {
+        "x": 1.6501058340072632,
+        "y": 21.12456512451172,
+        "speed": 2.9338290691375732
+      }
+    },
+    "flow": {
+      "entry_gap_accepted": false,
+      "entry_gap": null,
+      "entry_stop_at": 2.7000001408159733,
+      "turn_intervention_at": 5.30000027641654,
+      "turn_full_stop_at": 6.966667030006647,
+      "turn_emergency_at": 10.366667207330465,
+      "turn_min_target_m_s": 0.0,
+      "turn_restored_at": 12.600000657141209
+    },
+    "actual_turn_stop_s": 7.5333337262272835,
+    "first_zero_target_s": 6.966667030006647,
+    "full_legacy_check_passed": true,
+    "failed_checks": {},
+    "independent_motion_safety_passed": true,
+    "cleanup_confirmed": true,
+    "settings_restored": true,
+    "actors_restored": true
+  },
+  {
+    "first_telemetry_wall_time": "2026-11-10T09:14:08.501462+09:00",
+    "summary_written_time": "2026-11-10T09:16:19.736428+09:00",
+    "crosswalk_stationary_overlap": {
+      "samples": 161,
+      "first_s": 7.133333705365658,
+      "definition": "초입 road1 횡단보도 XY 사각형과 A 평가 차체 사각형의 위험정지 중 겹침. 진입허가 이전 정지선 검사와 별도이며 법적 위반 판정은 아님"
+    },
+    "label": "flow-L3-s7-02",
+    "run": "verify-team-20261110-flow-L3-s7-02",
+    "mode": "flow",
+    "config_sha256": "6ab444c1a82d9c0abf2bcf55138e57da26c4063ad28d33e0103c0ff30e3e3c16",
+    "source_sha256": {
+      "yongam_monitor_analysis.py": "804f866f6babd979a283d7d01e21210ac99c7955ac808ae2296a05ccad1b5ad8",
+      "yongam_monitor_extras.py": "1c949ed172f84c5375704b7ee1b7c80c87036f8addeea26520357b32435144ed",
+      "yongam_distance_baseline.py": "27992eec2753d8504cc3e28627d8d696e6d99bca07ddcb045d0f8eda4f088be4",
+      "yongam_telemetry.py": "af19c785189cda25c7660731eec0f30e2bb5445c88e46311be298a5a9b7c08fa",
+      "yongam_background_traffic.py": "b31d2678ad838a00d54b6dd505fc31299566a7bef9bc4e7a65bac5d77afa34b8",
+      "yongam_t_lane_scenario.py": "dc703566fd3809d7bf1ba7c4267f58d4b665456ddd370814af73cdb1ce51e997",
+      "yongam_t_signal.py": "339b76e338ab40b58e202f5b37edcd342ac01ee959147be67180f43f50121758",
+      "yongam_complete_trial.py": "606fcdac2af0482d86123be22dc30108379db648e00aeb669bc8d7d843383738",
+      "yongam_complete_support.py": "2011e59b16dd05874a3f074d50357f1cf0565c8b82c6be0bbd4eebd5466c1427",
+      "yongam_intro_traffic.py": "30aa0850712cd898bf759b867b836a631850d3cd6dc0973df052863f1923cbbc",
+      "yongam_pressure_motorcycle.py": "d06c2a3f58a82f53af5548dd579d74b15fd0d183937e3be439af8ac4444cc8a8",
+      "yongam_parking.py": "3b47eb6930e29e1fd05aa8c03bd378f84de4cfa59d6879789f31480d11ff81a4",
+      "yongam_parallel.py": "9cf16d44d9017b208b2de9328e8e5bb8e28a9e7e80072f742f5df5e73e8398a7",
+      "yongam_extended_routes.py": "b6b0384ec5ac8a53ce787c23875558ccc97ff91899a0bf3bf764090ecd1fdbd1",
+      "yongam_pedestrian_guard.py": "5944d4e1c55a738ea3c135ad3e07f873de848382b6ae0bd88a9803f987ed69d9",
+      "carla_trial_cleanup.py": "6ac8a01cb2cf12ef659ab14ad5db86fd7d6e2c03ccf4e98133957876452587af",
+      "yongam_entry_guard.py": "31a237db99c8fe4ccb650c303ea8112517546ae44f346c5b79d3f72b99324cae",
+      "yongam_motorcycle.py": "2165e604471a0bb4cbb78ba8c0a59db58ea4b29e3a4290b9621d039db9dc48b7",
+      "yongam_lidar_follow.py": "4fdc8e3385c9165fa6e028230dac3cfe11b2d7bc0eba6c5754d50481ef55421f",
+      "yongam_routes.py": "9267b8f342a4096e50f55ad00718194a40df2554a23f261942d5165d84970c2c",
+      "turn_route_follower.py": "79700dc22c53c0061bde2e5f42421defd68a1b96ed2159f01e39b836f33147d8",
+      "t_junction_fixture.py": "4ae76aea3b2f6aa2f22ecfe6ab4162552a51d96037a68c31ddefe8d9359a59a4",
+      "lidar_tracking.py": "3419b500b54c1d2cd72e556314a8b47a136f0f52ccbce2c72b5951f78ebbd2e3",
+      "yongam_quick_entry.py": "9f2a6447f2ddff371ee7523c34302cecb6a105cdec95e288a1ddedc3f49a3a5a",
+      "yongam_flow_guard.py": "1786c0053bbe9002a9de6d673558ff9f4f1039c1ab3f7524af7adcbc9c18e8d1",
+      "yongam_random_motorcycle.py": "711eaca38d2ee6ab0334b3b897f396b845ccc42930e5e332c7e2164db6c654bd",
+      "path_tracking_geometry.py": "fe10aed342e7adde5842a3680634a455b7dd40963004cc6ec23150fe3cb30df9"
+    },
+    "whole_sim_s": 126.76667327806354,
+    "main_sim_s": 88.00000458955765,
+    "exit_code": 0,
+    "status": "외곽 출발·위험 대응·내리막·갓길 주차 완료",
+    "motion_completed": true,
+    "collisions": 0,
+    "errors": [],
+    "min_body_gap_m": 0.5823868143355575,
+    "max_path_error_m": 0.3756511921756429,
+    "M_peak_raw_km_h": 72.90711364746095,
+    "M_cruise_target_m_s": 20.116,
+    "M_target": {
+      "start_s": 31.4,
+      "launch_s": 3.0,
+      "cruise_m_s": 20.116,
+      "max_speed_m_s": 24.0,
+      "shift_m_s": 15.015,
+      "post_pass_shift_m_s": 21.015,
+      "post_pass_cruise_m_s": 22.116
+    },
+    "M_level": 3,
+    "M_seed": 7,
+    "M_requested_conditions": {
+      "seed": 7,
+      "level": 3,
+      "level_name": "매우 공격적",
+      "launch_delay_s": 0.194,
+      "planned": {
+        "ratio": 1.1534644386048591,
+        "shift_lat_m_s2": 6.043643559586977,
+        "return_lat_m_s2": 16.508279669530406,
+        "baseline_shift_lat_m_s2": 4.124006776466163,
+        "baseline_return_lat_m_s2": 14.311910378006571,
+        "planned_shift_length_m": 25.20747578431883
+      },
+      "reference": "김동범 외(2023) 대한공간정보학회지 31(4) 43-51 의 평가 항목(급가속·급회전) 참고, 단계는 v29 대비 상대 강도"
+    },
+    "M_runtime": {
+      "shift_length_m": 25.207,
+      "M_return": {
+        "return_start_y": 6.34,
+        "return_end_y": -14.123,
+        "shift_style": "smooth",
+        "shift_ramp_m": 8.0,
+        "pass_x": -1.65,
+        "end_y": -75.0
+      },
+      "planned_clearance_m": 1.2318756527381527,
+      "clearance_ok": true,
+      "adjusted": true,
+      "launch_y": 35.2685432434082,
+      "launch_sim_s": 8.366667103022337,
+      "A_released_sim_s": 5.066666930913925,
+      "A_pose": {
+        "x": 1.649822473526001,
+        "y": 16.113706588745117,
+        "z": 0.0017328071407973766,
+        "pitch": -0.00018441509746480733,
+        "yaw": -89.9680404663086,
+        "roll": -6.103515261202119e-05
+      },
+      "A_speed": 9.125598126047407e-07
+    },
+    "M_blocked_since_s": null,
+    "M_candidate_evidence": {
+      "active_samples": 69,
+      "center_within_3m_samples": 58,
+      "remembered_position_reason_samples": 0,
+      "observed_modes": [
+        "slow",
+        "stop"
+      ],
+      "configured_tracking_caps_m_s": [
+        30.0
+      ],
+      "definition": "같은 frame의 실제 M 위치와 위험 후보 중심의 거리<3m. 후보 종류 인식 결과가 아니며 기억 번호 승계의 작동 여부는 이 지표만으로 확정하지 않음"
+    },
+    "M_metrics": {
+      "frames": 2640,
+      "dt_mean_s": 0.03333333507180214,
+      "peak_speed_km_h": 72.22596522739956,
+      "max_long_acc_m_s2": 6.383216072490763,
+      "max_long_dec_m_s2": 13.198958506504678,
+      "max_jerk_m_s3": 54.94128646751391,
+      "max_yaw_rate_deg_s": 31.32815061394729,
+      "max_lat_acc_m_s2": 8.863194184428945,
+      "cut_back_y": -9.38737964630127,
+      "cut_back_sim_s": 13.40000069886446,
+      "min_A_M_body_gap_m": 1.106844202612256,
+      "A_turn_guard_stopped": true,
+      "A_turn_guard_stop_s": 6.70000034943223,
+      "M_launch_sim_s": 8.366667103022337,
+      "M_launch_y": 35.2685432434082
+    },
+    "preentry": {
+      "enabled": true,
+      "command_samples": 165,
+      "actual_stop_pose": {
+        "sim_s": 7.133333705365658,
+        "x": 1.6498233079910278,
+        "y": 16.11430549621582,
+        "yaw": -89.96800994873047,
+        "speed_m_s": 0.008073357865214348
+      }
+    },
+    "entry": {
+      "seen": true,
+      "passed": true,
+      "stop_at": 2.7000001408159733,
+      "allow_at": 5.066666930913925,
+      "first_seen_at": 2.0000001043081284,
+      "first_seen_ego": {
+        "x": 1.6501013040542603,
+        "y": 21.027931213378906,
+        "speed": 2.875305414199829
+      }
+    },
+    "flow": {
+      "entry_gap_accepted": false,
+      "entry_gap": null,
+      "entry_stop_at": 2.7000001408159733,
+      "turn_intervention_at": 5.600000292062759,
+      "turn_full_stop_at": 6.70000034943223,
+      "turn_emergency_at": 10.700000558048487,
+      "turn_min_target_m_s": 0.0,
+      "turn_restored_at": 12.500000651925802
+    },
+    "actual_turn_stop_s": 7.133333705365658,
+    "first_zero_target_s": 6.70000034943223,
+    "full_legacy_check_passed": false,
+    "failed_checks": {
+      "verified-stopline.json": {
+        "previous_full_scenario_passed": false
+      },
+      "verified-entry-arrival.json": {
+        "previous_full_scenario_passed": false
+      },
+      "verified-parallel.json": {
+        "prior_complete": false
+      },
+      "verified-retreat.json": {
+        "previous_M_B_preserved": false
+      },
+      "verified-metrics.json": {
+        "B_sensor_brake_after_M_during_merge": false
+      },
+      "verified-t-signal.json": {
+        "previous_full_scenario_passed": false
+      },
+      "verified-complete.json": {
+        "prior_hazards_preserved": false
+      },
+      "verified-flow.json": {
+        "previous_full_scenario_passed": false
+      }
+    },
+    "independent_motion_safety_passed": true,
+    "cleanup_confirmed": true,
+    "settings_restored": true,
+    "actors_restored": true
+  }
+]
