@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "description": "B 일반 우회전 직후 P1 회피 차로 변경 / A 서쪽 라이다 감속·추종. 최초 출발 허가는 개발용 정답 현재 위치.",
+  "vehicles": {
+    "A": {
+      "start_s": 20,
+      "launch_s": 3,
+      "cruise_m_s": 4.0,
+      "max_speed_m_s": 4.5,
+      "turn_m_s": 2.2,
+      "end_s": 64.0
+    },
+    "C": {
+      "start_s": 24,
+      "launch_s": 3,
+      "cruise_m_s": 2.8,
+      "max_speed_m_s": 3.2
+    },
+    "B": {
+      "start_s": 31.2,
+      "launch_s": 3.2,
+      "cruise_m_s": 3.5,
+      "turn_m_s": 2.2,
+      "exit_m_s": 3.2,
+      "max_speed_m_s": 3.8,
+      "end_s": 78.0,
+      "merge_m_s": 1.5
+    }
+  },
+  "following": true,
+  "show_following": true,
+  "evaluate_tail": true,
+  "max_entry_headway_s": 5,
+  "max_speed_m_s": 4.5,
+  "random_used": false,
+  "seed": null,
+  "merge_start_s": 9.0,
+  "merge_end_s": 21.0,
+  "merge_trigger_A_x": -3.0,
+  "parked_vehicles": [
+    {
+      "s": 24,
+      "color": "95,95,95"
+    },
+    {
+      "s": 55,
+      "color": "235,235,235"
+    },
+    {
+      "s": 84,
+      "color": "75,75,100"
+    }
+  ]
+}
