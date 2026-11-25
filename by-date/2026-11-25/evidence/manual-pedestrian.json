@@ -1,0 +1,32 @@
+[
+  {
+    "run": "manual-section-motion-crosswalk-1795588951",
+    "status": "실패",
+    "minimum_gap_m": 0.3402865460799173,
+    "criteria": {
+      "route_completed": false,
+      "no_vehicle_collision": true,
+      "clearance": false,
+      "crossed": false,
+      "responded": true,
+      "resumed": false,
+      "no_false_stop": true
+    },
+    "simulation_collision_count": 0
+  },
+  {
+    "run": "manual-section-motion-west-1795588965",
+    "status": "완료",
+    "minimum_gap_m": 0.4692603869527801,
+    "criteria": {
+      "route_completed": true,
+      "no_vehicle_collision": true,
+      "clearance": true,
+      "crossed": false,
+      "responded": true,
+      "resumed": true,
+      "no_false_stop": true
+    },
+    "simulation_collision_count": 0
+  }
+]
