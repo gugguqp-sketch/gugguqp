@@ -1,6 +1,6 @@
 # CARLA 자율주행 팀 프로젝트
 
-> **2026-11-24 트럭 가림·혼합 교통 시험 최신: [② 관전 카메라 위치 수정](by-date/2026-11-24/truck-2-camera/README.md)** · 버전별 보완 피드백·바뀐 점은 [CHANGELOG](CHANGELOG.md)
+> **2026-11-24 트럭 가림·혼합 교통 시험 최신: [③ 오토바이가 트럭을 추월 + 교차로 다른 차량 추가](by-date/2026-11-24/truck-3-overtake-traffic/README.md)** · 버전별 보완 피드백·바뀐 점은 [CHANGELOG](CHANGELOG.md)
 
 > **2026-11-25 개발 업데이트** · [개발 단계, 수동 보행자 실행, 교차로 구간 검증](by-date/2026-11-25/README.md)
 
