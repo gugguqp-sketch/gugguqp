@@ -132,6 +132,7 @@
 ### 2026-11-27
 
 - [⑥ 오토바이 상황 A(좌회전 중 칼치기)·C(양보해 서 있는 트럭 옆으로 튀어나옴)](2026-11-27/truck-6-AC-moto/README.md) · [truck-AC-moto.zip](2026-11-27/truck-6-AC-moto/truck-AC-moto.zip) 0.1 MB · 오토바이 A(칼치기)·C(트럭 양보 옆) 무작위, 우리 차 움직임에 맞춰 등장, 양보 수락 판단
+- [⑦ A·C 타이밍 다시 맞춤 + 맞은편 차 양보 + 교차로 안 오인 급정거 대응](2026-11-27/truck-7-AC-timing-courtesy/README.md) · [truck-AC-fix.zip](2026-11-27/truck-7-AC-timing-courtesy/truck-AC-fix.zip) 0.1 MB · A·C 타이밍을 실제 좌회전 시작에 맞춤, 맞은편 차 양보(우리가 교차로 안일 때), 교차로 안 오인 급정거 대응
 
 ## 참고
 
