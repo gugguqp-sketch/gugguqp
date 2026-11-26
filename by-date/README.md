@@ -125,6 +125,10 @@
 
 - [④ 교차로 혼합 교통: 오토바이 유형 무작위 + 차량 8~10대 + 신호 순서](2026-11-25/truck-4-mixed-traffic/README.md) · [truck-mixed-traffic.zip](2026-11-25/truck-4-mixed-traffic/truck-mixed-traffic.zip) 0.1 MB · 오토바이 유형 무작위, 차량 8~10대, 신호 순서, 양보 위반 채점
 
+### 2026-11-26
+
+- [⑤ 차량 시점 카메라 + 신호 표시 끔](2026-11-26/truck-5-follow-camera/README.md) · [truck-follow-camera.zip](2026-11-26/truck-5-follow-camera/truck-follow-camera.zip) 0.1 MB · 차량 시점 카메라, 신호 표시 끔
+
 ## 참고
 
 - 비공개 저장소용입니다. 발표 자료에 기사 화면 캡처, 논문 그림(출처 표기)이 들어 있습니다.

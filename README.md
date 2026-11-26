@@ -1,6 +1,6 @@
 # CARLA 자율주행 팀 프로젝트
 
-> **2026-11-25 트럭 가림·혼합 교통 시험 최신: [④ 교차로 혼합 교통: 오토바이 유형 무작위 + 차량 8~10대 + 신호 순서](by-date/2026-11-25/truck-4-mixed-traffic/README.md)** · 버전별 보완 피드백·바뀐 점은 [CHANGELOG](CHANGELOG.md)
+> **2026-11-26 트럭 가림·혼합 교통 시험 최신: [⑤ 차량 시점 카메라 + 신호 표시 끔](by-date/2026-11-26/truck-5-follow-camera/README.md)** · 버전별 보완 피드백·바뀐 점은 [CHANGELOG](CHANGELOG.md)
 
 > **2026-11-25 개발 업데이트** · [개발 단계, 수동 보행자 실행, 교차로 구간 검증](by-date/2026-11-25/README.md)
 
