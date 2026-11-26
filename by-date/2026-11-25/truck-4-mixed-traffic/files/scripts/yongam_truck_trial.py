@@ -1,0 +1,687 @@
+"""교차로 혼합 교통 좌회전 시험(자동 반복용): 트럭 + 오토바이(트럭 뒤 튀어나옴 / 우리 뒤 칼치기 무작위) + 배경 차 6~8대.
+
+- 자율차 A: 물리 주행. 판단 입력은 자기 LiDAR(반사점), 자기 상태, 지도 경로뿐(+ 신호 순서는 규칙으로 앎).
+    algorithm=current          : 지금 진입 판단(FlowEntryGuard) + 회전 중 판단(FlowTurnGuard)
+    algorithm=occlusion        : 위 진입 판단을 가림 확인(OcclusionEntryGate)으로 감쌈(LiDAR로 볼 수 있는 곳까지 확인)
+    algorithm=occlusion-strict : 필요한 거리 전부를 직접 못 보면 출발하지 않음
+- 신호 순서(가상, 교차로 900에는 실제 신호등이 없어 화면에 색 점·글자로 표시):
+    동서 녹색(동서 차량 통과) → 전 방향 적색 → 남북 녹색(A 비보호 좌회전, 맞은편 차·트럭·오토바이)
+- 시험 관리 차량(정한 경로, 시드 고정, 서로 겹치지 않게 일정 검사, 실행 중에는 앞길의 같은 방향 차·A 앞에서 감속·정지):
+    T   맞은편 트럭(직진)
+    M   오토바이. 시드마다 무작위로
+          occlusion: 트럭 뒤에 숨어 오다 교차로 앞에서 트럭을 추월하고 제 차로로 돌아와 직진/우회전
+          cutin    : A 뒤에서 와서 A 왼쪽(중앙선 쪽)으로 칼치기하며 교차로 직진(기존 시연 시나리오).
+                     남북 녹색 뒤 0.5~6초에 A 정지선을 지나도록 일정을 짬(A가 서 있든 돌고 있든 지나감)
+    N1..  맞은편 배경 차 3~4대, E*/W*.. 동서 배경 차 3~4대 (30~40 km/h, 직진·좌회전·우회전 무작위). A 뒤 차는 없음
+- 채점(판단에는 안 씀): 차체 상자 겹침 = 충돌(누구와, A가 정지선 앞에 서 있다 받혔는지 구분), 차량별 최소 간격,
+  오토바이를 처음 LiDAR로 잡은 시각·거리.
+
+준비: CARLA 서버 + bash run_demo.sh prepare-signal (지도·배경 불러오기)
+실행: .venv-carla/bin/python -B scripts/yongam_truck_trial.py --config configs/yongam/truck-occlusion-v1.json --output results/truck-한번 --seed 3
+"""
+import argparse
+import csv
+import hashlib
+import json
+import math
+from pathlib import Path
+import queue
+import random
+import time
+import traceback
+
+import carla
+from minimal_drive_stop import pose
+from turn_route_follower import RouteFollower
+from t_junction_passage_test import steering_geometry
+from t_junction_fixture import polygon_distance
+import yongam_routes
+from yongam_routes import build_route, rectangle
+from yongam_flow_guard import FlowEntryGuard, FlowTurnGuard, conflict_window
+from yongam_lidar_follow import WestLidar, world_points
+from yongam_occlusion import OcclusionEntryGate
+from yongam_truck_moto import (sample_params, plan_overtake, Overtake, lateral_random,
+                               write_motorcycle_outputs, write_paths_svg)
+from yongam_mixed_traffic import ROUTE_SPECS, sample_mix, Track, resolve, follow_speed, path_hits, cutin_route
+from carla_trial_cleanup import cleanup_owned
+
+ROOT = Path(__file__).resolve().parents[1]
+TRUCKS = ['vehicle.carlamotors.european_hgv', 'vehicle.carlamotors.carlacola', 'vehicle.mitsubishi.fusorosa',
+          'vehicle.tesla.cybertruck']
+MOTOS = ['vehicle.kawasaki.ninja', 'vehicle.yamaha.yzf']
+CARS = ['vehicle.audi.a2', 'vehicle.toyota.prius', 'vehicle.mini.cooper_s', 'vehicle.citroen.c3',
+        'vehicle.nissan.micra', 'vehicle.mercedes.coupe_2020', 'vehicle.lincoln.mkz_2020', 'vehicle.audi.tt',
+        'vehicle.dodge.charger_2020', 'vehicle.nissan.patrol_2021', 'vehicle.seat.leon', 'vehicle.chevrolet.impala']
+for _k, _v in ROUTE_SPECS.items():
+    yongam_routes.SPECS.setdefault(_k, _v)
+HIDE_Z = -100.
+CAR_L, CAR_W = 4.8, 2.0
+
+
+def first_blueprint(world, names):
+    lib = world.get_blueprint_library()
+    for n in names:
+        found = lib.filter(n)
+        if found:
+            return found[0]
+    raise RuntimeError('차량 모델 없음: ' + ', '.join(names))
+
+
+def body(actor):
+    b = actor.bounding_box
+    return rectangle(pose(actor.get_transform()), (b.extent.x, b.extent.y), (b.location.x, b.location.y))
+
+
+def extend_back(m, road, lane, s, extra_m, step=.5):
+    """지도 경로 시작점 뒤쪽(진행 반대)으로 extra_m 만큼 이어 붙일 점들. 갈림길에서는 번호 순서로 고정 선택."""
+    w = m.get_waypoint_xodr(road, lane, s)
+    pts = []
+    for _ in range(int(extra_m / step)):
+        c = w.previous(step)
+        if not c:
+            break
+        w = sorted(c, key=lambda q: (q.road_id, q.lane_id, q.s))[0]
+        pts.append(dict(pose(w.transform), road_id=w.road_id, lane_id=w.lane_id, s=w.s))
+    return pts[::-1]
+
+
+def arc_of(route):
+    a = [0.]
+    for p, q in zip(route, route[1:]):
+        a.append(a[-1] + math.hypot(q['x'] - p['x'], q['y'] - p['y']))
+    return a
+
+
+class Signal:
+    """가상 신호 순서 + 화면 표시(교차로 900에는 실제 신호등 없음)."""
+    LAMPS = dict(NS=[(-1.65, -11.6), (1.65, 11.6)], EW=[(11.3, -1.65), (11.3, -4.95), (-11.3, 1.65), (-11.3, 4.95)])
+
+    def __init__(self, world, ew_end, ns_start):
+        self.world, self.ew_end, self.ns_start = world, ew_end, ns_start
+        self.last_draw = -9.
+
+    def phase(self, t):
+        return 'EW_GREEN' if t < self.ew_end else 'ALL_RED' if t < self.ns_start else 'NS_GREEN'
+
+    def color(self, t, group):
+        ph = self.phase(t)
+        if group == 'NS':
+            return 'green' if ph == 'NS_GREEN' else 'red'
+        return 'green' if ph == 'EW_GREEN' else ('yellow' if ph == 'ALL_RED' and t < self.ew_end + 1. else 'red')
+
+    def draw(self, t):
+        if t - self.last_draw < .45:
+            return
+        self.last_draw = t
+        try:
+            dbg = self.world.debug
+            rgb = dict(green=carla.Color(0, 220, 0), yellow=carla.Color(240, 200, 0), red=carla.Color(230, 0, 0))
+            for g, pts in self.LAMPS.items():
+                col = rgb[self.color(t, g)]
+                for x, y in pts:
+                    dbg.draw_point(carla.Location(x=x, y=y, z=.6), size=.35, color=col, life_time=.6)
+            label = dict(EW_GREEN='신호: 동서 녹색', ALL_RED='신호: 전 방향 적색', NS_GREEN='신호: 남북 녹색(비보호 좌회전)')[self.phase(t)]
+            dbg.draw_string(carla.Location(x=0., y=0., z=7.), label, draw_shadow=True,
+                            color=carla.Color(255, 255, 255), life_time=.6)
+        except Exception:
+            pass
+
+
+def run(out, config_path, seed=None, algorithm=None, lidar_range=None, assumed_kmh=None, moto_type=None):
+    out.mkdir(parents=True, exist_ok=False)
+    cfg = json.loads(config_path.read_text())
+    seed = cfg.get('seed', 0) if seed is None else seed
+    algorithm = algorithm or cfg.get('algorithm', 'current')
+    lidar_range = float(lidar_range or cfg.get('lidar_range_m', 45.))
+    assumed_kmh = float(assumed_kmh or cfg.get('occlusion', {}).get('assumed_kmh', 60.))
+    params = sample_params(seed, cfg.get('random'))
+    mix_cfg = dict(cfg.get('mix', {}))
+    mix_on = mix_cfg.pop('enabled', True)
+    mix = sample_mix(seed, mix_cfg)
+    if not mix_on:
+        mix.update(oncoming=[], ew=[])
+    if moto_type in ('occlusion', 'cutin'):
+        mix['moto_type'] = moto_type
+    occl_moto = mix['moto_type'] == 'occlusion'
+    dt = cfg.get('fixed_delta_s', 1 / 30)
+    north_y = -(lidar_range + 10.)
+    result = dict(status='실패', algorithm=algorithm, seed=seed, params=params, mix=mix, moto_type=mix['moto_type'],
+                  lidar_range_m=lidar_range, assumed_kmh=assumed_kmh, errors=[], events=[], config=cfg,
+                  scope='교차로 혼합 교통 + A 비보호 좌회전(가상 신호 순서). 보행자·주차 없음',
+                  scoring='충돌=차체 상자 겹침(정답 좌표로 채점만). 판단에는 정답 좌표 미사용')
+    source = {n: (ROOT / 'scripts' / n).read_bytes() for n in
+              ['yongam_truck_trial.py', 'yongam_truck_moto.py', 'yongam_mixed_traffic.py', 'yongam_occlusion.py',
+               'yongam_flow_guard.py', 'yongam_quick_entry.py', 'yongam_entry_guard.py', 'yongam_lidar_follow.py',
+               'lidar_tracking.py']}
+    result['source_sha256'] = {n: hashlib.sha256(d).hexdigest() for n, d in source.items()}
+
+    ft = dict(cfg['flow_turn'], track_speed_cap_m_s=cfg.get('north_track_max_speed_m_s', 32.),
+              entry_sight_range_m=lidar_range, entry_sight_north_y=north_y)
+    entry_inner = FlowEntryGuard(ft)
+    occl = algorithm.startswith('occlusion')
+    entry = OcclusionEntryGate(entry_inner, dict(cfg.get('occlusion', {}), assumed_m_s=assumed_kmh / 3.6,
+                                                 max_range_m=lidar_range, turn_m_s=ft.get('turn_m_s', 4.),
+                                                 cap_to_range=algorithm != 'occlusion-strict')) \
+        if occl else entry_inner
+    guard = FlowTurnGuard(ft)
+    rear = WestLidar(roi=(-8., 8., north_y, 50.), max_velocity=cfg.get('north_track_max_speed_m_s', 32.), merge_gap=.9)
+    rear.max_group_y_m = cfg.get('north_group_max_y_m', 13.)
+    rear.merge_max_extent = cfg.get('merge_max_extent_m', 13.)
+    if cfg.get('fast_track_gate', True):
+        rear.tracker.along_gate_speed = cfg.get('track_gate_speed_m_s', 32.)
+
+    world = client = original = None
+    spectator = camera0 = None
+    owned, rows, timings = [], [], []
+    scans = queue.Queue(maxsize=128)
+    drops = []
+    window = []                                  # 가림 계산용 최근 0.15초 반사점
+    movers = {}                                  # 시험 관리 차량: 이름 → 상태
+    A_route = None
+    occl_moto_plan = None
+    try:
+        client = carla.Client('localhost', 2000); client.set_timeout(10.)
+        world = client.get_world(); m = world.get_map()
+        expected = (ROOT / cfg.get('map_file', 'maps/yongam-parking-v3/yongam_compact_center_v1.xodr')).read_text()
+        if hashlib.sha256(m.to_opendrive().encode()).hexdigest() != hashlib.sha256(expected.encode()).hexdigest():
+            raise RuntimeError('지도 확인 실패: 먼저 bash run_demo.sh prepare-signal')
+        if client.get_server_version() != '0.9.15':
+            raise RuntimeError('CARLA 버전 불일치')
+        if any(a.type_id.startswith(('vehicle.', 'walker.', 'sensor.')) for a in world.get_actors()):
+            raise RuntimeError('기존 시험 객체 존재(앞 시험 정리 확인)')
+        if world.get_settings().synchronous_mode:
+            raise RuntimeError('다른 동기식 작업 확인 필요')
+        original = world.get_settings()
+        s = world.get_settings(); s.synchronous_mode = True; s.fixed_delta_seconds = dt
+        s.substepping = True; s.max_substep_delta_time = .01; s.max_substeps = 10
+        world.apply_settings(s)
+        # 관전 카메라(화면 보기 전용, 판단·센서와 무관): 우리 차 뒤 위쪽에서 교차로와 맞은편 차로가 보이게
+        sp = cfg.get('spectator', dict(x=12., y=48., z=24., pitch=-26., yaw=-104.))
+        if sp:
+            spectator = world.get_spectator(); camera0 = spectator.get_transform()
+            spectator.set_transform(carla.Transform(carla.Location(x=sp['x'], y=sp['y'], z=sp['z']),
+                                                    carla.Rotation(pitch=sp['pitch'], yaw=sp['yaw'])))
+
+        # ---------------- 경로
+        A_route = build_route(m, 'A', cfg['A']['start_s'], end_s_override=cfg['A'].get('end_s', 30.))
+        o_start = cfg['moto']['start_s']
+        ext = extend_back(m, 3, 1, o_start, cfg.get('approach_extension_m', 150.))
+        C = ext + build_route(m, 'C', o_start, end_s_override=cfg['moto'].get('end_s', 45.))
+        M_base = ext + build_route(m, 'B' if params['right_turn'] else 'C', o_start,
+                                   end_s_override=cfg['moto'].get('end_s_right' if params['right_turn'] else 'end_s', 45.))
+        C_arc = arc_of(C)
+        junction_y = m.get_waypoint_xodr(3, 1, 0.).transform.location.y
+        stop_line_y = m.get_waypoint_xodr(1, 1, cfg.get('entry_stop_line_s', 6.45)).transform.location.y
+        entry_inner.stop_front_y = stop_line_y + cfg.get('entry_stop_margin_m', .25)
+        p0 = A_route[0]
+        win0 = conflict_window(A_route, 0, dict(x=p0['x'], y=p0['y'], speed=0.), 3.)
+        if win0 is None:
+            raise RuntimeError('A 경로가 맞은편 차로를 지나지 않음(A start_s 확인)')
+        conflict_y = win0['y_min']
+        k_j = next(i for i in range(len(ext), len(C)) if C[i]['y'] >= junction_y)
+        k_c = next(i for i in range(len(ext), len(C)) if C[i]['y'] >= conflict_y)
+        s_j, s_conf = C_arc[k_j], C_arc[k_c]
+        bg_start = {int(k): v for k, v in cfg.get('bg_start_s', {'3': 83.5, '2': 85., '4': 85.}).items()}
+        bg_routes = {}
+        for it in mix['oncoming'] + mix['ew']:
+            spec = ROUTE_SPECS[it['route']]
+            bg_routes[it['name']] = build_route(m, it['route'], bg_start.get(spec[0], 80.), end_s_override=spec[5])
+        result.update(conflict_window=win0, stop_line_y=stop_line_y, junction_y=junction_y, s_junction=s_j, s_conflict=s_conf)
+
+        # ---------------- A 생성(물리) + LiDAR + 충돌 센서
+        lib = world.get_blueprint_library()
+        bp = lib.find('vehicle.tesla.model3'); bp.set_attribute('role_name', 'truck_trial_A')
+        A = world.try_spawn_actor(bp, carla.Transform(carla.Location(x=p0['x'], y=p0['y'], z=p0['z'] + .3),
+                                                       carla.Rotation(yaw=p0['yaw'])))
+        if A is None:
+            raise RuntimeError('A 생성 실패')
+        owned.append(('A', A)); A.apply_control(carla.VehicleControl(brake=1.))
+        collisions = []
+        cs = world.spawn_actor(lib.find('sensor.other.collision'), carla.Transform(), attach_to=A)
+        owned.append(('A_collision', cs))
+        cs.listen(lambda e: collisions.append(dict(frame=e.frame, other=e.other_actor.type_id)))
+        lbp = lib.find('sensor.lidar.ray_cast')
+        sensor_cfg = dict(channels='32', range=str(lidar_range), points_per_second=str(cfg.get('lidar_points_per_second', 128000)),
+                          rotation_frequency='10', upper_fov='5', lower_fov='-35', sensor_tick='0',
+                          noise_stddev=str(cfg.get('lidar_noise_stddev', 0.)), dropoff_general_rate=str(cfg.get('lidar_dropoff_rate', 0.)))
+        for k, v in sensor_cfg.items():
+            lbp.set_attribute(k, v)
+        lidar = world.spawn_actor(lbp, carla.Transform(carla.Location(z=2.2)), attach_to=A)
+        owned.append(('A_lidar', lidar)); result['lidar'] = sensor_cfg
+
+        def on_scan(d):
+            try:
+                scans.put_nowait((d.timestamp, d.transform, bytes(d.raw_data)))
+            except queue.Full:
+                drops.append(d.frame)
+        lidar.listen(on_scan)
+
+        # ---------------- 트럭 먼저 생성(크기 측정, 일정 전까지 땅 아래 대기)
+        tbp = first_blueprint(world, TRUCKS)
+        T = world.try_spawn_actor(tbp, carla.Transform(carla.Location(x=C[0]['x'], y=C[0]['y'], z=C[0]['z'] + .5), carla.Rotation(yaw=C[0]['yaw'])))
+        if T is None:
+            raise RuntimeError('트럭 생성 실패')
+        owned.append(('T', T)); T.set_simulate_physics(False)
+        T.set_transform(carla.Transform(carla.Location(x=C[0]['x'], y=C[0]['y'], z=HIDE_Z)))
+        L_T, W_T = 2 * T.bounding_box.extent.x, 2 * T.bounding_box.extent.y
+        L_M, W_M = cfg['moto'].get('length_m', 2.2), .8
+
+        # ---------------- 일정: 동서 차 → 신호 → 트럭·오토바이 → 맞은편 차, 겹침 검사
+        ew_tracks = []
+        for it in mix['ew']:
+            tr = Track(it['name'], bg_routes[it['name']], CAR_L, CAR_W, it['v'])
+            tr.set_entry(it['entry']); ew_tracks.append(tr)
+        ew_hi = cfg.get('max_ew_clear_s', 16.)
+        ew_tracks, ew_dropped, _ = resolve(ew_tracks, {t.name for t in ew_tracks}, {t.name: (0.3, ew_hi) for t in ew_tracks})
+        ew_end = max([t.junction_times()[1] for t in ew_tracks] + [mix['min_ew_green_s']])
+        ns_start = ew_end + mix['all_red_s']
+        sig = Signal(world, ew_end, ns_start)
+        ot_cfg = cfg.get('overtake', {})
+        overtake = None
+        if occl_moto:
+            p_abs = dict(params, truck_eta_s=ns_start + params['truck_eta_s'])
+            for _ in range(4):
+                plan = plan_overtake(p_abs, s_conf, s_j, L_T, L_M, T_out=ot_cfg.get('T_out_s', .8), T_in=ot_cfg.get('T_in_s', .8),
+                                     gap_ahead=ot_cfg.get('gap_ahead_m', 3.), gap_out_extra=ot_cfg.get('gap_out_extra_m', 2.))
+                t_mj = (s_j - plan['moto_front0']) / params['moto_m_s']
+                if t_mj >= ns_start + 1.:
+                    break
+                p_abs['truck_eta_s'] += ns_start + 1. - t_mj
+            occl_moto_plan = plan
+            overtake = Overtake(plan)
+            sim = Overtake(plan); tt = 0.; k_line = []
+            while tt < 120.:
+                mf = plan['moto_front0'] + params['moto_m_s'] * tt; tf = plan['truck_front0'] + params['truck_m_s'] * tt
+                k_line.append(sim.update(tt, mf, tf - L_T, tf, L_M)); tt += .05
+
+            def lat_fn(t, sc, _k=k_line):
+                kk = _k[min(len(_k) - 1, max(0, int(t / .05)))]
+                return lateral_random(params, sc, s_j) * (1 - kk) + ot_cfg.get('lane_offset_m', 3.3) * kk
+            T_track = Track('T', C, L_T, W_T, params['truck_m_s'], start_front=plan['truck_front0'], group='TM')
+            M_track = Track('M', M_base, L_M, W_M, params['moto_m_s'], start_front=plan['moto_front0'], lateral=lat_fn, group='TM')
+            result['overtake_plan'] = plan
+            fixed = [T_track, M_track]
+        else:
+            eta_abs = ns_start + params['truck_eta_s']
+            T_track = Track('T', C, L_T, W_T, params['truck_m_s'], start_front=s_conf - params['truck_m_s'] * eta_abs)
+            croute = cutin_route(start_y=cfg.get('cutin_start_y', 65.), x_pass=mix['cutin']['x_pass'])
+            M_track = Track('M', croute, L_M, W_M, params['moto_m_s'])
+            k_stop = next(i for i, q in enumerate(croute) if q['y'] <= entry_inner.stop_front_y)
+            M_track.t_enter = ns_start + mix['cutin']['pass_after_green_s'] - M_track.arc[k_stop] / M_track.v
+            fixed = [T_track, M_track]
+        on_tracks = []
+        for it in mix['oncoming']:
+            tr = Track(it['name'], bg_routes[it['name']], CAR_L, CAR_W, it['v'])
+            tr.set_entry(ns_start + it['entry']); on_tracks.append(tr)
+        windows = {t.name: (0.3, ns_start - .5) for t in ew_tracks}
+        windows.update({t.name: (ns_start + .3, 1e9) for t in on_tracks})
+        movable = {t.name for t in ew_tracks + on_tracks} | (set() if occl_moto else {'M'})   # 칼치기 오토바이는 트럭과 엇갈리면 조금 늦춤
+        windows.setdefault('M', (-1e9, 1e9))
+        tracks, dropped, residual = resolve(ew_tracks + fixed + on_tracks, movable, windows,
+                                            t_end=cfg.get('timeout_s', 60.) + 10.)
+        result.update(truck_model=T.type_id, truck_length_m=L_T, signal=dict(ew_green_end_s=ew_end, ns_green_s=ns_start),
+                      bg_dropped=[list(d) for d in ew_dropped + dropped], schedule_residual=residual,
+                      schedule=[dict(name=t.name, v=t.v, appear_s=t.appear_t(), junction=t.junction_times()) for t in tracks])
+        mrng = random.Random(mix['model_seed'])
+        for tr in tracks:
+            if tr.name == 'T':
+                bpx = None
+            elif tr.name == 'M':
+                bpx = first_blueprint(world, MOTOS)
+            else:
+                bpx = first_blueprint(world, [mrng.choice(CARS)] + CARS)
+            movers[tr.name] = dict(track=tr, actor=T if tr.name == 'T' else None, bp=bpx, s_front=None, v=tr.v,
+                                   v_target=tr.v, hidden=False, appeared=False, prev=None, vel=(0., 0.), lat=0.,
+                                   a_up=2. if tr.name == 'T' else 4. if tr.name == 'M' else 3., slowed=False)
+
+        geo = None; follower = None
+        first = None; released = False; release_s = None; inner_allow_s = None; stop_s = None
+        collide_s = None; collide_with = None; collide_info = None; min_gap = {}; min_gap_s = {}
+        first_detect = None; moto_reach_s = None; truck_reach_s = None; A_stop_since = None
+        last_flow = None; end_reason = None; overlaps = {}; u = carla.VehicleControl(); phase = '신호 대기'
+        logged_ot = 0; cutin = dict(type=mix['moto_type'], pass_after_green_s=mix['cutin']['pass_after_green_s'],
+                                    x_pass=mix['cutin']['x_pass'], spawned_s=None)
+        moto_brake_s = None; forced_by_A = {}
+        wall0 = time.monotonic()
+        for k in range(int(cfg.get('timeout_s', 60.) / dt) + 1):
+            world.tick(10.)
+            snap = world.get_snapshot()
+            if first is None:
+                first = snap.timestamp.elapsed_seconds
+            now = snap.timestamp.elapsed_seconds - first
+            t0 = time.perf_counter()
+            while not scans.empty():
+                ts, tr_, raw = scans.get_nowait()
+                gz = tr_.location.z - 2.2 if tr_.location.z < 2.1 else 0.
+                pts = world_points(tr_, raw, (-160., 160., -180., 110.), ground_z=gz)
+                rear.ingest_points(ts, pts)
+                window.append((ts, pts)); window = [w for w in window if ts - w[0] <= .15]
+                if occl:
+                    entry.set_scan(ts, (tr_.location.x, tr_.location.y), [p for _, ps in window for p in ps])
+            if drops:
+                raise RuntimeError('LiDAR 처리 큐 누락')
+            sig.draw(now)
+
+            # ---------------- A 상태(시험 차량의 장애물로 쓰기 위해 먼저 읽음)
+            atr = A.get_transform(); avel = A.get_velocity(); speed = avel.length()
+            ab = A.bounding_box
+            A_ob = dict(name='A', is_A=True, x=atr.location.x, y=atr.location.y, yaw=math.radians(atr.rotation.yaw),
+                        ex=ab.extent.x, ey=ab.extent.y, vx=avel.x, vy=avel.y)
+
+            # ---------------- 시험 관리 차량 이동(일정 + 앞길 감속)
+            obstacles = [A_ob]
+            for n, mv in movers.items():
+                if mv['appeared'] and not mv['hidden'] and mv['actor'] is not None:
+                    trn = mv['actor'].get_transform(); bb = mv['actor'].bounding_box
+                    obstacles.append(dict(name=n, x=trn.location.x, y=trn.location.y, yaw=math.radians(trn.rotation.yaw),
+                                          ex=bb.extent.x, ey=bb.extent.y, vx=mv['vel'][0], vy=mv['vel'][1]))
+            for n, mv in movers.items():
+                trk = mv['track']
+                if mv['hidden']:
+                    continue
+                if not mv['appeared']:
+                    if now + 1e-9 < trk.appear_t():
+                        continue
+                    mv['s_front'] = trk.front_at(now); mv['appeared'] = True
+                elif mv['s_front'] is not None and mv['actor'] is not None:
+                    look = mv['v'] ** 2 / (2 * 7.) + 8.
+                    hits = path_hits(trk, mv['s_front'], mv['lat'], [o for o in obstacles if o['name'] != n], look,
+                                     opposite=(n == 'M' and not occl_moto))   # 칼치기 오토바이만 마주 오는 트럭에 양보
+                    nv = follow_speed(mv['v'], mv['v_target'], [(g, vo) for g, vo, _ in hits], dt, a_up=mv['a_up'],
+                                      buffer=2. if n == 'M' else 2.5)
+                    if hits and min(hits)[2] == 'A' and nv < mv['v'] - 2.5 * dt and n not in forced_by_A:
+                        forced_by_A[n] = now          # A 때문에 상대가 2.5 m/s² 넘게 감속 = 양보 위반(충돌은 피했어도 기록)
+                        result['events'].append(dict(event='A 때문에 상대 급감속(양보 위반)', name=n, sim_s=now,
+                                                     gap_m=round(min(hits)[0], 2)))
+                    if nv < .7 * mv['v_target'] and not mv['slowed']:
+                        mv['slowed'] = True
+                        result['events'].append(dict(event='시험 차량 감속(앞길에 %s)' % (hits[0][2] if hits else '?'), name=n, sim_s=now))
+                        if n == 'M' and moto_brake_s is None:
+                            moto_brake_s = now
+                    elif nv > .95 * mv['v_target']:
+                        mv['slowed'] = False
+                    mv['v'] = nv
+                    mv['s_front'] += nv * dt
+                if mv['s_front'] >= trk.length:
+                    if mv['actor'] is not None:
+                        lp = mv['actor'].get_transform().location
+                        mv['actor'].set_transform(carla.Transform(carla.Location(x=lp.x, y=lp.y, z=HIDE_Z)))
+                    mv['hidden'] = True
+                    continue
+                sc = mv['s_front'] - trk.L / 2
+                x, y, yaw = trk.pose_s(sc)
+                lat = 0.
+                if n == 'M' and occl_moto:
+                    tm = movers['T']
+                    kk = overtake.update(now, mv['s_front'], tm['s_front'] - tm['track'].L, tm['s_front'], L_M) \
+                        if tm['s_front'] is not None else 0.
+                    lat = lateral_random(params, sc, s_j) * (1 - kk) + ot_cfg.get('lane_offset_m', 3.3) * kk
+                    x, y = x + math.sin(yaw) * lat, y - math.cos(yaw) * lat
+                mv['lat'] = lat
+                if mv['prev'] is not None:
+                    vx, vy = (x - mv['prev'][0]) / dt, (y - mv['prev'][1]) / dt
+                    mv['vel'] = (vx, vy)
+                    if n == 'M' and math.hypot(vx, vy) > .3:
+                        yaw = math.atan2(vy, vx)
+                mv['prev'] = (x, y)
+                z = trk.route[min(len(trk.route) - 1, max(0, int(sc / .5)))].get('z', 0.)
+                tf = carla.Transform(carla.Location(x=x, y=y, z=z + .02), carla.Rotation(yaw=math.degrees(yaw)))
+                if mv['actor'] is None:
+                    act = world.try_spawn_actor(mv['bp'], carla.Transform(carla.Location(x=x, y=y, z=z + .4), tf.rotation))
+                    if act is None:
+                        mv['appeared'] = False; mv['prev'] = None    # 다음 칸에 다시 시도
+                        continue
+                    act.set_simulate_physics(False)
+                    owned.append((n, act)); mv['actor'] = act
+                    result['events'].append(dict(event='등장(시험 관리)', name=n, sim_s=now))
+                    if n == 'M' and not occl_moto:
+                        cutin['spawned_s'] = now
+                        result['events'].append(dict(event='오토바이 칼치기 등장(우리 차 뒤 %.0f m)' % (y - atr.location.y), sim_s=now))
+                mv['actor'].set_transform(tf)
+            if overtake is not None:
+                for e in overtake.events[logged_ot:]:
+                    result['events'].append(dict(event='오토바이 ' + e[1], sim_s=e[0], s=e[2]))
+                logged_ot = len(overtake.events)
+            Mm, Tm = movers.get('M'), movers['T']
+            if Mm is not None and Mm['appeared'] and not Mm['hidden'] and moto_reach_s is None and Mm['s_front'] is not None:
+                if occl_moto and not params['right_turn'] and Mm['s_front'] >= s_conf:
+                    moto_reach_s = now
+                if not occl_moto and Mm['actor'] is not None and Mm['actor'].get_transform().location.y <= win0['y_max']:
+                    moto_reach_s = now
+            if truck_reach_s is None and Tm['s_front'] is not None and Tm['s_front'] >= s_conf:
+                truck_reach_s = now
+
+            # ---------------- 자율차 A: 신호 + 센서 판단 + 경로 추종
+            if follower is None:
+                geo = steering_geometry(A.get_physics_control(), atr, A.bounding_box)
+                follower = RouteFollower(A_route, geo['wheelbase_m'], geo['rear_x_m'], geo['max_angle_deg'], lookahead=2.)
+                result['steering_geometry'] = geo
+            steer, info = follower.update(atr.location.x, atr.location.y, math.radians(atr.rotation.yaw), now)
+            ego = dict(x=atr.location.x, y=atr.location.y, speed=speed)
+            to_line = (atr.location.y - 2.4) - entry_inner.stop_front_y     # 정지선까지 남은 거리(북쪽 진행)
+            if sig.phase(now) != 'NS_GREEN' and not released:
+                dec = dict(allowed=False, target_m_s=min(cfg['A'].get('turn_m_s', 7.), math.sqrt(2 * 1.8 * max(0., to_line))),
+                           reason='신호 대기(%s)' % sig.phase(now))
+            else:
+                entry_inner.route = A_route; entry_inner.route_index = follower.index
+                dec = entry.update(now, ego, rear.tracks, cfg['A'].get('turn_m_s', 7.))
+                if inner_allow_s is None and entry_inner.allowed:
+                    inner_allow_s = now
+            if stop_s is None and speed < .1 and not dec['allowed'] and to_line < 2. and sig.phase(now) == 'NS_GREEN':
+                stop_s = now
+            desired = dec['target_m_s'] if not dec['allowed'] else cfg['A'].get('turn_m_s', 7.)
+            phase = ('신호 대기' if sig.phase(now) != 'NS_GREEN' else '진입 대기') if not dec['allowed'] else '좌회전'
+            if dec['allowed'] and not released:
+                released, release_s = True, now
+                result['events'].append(dict(event='진입 출발', sim_s=now, reason=dec['reason'], occlusion=dec.get('occlusion')))
+            if released and atr.location.x > -8:
+                g = guard.update(now, ego, rear.tracks, A_route, follower.index, desired)
+                if g['stop']:
+                    desired, phase = 0., '회전 위험 정지'
+                elif g.get('target_m_s', desired) < desired - 1e-6:
+                    desired, phase = g['target_m_s'], '회전 위험 감속'
+                if phase != last_flow:
+                    result['events'].append(dict(event=phase, sim_s=now, reason=g['reason'])); last_flow = phase
+            if info['remaining_m'] < 3.:
+                desired = 0.
+            u = carla.VehicleControl(steer=steer, manual_gear_shift=True, gear=1)
+            if desired <= 0:
+                u.brake = 1.
+            elif speed > desired + .15:
+                u.brake = min(.35, max(.08, .22 * (speed - desired)))
+            else:
+                u.throttle = max(.06, min(.45, .45 * (desired - speed)))
+            A.apply_control(u)
+            timings.append(time.perf_counter() - t0)
+            A_stop_since = (A_stop_since if A_stop_since is not None else now) if speed < .3 else None
+
+            # ---------------- 채점(정답 좌표, 판단에는 안 씀)
+            pa = body(A)
+            others = {n: mv['actor'] for n, mv in movers.items() if mv['actor'] is not None and mv['appeared'] and not mv['hidden']}
+            polys = {n: body(a) for n, a in others.items()}
+            for n, pg in polys.items():
+                gd = polygon_distance(pa, pg)
+                if gd < min_gap.get(n, 1e9):
+                    min_gap[n], min_gap_s[n] = gd, now
+                if collide_s is None and gd <= 0.:
+                    collide_s, collide_with = now, n
+                    before_line = to_line > -.5
+                    stopped_s = now - A_stop_since if A_stop_since is not None else 0.
+                    collide_info = dict(other=n, A_speed_m_s=speed, A_stopped_s=stopped_s, A_before_stop_line=before_line,
+                                        other_speed_m_s=movers[n]['v'], A_xy=[atr.location.x, atr.location.y],
+                                        blame='피할 수 없음(A 정지선 앞 정지 중 받힘)' if (before_line and stopped_s >= 1.) else 'A 판단')
+                    result['events'].append(dict(event='충돌(차체 겹침)', sim_s=now, **collide_info))
+            names = sorted(polys)
+            for i, a in enumerate(names):                  # 시험 관리 차량끼리 겹침(시나리오 오류 확인용, 0이어야 정상)
+                for b in names[i + 1:]:
+                    if (a, b) not in overlaps and polygon_distance(polys[a], polys[b]) <= 0.:
+                        overlaps[(a, b)] = now
+            if first_detect is None and 'M' in others:
+                mc = others['M'].get_transform().location
+                for t in rear.tracks:
+                    if not t['observed']:
+                        continue
+                    cx, cy = (t['lo'][0] + t['hi'][0]) / 2, (t['lo'][1] + t['hi'][1]) / 2
+                    if math.hypot(cx - mc.x, cy - mc.y) < 2.5:
+                        first_detect = dict(sim_s=now, track_id=t['id'], hits=t['hits'],
+                                            overtake_phase=overtake.phase if overtake else '칼치기',
+                                            distance_A_m=math.hypot(mc.x - atr.location.x, mc.y - atr.location.y),
+                                            M_to_conflict_m=(s_conf - Mm['s_front']) if occl_moto else (mc.y - win0['y_max']),
+                                            M_xy=[mc.x, mc.y])
+                        break
+            sg = sig.phase(now)
+            for name, actor in [('A', A)] + sorted(others.items()):
+                trn = actor.get_transform()
+                rows.append(dict(frame=snap.frame, sim_s=now, vehicle=name, **pose(trn),
+                                 speed_m_s=speed if name == 'A' else movers[name]['v'],
+                                 throttle=u.throttle if name == 'A' else '', brake=u.brake if name == 'A' else '',
+                                 steer=u.steer if name == 'A' else '',
+                                 state=phase if name == 'A' else (overtake.phase if (name == 'M' and overtake) else ''),
+                                 signal=sg))
+
+            if collide_s is not None and now - collide_s > 1.:
+                end_reason = '충돌'; break
+            A_done = released and (atr.location.x < -14. or info['remaining_m'] < 3.)
+            if occl_moto:
+                M_done = Mm['hidden'] or (Mm['appeared'] and Mm['s_front'] is not None and Mm['s_front'] > s_conf + 25.)
+            else:
+                M_done = Mm is None or Mm['hidden'] or (Mm['actor'] is not None and Mm['actor'].get_transform().location.y < conflict_y - 20.)
+            if A_done and M_done:
+                end_reason = '통과'; break
+        else:
+            end_reason = '진입 안 함(시간 초과)' if not released else '시간 초과'
+
+        result['status'] = end_reason
+        # 대기 시간: 남북 녹색 이후 정지선 앞에서 기다린 시간(녹색 전에 선 경우 녹색부터 셈)
+        wait_s = (release_s - max(stop_s if stop_s is not None else ns_start, ns_start)) if release_s is not None else None
+        ev = {e[1]: e[0] for e in (overtake.events if overtake else [])}
+        gM = min_gap.get('M')
+        result['sweep_row'] = dict(
+            seed=seed, algorithm=algorithm, lidar_range_m=lidar_range, assumed_kmh=assumed_kmh, moto_type=mix['moto_type'],
+            moto_kmh=round(params['moto_kmh'], 2), headway_s=round(params['headway_s'], 3),
+            lead_eff_s=round(occl_moto_plan['lead_eff_s'], 3) if occl_moto_plan else '',
+            cutin_pass_after_green_s=round(mix['cutin']['pass_after_green_s'], 2) if not occl_moto else '',
+            right_turn=params['right_turn'] if occl_moto else False, truck_kmh=round(params['truck_kmh'], 2),
+            status=end_reason, collision=collide_s is not None, collision_with=collide_with or '',
+            collision_blame=(collide_info or {}).get('blame', ''),
+            min_gap_AM_m=round(gM, 3) if gM is not None else '',
+            min_gap_AT_m=round(min_gap['T'], 3) if 'T' in min_gap else '',
+            min_gap_any_m=round(min(min_gap.values()), 3) if min_gap else '',
+            ns_green_s=round(ns_start, 2), release_s=release_s, inner_allow_s=inner_allow_s, stop_s=stop_s,
+            wait_s=round(wait_s, 2) if wait_s is not None else None,
+            truck_reach_s=truck_reach_s, moto_reach_s=moto_reach_s,
+            moto_pullout_s=ev.get('추월 시작', ''), moto_ahead_s=ev.get('트럭 앞으로 나옴', ''), moto_return_s=ev.get('원래 차로 복귀', ''),
+            cutin_spawn_s=cutin['spawned_s'] if cutin['spawned_s'] is not None else '',
+            moto_dropped=('M' not in movers),
+            moto_braked_s=moto_brake_s if moto_brake_s is not None else '',
+            yield_violation=bool(forced_by_A), forced_brake_by_A=','.join(sorted(forced_by_A)),
+            released_before_moto=(release_s is not None and moto_reach_s is not None and release_s < moto_reach_s),
+            first_detect_s=first_detect['sim_s'] if first_detect else '',
+            first_detect_dist_m=round(first_detect['distance_A_m'], 2) if first_detect else '',
+            first_detect_to_conflict_m=round(first_detect['M_to_conflict_m'], 2) if first_detect else '',
+            first_detect_phase=first_detect['overtake_phase'] if first_detect else '',
+            n_oncoming_bg=len([t for t in tracks if t.name.startswith('N')]),
+            n_ew_bg=len([t for t in tracks if t.name[0] in 'EW']), bg_dropped=len(result['bg_dropped']),
+            n_vehicles_total=len(tracks),
+            scenario_overlaps=len(overlaps),
+            decision_ms_mean=round(1000 * sum(timings) / max(1, len(timings)), 2),
+            decision_ms_max=round(1000 * max(timings or [0.]), 2),
+            occlusion_hidden_last_m=(entry.last or {}).get('hidden_m', '') if occl else '',
+            occlusion_need_last_m=round((entry.last or {}).get('need_m', 0.), 1) if occl and entry.last else '',
+            occlusion_unchecked_last_m=round((entry.last or {}).get('unchecked_beyond_m', 0.), 1) if occl and entry.last else '',
+            wall_s=round(time.monotonic() - wall0, 1))
+        result['first_detect'] = first_detect
+        result['collision'] = collide_info
+        result['cutin'] = cutin
+        result['min_gap_by_vehicle'] = {n: dict(m=round(v, 3), sim_s=min_gap_s[n]) for n, v in min_gap.items()}
+        result['scenario_overlaps'] = [dict(pair=list(p), sim_s=t) for p, t in overlaps.items()]
+        result['collision_sensor'] = collisions[:20]
+        if occl:
+            result['occlusion_history'] = entry.history[-200:]
+    except Exception as e:
+        result['errors'].append(dict(error=repr(e), trace=traceback.format_exc()))
+        result['status'] = '오류'
+    finally:
+        try:
+            if spectator is not None and camera0 is not None:
+                spectator.set_transform(camera0)
+        except Exception as e:
+            result['errors'].append(dict(stage='카메라 복원', error=repr(e)))
+        try:
+            if world is not None and client is not None:
+                result['cleanup'] = cleanup_owned(client, world, owned, original, out / 'cleanup-stages.json')
+        except Exception as e:
+            result['errors'].append(dict(stage='정리', error=repr(e)))
+        try:
+            write_outputs(out, result, rows, movers, A_route, params, occl_moto)
+        except Exception as e:
+            result['errors'].append(dict(stage='기록', error=repr(e), trace=traceback.format_exc()))
+        result['timings_ms'] = [round(1000 * t, 2) for t in timings[::10]]
+        for n, d in source.items():
+            (out / ('executed_' + n)).write_bytes(d)
+        (out / 'summary.json').write_text(json.dumps(result, ensure_ascii=False, indent=2, default=str))
+        print(result['status'], out, flush=True)
+    return 0 if result['status'] in ('통과', '충돌', '진입 안 함(시간 초과)') else 1
+
+
+def write_outputs(out, result, rows, movers, A_route, params, occl_moto):
+    """vehicles.csv, 오토바이 계획·실제 경로, 위에서 본 그림(paths.svg)."""
+    if rows:
+        keys = list(rows[0])
+        with (out / 'vehicles.csv').open('w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(rows)
+    if 'M' in movers and A_route is not None:
+        Mr = movers['M']['track']
+        s_jj = result.get('s_junction', 0.)
+        planned = []
+        for p, a in zip(Mr.route, Mr.arc):
+            lat = lateral_random(params, a, s_jj) if occl_moto else 0.
+            yw = math.radians(p['yaw'])
+            planned.append(dict(p, x=p['x'] + math.sin(yw) * lat, y=p['y'] - math.cos(yw) * lat))
+        write_motorcycle_outputs(out, planned, dict(params, moto_type=result.get('moto_type'), overtake_plan=result.get('overtake_plan'),
+                                                    cutin=result.get('cutin'),
+                                                    note='계획 경로는 차로 안 무작위 옆 위치만 반영. 실제 움직임(추월·감속)은 M-trajectory.csv'), rows)
+    if A_route is None or not rows:
+        return
+    track = lambda n: [(r['x'], r['y']) for r in rows if r['vehicle'] == n and r['z'] > HIDE_Z / 2]
+    layers = [dict(points=[(p['x'], p['y']) for p in A_route], color='#9aa4b5', dash='4 4', width=1.5, label='A 계획')]
+    bg = sorted({r['vehicle'] for r in rows} - {'A', 'T', 'M'})
+    for i, n in enumerate(bg):
+        layers.append(dict(points=track(n), color='#c9c7c1', width=2, label='다른 차' if i == 0 else ''))
+    layers += [dict(points=track('A'), color='#2f6fd6', width=3, label='A 실제'),
+               dict(points=track('T'), color='#55606b', width=6, label='트럭'),
+               dict(points=track('M'), color='#c46a00', width=2.5, label='오토바이(%s)' % ('트럭 뒤' if occl_moto else '칼치기'))]
+    marks = []
+    if result.get('first_detect'):
+        fx, fy = result['first_detect']['M_xy']; marks.append(dict(x=fx, y=fy, color='#14955a', label='처음 감지'))
+    row = result.get('sweep_row', {})
+    if row.get('release_s') is not None:
+        ra = next((r for r in rows if r['vehicle'] == 'A' and r['sim_s'] >= row['release_s']), None)
+        if ra:
+            marks.append(dict(x=ra['x'], y=ra['y'], color='#2f6fd6', label='A 출발'))
+    if row.get('moto_ahead_s') not in (None, ''):
+        rm = next((r for r in rows if r['vehicle'] == 'M' and r['sim_s'] >= row['moto_ahead_s']), None)
+        if rm:
+            marks.append(dict(x=rm['x'], y=rm['y'], color='#c46a00', label='트럭 앞으로 나옴'))
+    if result.get('collision'):
+        cx, cy = result['collision']['A_xy']; marks.append(dict(x=cx, y=cy, color='#d03b3b', label='충돌'))
+    title = '%s · %s · 오토바이 %s %.0f km/h · LiDAR %.0f m · 차량 %s대' % (
+        result['status'], result['algorithm'], '트럭 뒤' if occl_moto else '칼치기', params['moto_kmh'],
+        result['lidar_range_m'], row.get('n_vehicles_total', '?'))
+    jy = result.get('junction_y', -10.6)
+    write_paths_svg(out / 'paths.svg', [l for l in layers if len(l['points']) > 1], marks, title=title,
+                    view=(-55., 55., jy - result['config'].get('svg_north_m', 110.), A_route[0]['y'] + 30.))
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--config', type=Path, required=True)
+    ap.add_argument('--output', type=Path, required=True)
+    ap.add_argument('--seed', type=int)
+    ap.add_argument('--algorithm', choices=['current', 'occlusion', 'occlusion-strict'])
+    ap.add_argument('--lidar-range', type=float)
+    ap.add_argument('--assumed-kmh', type=float)
+    ap.add_argument('--moto-type', choices=['random', 'occlusion', 'cutin'], default='random',
+                    help='오토바이 유형 고정(기본: 시드로 무작위)')
+    a = ap.parse_args()
+    raise SystemExit(run(a.output, a.config, a.seed, a.algorithm, a.lidar_range, a.assumed_kmh, a.moto_type))

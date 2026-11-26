@@ -121,6 +121,10 @@
 - [② 관전 카메라 위치 수정](2026-11-24/truck-2-camera/README.md) · [truck-camera-fix.zip](2026-11-24/truck-2-camera/truck-camera-fix.zip) 0.0 MB · 관전 카메라를 교차로가 보이게
 - [③ 오토바이가 트럭을 추월 + 교차로 다른 차량 추가](2026-11-24/truck-3-overtake-traffic/README.md) · [truck-overtake-traffic.zip](2026-11-24/truck-3-overtake-traffic/truck-overtake-traffic.zip) 0.1 MB · 오토바이가 트럭 추월, 배경 차 추가
 
+### 2026-11-25
+
+- [④ 교차로 혼합 교통: 오토바이 유형 무작위 + 차량 8~10대 + 신호 순서](2026-11-25/truck-4-mixed-traffic/README.md) · [truck-mixed-traffic.zip](2026-11-25/truck-4-mixed-traffic/truck-mixed-traffic.zip) 0.1 MB · 오토바이 유형 무작위, 차량 8~10대, 신호 순서, 양보 위반 채점
+
 ## 참고
 
 - 비공개 저장소용입니다. 발표 자료에 기사 화면 캡처, 논문 그림(출처 표기)이 들어 있습니다.
