@@ -1,0 +1,238 @@
+{
+  "version": "truck-occlusion-v1",
+  "description": "교차로 혼합 교통 좌회전 시험: 오토바이 A(우리 뒤 칼치기) / C(양보해 서 있는 트럭 옆으로 튀어나옴) 무작위 + 맞은편·동서 배경 차. 가상 신호 순서. 기본 시연(v29·v11)과 별개",
+  "map_file": "maps/yongam-parking-v3/yongam_compact_center_v1.xodr",
+  "fixed_delta_s": 0.03333333333333333,
+  "lidar_points_per_second": 128000,
+  "lidar_range_m": 45.0,
+  "algorithm": "current",
+  "seed": 0,
+  "timeout_s": 60.0,
+  "entry_stop_line_s": 6.45,
+  "entry_stop_margin_m": 0.25,
+  "north_track_max_speed_m_s": 32.0,
+  "north_group_max_y_m": 13.0,
+  "merge_max_extent_m": 13.0,
+  "fast_track_gate": true,
+  "track_gate_speed_m_s": 32.0,
+  "A": {
+    "start_s": 16.0,
+    "end_s": 30.0,
+    "turn_m_s": 7.0
+  },
+  "truck": {
+    "start_s": 82.0,
+    "end_s": 45.0
+  },
+  "moto": {
+    "start_s": 83.5,
+    "end_s": 45.0,
+    "end_s_right": 50.0,
+    "end_s_left": 40.0,
+    "length_m": 2.2
+  },
+  "random": {
+    "moto_kmh": [
+      60.0,
+      100.0
+    ],
+    "headway_s": [
+      0.3,
+      2.0
+    ],
+    "lateral_m": [
+      -0.8,
+      0.8
+    ],
+    "wiggle_amp_m": [
+      0.0,
+      0.35
+    ],
+    "wiggle_len_m": [
+      15.0,
+      40.0
+    ],
+    "truck_kmh": [
+      25.0,
+      40.0
+    ],
+    "right_turn_ratio": 0.15,
+    "truck_eta_s": [
+      6.0,
+      12.0
+    ]
+  },
+  "occlusion": {
+    "assumed_kmh": 60.0,
+    "margin_s": 1.5,
+    "hold_s": 0.3,
+    "bin_deg": 1.0,
+    "commit_past_m": 0.5
+  },
+  "flow_turn": {
+    "enabled": true,
+    "entry_gap_margin_s": 1.5,
+    "entry_decide_within_m": 10.0,
+    "entry_unknown_look_m": 35.0,
+    "turn_m_s": 7.0,
+    "turn_speeds_m_s": [
+      6.0,
+      5.0,
+      4.0,
+      3.0,
+      2.0,
+      1.2,
+      0.7
+    ],
+    "turn_moving_margin_m": 0.8,
+    "turn_static_margin_m": 0.5,
+    "turn_stop_body_gap_m": 0.7,
+    "turn_raise_after_s": 0.3,
+    "entry_before_margin_s": 1.0,
+    "turn_rear_lane_half_m": 0.9,
+    "entry_sight_range_m": 45.0,
+    "entry_sight_north_y": -55.0,
+    "entry_assumed_oncoming_m_s": 8.33,
+    "turn_static_overlap_m": 0.0,
+    "turn_emergency_min_m": 8.0,
+    "turn_emergency_time_s": 1.0,
+    "turn_saturated_assume_m_s": 20.0,
+    "turn_threat_keep_s": 3.0,
+    "turn_pass_ahead_m": 2.9,
+    "turn_saturated_stop_m": 22.0,
+    "turn_inherit_s": 1.0
+  },
+  "spectator": {
+    "x": 12.0,
+    "y": 48.0,
+    "z": 24.0,
+    "pitch": -26.0,
+    "yaw": -104.0
+  },
+  "approach_extension_m": 150.0,
+  "overtake": {
+    "T_out_s": 0.8,
+    "T_in_s": 0.8,
+    "gap_ahead_m": 3.0,
+    "gap_out_extra_m": 2.0,
+    "lane_offset_m": 3.3
+  },
+  "svg_north_m": 110.0,
+  "mix": {
+    "enabled": true,
+    "oncoming": [
+      3,
+      4
+    ],
+    "ew": [
+      3,
+      4
+    ],
+    "bg_kmh": [
+      30.0,
+      40.0
+    ],
+    "turn_probs": [
+      [
+        "straight",
+        0.5
+      ],
+      [
+        "left",
+        0.25
+      ],
+      [
+        "right",
+        0.25
+      ]
+    ],
+    "ew_entry_s": [
+      1.0,
+      7.0
+    ],
+    "on_entry_after_green_s": [
+      0.5,
+      18.0
+    ],
+    "all_red_s": 2.0,
+    "min_ew_green_s": 4.0,
+    "moto_type_weights": [
+      [
+        "cutin",
+        0.5
+      ],
+      [
+        "truck_yield",
+        0.5
+      ],
+      [
+        "truck_overtake",
+        0.0
+      ]
+    ],
+    "cutin_gap_m": [
+      0.5,
+      1.0
+    ],
+    "cutin_arrive_offset_s": [
+      -0.6,
+      0.8
+    ],
+    "cutin_shift_len_m": [
+      8.0,
+      18.0
+    ],
+    "cutin_shift_margin_m": [
+      3.0,
+      9.0
+    ],
+    "cutin_min_behind_m": 12.0,
+    "yield_truck_stop_rel_s": [
+      -3.0,
+      0.5
+    ],
+    "yield_truck_decel": 2.5,
+    "yield_max_s": [
+      6.0,
+      10.0
+    ],
+    "yield_beside_gap_m": [
+      0.3,
+      0.8
+    ],
+    "yield_emerge_offset_s": [
+      -1.0,
+      1.0
+    ],
+    "yield_pullout_back_m": [
+      4.0,
+      12.0
+    ],
+    "yield_pullout_len_m": [
+      6.0,
+      12.0
+    ],
+    "yield_return_len_m": [
+      12.0,
+      20.0
+    ]
+  },
+  "bg_start_s": {
+    "3": 83.5,
+    "2": 85.0,
+    "4": 85.0
+  },
+  "max_ew_clear_s": 16.0,
+  "camera": "follow",
+  "follow_camera": {
+    "back_m": 7.5,
+    "up_m": 3.2,
+    "pitch": -12.0
+  },
+  "show_signal_overlay": false,
+  "moto_max_wait_s": 4.0,
+  "accept_yield": true,
+  "accept_yield_hold_s": 1.5,
+  "north_stop_line_s": 6.45,
+  "cutin_max_start_y": 95.0
+}
