@@ -1,6 +1,6 @@
 # CARLA 자율주행 팀 프로젝트
 
-> **2026-11-27 트럭 가림·혼합 교통 시험 최신: [⑦ A·C 타이밍 다시 맞춤 + 맞은편 차 양보 + 교차로 안 오인 급정거 대응](by-date/2026-11-27/truck-7-AC-timing-courtesy/README.md)** · 버전별 보완 피드백·바뀐 점은 [CHANGELOG](CHANGELOG.md)
+> **2026-11-27 트럭 가림·혼합 교통 시험 최신: [⑧ A 맞은편 전부 정지·오토바이 ② 에 옆 / C 중앙선 순간에 오토바이 정지선](by-date/2026-11-27/truck-8-AC-centerline/README.md)** · 버전별 보완 피드백·바뀐 점은 [CHANGELOG](CHANGELOG.md)
 
 > **2026-11-25 개발 업데이트** · [개발 단계, 수동 보행자 실행, 교차로 구간 검증](by-date/2026-11-25/README.md)
 
