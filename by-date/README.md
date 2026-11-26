@@ -118,6 +118,7 @@
 ### 2026-11-24
 
 - [① 맞은편 트럭 가림 + 빠른 오토바이 자동 반복 시험(첫 버전)](2026-11-24/truck-1-occlusion/README.md) · [truck-occlusion-20261124.zip](2026-11-24/truck-1-occlusion/truck-occlusion-20261124.zip) 0.1 MB · 트럭 가림 + 60~100 km/h 오토바이, 성공 영역 지도, 가림 확인 판단
+- [② 관전 카메라 위치 수정](2026-11-24/truck-2-camera/README.md) · [truck-camera-fix.zip](2026-11-24/truck-2-camera/truck-camera-fix.zip) 0.0 MB · 관전 카메라를 교차로가 보이게
 
 ## 참고
 
