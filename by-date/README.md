@@ -115,6 +115,10 @@
 - [team_fast_cross_camera_v5.zip](2026-11-11/team_fast_cross_camera_v5.zip) · 0.2 MB · 차선 인식 표시 처음부터
 - [team_v29_west_fast.zip](2026-11-11/team_v29_west_fast.zip) · 0.2 MB · v29: 교차로 렉·서쪽 도로 속도·어린이 최신값
 
+### 2026-11-24
+
+- [① 맞은편 트럭 가림 + 빠른 오토바이 자동 반복 시험(첫 버전)](2026-11-24/truck-1-occlusion/README.md) · [truck-occlusion-20261124.zip](2026-11-24/truck-1-occlusion/truck-occlusion-20261124.zip) 0.1 MB · 트럭 가림 + 60~100 km/h 오토바이, 성공 영역 지도, 가림 확인 판단
+
 ## 참고
 
 - 비공개 저장소용입니다. 발표 자료에 기사 화면 캡처, 논문 그림(출처 표기)이 들어 있습니다.
