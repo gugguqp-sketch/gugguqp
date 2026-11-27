@@ -1,0 +1,74 @@
+{
+  "input_mode": "parked_control",
+  "spec": {
+    "seed": 1,
+    "road": 4,
+    "cross_s": 58.2,
+    "side": -1,
+    "speed": 2.0101380514788434,
+    "trigger_gap": 15.477175435459705,
+    "absent": true
+  },
+  "status": "완료",
+  "errors": [],
+  "collisions": [],
+  "events": [],
+  "minimum_gap_m": null,
+  "sim_s": 10.733333893120289,
+  "started": false,
+  "walker_cleared": false,
+  "sensor_stop": null,
+  "resumed": false,
+  "criteria": {
+    "route_completed": true,
+    "no_vehicle_collision": true,
+    "clearance": true,
+    "crossed": true,
+    "responded": true,
+    "resumed": true,
+    "no_false_stop": true
+  },
+  "all_criteria_passed": true,
+  "telemetry": {
+    "samples": 55,
+    "display_hz": 5.0,
+    "display_hz_during_risk": 10.0,
+    "publication_wall_s": 0.1742549289983799,
+    "errors": [],
+    "source": "센서 판단 사본과 평가 전용 수치를 별도 표시. 별도 센서·차량 제어 없음."
+  },
+  "cleanup": {
+    "A_collision": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 542,
+      "confirmed_frame": 97895,
+      "absent": true,
+      "rpc_error": null
+    },
+    "LiDAR": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 543,
+      "confirmed_frame": 97895,
+      "absent": true,
+      "rpc_error": null
+    },
+    "A": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 540,
+      "confirmed_frame": 97897,
+      "absent": true,
+      "rpc_error": null
+    },
+    "van": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 541,
+      "confirmed_frame": 97897,
+      "absent": true,
+      "rpc_error": null
+    }
+  }
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "kind": "random-path",
+    "label": "예정 경로 겹침",
+    "risk_at": 4.233333554118872,
+    "brake_at": 4.233333554118872,
+    "stopped_at": 4.83333358541131,
+    "clear_at": 5.333333611488342,
+    "resumed_at": 5.6333336271345615,
+    "source": "전체 주변 추적",
+    "candidate_ids": [
+      115
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 0.30000001564621925
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "kind": "random-path",
+    "label": "예정 경로 겹침",
+    "risk_at": 2.400000125169754,
+    "brake_at": 2.400000125169754,
+    "stopped_at": 3.0000001564621925,
+    "clear_at": 3.0333334915339947,
+    "resumed_at": 4.100000213831663,
+    "source": "전체 주변 추적",
+    "candidate_ids": [
+      70
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 1.0666667222976685
+  },
+  {
+    "kind": "random-path",
+    "label": "예정 경로 겹침",
+    "risk_at": 5.800000302493572,
+    "brake_at": 5.800000302493572,
+    "stopped_at": 6.400000333786011,
+    "clear_at": 7.733333736658096,
+    "resumed_at": 9.03333380445838,
+    "source": "전체 주변 추적",
+    "candidate_ids": [
+      70
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 1.3000000678002834
+  },
+  {
+    "kind": "random-path",
+    "label": "예정 경로 겹침",
+    "risk_at": 10.233333867043257,
+    "brake_at": 10.233333867043257,
+    "stopped_at": null,
+    "clear_at": null,
+    "resumed_at": null,
+    "source": "전체 주변 추적",
+    "candidate_ids": [
+      70
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": null
+  }
+]

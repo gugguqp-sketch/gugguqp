@@ -1,0 +1,10 @@
+﻿case,run,outcome,min_gap_m,duration_s,collisions,all_criteria
+walk-crosswalk-fixed-input,demo-monitor-walker-crosswalk-01,완료,4.664662036354848,9.700000505894423,0,True
+walk-crosswalk-live,demo-walk-cross-20261126-230230-25566,완료,0.593597231048436,20.600001074373722,0,False
+walk-parked-fixed-input,demo-edge-parked-walker-2-230758,완료,1.835313655884451,12.266667306423187,0,True
+walk-parked-control,demo-edge-parked-control-230758,완료,,10.733333893120289,0,True
+walk-parked-live,demo-walk-parked-20261127-141358-7130,완료,0.741133002024158,21.733334466814995,0,False
+walk-parked-live-gap-abort,demo-walk-parked-20261127-141232-6701,실패,0.39569634344945087,,0,False
+busy-8-cars,demo-busy-intersection-20261127-153022-18192,completed,0.7023088770721873,21.866666666666667,0,
+busy-11-cars,demo-busy-west-20261127-153752-20654,completed,1.139904532967277,26.566666666666666,0,
+busy-rolling-motorcycle,demo-busy-flow-20261127-154647-24281,completed,1.1413446491664716,28.866666666666667,0,

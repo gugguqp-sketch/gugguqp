@@ -10,6 +10,11 @@
 - [CHANGELOG.md](../CHANGELOG.md): 날짜별 개선사항
 - [ISSUES.md](../ISSUES.md): 날짜별 이슈와 해결 상태
 
+## 2026-11-27 실행본
+
+- [용암 교차로 LiDAR 시연](2026-11-27/lidar-live-demo/README.md) · 수동 보행자, 혼잡 교차로, 예정 경로와 위험 후보 표시, 선별 검증 자료
+- [오토바이 Space 출발](2026-11-27/truck-12-space-start/README.md) · 팀원 트럭 가림·혼합 교통 실행 안내
+
 ## 최신 코드 바로 가기 (2026-11-11)
 
 | 폴더 | 내용 | 대표 실행 |

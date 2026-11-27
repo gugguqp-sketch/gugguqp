@@ -1,0 +1,17 @@
+[
+  {
+    "kind": "traffic",
+    "label": "교차로 위험",
+    "risk_at": 1.1333333333333333,
+    "brake_at": 1.1333333333333333,
+    "stopped_at": 1.4666666666666666,
+    "clear_at": 10.233333333333333,
+    "resumed_at": 10.566666666666666,
+    "source": null,
+    "candidate_ids": [
+      48
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 0.3333333333333339
+  }
+]

@@ -1,0 +1,217 @@
+{
+  "input_mode": "manual",
+  "spec": {
+    "seed": 1,
+    "road": 4,
+    "cross_s": 58.2,
+    "side": -1,
+    "speed": 2.0101380514788434,
+    "trigger_gap": 15.477175435459705,
+    "absent": false
+  },
+  "status": "완료",
+  "errors": [],
+  "collisions": [],
+  "events": [
+    {
+      "event": "방향키 보행 시작",
+      "sim_s": 0.6000000312924385
+    },
+    {
+      "event": "센서 위험 제동",
+      "sim_s": 3.2333335019648075,
+      "ids": [
+        80
+      ]
+    },
+    {
+      "event": "센서 경로 해소",
+      "sim_s": 6.3333336636424065,
+      "ids": []
+    },
+    {
+      "event": "센서 위험 제동",
+      "sim_s": 8.133333757519722,
+      "ids": [
+        80
+      ]
+    },
+    {
+      "event": "센서 경로 해소",
+      "sim_s": 10.733333893120289,
+      "ids": []
+    },
+    {
+      "event": "센서 위험 제동",
+      "sim_s": 12.400000646710396,
+      "ids": [
+        80
+      ]
+    },
+    {
+      "event": "센서 경로 해소",
+      "sim_s": 13.600000709295273,
+      "ids": []
+    },
+    {
+      "event": "센서 위험 제동",
+      "sim_s": 13.70000071451068,
+      "ids": [
+        80
+      ]
+    },
+    {
+      "event": "센서 경로 해소",
+      "sim_s": 15.000000782310963,
+      "ids": []
+    },
+    {
+      "event": "센서 위험 제동",
+      "sim_s": 15.700000818818808,
+      "ids": [
+        80
+      ]
+    },
+    {
+      "event": "센서 경로 해소",
+      "sim_s": 16.733334206044674,
+      "ids": []
+    }
+  ],
+  "minimum_gap_m": 0.741133002024158,
+  "manual_ui": "gtk",
+  "first_input_s": 0.6000000312924385,
+  "evaluation_only_candidate_matches": [
+    {
+      "sim_s": 3.2333335019648075,
+      "walker_xy": [
+        -70.54039764404297,
+        -3.564685344696045
+      ],
+      "matched_ids": [
+        80
+      ]
+    },
+    {
+      "sim_s": 8.133333757519722,
+      "walker_xy": [
+        -69.8272705078125,
+        -4.7706756591796875
+      ],
+      "matched_ids": [
+        80
+      ]
+    },
+    {
+      "sim_s": 12.400000646710396,
+      "walker_xy": [
+        -71.46001434326172,
+        -4.657843589782715
+      ],
+      "matched_ids": [
+        80
+      ]
+    },
+    {
+      "sim_s": 13.70000071451068,
+      "walker_xy": [
+        -73.92095947265625,
+        -1.3629209995269775
+      ],
+      "matched_ids": [
+        80
+      ]
+    },
+    {
+      "sim_s": 15.700000818818808,
+      "walker_xy": [
+        -76.39433288574219,
+        -4.006078720092773
+      ],
+      "matched_ids": [
+        80
+      ]
+    }
+  ],
+  "sim_s": 21.733334466814995,
+  "started": true,
+  "walker_cleared": false,
+  "sensor_stop": 3.2333335019648075,
+  "resumed": true,
+  "criteria": {
+    "route_completed": true,
+    "no_vehicle_collision": true,
+    "clearance": true,
+    "crossed": false,
+    "responded": true,
+    "resumed": true,
+    "no_false_stop": true
+  },
+  "all_criteria_passed": false,
+  "telemetry": {
+    "samples": 180,
+    "display_hz": 5.0,
+    "display_hz_during_risk": 10.0,
+    "publication_wall_s": 0.5083738659989194,
+    "errors": [],
+    "source": "센서 판단 사본과 평가 전용 수치를 별도 표시. 별도 센서·차량 제어 없음."
+  },
+  "cleanup": {
+    "native_walker_camera": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 490,
+      "confirmed_frame": 13096,
+      "absent": true,
+      "rpc_error": null
+    },
+    "A_collision": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 491,
+      "confirmed_frame": 13096,
+      "absent": true,
+      "rpc_error": null
+    },
+    "W_collision": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 492,
+      "confirmed_frame": 13096,
+      "absent": true,
+      "rpc_error": null
+    },
+    "LiDAR": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 493,
+      "confirmed_frame": 13096,
+      "absent": true,
+      "rpc_error": null
+    },
+    "A": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 487,
+      "confirmed_frame": 13098,
+      "absent": true,
+      "rpc_error": null
+    },
+    "van": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 488,
+      "confirmed_frame": 13098,
+      "absent": true,
+      "rpc_error": null
+    },
+    "W": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 489,
+      "confirmed_frame": 13098,
+      "absent": true,
+      "rpc_error": null
+    }
+  }
+}

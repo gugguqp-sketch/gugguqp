@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="585" viewBox="0 0 920 585">
+<rect width="920" height="585" fill="white"/>
+<g font-family="Noto Sans CJK KR,sans-serif" fill="#192c44">
+<text x="48.00" y="42.00" font-size="26" text-anchor="start">북쪽 트럭 뒤 오토바이 · 최소 간격 비교</text>
+<text x="48.00" y="70.00" font-size="16" text-anchor="start">개별 주행 18건 · 선은 속도별 중앙값 · 같은 좌표의 점은 겹침</text>
+<text x="105.00" y="97.00" font-size="16" text-anchor="start">A–오토바이 최소 차체 간격 (m)</text>
+<path d="M105 450.00 h710" stroke="#e0e7ef"/>
+<text x="93.00" y="455.00" font-size="14" text-anchor="end">0.00</text>
+<path d="M105 392.50 h710" stroke="#e0e7ef"/>
+<text x="93.00" y="397.50" font-size="14" text-anchor="end">0.25</text>
+<path d="M105 335.00 h710" stroke="#e0e7ef"/>
+<text x="93.00" y="340.00" font-size="14" text-anchor="end">0.50</text>
+<path d="M105 277.50 h710" stroke="#e0e7ef"/>
+<text x="93.00" y="282.50" font-size="14" text-anchor="end">0.75</text>
+<path d="M105 220.00 h710" stroke="#e0e7ef"/>
+<text x="93.00" y="225.00" font-size="14" text-anchor="end">1.00</text>
+<path d="M105 162.50 h710" stroke="#e0e7ef"/>
+<text x="93.00" y="167.50" font-size="14" text-anchor="end">1.25</text>
+<path d="M105 105.00 h710" stroke="#e0e7ef"/>
+<text x="93.00" y="110.00" font-size="14" text-anchor="end">1.50</text>
+<path d="M105 105 V450 h710" stroke="#192c44" fill="none"/>
+<path d="M105 335.00 h710" stroke="#845654" stroke-dasharray="5 4"/>
+<text x="815.00" y="327.00" font-size="14" text-anchor="end">0.5 m 미만이면 시험 중단</text>
+<text x="206.43" y="474.00" font-size="15" text-anchor="middle">60</text>
+<text x="460.00" y="474.00" font-size="15" text-anchor="middle">85</text>
+<text x="713.57" y="474.00" font-size="15" text-anchor="middle">110</text>
+<text x="460.00" y="507.00" font-size="17" text-anchor="middle">오토바이 통과 구간 실측 속도 (km/h)</text>
+<polyline points="206.33,416.09 459.77,450.00 713.07,450.00" fill="none" stroke="#b54835" stroke-width="2.5"/>
+<circle cx="206.33" cy="450.00" r="5" fill="#b54835">
+<title>기존 위험 판단, 4.000초, 0.000 m</title></circle>
+<circle cx="206.33" cy="374.05" r="5" fill="#b54835">
+<title>기존 위험 판단, 4.033초, 0.330 m</title></circle>
+<circle cx="206.33" cy="416.09" r="5" fill="#b54835">
+<title>기존 위험 판단, 4.067초, 0.147 m</title></circle>
+<circle cx="459.77" cy="450.00" r="5" fill="#b54835">
+<title>기존 위험 판단, 4.000초, 0.000 m</title></circle>
+<circle cx="459.77" cy="450.00" r="5" fill="#b54835">
+<title>기존 위험 판단, 4.033초, 0.000 m</title></circle>
+<circle cx="459.76" cy="375.52" r="5" fill="#b54835">
+<title>기존 위험 판단, 4.067초, 0.324 m</title></circle>
+<circle cx="713.07" cy="450.00" r="5" fill="#b54835">
+<title>기존 위험 판단, 4.000초, 0.000 m</title></circle>
+<circle cx="713.07" cy="450.00" r="5" fill="#b54835">
+<title>기존 위험 판단, 4.033초, 0.000 m</title></circle>
+<circle cx="713.07" cy="450.00" r="5" fill="#b54835">
+<title>기존 위험 판단, 4.067초, 0.000 m</title></circle>
+<circle cx="255" cy="535" r="5" fill="#b54835"/>
+<text x="268.00" y="541.00" font-size="16" text-anchor="start">기존 위험 판단</text>
+<polyline points="206.35,168.09 459.82,167.45 713.15,161.30" fill="none" stroke="#007e78" stroke-width="2.5"/>
+<circle cx="206.35" cy="168.09" r="5" fill="#007e78">
+<title>가림 감속 추가, 4.000초, 1.226 m</title></circle>
+<circle cx="206.35" cy="168.09" r="5" fill="#007e78">
+<title>가림 감속 추가, 4.033초, 1.226 m</title></circle>
+<circle cx="206.35" cy="168.10" r="5" fill="#007e78">
+<title>가림 감속 추가, 4.067초, 1.226 m</title></circle>
+<circle cx="459.82" cy="165.73" r="5" fill="#007e78">
+<title>가림 감속 추가, 4.000초, 1.236 m</title></circle>
+<circle cx="459.82" cy="167.45" r="5" fill="#007e78">
+<title>가림 감속 추가, 4.033초, 1.228 m</title></circle>
+<circle cx="459.82" cy="168.09" r="5" fill="#007e78">
+<title>가림 감속 추가, 4.067초, 1.226 m</title></circle>
+<circle cx="713.15" cy="160.18" r="5" fill="#007e78">
+<title>가림 감속 추가, 4.000초, 1.260 m</title></circle>
+<circle cx="713.15" cy="161.30" r="5" fill="#007e78">
+<title>가림 감속 추가, 4.033초, 1.255 m</title></circle>
+<circle cx="713.15" cy="162.64" r="5" fill="#007e78">
+<title>가림 감속 추가, 4.067초, 1.249 m</title></circle>
+<circle cx="505" cy="535" r="5" fill="#007e78"/>
+<text x="518.00" y="541.00" font-size="16" text-anchor="start">가림 감속 추가</text>
+<text x="48.00" y="570.00" font-size="14" text-anchor="start">간격 기준 중단과 시간 제한도 포함. 이 그림의 간격은 주행 완료를 의미하지 않음.</text>
+</g></svg>
