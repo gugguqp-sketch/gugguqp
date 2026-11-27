@@ -136,6 +136,7 @@
 - [⑧ A 맞은편 전부 정지·오토바이 ② 에 옆 / C 중앙선 순간에 오토바이 정지선](2026-11-27/truck-8-AC-centerline/README.md) · [truck-AC-v8.zip](2026-11-27/truck-8-AC-centerline/truck-AC-v8.zip) 0.1 MB · A: 서쪽 도로 진입까지 맞은편 전부 정지·오토바이 ② 에 옆, C: 중앙선 순간에 오토바이 정지선, 추적 문 비교
   - ⚠ 다음에 고칠 점 2가지(A 오토바이 경로, C 오토바이 출발 시점): README 맨 위 참고
 - [⑨ 오토바이 수동 조작 + 교차로 차량 4대](2026-11-27/truck-9-manual-moto/README.md) · [truck-manual-moto.zip](2026-11-27/truck-9-manual-moto/truck-manual-moto.zip) 0.2 MB · 오토바이 수동 조작(방향키, 최고 80 km/h), 판정 순간 50 km/h 기준 유효/속도 미달, 불성립 미기록, 교차로 차량 4대
+- [⑩ 수동 조작 다듬기(A 출발 15 m, C 우리 차 표시등)](2026-11-27/truck-10-manual-tune/README.md) · [truck-manual-tune.zip](2026-11-27/truck-10-manual-tune/truck-manual-tune.zip) 0.1 MB · 수동 조작 다듬기: A 출발 우리 차 뒤 15 m, C 화면 높임 + 우리 차 표시등
 
 ## 참고
 

@@ -1,6 +1,6 @@
 # CARLA 자율주행 팀 프로젝트
 
-> **2026-11-27 트럭 가림·혼합 교통 시험 최신: [⑨ 오토바이 수동 조작 + 교차로 차량 4대](by-date/2026-11-27/truck-9-manual-moto/README.md)** · 버전별 보완 피드백·바뀐 점은 [CHANGELOG](CHANGELOG.md)
+> **2026-11-27 트럭 가림·혼합 교통 시험 최신: [⑩ 수동 조작 다듬기(A 출발 15 m, C 우리 차 표시등)](by-date/2026-11-27/truck-10-manual-tune/README.md)** · 버전별 보완 피드백·바뀐 점은 [CHANGELOG](CHANGELOG.md)
 
 > **2026-11-25 개발 업데이트** · [개발 단계, 수동 보행자 실행, 교차로 구간 검증](by-date/2026-11-25/README.md)
 
