@@ -137,6 +137,7 @@
   - ⚠ 다음에 고칠 점 2가지(A 오토바이 경로, C 오토바이 출발 시점): README 맨 위 참고
 - [⑨ 오토바이 수동 조작 + 교차로 차량 4대](2026-11-27/truck-9-manual-moto/README.md) · [truck-manual-moto.zip](2026-11-27/truck-9-manual-moto/truck-manual-moto.zip) 0.2 MB · 오토바이 수동 조작(방향키, 최고 80 km/h), 판정 순간 50 km/h 기준 유효/속도 미달, 불성립 미기록, 교차로 차량 4대
 - [⑩ 수동 조작 다듬기(A 출발 15 m, C 우리 차 표시등)](2026-11-27/truck-10-manual-tune/README.md) · [truck-manual-tune.zip](2026-11-27/truck-10-manual-tune/truck-manual-tune.zip) 0.1 MB · 수동 조작 다듬기: A 출발 우리 차 뒤 15 m, C 화면 높임 + 우리 차 표시등
+- [⑪ A 출발 25 m · 표시등 작게 · 같은 시드 반복 연습](2026-11-27/truck-11-manual-practice/README.md) · [truck-manual-practice.zip](2026-11-27/truck-11-manual-practice/truck-manual-practice.zip) 0.1 MB · A 출발 우리 차 뒤 25 m, C 표시등 작게, 같은 시드 반복 연습 안내
 
 ## 참고
 
