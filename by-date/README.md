@@ -144,6 +144,7 @@
 - [⑩ 수동 조작 다듬기(A 출발 15 m, C 우리 차 표시등)](2026-11-27/truck-10-manual-tune/README.md) · [truck-manual-tune.zip](2026-11-27/truck-10-manual-tune/truck-manual-tune.zip) 0.1 MB · 수동 조작 다듬기: A 출발 우리 차 뒤 15 m, C 화면 높임 + 우리 차 표시등
 - [⑪ A 출발 25 m · 표시등 작게 · 같은 시드 반복 연습](2026-11-27/truck-11-manual-practice/README.md) · [truck-manual-practice.zip](2026-11-27/truck-11-manual-practice/truck-manual-practice.zip) 0.1 MB · A 출발 우리 차 뒤 25 m, C 표시등 작게, 같은 시드 반복 연습 안내
 - [⑫ 스페이스 출발 방식(사람은 출발 순간만)](2026-11-27/truck-12-space-start/README.md) · [truck-space-start.zip](2026-11-27/truck-12-space-start/truck-space-start.zip) 0.1 MB · 스페이스 출발 방식: 누른 순간 한 번 계획 → 정해진 길·속도(50~80 km/h), A ② 순간 옆 0.5~1.0 m, C 중앙선 0~1 초 전 정지선
+- [⑬ C 오토바이 땅속 문제 고침(길 높이)](2026-11-27/truck-13-C-moto-height/README.md) · [truck-C-moto-height.zip](2026-11-27/truck-13-C-moto-height/truck-C-moto-height.zip) 0.1 MB · C 오토바이가 안 보이던 문제 고침: 내려가는 북쪽 도로에서 땅속에 묻혀 있었음
 
 ## 참고
 
