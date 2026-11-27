@@ -1,6 +1,6 @@
 # CARLA 자율주행 팀 프로젝트
 
-> **2026-11-27 트럭 가림·혼합 교통 시험 최신: [⑫ 스페이스 출발 방식(사람은 출발 순간만)](by-date/2026-11-27/truck-12-space-start/README.md)** · 버전별 보완 피드백·바뀐 점은 [CHANGELOG](CHANGELOG.md)
+> **2026-11-27 트럭 가림·혼합 교통 시험 최신: [⑬ C 오토바이 땅속 문제 고침(길 높이)](by-date/2026-11-27/truck-13-C-moto-height/README.md)** · 버전별 보완 피드백·바뀐 점은 [CHANGELOG](CHANGELOG.md)
 
 > **2026-11-25 개발 업데이트** · [개발 단계, 수동 보행자 실행, 교차로 구간 검증](by-date/2026-11-25/README.md)
 
