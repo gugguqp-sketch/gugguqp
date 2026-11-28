@@ -1,0 +1,147 @@
+{
+  "outcome": "completed",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 2.6666666666666665,
+      "stop": true,
+      "ids": [
+        49,
+        65
+      ]
+    },
+    {
+      "sim_s": 3.0666666666666664,
+      "stop": false,
+      "ids": [
+        49,
+        65
+      ]
+    },
+    {
+      "sim_s": 4.133333333333333,
+      "stop": true,
+      "ids": [
+        97
+      ]
+    },
+    {
+      "sim_s": 4.866666666666666,
+      "stop": false,
+      "ids": [
+        107
+      ]
+    },
+    {
+      "sim_s": 5.133333333333333,
+      "stop": true,
+      "ids": [
+        97,
+        100,
+        107,
+        114
+      ]
+    },
+    {
+      "sim_s": 8.433333333333334,
+      "stop": false,
+      "ids": [
+        123
+      ]
+    },
+    {
+      "sim_s": 8.633333333333333,
+      "stop": true,
+      "ids": [
+        122,
+        123
+      ]
+    },
+    {
+      "sim_s": 9.766666666666666,
+      "stop": false,
+      "ids": []
+    },
+    {
+      "sim_s": 16.733333333333334,
+      "stop": true,
+      "ids": [
+        280,
+        313
+      ]
+    },
+    {
+      "sim_s": 20.566666666666666,
+      "stop": false,
+      "ids": []
+    }
+  ],
+  "min_body_gap_m": 0.9063197168212711,
+  "minimum_background_gap_m": 0.741285363183328,
+  "cars": 11,
+  "moving_cars": 8,
+  "pedestrians": 4,
+  "west_traffic": 3,
+  "west_vehicle_risk": {
+    "WE1": {
+      "sim_s": 12.4,
+      "track_id": 134
+    },
+    "WE2": {
+      "sim_s": 15.033333333333333,
+      "track_id": 280
+    },
+    "WE3": {
+      "sim_s": 15.733333333333333,
+      "track_id": 313
+    }
+  },
+  "first_crosswalk_completed_s": 6.433333333333334,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": true,
+  "motorcycle_risk": null,
+  "motorcycle_observed": {
+    "sim_s": 0.03333333333333333,
+    "track_id": 12
+  },
+  "motorcycle_peak_kmh": 78.8682746887207,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": 12.333333333333334,
+  "north_clear_s": 10.466666666666667,
+  "enter_s": 8.4,
+  "launch_requests": [
+    {
+      "enter_s": 4.8,
+      "accepted": false
+    },
+    {
+      "enter_s": 6.066666666666666,
+      "accepted": false
+    },
+    {
+      "enter_s": 8.4,
+      "accepted": true
+    }
+  ],
+  "planned_launch_s": 12.3,
+  "motorcycle_pass_seed": 3519422398,
+  "motorcycle_target_gap_m": 0.9100409996804166,
+  "motorcycle_target_gap_range_m": [
+    0.9,
+    1.6
+  ],
+  "motorcycle_observed_after_enter_s": 12.333333333333334,
+  "motorcycle_risk_after_enter_s": null,
+  "motorcycle_brake_s": null,
+  "motorcycle_min_gap_after_enter_m": 0.9063197168212711,
+  "motorcycle_gap_at_pass_m": 0.9238977868119005,
+  "motorcycle_pass_center_x": -0.7402222574051769,
+  "enter_ego_y": 16.692365646362305,
+  "enter_bike_distance_m": 7.310893535614014,
+  "bike_pass_ego_s": 12.966666666666667,
+  "actual_stop": true,
+  "duration_s": 28.9,
+  "rolling_seconds": 6.43333333333332,
+  "stopped_seconds": 9.233333333333311
+}

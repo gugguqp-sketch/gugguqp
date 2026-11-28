@@ -1,0 +1,3 @@
+run_id,mode,outcome,seed,snow_fraction,points_per_second,simulation_s,wall_s,stopped_s,min_gap_m,collision_events,first_crosswalk_s,pedestrian_observed_s,pedestrian_braking_s,west_vehicles_matched,injected_snow_points,first_stage_removed_snow,mean_packet_ms,summary_path
+demo-busy-snow-20261128-105017-71416,raw,timeout,72,0.15,96000,45.0,52.898,44.700000000000024,1.0114877056330225,0,6.433333333333334,0.13333333333333333,1.3333333333333333,0,572526,0,7.176,../demo-busy-snow-20261128-105017-71416/summary.json
+demo-busy-snow-20261128-105110-73444,hybrid,completed,72,0.15,96000,31.733333333333334,41.019,11.833333333333302,1.0114877056330225,0,6.433333333333334,0.13333333333333333,1.2333333333333334,3,406937,236172,20.089,../demo-busy-snow-20261128-105110-73444/summary.json

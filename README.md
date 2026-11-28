@@ -1,5 +1,7 @@
 # CARLA 자율주행 팀 프로젝트
 
+> **2026-11-28 실시간 눈 필터 시연** · [CARLA 실행, LiDAR 필터 켜기·끄기, 주행 비교 기록](by-date/2026-11-28/lidar-snow-demo/README.md)
+
 > **2026-11-27 LiDAR 시연 실행본** · [수동 보행자, CARLA 경로와 위험 표시, 혼잡 교차로, 실측 결과](by-date/2026-11-27/lidar-live-demo/README.md)
 
 > **2026-11-27 트럭 가림·혼합 교통 시험 최신: [⑬ C 오토바이 땅속 문제 고침(길 높이)](by-date/2026-11-27/truck-13-C-moto-height/README.md)** · 버전별 보완 피드백·바뀐 점은 [CHANGELOG](CHANGELOG.md)

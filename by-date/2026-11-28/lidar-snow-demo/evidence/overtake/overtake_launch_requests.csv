@@ -1,0 +1,28 @@
+﻿run_id,request_number,enter_s,status,accepted,planned_launch_s,actual_launch_s,reason,run_outcome
+demo-busy-enter-20261127-200244-42041,1,11.966666666666667,launched,True,12.466666666666667,12.5,,completed
+demo-busy-enter-20261127-200404-43216,1,15.066666666666666,launched,True,15.766666666666666,15.799999999999999,,completed
+demo-busy-enter-20261127-200617-44637,1,4.6,blocked,False,,,,completed
+demo-busy-enter-20261127-200617-44637,2,9.066666666666666,launched,True,12.466666666666667,12.5,,completed
+demo-busy-enter-20261127-200954-45997,1,12.966666666666667,launched,True,12.966666666666667,13.0,,completed
+demo-busy-enter-20261127-201031-46996,1,12.966666666666667,launched,True,12.966666666666667,13.0,,completed
+demo-busy-enter-20261127-201206-48092,1,12.966666666666667,launched,True,12.966666666666667,13.0,,completed
+demo-busy-enter-20261127-201639-49426,1,1.8,launched,True,1.8,1.8333333333333333,,near
+demo-busy-enter-20261127-201712-49620,1,2.8,launched,True,2.8,2.8333333333333335,,near
+demo-busy-enter-20261127-201741-49842,1,4.8,blocked,False,,,,completed
+demo-busy-enter-20261127-201741-49842,2,6.066666666666666,blocked,False,,,,completed
+demo-busy-enter-20261127-201741-49842,3,8.4,launched,True,12.3,12.333333333333334,,completed
+demo-busy-enter-20261127-201849-50898,1,2.8,blocked,False,,,첫 보행자가 아직 횡단 중입니다,completed
+demo-busy-enter-20261127-201849-50898,2,8.1,blocked,False,,,오토바이가 옆으로 빠질 공간이 아직 부족합니다,completed
+demo-busy-enter-20261127-201849-50898,3,13.2,launched,True,13.2,13.233333333333333,,completed
+demo-busy-enter-20261127-202625-53060,1,2.8333333333333335,blocked,False,,,첫 보행자가 아직 횡단 중입니다,completed
+demo-busy-enter-20261127-202625-53060,2,6.866666666666666,blocked,False,,,오토바이가 옆으로 빠질 공간이 아직 부족합니다,completed
+demo-busy-enter-20261127-202625-53060,3,13.1,launched,True,13.1,13.133333333333333,,completed
+demo-busy-enter-20261127-202816-54320,1,13.2,launched,True,13.2,13.233333333333333,,cancelled
+demo-busy-enter-20261127-203345-55531,1,0.5333333333333333,blocked,False,,,첫 보행자가 아직 횡단 중입니다,near
+demo-busy-enter-20261127-203345-55531,2,5.933333333333334,blocked,False,,,첫 보행자가 아직 횡단 중입니다,near
+demo-busy-enter-20261127-203345-55531,3,8.133333333333333,blocked,False,,,오토바이가 옆으로 빠질 공간이 아직 부족합니다,near
+demo-busy-enter-20261127-203345-55531,4,16.233333333333334,launched,True,18.833333333333332,18.866666666666667,,near
+demo-busy-enter-20261127-203755-56615,1,4.866666666666666,blocked,False,,,첫 보행자가 아직 횡단 중입니다,completed
+demo-busy-enter-20261127-203755-56615,2,7.133333333333333,blocked,False,,,오토바이가 옆으로 빠질 공간이 아직 부족합니다,completed
+demo-busy-enter-20261127-203755-56615,3,12.666666666666666,blocked,False,,,오토바이가 옆으로 빠질 공간이 아직 부족합니다,completed
+demo-busy-enter-20261127-203755-56615,4,13.633333333333333,launched,True,13.633333333333333,13.666666666666666,,completed

@@ -10,6 +10,10 @@
 - [CHANGELOG.md](../CHANGELOG.md): 날짜별 개선사항
 - [ISSUES.md](../ISSUES.md): 날짜별 이슈와 해결 상태
 
+## 2026-11-28 실행본
+
+- [용암 교차로 LiDAR 눈 필터 시연](2026-11-28/lidar-snow-demo/README.md) · 주행 중 필터 전환, 필터 전후 점군, 오토바이 출발 기록
+
 ## 2026-11-27 실행본
 
 - [용암 교차로 LiDAR 시연](2026-11-27/lidar-live-demo/README.md) · 수동 보행자, 혼잡 교차로, 예정 경로와 위험 후보 표시, 선별 검증 자료

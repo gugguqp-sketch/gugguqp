@@ -1,0 +1,182 @@
+{
+  "map": "yongam_map.xodr",
+  "frame_note": "xodr: x=동, y=북. carla: y_carla=-y. 위치는 carla.Map.get_waypoint_xodr(road, lane, s) 로 구하세요.",
+  "lane_width": 3.3,
+  "roads": {
+    "1": {
+      "name": "ns_south",
+      "length": 46.0,
+      "lanes_each_way": 1,
+      "sidewalk": 4.7,
+      "speed_kmh": 30,
+      "from_junction": 900,
+      "to_junction": 920
+    },
+    "2": {
+      "name": "ew_east",
+      "length": 106.0,
+      "lanes_each_way": 2,
+      "sidewalk": 4.4,
+      "speed_kmh": 50,
+      "from_junction": 900,
+      "to_junction": 930
+    },
+    "3": {
+      "name": "ns_north",
+      "length": 81.061,
+      "lanes_each_way": 1,
+      "sidewalk": 4.7,
+      "speed_kmh": 30,
+      "from_junction": 900,
+      "to_junction": 940
+    },
+    "4": {
+      "name": "ew_west",
+      "length": 106.0,
+      "lanes_each_way": 2,
+      "sidewalk": 4.4,
+      "speed_kmh": 50,
+      "from_junction": 900,
+      "to_junction": 910
+    },
+    "5": {
+      "name": "ring_southwest",
+      "length": 167.45,
+      "lanes_each_way": 1,
+      "sidewalk": 2.5,
+      "speed_kmh": 30,
+      "from_junction": 910,
+      "to_junction": 920
+    },
+    "6": {
+      "name": "ring_southeast",
+      "length": 167.45,
+      "lanes_each_way": 1,
+      "sidewalk": 2.5,
+      "speed_kmh": 30,
+      "from_junction": 920,
+      "to_junction": 930
+    },
+    "7": {
+      "name": "ring_northeast",
+      "length": 263.354,
+      "lanes_each_way": 1,
+      "sidewalk": 2.5,
+      "speed_kmh": 30,
+      "from_junction": 930,
+      "to_junction": 940
+    },
+    "8": {
+      "name": "ring_northwest",
+      "length": 164.397,
+      "lanes_each_way": 1,
+      "sidewalk": 2.5,
+      "speed_kmh": 30,
+      "from_junction": 940,
+      "to_junction": 910
+    }
+  },
+  "junctions": {
+    "900": {
+      "xodr": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "carla": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    "910": {
+      "xodr": {
+        "x": -126.6,
+        "y": 0.0
+      },
+      "carla": {
+        "x": -126.6,
+        "y": 0.0
+      }
+    },
+    "920": {
+      "xodr": {
+        "x": 0.0,
+        "y": -69.9
+      },
+      "carla": {
+        "x": 0.0,
+        "y": 69.9
+      }
+    },
+    "930": {
+      "xodr": {
+        "x": 126.6,
+        "y": 0.0
+      },
+      "carla": {
+        "x": 126.6,
+        "y": 0.0
+      }
+    },
+    "940": {
+      "xodr": {
+        "x": 0.0,
+        "y": 110.161
+      },
+      "carla": {
+        "x": 0.0,
+        "y": -110.161
+      }
+    }
+  },
+  "connecting_roads": {
+    "101": "900:1+1 -> 3-1 (through)",
+    "102": "900:1+1 -> 4-1 (left)",
+    "103": "900:1+1 -> 2-2 (right)",
+    "104": "900:1+1 -> 2-1 (right_wide)",
+    "105": "900:3+1 -> 1-1 (through)",
+    "106": "900:3+1 -> 2-1 (left)",
+    "107": "900:3+1 -> 4-2 (right)",
+    "108": "900:3+1 -> 4-1 (right_wide)",
+    "109": "900:2+1 -> 4-1 (through)",
+    "110": "900:2+2 -> 4-2 (through)",
+    "111": "900:2+1 -> 1-1 (left)",
+    "112": "900:2+2 -> 3-1 (right)",
+    "113": "900:4+1 -> 2-1 (through)",
+    "114": "900:4+2 -> 2-2 (through)",
+    "115": "900:4+1 -> 3-1 (left)",
+    "116": "900:4+2 -> 1-1 (right)",
+    "201": "910:4-2 -> 8+1 (right)",
+    "202": "910:4-1 -> 5-1 (left)",
+    "203": "910:8-1 -> 5-1 (through)",
+    "204": "910:8-1 -> 4+1 (left)",
+    "205": "910:5+1 -> 8+1 (through)",
+    "206": "910:5+1 -> 4+2 (right)",
+    "207": "910:4-1 -> 8+1 (right_wide)",
+    "208": "910:5+1 -> 4+1 (right_wide)",
+    "211": "920:1-1 -> 5+1 (right)",
+    "212": "920:1-1 -> 6-1 (left)",
+    "213": "920:5-1 -> 6-1 (through)",
+    "214": "920:5-1 -> 1+1 (left)",
+    "215": "920:6+1 -> 5+1 (through)",
+    "216": "920:6+1 -> 1+1 (right)",
+    "221": "930:2-2 -> 6+1 (right)",
+    "222": "930:2-1 -> 7-1 (left)",
+    "223": "930:6-1 -> 7-1 (through)",
+    "224": "930:6-1 -> 2+1 (left)",
+    "225": "930:7+1 -> 6+1 (through)",
+    "226": "930:7+1 -> 2+2 (right)",
+    "227": "930:2-1 -> 6+1 (right_wide)",
+    "228": "930:7+1 -> 2+1 (right_wide)",
+    "231": "940:3-1 -> 7+1 (right)",
+    "232": "940:3-1 -> 8-1 (left)",
+    "233": "940:7-1 -> 8-1 (through)",
+    "234": "940:7-1 -> 3+1 (left)",
+    "235": "940:8+1 -> 7+1 (through)",
+    "236": "940:8+1 -> 3+1 (right)"
+  },
+  "crosswalk_s_range_on_roads_1_to_4": [
+    1.0,
+    5.0
+  ],
+  "stop_line_s_on_roads_1_to_4": 6.0
+}
