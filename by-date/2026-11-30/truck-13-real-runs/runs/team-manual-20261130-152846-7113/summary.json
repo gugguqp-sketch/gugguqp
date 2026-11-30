@@ -1,0 +1,1235 @@
+{
+  "status": "통과",
+  "algorithm": "current",
+  "seed": 7,
+  "params": {
+    "seed": 7,
+    "moto_kmh": 72.95331059332649,
+    "headway_s": 0.5564435956716532,
+    "lateral_m": 0.241495156863766,
+    "wiggle_amp_m": 0.025352700333639965,
+    "wiggle_len_m": 28.39705010766723,
+    "wiggle_phase": 2.297691229743574,
+    "truck_kmh": 25.8699838716206,
+    "truck_eta_s": 9.04461439913652,
+    "right_turn": true,
+    "moto_m_s": 20.264808498146248,
+    "truck_m_s": 7.186106631005723
+  },
+  "mix": {
+    "moto_type": "truck_yield",
+    "oncoming": [
+      {
+        "name": "N1",
+        "route": "N_left",
+        "v": 11.095039454178401,
+        "entry": 4.305963572062496
+      }
+    ],
+    "ew": [
+      {
+        "name": "W1",
+        "route": "W_right",
+        "v": 8.356754299426306,
+        "entry": 6.273553190245928
+      },
+      {
+        "name": "E2",
+        "route": "E_straight1",
+        "v": 9.789420186966355,
+        "entry": 4.476428526416551
+      }
+    ],
+    "cutin": {
+      "gap_m": 0.5963502660629034,
+      "arrive_after_s": -0.015507931142302367,
+      "shift_len_m": 11.338243998693944,
+      "shift_margin_m": 8.621907595006986,
+      "min_behind_m": 12.0
+    },
+    "yield": {
+      "truck_stop_rel_s": -2.179719937678776,
+      "decel": 2.5,
+      "max_s": 8.273623561860946,
+      "beside_gap_m": 0.5479239006008005,
+      "line_offset_s": -0.7790503139799378,
+      "pullout_back_m": 9.235140506074629,
+      "pullout_len_m": 7.292148748261404,
+      "return_len_m": 13.460242867975108
+    },
+    "model_seed": 919441,
+    "all_red_s": 2.0,
+    "min_ew_green_s": 4.0,
+    "trigger": {
+      "kmh": 79.3480092851377
+    }
+  },
+  "moto_type": "truck_yield",
+  "lidar_range_m": 100.0,
+  "assumed_kmh": 60.0,
+  "errors": [],
+  "events": [
+    {
+      "event": "등장(시험 관리)",
+      "name": "W1",
+      "sim_s": 0.0
+    },
+    {
+      "event": "등장(시험 관리)",
+      "name": "E2",
+      "sim_s": 0.0
+    },
+    {
+      "event": "출발 키 오토바이 생성(트럭 뒤)",
+      "sim_s": 1.0000000521540642,
+      "xy": [
+        -1.65,
+        -68.13
+      ]
+    },
+    {
+      "event": "시험 차량 감속(앞길에 ?)",
+      "name": "T",
+      "sim_s": 6.033333647996187
+    },
+    {
+      "event": "등장(시험 관리)",
+      "name": "N1",
+      "sim_s": 7.333333715796471
+    },
+    {
+      "event": "트럭이 정지선에 서서 양보",
+      "sim_s": 7.933333747088909
+    },
+    {
+      "event": "시험 차량 감속(앞길에 M)",
+      "name": "N1",
+      "sim_s": 10.166667196899652
+    },
+    {
+      "event": "진입 출발",
+      "sim_s": 10.166667196899652,
+      "reason": "간격 수용: 맞은편 간격 충분(내 통과 7.1초)",
+      "occlusion": null
+    },
+    {
+      "event": "회전 위험 정지",
+      "sim_s": 10.166667196899652,
+      "reason": "급정거: 후보 3 거리 4.7 m ≤ 급정거 거리 8.0 m (속도 4 km/h)",
+      "emergency": {
+        "id": 3,
+        "d_m": 4.74,
+        "v_est_m_s": 1.04,
+        "box": [
+          [
+            -4.2,
+            24.51
+          ],
+          [
+            -3.59,
+            24.51
+          ],
+          [
+            -3.59,
+            27.28
+          ],
+          [
+            -4.2,
+            27.28
+          ]
+        ]
+      }
+    },
+    {
+      "event": "좌회전",
+      "sim_s": 10.633333887904882,
+      "reason": "위험 해소(빠져나감 확인) · 회전 속도 복귀",
+      "emergency": null
+    },
+    {
+      "event": "회전 위험 정지",
+      "sim_s": 11.600000604987144,
+      "reason": "급정거: 후보 22 거리 5.2 m ≤ 급정거 거리 8.0 m (속도 4 km/h)",
+      "emergency": {
+        "id": 22,
+        "d_m": 5.17,
+        "v_est_m_s": 1.08,
+        "box": [
+          [
+            8.0,
+            14.62
+          ],
+          [
+            8.0,
+            14.62
+          ],
+          [
+            8.0,
+            23.87
+          ],
+          [
+            8.0,
+            23.87
+          ]
+        ]
+      }
+    },
+    {
+      "event": "좌회전",
+      "sim_s": 12.233333971351385,
+      "reason": "위험 해소(빠져나감 확인) · 회전 속도 복귀",
+      "emergency": null
+    },
+    {
+      "event": "회전 위험 정지",
+      "sim_s": 12.600000657141209,
+      "reason": "급정거: 후보 22 거리 5.2 m ≤ 급정거 거리 8.0 m (속도 4 km/h)",
+      "emergency": {
+        "id": 22,
+        "d_m": 5.17,
+        "v_est_m_s": 1.13,
+        "box": [
+          [
+            8.0,
+            12.37
+          ],
+          [
+            8.0,
+            12.37
+          ],
+          [
+            8.0,
+            23.81
+          ],
+          [
+            8.0,
+            23.81
+          ]
+        ]
+      }
+    },
+    {
+      "event": "스페이스(출발 키)",
+      "sim_s": 13.200000688433647,
+      "A_released": true
+    },
+    {
+      "event": "출발 계획(늦음)",
+      "sim_s": 13.200000688433647,
+      "target_kmh": 79.3,
+      "a": 7.0,
+      "t_wait": 0.0,
+      "T": 2.78,
+      "D": 32.72
+    },
+    {
+      "event": "좌회전",
+      "sim_s": 13.533334039151669,
+      "reason": "위험 해소(빠져나감 확인) · 회전 속도 복귀",
+      "emergency": null
+    },
+    {
+      "event": "회전 위험 정지",
+      "sim_s": 13.800000719726086,
+      "reason": "급정거: 후보 22 거리 5.2 m ≤ 급정거 거리 8.0 m (속도 4 km/h)",
+      "emergency": {
+        "id": 22,
+        "d_m": 5.17,
+        "v_est_m_s": 1.23,
+        "box": [
+          [
+            8.0,
+            11.15
+          ],
+          [
+            8.0,
+            11.15
+          ],
+          [
+            8.0,
+            23.75
+          ],
+          [
+            8.0,
+            23.75
+          ]
+        ]
+      }
+    },
+    {
+      "event": "좌회전",
+      "sim_s": 14.33333408087492,
+      "reason": "위험 해소(빠져나감 확인) · 회전 속도 복귀",
+      "emergency": null
+    },
+    {
+      "event": "회전 위험 정지",
+      "sim_s": 15.333334133028984,
+      "reason": "급정거: 후보 22 거리 5.2 m ≤ 급정거 거리 8.0 m (속도 2 km/h)",
+      "emergency": {
+        "id": 22,
+        "d_m": 5.17,
+        "v_est_m_s": 0.66,
+        "box": [
+          [
+            8.0,
+            13.64
+          ],
+          [
+            8.0,
+            13.64
+          ],
+          [
+            8.0,
+            23.7
+          ],
+          [
+            8.0,
+            23.7
+          ]
+        ]
+      }
+    },
+    {
+      "event": "좌회전",
+      "sim_s": 15.866667494177818,
+      "reason": "위험 해소(빠져나감 확인) · 회전 속도 복귀",
+      "emergency": null
+    },
+    {
+      "event": "회전 위험 정지",
+      "sim_s": 16.03333416953683,
+      "reason": "급정거: 후보 22 거리 5.2 m ≤ 급정거 거리 8.0 m (속도 2 km/h)",
+      "emergency": {
+        "id": 22,
+        "d_m": 5.17,
+        "v_est_m_s": 0.5,
+        "box": [
+          [
+            8.0,
+            12.38
+          ],
+          [
+            8.0,
+            12.38
+          ],
+          [
+            8.0,
+            23.73
+          ],
+          [
+            8.0,
+            23.73
+          ]
+        ]
+      }
+    },
+    {
+      "event": "수동 판정: 유효 77.3 km/h(북쪽 정지선 통과)",
+      "sim_s": 16.300000850111246
+    },
+    {
+      "event": "시험 차량 감속(앞길에 T)",
+      "name": "N1",
+      "sim_s": 17.1666675619781
+    },
+    {
+      "event": "좌회전",
+      "sim_s": 17.400000907480717,
+      "reason": "위험 해소(빠져나감 확인) · 회전 속도 복귀",
+      "emergency": null
+    },
+    {
+      "event": "맞은편 차 양보(우리 차가 교차로 안)",
+      "name": "N1",
+      "sim_s": 19.16666766628623,
+      "d_m": 10.67,
+      "v_m_s": 0.0
+    },
+    {
+      "event": "회전 위험 감속",
+      "sim_s": 19.93333437293768,
+      "reason": "뒤·옆 후보와 간격이 남는 속도 2.0 m/s 로 감속",
+      "emergency": null
+    },
+    {
+      "event": "우리 차 좌회전 시작(②)",
+      "sim_s": 20.166667718440294
+    },
+    {
+      "event": "좌회전",
+      "sim_s": 20.300001058727503,
+      "reason": "위험 해소(빠져나감 확인) · 회전 속도 복귀",
+      "emergency": null
+    },
+    {
+      "event": "우리 차 중앙선 진입",
+      "sim_s": 20.466667734086514
+    },
+    {
+      "event": "회전 위험 감속",
+      "sim_s": 21.533334456384182,
+      "reason": "뒤·옆 후보와 간격이 남는 속도 5.0 m/s 로 감속",
+      "emergency": null
+    },
+    {
+      "event": "맞은편 차 양보 끝(우리 차가 빠져나감)",
+      "name": "N1",
+      "sim_s": 21.600001126527786
+    },
+    {
+      "event": "트럭 출발(우리 차가 지나감)",
+      "sim_s": 21.600001126527786
+    },
+    {
+      "event": "좌회전",
+      "sim_s": 21.933334477245808,
+      "reason": "위험 해소(빠져나감 확인) · 회전 속도 복귀",
+      "emergency": null
+    },
+    {
+      "event": "회전 위험 정지",
+      "sim_s": 22.60000117868185,
+      "reason": "급정거: 후보 97 거리 12.3 m ≤ 급정거 거리 18.6 m (속도 67 km/h)",
+      "emergency": {
+        "id": 97,
+        "d_m": 12.26,
+        "v_est_m_s": 18.59,
+        "box": [
+          [
+            -8.0,
+            12.76
+          ],
+          [
+            -8.0,
+            12.76
+          ],
+          [
+            -8.0,
+            12.76
+          ],
+          [
+            -8.0,
+            12.76
+          ]
+        ]
+      }
+    },
+    {
+      "event": "좌회전",
+      "sim_s": 22.73333451896906,
+      "reason": "회전 구간 지남",
+      "emergency": {
+        "id": 97,
+        "d_m": 12.4,
+        "v_est_m_s": 18.59,
+        "box": [
+          [
+            -8.0,
+            12.76
+          ],
+          [
+            -8.0,
+            12.76
+          ],
+          [
+            -8.0,
+            12.76
+          ],
+          [
+            -8.0,
+            12.76
+          ]
+        ]
+      }
+    }
+  ],
+  "config": {
+    "version": "truck-occlusion-v1",
+    "description": "교차로 혼합 교통 좌회전 시험: 오토바이 A(우리 뒤 칼치기) / C(양보해 서 있는 트럭 옆으로 튀어나옴) 무작위 + 맞은편·동서 배경 차. 가상 신호 순서. 기본 시연(v29·v11)과 별개",
+    "map_file": "maps/yongam-parking-v3/yongam_compact_center_v1.xodr",
+    "fixed_delta_s": 0.03333333333333333,
+    "lidar_points_per_second": 128000,
+    "lidar_range_m": 45.0,
+    "algorithm": "current",
+    "seed": 0,
+    "timeout_s": 150.0,
+    "entry_stop_line_s": 6.45,
+    "entry_stop_margin_m": 0.25,
+    "north_track_max_speed_m_s": 32.0,
+    "north_group_max_y_m": 13.0,
+    "merge_max_extent_m": 13.0,
+    "fast_track_gate": true,
+    "track_gate_speed_m_s": 32.0,
+    "A": {
+      "start_s": 16.0,
+      "end_s": 30.0,
+      "turn_m_s": 7.0
+    },
+    "truck": {
+      "start_s": 82.0,
+      "end_s": 45.0
+    },
+    "moto": {
+      "start_s": 83.5,
+      "end_s": 45.0,
+      "end_s_right": 50.0,
+      "end_s_left": 40.0,
+      "length_m": 2.2
+    },
+    "random": {
+      "moto_kmh": [
+        60.0,
+        100.0
+      ],
+      "headway_s": [
+        0.3,
+        2.0
+      ],
+      "lateral_m": [
+        -0.8,
+        0.8
+      ],
+      "wiggle_amp_m": [
+        0.0,
+        0.35
+      ],
+      "wiggle_len_m": [
+        15.0,
+        40.0
+      ],
+      "truck_kmh": [
+        25.0,
+        40.0
+      ],
+      "right_turn_ratio": 0.15,
+      "truck_eta_s": [
+        6.0,
+        12.0
+      ]
+    },
+    "occlusion": {
+      "assumed_kmh": 60.0,
+      "margin_s": 1.5,
+      "hold_s": 0.3,
+      "bin_deg": 1.0,
+      "commit_past_m": 0.5
+    },
+    "flow_turn": {
+      "enabled": true,
+      "entry_gap_margin_s": 1.5,
+      "entry_decide_within_m": 10.0,
+      "entry_unknown_look_m": 35.0,
+      "turn_m_s": 7.0,
+      "turn_speeds_m_s": [
+        6.0,
+        5.0,
+        4.0,
+        3.0,
+        2.0,
+        1.2,
+        0.7
+      ],
+      "turn_moving_margin_m": 0.8,
+      "turn_static_margin_m": 0.5,
+      "turn_stop_body_gap_m": 0.7,
+      "turn_raise_after_s": 0.3,
+      "entry_before_margin_s": 1.0,
+      "turn_rear_lane_half_m": 0.9,
+      "entry_sight_range_m": 45.0,
+      "entry_sight_north_y": -55.0,
+      "entry_assumed_oncoming_m_s": 8.33,
+      "turn_static_overlap_m": 0.0,
+      "turn_emergency_min_m": 8.0,
+      "turn_emergency_time_s": 1.0,
+      "turn_saturated_assume_m_s": 20.0,
+      "turn_threat_keep_s": 3.0,
+      "turn_pass_ahead_m": 2.9,
+      "turn_saturated_stop_m": 22.0,
+      "turn_inherit_s": 1.0
+    },
+    "spectator": {
+      "x": 12.0,
+      "y": 48.0,
+      "z": 24.0,
+      "pitch": -26.0,
+      "yaw": -104.0
+    },
+    "approach_extension_m": 150.0,
+    "overtake": {
+      "T_out_s": 0.8,
+      "T_in_s": 0.8,
+      "gap_ahead_m": 3.0,
+      "gap_out_extra_m": 2.0,
+      "lane_offset_m": 3.3
+    },
+    "svg_north_m": 110.0,
+    "mix": {
+      "enabled": true,
+      "oncoming": [
+        1,
+        1
+      ],
+      "ew": [
+        2,
+        2
+      ],
+      "bg_kmh": [
+        30.0,
+        40.0
+      ],
+      "turn_probs": [
+        [
+          "straight",
+          0.5
+        ],
+        [
+          "left",
+          0.25
+        ],
+        [
+          "right",
+          0.25
+        ]
+      ],
+      "ew_entry_s": [
+        1.0,
+        7.0
+      ],
+      "on_entry_after_green_s": [
+        0.5,
+        18.0
+      ],
+      "all_red_s": 2.0,
+      "min_ew_green_s": 4.0,
+      "moto_type_weights": [
+        [
+          "cutin",
+          0.5
+        ],
+        [
+          "truck_yield",
+          0.5
+        ],
+        [
+          "truck_overtake",
+          0.0
+        ]
+      ],
+      "cutin_gap_m": [
+        0.5,
+        1.0
+      ],
+      "cutin_shift_len_m": [
+        8.0,
+        18.0
+      ],
+      "cutin_shift_margin_m": [
+        3.0,
+        9.0
+      ],
+      "cutin_min_behind_m": 12.0,
+      "yield_truck_stop_rel_s": [
+        -3.0,
+        0.5
+      ],
+      "yield_truck_decel": 2.5,
+      "yield_max_s": [
+        6.0,
+        10.0
+      ],
+      "yield_beside_gap_m": [
+        0.3,
+        0.8
+      ],
+      "yield_pullout_back_m": [
+        4.0,
+        12.0
+      ],
+      "yield_pullout_len_m": [
+        6.0,
+        12.0
+      ],
+      "yield_return_len_m": [
+        12.0,
+        20.0
+      ],
+      "cutin_arrive_after_s": [
+        -0.3,
+        0.5
+      ],
+      "yield_line_offset_s": [
+        -1.0,
+        0.0
+      ],
+      "ew_balanced": true,
+      "trigger_kmh": [
+        50.0,
+        80.0
+      ]
+    },
+    "bg_start_s": {
+      "3": 83.5,
+      "2": 85.0,
+      "4": 85.0
+    },
+    "max_ew_clear_s": 16.0,
+    "camera": "follow",
+    "follow_camera": {
+      "back_m": 7.5,
+      "up_m": 3.2,
+      "pitch": -12.0
+    },
+    "show_signal_overlay": false,
+    "moto_max_wait_s": 4.0,
+    "accept_yield": true,
+    "accept_yield_hold_s": 1.5,
+    "north_stop_line_s": 6.45,
+    "cutin_max_start_y": 95.0,
+    "courtesy_yield": true,
+    "courtesy_decel_m_s2": 4.0,
+    "turn_start_deg": 5.0,
+    "fast_gate_mode": "skip_junction",
+    "follow_camera_cutin": {
+      "back_m": 12.0,
+      "up_m": 5.5,
+      "pitch": -17.0
+    },
+    "manual": {
+      "max_kmh": 80.0,
+      "min_kmh": 50.0,
+      "side_m": 3.0,
+      "cutin_behind_m": 25.0,
+      "yield_after_truck_s": 1.0,
+      "view": "moto",
+      "real_time": true,
+      "camera": {
+        "back_m": 6.0,
+        "up_m": 2.4,
+        "pitch": -8.0
+      },
+      "override": {
+        "timeout_s": 150.0
+      },
+      "note": "수동 오토바이: A=우리 차 뒤끝 25 m 뒤(같은 순간), C=트럭이 나오고 1초 뒤 트럭이 나온 자리(화면은 트럭 너머가 보이게 높이, 우리 차 위 표시등 빨강 대기·노랑 출발·초록 정지선 넘음). 판정 순간 50 km/h 이상=유효, 미만=속도 미달, 순간이 없으면 불성립(기록 안 함)",
+      "camera_yield": {
+        "back_m": 9.0,
+        "up_m": 7.5,
+        "pitch": -22.0
+      },
+      "A_marker": true,
+      "A_marker_size": {
+        "z_m": 3.5,
+        "point": 0.18,
+        "line": 0.03
+      }
+    },
+    "trigger": {
+      "view": "A",
+      "a_min_m_s2": 2.0,
+      "a_max_m_s2": 7.0,
+      "A_pred_accel_m_s2": 2.0,
+      "stage_kmh": 20.0,
+      "yield_follow_gap_m": 25.0,
+      "note": "스페이스 출발: 누르면(우리 차가 아직 신호 대기면 출발할 때) 한 번 계획 → 그 뒤 우리 차를 보지 않고 정해진 길·속도. A: ② 순간 우리 차 왼쪽 0.5~1.0 m 옆, C: 우리 차 앞끝이 중앙선 넘기 0~1 초 전에 북쪽 정지선(트럭 옆 0.3~0.8 m). 목표 속도 50~80 km/h 무작위"
+    }
+  },
+  "scope": "교차로 혼합 교통 + A 비보호 좌회전(가상 신호 순서). 보행자·주차 없음",
+  "scoring": "충돌=차체 상자 겹침(정답 좌표로 채점만). 판단에는 정답 좌표 미사용",
+  "source_sha256": {
+    "yongam_truck_trial.py": "11ae768287e14b9c07f3ec522c105621b58b875bf29f1b3ce05d063e3ed01964",
+    "yongam_truck_moto.py": "9a75f9a3205a4fde0d7a17330bac3a100d44ef9a85369d85a42c8b1f3d7623cd",
+    "yongam_mixed_traffic.py": "905e335538cc7a31ba0d6abcfa3bfd8d4b42ac8e8a270c02d1b737d93aeef03c",
+    "yongam_occlusion.py": "eeca4a3fcddb88080a1bf9353b0734d31d709d2fc233d5a3b38c2b04deefe281",
+    "yongam_yield_accept.py": "b6f617cfecf5d3aae8bcd519eabe31ddf44784ab9bcec3a1b5430cfe89de729c",
+    "yongam_flow_guard.py": "3238579fdd3a0bbf917796632b2cde8dba287d77ef14af764f4e17829d458d65",
+    "yongam_quick_entry.py": "9f2a6447f2ddff371ee7523c34302cecb6a105cdec95e288a1ddedc3f49a3a5a",
+    "yongam_entry_guard.py": "31a237db99c8fe4ccb650c303ea8112517546ae44f346c5b79d3f72b99324cae",
+    "yongam_lidar_follow.py": "1961c30de5a6e12be788b5594f6e6e7e39373d0d19e2de37931d6ed1cb109869",
+    "lidar_tracking.py": "d32877134b1fcc31843b94c63d8f9981764e7f7a3cf9c2b088de2e90120da6cd",
+    "yongam_manual_moto.py": "41ee8b13d6ce28f94ca515dddec2215726bf7b58b13ae29cd14c9a9a44b88ba5"
+  },
+  "conflict_window": {
+    "y_min": -2.3986759424209594,
+    "y_max": 7.434361362457276,
+    "t_in": 6.450796651542128,
+    "t_out": 10.564304030883982
+  },
+  "stop_line_y": 17.049999237060547,
+  "junction_y": -10.600000381469727,
+  "s_junction": 237.83250352444182,
+  "s_conflict": 246.33250352444182,
+  "lidar": {
+    "channels": "32",
+    "range": "100.0",
+    "points_per_second": "128000",
+    "rotation_frequency": "10",
+    "upper_fov": "5",
+    "lower_fov": "-35",
+    "sensor_tick": "0",
+    "noise_stddev": "0.0",
+    "dropoff_general_rate": "0.0"
+  },
+  "truck_model": "vehicle.carlamotors.european_hgv",
+  "truck_length_m": 7.935710430145264,
+  "signal": {
+    "ew_green_end_s": 8.165679483850905,
+    "ns_green_s": 10.165679483850905
+  },
+  "bg_dropped": [],
+  "schedule_residual": [],
+  "schedule": [
+    {
+      "name": "W1",
+      "v": 8.356754299426306,
+      "appear_s": -3.383306395366518,
+      "junction": [
+        6.273553190245928,
+        8.165679483850905
+      ]
+    },
+    {
+      "name": "E2",
+      "v": 9.789420186966355,
+      "appear_s": -3.7671652022975377,
+      "junction": [
+        4.476428526416551,
+        7.00977570391525
+      ]
+    },
+    {
+      "name": "N1",
+      "v": 11.095039454178401,
+      "appear_s": 7.330431204203984,
+      "junction": [
+        14.4716430559134,
+        16.52492499013936
+      ]
+    }
+  ],
+  "steering_geometry": {
+    "wheelbase_m": 3.004645996093865,
+    "rear_x_m": -1.3864065551758273,
+    "max_angle_deg": 69.99999237060547,
+    "raw_world_position_scale_to_m": 0.01,
+    "local_wheels": [
+      {
+        "x": 1.6182405506452957,
+        "y": -0.8334141931047565,
+        "angle": 69.99999237060547
+      },
+      {
+        "x": 1.61823833119078,
+        "y": 0.8334150305283663,
+        "angle": 69.99999237060547
+      },
+      {
+        "x": -1.3864054454485695,
+        "y": -0.8334148611271758,
+        "angle": 0.0
+      },
+      {
+        "x": -1.3864076649030852,
+        "y": 0.8334143625059469,
+        "angle": 0.0
+      }
+    ],
+    "raw_wheels": [
+      {
+        "x": 81.65859985351562,
+        "y": 2498.17578125,
+        "z": 58.907142639160156,
+        "max_steer_angle_deg": 69.99999237060547
+      },
+      {
+        "x": 248.34152221679688,
+        "y": 2498.176025390625,
+        "z": 58.90715408325195,
+        "max_steer_angle_deg": 69.99999237060547
+      },
+      {
+        "x": 81.65849304199219,
+        "y": 2798.640380859375,
+        "z": 58.90766143798828,
+        "max_steer_angle_deg": 0.0
+      },
+      {
+        "x": 248.34141540527344,
+        "y": 2798.640625,
+        "z": 58.9072265625,
+        "max_steer_angle_deg": 0.0
+      }
+    ],
+    "steering_curve": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        20.0,
+        0.8999999761581421
+      ],
+      [
+        60.0,
+        0.800000011920929
+      ],
+      [
+        120.0,
+        0.699999988079071
+      ]
+    ]
+  },
+  "sweep_row": {
+    "seed": 7,
+    "algorithm": "current",
+    "lidar_range_m": 100.0,
+    "assumed_kmh": 60.0,
+    "moto_type": "truck_yield",
+    "headway_s": 0.556,
+    "lead_eff_s": "",
+    "cutin_gap_m": "",
+    "cutin_gap_sampled_m": "",
+    "cutin_arrive_after_s": "",
+    "cutin_behind_m": "",
+    "yield_line_offset_s": -0.78,
+    "yield_line_actual_s": "",
+    "A_center_s": 20.466667734086514,
+    "cutin_lat_max_m": "",
+    "cutin_lat_blocked_s": "",
+    "moto_v_at_turn_kmh": "",
+    "moto_v_at_commit_kmh": "",
+    "cutin_beside_actual_s": "",
+    "A_turn_s": 20.166667718440294,
+    "courtesy_yields": 1,
+    "yield_beside_gap_m": 0.548,
+    "truck_stop_s": 7.933333747088909,
+    "truck_go_s": 21.600001126527786,
+    "truck_go_reason": "우리 차가 지나감",
+    "A_crossed_s": 10.166667196899652,
+    "moto_trigger_s": "",
+    "moto_emerge_s": "",
+    "moto_beside_s": "",
+    "detected_before_emerge": false,
+    "A_react_s": "",
+    "A_react_delay_s": "",
+    "right_turn": false,
+    "truck_kmh": 25.87,
+    "status": "통과",
+    "collision": false,
+    "collision_with": "",
+    "min_gap_AM_m": 1.82,
+    "min_gap_AT_m": 11.257,
+    "min_gap_any_m": 1.203,
+    "ns_green_s": 10.17,
+    "release_s": 10.166667196899652,
+    "inner_allow_s": 10.166667196899652,
+    "stop_s": null,
+    "wait_s": 0.0,
+    "truck_reach_s": null,
+    "moto_reach_s": null,
+    "moto_pullout_s": "",
+    "moto_ahead_s": "",
+    "moto_return_s": "",
+    "moto_spawn_s": "",
+    "moto_braked_s": "",
+    "yield_violation": false,
+    "forced_brake_by_A": "",
+    "released_before_moto": false,
+    "first_detect_s": 16.800000876188278,
+    "first_detect_dist_m": 23.47,
+    "first_detect_to_conflict_m": "",
+    "first_detect_phase": "칼치기",
+    "n_oncoming_bg": 1,
+    "n_ew_bg": 2,
+    "bg_dropped": 0,
+    "n_vehicles_total": 4,
+    "decision_ms_mean": 9.67,
+    "decision_ms_max": 46.31,
+    "occlusion_hidden_last_m": "",
+    "occlusion_need_last_m": "",
+    "occlusion_unchecked_last_m": "",
+    "accept_yield": true,
+    "yield_accepted": false,
+    "wall_s": 30.6,
+    "trigger_key_s": 13.2,
+    "trigger_key_before_A_go": false,
+    "trigger_plan_s": 13.2,
+    "trigger_case": "늦음",
+    "trigger_target_kmh": 79.3,
+    "trigger_accel": 7.0,
+    "trigger_wait_s": 0.0,
+    "trigger_pred_late_s": 0.28,
+    "trigger_want_rel_s": -0.78,
+    "trigger_meet_err_s": -3.39,
+    "control": "trigger",
+    "manual_result": "유효",
+    "decision_how": "북쪽 정지선 통과",
+    "decision_s": 16.3,
+    "moto_kmh_at_decision": 77.3,
+    "decision_rel_s": -4.17,
+    "decision_left_m": "",
+    "decision_gap_m": "",
+    "decision_truck_side_m": 2.39,
+    "A_kmh_at_decision": 0.0,
+    "A_stopped_at_decision": true,
+    "moto_max_kmh": 79.3,
+    "real_time_ratio": 0.79
+  },
+  "manual": {
+    "result": "유효",
+    "decision": {
+      "sim_s": 16.300000850111246,
+      "kmh": 77.3,
+      "how": "북쪽 정지선 통과",
+      "result": "유효",
+      "truck_side_m": 2.39,
+      "A_speed_kmh": 0.0,
+      "A_stopped": true,
+      "rel_s": -4.17
+    },
+    "misses": [],
+    "keys": "pygame",
+    "view": "A",
+    "max_kmh": 79.3,
+    "spawn_s": 1.0000000521540642,
+    "real_time_ratio": 0.79,
+    "late_max_s": 6.256,
+    "quit": false,
+    "rule": "A: 우리 차 왼쪽 옆(3 m 안)에 온 순간, C: 북쪽 정지선 통과 순간의 속도 >= 50 km/h → 유효",
+    "trigger": {
+      "key_s": 13.200000688433647,
+      "A_released_at_key": true,
+      "target_kmh": 79.3,
+      "plan": {
+        "case": "늦음",
+        "a": 7.0,
+        "t_wait": 0.0,
+        "t_arrive": 3.0575265161580636,
+        "v_arrive": 21.402685613106446,
+        "late_s": 0.27624379456972026,
+        "t0": 13.200000688433647,
+        "s0": 198.612864134908,
+        "v0": 0.0,
+        "v": 22.041113690316028,
+        "T": 2.7812827215883433,
+        "D": 32.719639389533825,
+        "meet_pred_s": 15.981283410021991,
+        "what": "우리 차 앞끝이 중앙선 넘기 0.8 초 전에 북쪽 정지선(트럭 옆 0.55 m)"
+      },
+      "geo": {
+        "queue_tail_y": -25.03,
+        "s_out": [
+          207.04,
+          214.33
+        ],
+        "s_in": [
+          232.73,
+          246.19
+        ],
+        "offset_m": 2.39
+      }
+    }
+  },
+  "first_detect": {
+    "sim_s": 16.800000876188278,
+    "track_id": 42,
+    "hits": 1,
+    "overtake_phase": "칼치기",
+    "distance_A_m": 23.465278083102117,
+    "M_to_conflict_m": "",
+    "M_xy": [
+      -0.9619496464729309,
+      -7.007093906402588
+    ]
+  },
+  "collision": null,
+  "moto": {
+    "type": "truck_yield",
+    "trigger_s": null,
+    "spawned_s": null,
+    "skipped": null,
+    "plan": null,
+    "emerge_s": null,
+    "beside_s": null,
+    "A_crossed_s": 10.166667196899652,
+    "A_turn_s": 20.166667718440294,
+    "A_center_s": 20.466667734086514,
+    "line_s": null,
+    "v_at_turn": null,
+    "A_react_s": null
+  },
+  "truck_yield": {
+    "state": "go",
+    "s_stop": 231.33250352444182,
+    "y_stop": -17.299999237060547,
+    "planned_stop_s": 7.985959546172129,
+    "stop_s": 7.933333747088909,
+    "go_s": 21.600001126527786,
+    "go_reason": "우리 차가 지나감"
+  },
+  "min_gap_by_vehicle": {
+    "W1": {
+      "m": 1.203,
+      "sim_s": 8.433333773165941
+    },
+    "E2": {
+      "m": 17.874,
+      "sim_s": 5.700000297278166
+    },
+    "T": {
+      "m": 11.257,
+      "sim_s": 23.86666791141033
+    },
+    "M": {
+      "m": 1.82,
+      "sim_s": 17.833334263414145
+    },
+    "N1": {
+      "m": 16.224,
+      "sim_s": 7.333333715796471
+    }
+  },
+  "scenario_overlaps": [],
+  "collision_sensor": [],
+  "cleanup": {
+    "A_collision": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 646,
+      "confirmed_frame": 28292,
+      "absent": true,
+      "rpc_error": null
+    },
+    "A_lidar": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 647,
+      "confirmed_frame": 28292,
+      "absent": true,
+      "rpc_error": null
+    },
+    "A": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 645,
+      "confirmed_frame": 28294,
+      "absent": true,
+      "rpc_error": null
+    },
+    "T": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 648,
+      "confirmed_frame": 28294,
+      "absent": true,
+      "rpc_error": null
+    },
+    "W1": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 649,
+      "confirmed_frame": 28294,
+      "absent": true,
+      "rpc_error": null
+    },
+    "E2": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 650,
+      "confirmed_frame": 28294,
+      "absent": true,
+      "rpc_error": null
+    },
+    "M": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 651,
+      "confirmed_frame": 28294,
+      "absent": true,
+      "rpc_error": null
+    },
+    "N1": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 652,
+      "confirmed_frame": 28294,
+      "absent": true,
+      "rpc_error": null
+    }
+  },
+  "timings_ms": [
+    13.58,
+    14.24,
+    0.49,
+    14.6,
+    16.36,
+    8.72,
+    6.3,
+    10.17,
+    0.93,
+    16.17,
+    6.08,
+    4.67,
+    4.8,
+    10.83,
+    7.03,
+    6.27,
+    0.91,
+    14.83,
+    16.38,
+    19.52,
+    1.28,
+    6.54,
+    37.34,
+    1.18,
+    5.03,
+    11.19,
+    0.84,
+    5.56,
+    12.77,
+    7.56,
+    16.94,
+    16.6,
+    14.04,
+    11.14,
+    16.53,
+    16.15,
+    11.82,
+    26.7,
+    5.27,
+    19.31,
+    7.33,
+    0.65,
+    5.14,
+    7.38,
+    0.76,
+    26.88,
+    19.94,
+    10.42,
+    9.82,
+    9.15,
+    13.74,
+    19.97,
+    0.69,
+    5.97,
+    16.14,
+    12.12,
+    14.28,
+    18.92,
+    0.51,
+    26.61,
+    21.76,
+    26.2,
+    6.53,
+    31.75,
+    26.51,
+    10.53,
+    14.29,
+    28.95,
+    9.88,
+    20.54,
+    7.21,
+    6.02,
+    16.88
+  ]
+}
