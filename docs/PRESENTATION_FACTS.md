@@ -1,7 +1,7 @@
-# Windows Codex에 전달할 PPT 다듬기 요청 및 최신 인계
+# 초기 교차로 시험 발표 참고 자료
 
 
-상세 PPT 인계문은 별도 WINDOWS_CODEX_PPT_HANDOFF.md 참고.
+발표에 사용할 초기 교차로 시험의 결과와 검증 범위를 정리합니다.
 
 # 검증 상태
 

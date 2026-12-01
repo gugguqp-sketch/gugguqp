@@ -16,7 +16,7 @@
 
 정적 자세 검사 통과만으로 실행하지 않았다. 모델이 따른 자세에서는 도로 여유 기준 미달이 발생했다. 지도 차로 포함 조회는 실제 연석 충돌 측정과 다르며, 미달이 실제 충돌을 증명하지는 않는다. 그러나 현재 실행 기준을 통과했다고도 볼 수 없다.
 
-## Firefox ChatGPT 인계
+## 후속 검토
 - 실행: 제한된 경로·배치 탐색과 A/B 운동 모델 계산 완료. 프로그램 오류 없이 결과 저장, 실제 주행은 보류.
 - 변경 파일: scripts/search_turn_encounter_layout.py, scripts/turn_route_follower.py, scripts/validate_turn_route_model.py, 본 문서, docs/progress.md 및 새 결과 폴더2개. 실행 소스 사본 저장.
 - 현재 서버: 이번 단계에서 접속·시작·종료하지 않음. 현재 상태 재확인 필요.

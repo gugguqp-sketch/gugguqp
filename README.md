@@ -1,12 +1,14 @@
 # CARLA 자율주행 팀 프로젝트
 
+> [개발 과정과 반복 시험](docs/DEVELOPMENT_HISTORY.md) · 초기 양보 제어부터 보행자·오토바이와 눈 필터 검증까지의 기록
+
+> **2026-11-30 트럭 가림 시험** · [팀 PC 실제 주행 16회와 충돌·반복 제동 분석](by-date/2026-11-30/truck-13-real-runs/README.md)
+
 > **2026-11-28 실시간 눈 필터 시연** · [CARLA 실행, LiDAR 필터 켜기·끄기, 주행 비교 기록](by-date/2026-11-28/lidar-snow-demo/README.md)
 
 > **2026-11-27 LiDAR 시연 실행본** · [수동 보행자, CARLA 경로와 위험 표시, 혼잡 교차로, 실측 결과](by-date/2026-11-27/lidar-live-demo/README.md)
 
-> **2026-11-27 트럭 가림·혼합 교통 시험 최신: [⑬ C 오토바이 땅속 문제 고침(길 높이)](by-date/2026-11-27/truck-13-C-moto-height/README.md)** · 버전별 보완 피드백·바뀐 점은 [CHANGELOG](CHANGELOG.md)
->
-> **📘 사용 방법·명령어: [by-date/2026-11-27/USAGE.md](by-date/2026-11-27/USAGE.md)** · ⚠ 다음에 고칠 점: 우리 자율차가 출발 전에 꿍실꿍실 되는 이유 파악·고치기
+> **2026-11-27 트럭 가림·혼합 교통 시험** · [오토바이 높이 보정 버전](by-date/2026-11-27/truck-13-C-moto-height/README.md) · [실행 방법](by-date/2026-11-27/USAGE.md) · [변경 이력](CHANGELOG.md)
 
 > **2026-11-25 개발 업데이트** · [개발 단계, 수동 보행자 실행, 교차로 구간 검증](by-date/2026-11-25/README.md)
 
@@ -17,7 +19,7 @@
 > - [날짜별 개선사항(CHANGELOG)](CHANGELOG.md) · [날짜별 이슈(ISSUES)](ISSUES.md)
 > - 아래 내용은 2026-11-05 중간발표 기준입니다.
 
-**최신 실행 코드는 [simulation/](simulation/README.md)에 있습니다.** 2026-11-05 중간발표 준비본: 주행v20/배경v13/CARLA0.9.15/Python3.10/Ubuntu22.04입니다. 이전 이력과 루트의 과거 자료는 보존했습니다.
+**2026-11-05 중간발표 준비본**은 [simulation/](simulation/README.md)에 있습니다. 주행 v20, 배경 v13, CARLA 0.9.15, Python 3.10, Ubuntu 22.04 기준입니다.
 
 ## 지금까지 한 것
 

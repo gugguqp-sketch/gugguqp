@@ -89,7 +89,7 @@ bash -c 'RUN_DIR=$(mktemp -d results/path-follow-XXXXXXXX); set -C; set -o pipef
 
 바퀴 최대 조향각과 세계 위치는 [CARLA 0.9.15 Python API](https://carla.readthedocs.io/en/0.9.15/python_api/#carlawheelphysicscontrol), 원시 위치 전달은 [0.9.15 CarlaWheeledVehicle.cpp](https://github.com/carla-simulator/carla/blob/0.9.15/Unreal/CarlaUE4/Plugins/Carla/Source/Carla/Vehicle/CarlaWheeledVehicle.cpp) 참고. 이번 패키지의 바퀴 위치는0.01을 곱해야 차량 주변의 유일한 두 차축으로 일치했습니다. raw 값/변환/조향 곡선을 함께 기록했고 설정은 변경하지 않았습니다.
 
-## Firefox ChatGPT 인계
+## 후속 검토
 
 - 실제 작업: 기존 성공 파일 보존, 단일 차량 경로 추종 코드 작성, 준비 검사 실패 분석/경로 수정, 검사8개 통과, Town01 실제 시험1회 및 CSV 검증.
 - 결과: 차로 이동→복귀→끝점 정지 성공. 약102.65초, 최고0.859m/s, 최대 경로 오차0.102m, 핵심 차체 여유 최소0.473m, 최종 정지 오차-0.299m. 충돌 이벤트 미수신. 화면 시작 확인 수신/종료 관찰 답변 대기.
