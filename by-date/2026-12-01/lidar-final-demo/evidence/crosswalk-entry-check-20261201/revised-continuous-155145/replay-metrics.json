@@ -1,0 +1,10 @@
+{
+  "outcome": "completed",
+  "walker_brake_s": 2.2333333333333334,
+  "walker_resume_s": 5.833333333333333,
+  "minimum_walker_gap_m": 1.460996695216409,
+  "first_crosswalk_completed_s": 4.366666666666666,
+  "motorcycle_launch_s": 5.933333333333334,
+  "motorcycle_brake_s": 7.533333333333333,
+  "collisions": []
+}

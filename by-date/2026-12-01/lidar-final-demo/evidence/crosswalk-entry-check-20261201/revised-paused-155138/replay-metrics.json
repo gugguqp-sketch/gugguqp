@@ -1,0 +1,14 @@
+{
+  "outcome": "near",
+  "walker_brake_s": 5.433333333333334,
+  "walker_resume_s": null,
+  "minimum_walker_gap_m": 0.477324392126199,
+  "first_crosswalk_completed_s": null,
+  "motorcycle_launch_s": null,
+  "motorcycle_brake_s": null,
+  "collisions": [],
+  "pause_duration_s": 2.766666666666666,
+  "pause_ego_advance_m": 2.824869155883789,
+  "pause_ego_peak_kmh": 7.914497566223145,
+  "pause_reason_count": 0
+}

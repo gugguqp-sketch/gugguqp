@@ -1,0 +1,7 @@
+﻿seed,filter_mode,outcome,sim_duration_s,stopped_s,collisions,min_body_gap_m,walker_risk_brake_s,west_vehicle_risk_count,ms_per_packet,run_record
+17,hybrid,completed,34.27,13.6,0,1.011,1.1333333333333333,3,20.39,../demo-busy-snow-20261130-064305-28904/summary.json
+17,raw,timeout,45.0,44.7,0,1.011,1.1333333333333333,0,7.5,../demo-busy-snow-20261130-064344-30022/summary.json
+103,raw,timeout,45.0,44.7,0,1.011,1.1333333333333333,0,7.53,../demo-busy-snow-20261130-064432-31453/summary.json
+103,hybrid,completed,33.07,13.17,0,1.011,1.1333333333333333,3,20.34,../demo-busy-snow-20261130-064521-32927/summary.json
+72,hybrid,completed,33.9,12.67,0,1.011,1.1333333333333333,3,20.35,../demo-busy-snow-20261130-064558-33986/summary.json
+72,raw,timeout,45.0,44.7,0,1.011,1.1333333333333333,0,7.45,../demo-busy-snow-20261130-064636-35058/summary.json

@@ -1,0 +1,106 @@
+{
+  "outcome": "completed",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 2.0,
+      "stop": true,
+      "ids": [
+        49
+      ]
+    },
+    {
+      "sim_s": 4.2,
+      "stop": false,
+      "ids": []
+    },
+    {
+      "sim_s": 6.2,
+      "stop": true,
+      "ids": [
+        141
+      ]
+    },
+    {
+      "sim_s": 7.266666666666667,
+      "stop": false,
+      "ids": [
+        141
+      ]
+    },
+    {
+      "sim_s": 12.466666666666667,
+      "stop": true,
+      "ids": [
+        141
+      ]
+    },
+    {
+      "sim_s": 13.299999999999999,
+      "stop": false,
+      "ids": []
+    }
+  ],
+  "min_body_gap_m": 0.6325819617993228,
+  "minimum_background_gap_m": 2.1976428584125967,
+  "cars": 3,
+  "moving_cars": 0,
+  "pedestrians": 4,
+  "west_traffic": 0,
+  "west_vehicle_risk": {},
+  "first_crosswalk_completed_s": 4.366666666666666,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": true,
+  "motorcycle_risk": {
+    "sim_s": 6.2,
+    "track_id": 141
+  },
+  "motorcycle_observed": {
+    "sim_s": 0.1,
+    "track_id": 43
+  },
+  "motorcycle_peak_kmh": 68.95717978477478,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": 4.5,
+  "north_clear_s": 0.03333333333333333,
+  "enter_s": 4.466666666666667,
+  "launch_requests": [
+    {
+      "enter_s": 0.6,
+      "accepted": false,
+      "block_reason": "첫 보행자가 아직 횡단 중입니다"
+    },
+    {
+      "enter_s": 4.466666666666667,
+      "accepted": true,
+      "planned_launch_s": 4.466666666666667
+    }
+  ],
+  "planned_launch_s": 4.466666666666667,
+  "input_source": "pedestrian_window",
+  "motorcycle_pass_seed": 7,
+  "motorcycle_target_gap_m": 1.1266829353832137,
+  "motorcycle_initial_kmh": 52.0,
+  "motorcycle_target_kmh": 62.0,
+  "motorcycle_target_gap_range_m": [
+    0.9,
+    1.6
+  ],
+  "motorcycle_observed_after_enter_s": 4.6,
+  "motorcycle_risk_after_enter_s": 6.2,
+  "motorcycle_brake_s": 6.2,
+  "motorcycle_min_gap_after_enter_m": 1.1265863363571318,
+  "motorcycle_gap_at_pass_m": 1.1267078011176266,
+  "first_input_s": 1.3666666666666667,
+  "walker_brake_s": 2.0,
+  "walker_resume_s": 4.966666666666667,
+  "motorcycle_pass_center_x": -0.956864193107974,
+  "enter_ego_y": 15.794778823852539,
+  "enter_bike_distance_m": 18.20652961730957,
+  "bike_pass_ego_s": 5.6,
+  "actual_stop": true,
+  "duration_s": 22.833333333333332,
+  "rolling_seconds": 4.699999999999993,
+  "stopped_seconds": 3.1999999999999984
+}

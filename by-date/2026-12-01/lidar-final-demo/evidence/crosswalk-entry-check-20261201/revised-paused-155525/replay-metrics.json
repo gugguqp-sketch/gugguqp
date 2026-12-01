@@ -1,0 +1,16 @@
+{
+  "outcome": "completed",
+  "walker_brake_s": 2.1333333333333333,
+  "walker_resume_s": 8.9,
+  "minimum_walker_gap_m": 1.5853171463890046,
+  "first_crosswalk_completed_s": 7.466666666666667,
+  "motorcycle_launch_s": 9.2,
+  "motorcycle_brake_s": 10.833333333333334,
+  "collisions": [],
+  "full_brake_frames": 247,
+  "slow_at_curb_frames": 3,
+  "pause_duration_s": 2.766666666666666,
+  "pause_ego_advance_m": 0.3860969543457031,
+  "pause_ego_peak_kmh": 7.914497566223145,
+  "pause_reason_count": 83
+}

@@ -1,0 +1,182 @@
+{
+  "outcome": "completed",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 0.5333333333333333,
+      "stop": true,
+      "ids": [
+        3
+      ]
+    },
+    {
+      "sim_s": 2.8333333333333335,
+      "stop": false,
+      "ids": []
+    },
+    {
+      "sim_s": 5.133333333333333,
+      "stop": true,
+      "ids": [
+        133
+      ]
+    },
+    {
+      "sim_s": 6.1,
+      "stop": false,
+      "ids": [
+        133
+      ]
+    },
+    {
+      "sim_s": 6.733333333333333,
+      "stop": true,
+      "ids": [
+        171
+      ]
+    },
+    {
+      "sim_s": 10.3,
+      "stop": false,
+      "ids": []
+    },
+    {
+      "sim_s": 13.133333333333333,
+      "stop": true,
+      "ids": [
+        268
+      ]
+    },
+    {
+      "sim_s": 14.7,
+      "stop": false,
+      "ids": [
+        268
+      ]
+    },
+    {
+      "sim_s": 14.833333333333334,
+      "stop": true,
+      "ids": [
+        319
+      ]
+    },
+    {
+      "sim_s": 20.733333333333334,
+      "stop": false,
+      "ids": []
+    }
+  ],
+  "min_body_gap_m": 1.122833554020825,
+  "minimum_background_gap_m": 0.7285515472971866,
+  "cars": 11,
+  "moving_cars": 8,
+  "pedestrians": 4,
+  "west_traffic": 3,
+  "west_vehicle_risk": {
+    "WE1": {
+      "sim_s": 13.133333333333333,
+      "track_id": 268
+    },
+    "WE2": {
+      "sim_s": 14.833333333333334,
+      "track_id": 319
+    },
+    "WE3": {
+      "sim_s": 16.133333333333333,
+      "track_id": 343
+    }
+  },
+  "first_crosswalk_completed_s": 3.033333333333333,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": true,
+  "motorcycle_risk": {
+    "sim_s": 16.233333333333334,
+    "track_id": 350
+  },
+  "motorcycle_observed": {
+    "sim_s": 0.5333333333333333,
+    "track_id": 94
+  },
+  "motorcycle_peak_kmh": 68.95717978477478,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": 15.033333333333333,
+  "north_clear_s": 10.466666666666667,
+  "enter_s": 10.5,
+  "launch_requests": [
+    {
+      "enter_s": 1.8,
+      "accepted": false,
+      "block_reason": "첫 보행자가 아직 횡단 중입니다"
+    },
+    {
+      "enter_s": 6.0,
+      "accepted": false,
+      "block_reason": "배경 교통과 추월 경로가 겹칩니다"
+    },
+    {
+      "enter_s": 7.5,
+      "accepted": false,
+      "block_reason": "배경 교통과 추월 경로가 겹칩니다"
+    },
+    {
+      "enter_s": 9.0,
+      "accepted": false,
+      "block_reason": "배경 교통과 추월 경로가 겹칩니다"
+    },
+    {
+      "enter_s": 10.5,
+      "accepted": true,
+      "planned_launch_s": 15.0
+    }
+  ],
+  "planned_launch_s": 15.0,
+  "input_source": "pedestrian_window",
+  "motorcycle_pass_seed": 7,
+  "motorcycle_target_gap_m": 1.1266829353832137,
+  "motorcycle_initial_kmh": 52.0,
+  "motorcycle_target_kmh": 62.0,
+  "motorcycle_target_gap_range_m": [
+    0.9,
+    1.6
+  ],
+  "motorcycle_observed_after_enter_s": 15.033333333333333,
+  "motorcycle_risk_after_enter_s": 16.233333333333334,
+  "motorcycle_brake_s": 16.233333333333334,
+  "motorcycle_min_gap_after_enter_m": 1.122833554020825,
+  "motorcycle_gap_at_pass_m": 1.1308569445893177,
+  "first_input_s": 0.03333333333333333,
+  "walker_brake_s": 0.5333333333333333,
+  "walker_resume_s": 3.8666666666666667,
+  "snow": {
+    "mode": "hybrid",
+    "initial_mode": "hybrid",
+    "seed": 72,
+    "fraction": 0.15,
+    "filter_request_id": null,
+    "filter_switches": [],
+    "packets": 1014,
+    "snow_points": 434077,
+    "removed_snow_points": 252815,
+    "removed_scene_points": 32782,
+    "processing_total_ms": 23342.55533803298,
+    "point_support": true,
+    "sweep_support": true,
+    "visible_snow_samples": 23829,
+    "discarded_without_sweep_support": 182479,
+    "crossing_observed_s": 0.03333333333333333,
+    "crossing_risk_s": 0.5333333333333333,
+    "crossing_risk_during_brake_s": 0.5333333333333333,
+    "resumed_after_crosswalk_s": 3.8666666666666667,
+    "mean_packet_processing_ms": 23.020271536521676
+  },
+  "motorcycle_pass_center_x": -0.956864193107974,
+  "enter_ego_y": 16.5654354095459,
+  "enter_bike_distance_m": 17.435930252075195,
+  "bike_pass_ego_s": 16.3,
+  "actual_stop": true,
+  "duration_s": 33.8,
+  "rolling_seconds": 0.13333333333333333,
+  "stopped_seconds": 13.633333333333296
+}

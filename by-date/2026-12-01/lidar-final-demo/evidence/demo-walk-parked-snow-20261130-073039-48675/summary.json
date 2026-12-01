@@ -1,0 +1,152 @@
+{
+  "input_mode": "manual",
+  "spec": {
+    "seed": 1,
+    "road": 4,
+    "cross_s": 58.2,
+    "side": -1,
+    "speed": 2.0101380514788434,
+    "trigger_gap": 15.477175435459705,
+    "absent": false
+  },
+  "status": "실패",
+  "errors": [
+    "Traceback (most recent call last):\n  File \"/home/jm8973/autonomous-driving-sim/deliverables/yongam-integrated-20261127/scripts/random_pedestrian_trial.py\", line 187, in run\n    result['collisions'].append(hit);raise RuntimeError('차량 충돌')\nRuntimeError: 차량 충돌\n"
+  ],
+  "collisions": [
+    {
+      "vehicle": "W",
+      "frame": 116019,
+      "type": "vehicle.mercedes.sprinter",
+      "other_id": 743
+    }
+  ],
+  "events": [
+    {
+      "event": "방향키 보행 시작",
+      "sim_s": 0.7000000365078449
+    },
+    {
+      "event": "센서 위험 제동",
+      "sim_s": 4.633333574980497,
+      "ids": [
+        152
+      ]
+    },
+    {
+      "event": "센서 경로 해소",
+      "sim_s": 5.933333642780781,
+      "ids": []
+    }
+  ],
+  "minimum_gap_m": 4.237973585809687,
+  "snow": {
+    "mode": "hybrid",
+    "initial_mode": "hybrid",
+    "seed": 72,
+    "fraction": 0.15,
+    "filter_request_id": null,
+    "filter_switches": [],
+    "packets": 184,
+    "snow_points": 80344,
+    "removed_snow_points": 47582,
+    "removed_scene_points": 5262,
+    "processing_total_ms": 4297.403046002728,
+    "point_support": true,
+    "sweep_support": true,
+    "visible_snow_samples": 4277,
+    "discarded_without_sweep_support": 34110,
+    "mean_packet_processing_ms": 23.35545133697135
+  },
+  "manual_ui": "gtk",
+  "first_input_s": 0.7000000365078449,
+  "evaluation_only_candidate_matches": [
+    {
+      "sim_s": 4.633333574980497,
+      "walker_xy": [
+        -67.54410552978516,
+        -3.2526845932006836
+      ],
+      "matched_ids": [
+        152
+      ]
+    }
+  ],
+  "walker_brake_s": 4.633333574980497,
+  "criteria": {
+    "route_completed": false,
+    "no_vehicle_collision": false,
+    "clearance": true,
+    "crossed": false,
+    "responded": true,
+    "resumed": false,
+    "no_false_stop": true
+  },
+  "all_criteria_passed": false,
+  "telemetry": {
+    "samples": 44,
+    "display_hz": 5.0,
+    "display_hz_during_risk": 10.0,
+    "publication_wall_s": 0.23092016000191506,
+    "errors": [],
+    "source": "센서 판단 사본과 평가 전용 수치를 별도 표시. 별도 센서·차량 제어 없음."
+  },
+  "cleanup": {
+    "native_walker_camera": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 745,
+      "confirmed_frame": 116022,
+      "absent": true,
+      "rpc_error": null
+    },
+    "A_collision": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 746,
+      "confirmed_frame": 116022,
+      "absent": true,
+      "rpc_error": null
+    },
+    "W_collision": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 747,
+      "confirmed_frame": 116022,
+      "absent": true,
+      "rpc_error": null
+    },
+    "LiDAR": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 748,
+      "confirmed_frame": 116022,
+      "absent": true,
+      "rpc_error": null
+    },
+    "A": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 742,
+      "confirmed_frame": 116024,
+      "absent": true,
+      "rpc_error": null
+    },
+    "van": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 743,
+      "confirmed_frame": 116024,
+      "absent": true,
+      "rpc_error": null
+    },
+    "W": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 744,
+      "confirmed_frame": 116024,
+      "absent": true,
+      "rpc_error": null
+    }
+  }
+}

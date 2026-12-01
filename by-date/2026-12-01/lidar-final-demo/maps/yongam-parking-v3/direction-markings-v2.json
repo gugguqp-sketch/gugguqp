@@ -1,0 +1,69 @@
+{
+  "source": "https://www.law.go.kr/flDownload.do?bylClsCd=110201&flSeq=146448457",
+  "source_revision": "2024-11-14 별표6 537/538",
+  "length_m": 5,
+  "stem_width_m": 0.15,
+  "markings": [
+    {
+      "road": 5,
+      "lane": -1,
+      "s": 148.0,
+      "kind": "straight_left",
+      "label": "출발 좌회전 접근",
+      "connectors": [
+        213,
+        214
+      ]
+    },
+    {
+      "road": 5,
+      "lane": -1,
+      "s": 158.0,
+      "kind": "straight_left",
+      "label": "출발 좌회전 접근",
+      "connectors": [
+        213,
+        214
+      ]
+    },
+    {
+      "road": 1,
+      "lane": 1,
+      "s": 17.0,
+      "kind": "straight_left",
+      "label": "중앙 교차로 접근",
+      "connectors": [
+        101,
+        102
+      ]
+    },
+    {
+      "road": 1,
+      "lane": 1,
+      "s": 31.0,
+      "kind": "straight_left",
+      "label": "중앙 교차로 접근",
+      "connectors": [
+        101,
+        102
+      ]
+    },
+    {
+      "road": 8,
+      "lane": 1,
+      "s": 140.0,
+      "kind": "straight",
+      "label": "내리막/주차 도로 직진",
+      "connectors": []
+    },
+    {
+      "road": 8,
+      "lane": 1,
+      "s": 100.0,
+      "kind": "straight",
+      "label": "내리막/주차 도로 직진",
+      "connectors": []
+    }
+  ],
+  "scope": "자율차 주행 차로에 한해 방향 정보 도색. 굽은 도로를 교차로 회전으로 표시하지 않음. T910 안쪽 차로의 우회전 단독표시 제외."
+}

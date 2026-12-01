@@ -1,0 +1,372 @@
+{
+  "version": "flow-fast-v34-fast-M-observed-departure",
+  "description": "가림 보행자 근접 출현·후반 직진과 회전 추가 가속·B 독립 종료 + 어린이 무단횡단(멈추지 않고 반대편 보도까지) + 서쪽 도로 카메라 차선 유지(선택)",
+  "vehicles": {
+    "A": {
+      "start_s": 25.0,
+      "launch_s": 3,
+      "cruise_m_s": 6.5,
+      "max_speed_m_s": 10.0,
+      "turn_m_s": 7.0,
+      "end_s": 88.0
+    },
+    "C": {
+      "start_s": 11.0,
+      "launch_s": 0.0,
+      "cruise_m_s": 8.5,
+      "max_speed_m_s": 9.5,
+      "end_s": 45.0
+    },
+    "B": {
+      "start_s": 18.2,
+      "launch_s": 0.0,
+      "cruise_m_s": 6.5,
+      "turn_m_s": 3.4,
+      "exit_m_s": 6.5,
+      "max_speed_m_s": 9.5,
+      "end_s": 100.0,
+      "merge_m_s": 6.5,
+      "blocked_merge_m_s": 4.8,
+      "final_hold_s": 0.3,
+      "post_merge_m_s": 8.5
+    },
+    "M": {
+      "start_s": 31.4,
+      "launch_s": 3.0,
+      "cruise_m_s": 20.0,
+      "max_speed_m_s": 28.0,
+      "shift_m_s": 22.0,
+      "post_pass_shift_m_s": 16.0,
+      "post_pass_cruise_m_s": 16.0
+    }
+  },
+  "following": true,
+  "show_following": true,
+  "evaluate_tail": true,
+  "max_entry_headway_s": 9.0,
+  "max_speed_m_s": 10.0,
+  "random_used": false,
+  "seed": null,
+  "merge_start_s": 5.0,
+  "merge_end_s": 23.0,
+  "merge_trigger_A_x": -3.0,
+  "parked_vehicles": [
+    {
+      "s": 24,
+      "color": "95,95,95",
+      "role": "차로 변경 유도"
+    },
+    {
+      "s": 34,
+      "color": "235,235,235",
+      "role": "정차 배경 및 간격 시험"
+    },
+    {
+      "s": 44,
+      "color": "75,75,100",
+      "role": "정차 배경 및 간격 시험"
+    },
+    {
+      "s": 54,
+      "color": "215,215,215",
+      "role": "보행자를 가리는 정차 밴",
+      "model": "vehicle.mercedes.sprinter"
+    },
+    {
+      "s": 63.0,
+      "color": "80,100,90",
+      "role": "정차 배경 및 간격 시험"
+    },
+    {
+      "s": 70.0,
+      "color": "110,95,85",
+      "role": "정차 배경 및 간격 시험"
+    },
+    {
+      "s": 77.0,
+      "color": "220,220,230",
+      "role": "정차 배경 및 간격 시험"
+    }
+  ],
+  "M_launch_after_A_release_s": 0.0,
+  "M_shift_length_m": 40.0,
+  "walker": {
+    "enabled": false,
+    "model": "walker.pedestrian.0009",
+    "parked_index": 3,
+    "front_offset_m": 4.2,
+    "start_y": -5.8,
+    "speed_m_s": 3.5,
+    "trigger_A_x": -58.7,
+    "turn_y": -1.85,
+    "look_s": 0.4,
+    "return_speed_m_s": 2.0,
+    "return_y": -7.2,
+    "mode": "cross",
+    "cross_y": 7.2,
+    "opposite_release_y": 0.45,
+    "cross_note": "mode=cross: 정차 밴 뒤에서 뛰어나와 A 차로 안 y -1.85 에서 당황해 1.2 초 멈춤(freeze_s, 0 이면 안 멈춤). 멈춘 동안 차(A) 쪽으로 몸을 돌려 쳐다봄(freeze_look, 초당 300 도까지) → 다시 같은 속도로 y 7.2(북쪽 보도)까지 건넘. return_*·look_s 는 안 씀. A 는 맞은편 차로(y>0.45)로 멀어지는 것을 라이다로 본 뒤 0.2 초 확인하고 재출발",
+    "freeze_y": -1.85,
+    "freeze_s": 0.0,
+    "freeze_look": false,
+    "look_turn_deg_s": 300.0
+  },
+  "map_file": "maps/yongam-parking-v3/yongam_compact_center_v1.xodr",
+  "occlusion_speed_m_s": 4.5,
+  "intro": {
+    "cruise_m_s": 8.5,
+    "M_burst_m_s": 11.0,
+    "pressure_trigger_progress_m": 8.0,
+    "fixed_delta_s": 0.03333333333333333,
+    "route_roi": true,
+    "fixed_camera": true,
+    "A_curve_m_s": 4.5,
+    "M_curve_m_s": 4.8,
+    "A_lookahead_m": 1.8,
+    "A_start_s": 140.0,
+    "M_start_s": 110.0,
+    "pressure_enabled": false,
+    "M_standoff_m": 36.0
+  },
+  "responsive_turn_guard": true,
+  "parallel_parking": {
+    "enabled": true,
+    "origin_s": 66.0,
+    "radius_m": 10.0,
+    "staging_lateral_m": 0.35,
+    "goal_u_m": 2.0,
+    "parked": [
+      {
+        "name": "PF",
+        "s": 56.6,
+        "color": "210,210,210"
+      },
+      {
+        "name": "PR",
+        "s": 75.5,
+        "color": "85,95,100"
+      },
+      {
+        "name": "PR2",
+        "s": 81.1,
+        "color": "120,130,140"
+      },
+      {
+        "name": "PR3",
+        "s": 86.6,
+        "color": "220,220,225",
+        "model": "vehicle.audi.a2"
+      }
+    ],
+    "entry_mode": "forward_adjust",
+    "stage_u_m": -6.0
+  },
+  "responsive_walker_guard": true,
+  "occlusion_speed_reason": "첫 좌회전 뒤 직선 전반의 가림 사전 상한6.5m/s, 도로4 s42 이후 기존4.5m/s 복귀. 보행자 출현/센서 긴급제동 조건 유지.",
+  "fixed_delta_s": 0.03333333333333333,
+  "M_return": {
+    "return_start_y": 7.0,
+    "return_end_y": -24.0,
+    "shift_style": "smooth",
+    "shift_ramp_m": 8.0,
+    "pass_x": -1.6,
+    "end_y": -75.0
+  },
+  "outer_speed": {
+    "straight_m_s": 9.5,
+    "parking_approach_m_s": 5.0,
+    "parking_slow_s": 79.0,
+    "parking_turn_m_s": 5.5,
+    "downhill_m_s": 8.0,
+    "settle_m_s": 5.0,
+    "anticipate_curves": true,
+    "intersection_turn_m_s": 6.0,
+    "B_turn_m_s": 3.8,
+    "lane_change_m_s": 5.2,
+    "right_turn_m_s": 5.5,
+    "parking_entry_m_s": 4.2,
+    "alignment_cap_m_s": 5.2,
+    "B_post_turn_m_s": 8.5,
+    "late_straight_m_s": 8.5,
+    "late_occlusion_m_s": 6.5,
+    "steer_rate": 1.2,
+    "west_straight_m_s": 9.0,
+    "early_occlusion_m_s": 6.5,
+    "early_occlusion_end_s": 42.0,
+    "west_acceleration_throttle": 0.65
+  },
+  "stagger_perception": true,
+  "rolling_handoff": true,
+  "fixed_camera": true,
+  "short_start": true,
+  "continuous_parking_entry": true,
+  "flow_parking": true,
+  "parking_forward_m_s": 3.5,
+  "t_signal": {
+    "enabled": true,
+    "stop_s": 100.0,
+    "clearance_m": 1.0,
+    "stopped_hold_s": 2.0,
+    "cross_yellow_s": 2.0,
+    "all_red_s": 1.0,
+    "left_wait_s": 6.0,
+    "right_stop_s": 1.0,
+    "right_green_signal": false,
+    "right_uncontrolled": true,
+    "left_directional": true,
+    "right_turn_m_s": 5.5
+  },
+  "lidar_points_per_second": 128000,
+  "continuous_B": false,
+  "walker_resume_clear_s": 0.2,
+  "walker_relaunch_s": 2.0,
+  "walker_relaunch_throttle": 0.65,
+  "entry_stop_line_s": 6.45,
+  "entry_stop_margin_m": 0.25,
+  "north_prestart_remaining_m": 15.0,
+  "M_flow_overtake": true,
+  "t_lane_scenario": {
+    "change_start_s": 80.0,
+    "change_end_s": 98.0
+  },
+  "telemetry": {
+    "enabled": true
+  },
+  "algorithm": "current",
+  "M_surprise": {
+    "standstill_m": 36.0,
+    "throttle": 0.8,
+    "lookahead_m": 4.0,
+    "yaw_damping": 0.0,
+    "speed_steering_scale": true,
+    "overtake_throttle": 1.0,
+    "overtake_speed_m_s": 22.0,
+    "overtake_cruise_m_s": 26.0,
+    "engine_torque_scale": 1.15,
+    "engine_gear_switch_s": 0.15,
+    "launch_oncoming_headway_m": 12.0
+  },
+  "north_track_max_speed_m_s": 26.0,
+  "north_group_max_y_m": 6.5,
+  "flow_turn": {
+    "enabled": true,
+    "entry_gap_margin_s": 1.5,
+    "entry_decide_within_m": 10.0,
+    "entry_unknown_look_m": 35.0,
+    "turn_m_s": 7.0,
+    "turn_speeds_m_s": [
+      6.0,
+      5.0,
+      4.0,
+      3.0,
+      2.0,
+      1.2,
+      0.7
+    ],
+    "turn_moving_margin_m": 0.8,
+    "turn_static_margin_m": 0.5,
+    "turn_stop_body_gap_m": 0.7,
+    "turn_raise_after_s": 0.3,
+    "entry_before_margin_s": 1.0,
+    "turn_rear_lane_half_m": 0.4,
+    "entry_sight_range_m": 45.0,
+    "entry_sight_north_y": -55.0,
+    "entry_assumed_oncoming_m_s": 8.33,
+    "turn_static_overlap_m": 0.0,
+    "turn_emergency_min_m": 8.0,
+    "turn_emergency_time_s": 1.0,
+    "turn_saturated_assume_m_s": 26,
+    "turn_threat_keep_s": 3.0,
+    "turn_pass_ahead_m": 2.9,
+    "turn_saturated_stop_m": 28,
+    "turn_inherit_s": 1.0,
+    "turn_rear_departure_m_s": 0.5,
+    "turn_threat_min_m_s": 2.0,
+    "turn_roi_x_bounds_m": [
+      -8.0,
+      8.0
+    ],
+    "turn_roi_boundary_plane_m": 0.02,
+    "turn_resume_speed_m_s": 8.0,
+    "turn_relaunch_throttle": 0.7,
+    "turn_relaunch_steer_rate": 1.2,
+    "turn_relaunch_lookahead_m": 3.0
+  },
+  "M_random": {
+    "seed": null,
+    "level": 0,
+    "level_name": "v29 고정값 · 출발 계획만",
+    "launch_delay_s": 0.0,
+    "reference": "flow 판단은 A 가 v29 보다 교차로 안쪽에 설 수 있어, M 이 A 실제 위치를 보고 출발·복귀 구간을 정하게 함"
+  },
+  "parking_reverse_m_s": 1.5,
+  "parking_decel_m_s2": 1.4,
+  "parking_throttle_limit": 0.5,
+  "parking_background_B": true,
+  "camera_lane": {
+    "enabled": false,
+    "image": [
+      480,
+      270
+    ],
+    "fov": 90.0,
+    "sensor_tick": 0.1,
+    "mount": {
+      "x": 0.8,
+      "z": 1.7,
+      "pitch": -10.0
+    },
+    "road_id": 4,
+    "lane_id": -1,
+    "start_s": 10.0,
+    "end_s": 66.0,
+    "half_lane_m": 1.65,
+    "lookahead_m": 5.0,
+    "rows_m": [
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5,
+      7.0,
+      7.5,
+      8.0,
+      8.5,
+      9.0,
+      9.5,
+      10.0,
+      10.5,
+      11.0,
+      11.5,
+      12.0,
+      12.5,
+      13.0,
+      13.5,
+      14.0
+    ],
+    "gate_m": 0.55,
+    "max_rms_m": 0.15,
+    "max_age_s": 0.35,
+    "save_images": 3,
+    "note": "서쪽 도로(4번 도로 s 10~66 m)에서만 A 조향을 카메라 차선 인식으로 결정. 노란 중앙선(왼쪽)+흰 점선(오른쪽) 색 검출 → 바닥 투영 → 직선 맞춤 → Pure Pursuit. 차선을 못 찾으면 그 프레임은 지도 경로 조향. 속도·정지 판단은 지금과 같음(LiDAR). s 66 이후는 기존 정렬 속도 제한(경로 오차 0.08 m)이 걸리는 구간이라 지도 조향 유지",
+    "debug_images": true,
+    "debug_every_s": 0.3,
+    "debug_max": 600,
+    "live_view": true,
+    "live_scale": 1.5,
+    "display_everywhere": true,
+    "max_steering_offset_m": 0.8,
+    "max_steering_heading_deg": 8.0
+  },
+  "parking_handoff_min_m_s": 2.8,
+  "parking_handoff_max_m_s": 3.2,
+  "north_association_gate_m": 2.6,
+  "north_track_bootstrap": true,
+  "parking_stop_confirm_s": 0.1,
+  "parking_gear_prepare_s": 0.15,
+  "evaluation_section": {
+    "motorcycle_start_y_m": 64.0,
+    "limit_s": 24.0
+  }
+}

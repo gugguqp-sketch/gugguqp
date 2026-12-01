@@ -1,0 +1,81 @@
+{
+  "outcome": "timeout",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 0.3333333333333333,
+      "stop": true,
+      "ids": [
+        39,
+        42
+      ]
+    }
+  ],
+  "min_body_gap_m": 1.0114877056330225,
+  "minimum_background_gap_m": 1.429529478540644,
+  "cars": 11,
+  "moving_cars": 8,
+  "pedestrians": 4,
+  "west_traffic": 3,
+  "west_vehicle_risk": {},
+  "first_crosswalk_completed_s": 6.433333333333334,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": true,
+  "motorcycle_risk": {
+    "sim_s": 7.133333333333333,
+    "track_id": 153
+  },
+  "motorcycle_observed": {
+    "sim_s": 0.03333333333333333,
+    "track_id": 15
+  },
+  "motorcycle_peak_kmh": 0.0,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": null,
+  "north_clear_s": 10.466666666666667,
+  "enter_s": null,
+  "launch_requests": [],
+  "planned_launch_s": null,
+  "input_source": "redirected",
+  "motorcycle_pass_seed": 7,
+  "motorcycle_target_gap_m": 1.1266829353832137,
+  "motorcycle_initial_kmh": 52.0,
+  "motorcycle_target_kmh": 62.0,
+  "motorcycle_target_gap_range_m": [
+    0.9,
+    1.6
+  ],
+  "motorcycle_observed_after_enter_s": null,
+  "motorcycle_risk_after_enter_s": null,
+  "motorcycle_brake_s": null,
+  "motorcycle_min_gap_after_enter_m": null,
+  "motorcycle_gap_at_pass_m": null,
+  "snow": {
+    "mode": "raw",
+    "initial_mode": "raw",
+    "seed": 17,
+    "fraction": 0.15,
+    "filter_request_id": null,
+    "filter_switches": [],
+    "packets": 1350,
+    "snow_points": 572526,
+    "removed_snow_points": 0,
+    "removed_scene_points": 0,
+    "processing_total_ms": 10119.811134011798,
+    "point_support": true,
+    "sweep_support": false,
+    "visible_snow_samples": 31725,
+    "discarded_without_sweep_support": 0,
+    "crossing_observed_s": 0.13333333333333333,
+    "crossing_risk_s": 1.1333333333333333,
+    "crossing_risk_during_brake_s": 1.1333333333333333,
+    "resumed_after_crosswalk_s": null,
+    "mean_packet_processing_ms": 7.496156395564294
+  },
+  "motorcycle_pass_center_x": -0.956864193107974,
+  "actual_stop": true,
+  "duration_s": 45.0,
+  "rolling_seconds": 0.0,
+  "stopped_seconds": 44.700000000000024
+}

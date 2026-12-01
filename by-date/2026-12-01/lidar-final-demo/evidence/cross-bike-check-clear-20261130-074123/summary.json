@@ -1,0 +1,88 @@
+{
+  "outcome": "near",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 2.0,
+      "stop": true,
+      "ids": [
+        49
+      ]
+    },
+    {
+      "sim_s": 4.2,
+      "stop": false,
+      "ids": []
+    },
+    {
+      "sim_s": 6.0,
+      "stop": true,
+      "ids": [
+        140
+      ]
+    },
+    {
+      "sim_s": 8.766666666666666,
+      "stop": false,
+      "ids": []
+    }
+  ],
+  "min_body_gap_m": 0.08112421211393604,
+  "minimum_background_gap_m": 0.6901345350842283,
+  "cars": 4,
+  "moving_cars": 1,
+  "pedestrians": 4,
+  "west_traffic": 0,
+  "west_vehicle_risk": {},
+  "first_crosswalk_completed_s": 4.366666666666666,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": true,
+  "motorcycle_risk": null,
+  "motorcycle_observed": {
+    "sim_s": 0.1,
+    "track_id": 43
+  },
+  "motorcycle_peak_kmh": 66.06712102890015,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": 12.633333333333333,
+  "north_clear_s": 8.7,
+  "enter_s": 11.0,
+  "launch_requests": [
+    {
+      "enter_s": 0.6,
+      "accepted": false,
+      "block_reason": "첫 보행자가 아직 횡단 중입니다"
+    },
+    {
+      "enter_s": 11.0,
+      "accepted": true,
+      "planned_launch_s": 12.6
+    }
+  ],
+  "planned_launch_s": 12.6,
+  "input_source": "pedestrian_window",
+  "motorcycle_pass_seed": 7,
+  "motorcycle_target_gap_m": 1.1266829353832137,
+  "motorcycle_initial_kmh": 52.0,
+  "motorcycle_target_kmh": 62.0,
+  "motorcycle_target_gap_range_m": [
+    0.9,
+    1.6
+  ],
+  "motorcycle_observed_after_enter_s": 13.5,
+  "motorcycle_risk_after_enter_s": null,
+  "motorcycle_brake_s": null,
+  "motorcycle_min_gap_after_enter_m": 0.08112421211393604,
+  "motorcycle_gap_at_pass_m": null,
+  "first_input_s": 1.3666666666666667,
+  "walker_brake_s": 2.0,
+  "walker_resume_s": 4.966666666666667,
+  "motorcycle_pass_center_x": -0.956864193107974,
+  "enter_ego_y": 11.443903923034668,
+  "enter_bike_distance_m": 22.557170867919922,
+  "actual_stop": true,
+  "duration_s": 14.266666666666666,
+  "rolling_seconds": 0.0,
+  "stopped_seconds": 4.199999999999995
+}

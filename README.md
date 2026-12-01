@@ -2,6 +2,8 @@
 
 > [개발 과정과 반복 시험](docs/DEVELOPMENT_HISTORY.md) · 초기 양보 제어부터 보행자·오토바이와 눈 필터 검증까지의 기록
 
+> **2026-12-01 최종발표 자료** · [최신 CARLA 시연 실행본과 검증 기록](by-date/2026-12-01/lidar-final-demo/README.md) · [발표 PPT](by-date/2026-12-01/lidar-final-demo/presentation/용암_LiDAR_최종발표_그래프통계수정본.pptx)
+
 > **2026-11-30 트럭 가림 시험** · [팀 PC 실제 주행 16회와 충돌·반복 제동 분석](by-date/2026-11-30/truck-13-real-runs/README.md)
 
 > **2026-11-28 실시간 눈 필터 시연** · [CARLA 실행, LiDAR 필터 켜기·끄기, 주행 비교 기록](by-date/2026-11-28/lidar-snow-demo/README.md)

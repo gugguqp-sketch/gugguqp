@@ -1,0 +1,184 @@
+{
+  "input_mode": "manual",
+  "spec": {
+    "seed": 1,
+    "road": 1,
+    "cross_s": 3.0,
+    "side": -1,
+    "speed": 2.0101380514788434,
+    "trigger_gap": 15.477175435459705,
+    "absent": false
+  },
+  "status": "완료",
+  "errors": [],
+  "collisions": [],
+  "events": [
+    {
+      "event": "센서 위험 제동",
+      "sim_s": 2.7000001408159733,
+      "ids": [
+        52
+      ]
+    },
+    {
+      "event": "센서 경로 해소",
+      "sim_s": 4.066666878759861,
+      "ids": []
+    },
+    {
+      "event": "센서 위험 제동",
+      "sim_s": 5.033333595842123,
+      "ids": [
+        136
+      ]
+    },
+    {
+      "event": "센서 경로 해소",
+      "sim_s": 5.600000292062759,
+      "ids": []
+    },
+    {
+      "event": "방향키 보행 시작",
+      "sim_s": 6.600000344216824
+    },
+    {
+      "event": "센서 위험 제동",
+      "sim_s": 7.233333710581064,
+      "ids": [
+        272
+      ]
+    },
+    {
+      "event": "센서 경로 해소",
+      "sim_s": 9.733333840966225,
+      "ids": []
+    },
+    {
+      "event": "센서 위험 제동",
+      "sim_s": 10.300000537186861,
+      "ids": [
+        136
+      ]
+    },
+    {
+      "event": "센서 경로 해소",
+      "sim_s": 11.000000573694706,
+      "ids": []
+    }
+  ],
+  "minimum_gap_m": 4.621766417290453,
+  "snow": {
+    "mode": "hybrid",
+    "initial_mode": "hybrid",
+    "seed": 72,
+    "fraction": 0.15,
+    "filter_request_id": null,
+    "filter_switches": [],
+    "packets": 548,
+    "snow_points": 226983,
+    "removed_snow_points": 132614,
+    "removed_scene_points": 16303,
+    "processing_total_ms": 11151.902980006525,
+    "point_support": true,
+    "sweep_support": true,
+    "visible_snow_samples": 12831,
+    "discarded_without_sweep_support": 98933,
+    "mean_packet_processing_ms": 20.350187919719936
+  },
+  "manual_ui": "gtk",
+  "first_input_s": 6.600000344216824,
+  "evaluation_only_candidate_matches": [
+    {
+      "sim_s": 7.233333710581064,
+      "walker_xy": [
+        2.516070604324341,
+        13.59999942779541
+      ],
+      "matched_ids": [
+        272
+      ]
+    }
+  ],
+  "walker_brake_s": 7.233333710581064,
+  "walker_clear_s": 8.10000042244792,
+  "walker_environment_contacts": [
+    {
+      "vehicle": "W",
+      "frame": 99474,
+      "type": "static.unknown",
+      "other_id": 0
+    },
+    {
+      "vehicle": "W",
+      "frame": 99475,
+      "type": "static.unknown",
+      "other_id": 0
+    }
+  ],
+  "walker_resume_s": 10.13333386182785,
+  "sim_s": 18.23333428427577,
+  "started": true,
+  "walker_cleared": true,
+  "sensor_stop": 2.7000001408159733,
+  "resumed": true,
+  "criteria": {
+    "route_completed": true,
+    "no_vehicle_collision": true,
+    "clearance": true,
+    "crossed": true,
+    "responded": true,
+    "resumed": true,
+    "no_false_stop": true
+  },
+  "all_criteria_passed": true,
+  "telemetry": {
+    "samples": 138,
+    "display_hz": 5.0,
+    "display_hz_during_risk": 10.0,
+    "publication_wall_s": 0.7562344150037461,
+    "errors": [],
+    "source": "센서 판단 사본과 평가 전용 수치를 별도 표시. 별도 센서·차량 제어 없음."
+  },
+  "cleanup": {
+    "A_collision": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 739,
+      "confirmed_frame": 99770,
+      "absent": true,
+      "rpc_error": null
+    },
+    "W_collision": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 740,
+      "confirmed_frame": 99770,
+      "absent": true,
+      "rpc_error": null
+    },
+    "LiDAR": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 741,
+      "confirmed_frame": 99770,
+      "absent": true,
+      "rpc_error": null
+    },
+    "A": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 737,
+      "confirmed_frame": 99772,
+      "absent": true,
+      "rpc_error": null
+    },
+    "W": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 738,
+      "confirmed_frame": 99772,
+      "absent": true,
+      "rpc_error": null
+    }
+  }
+}

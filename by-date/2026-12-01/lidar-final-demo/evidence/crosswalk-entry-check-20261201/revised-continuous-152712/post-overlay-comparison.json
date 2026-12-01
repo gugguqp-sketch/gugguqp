@@ -1,0 +1,62 @@
+[
+  {
+    "x": 3.75,
+    "y": 15.03,
+    "observed_interval_s": 11.933333955705166,
+    "previous": {
+      "gap_count": 169,
+      "max_gap_s": 0.6116667014360928,
+      "visible_pct": 77.89
+    },
+    "revised": {
+      "gap_count": 0,
+      "max_gap_s": 0.0,
+      "visible_pct": 100.0
+    }
+  },
+  {
+    "x": -3.75,
+    "y": 15.03,
+    "observed_interval_s": 12.600000657141209,
+    "previous": {
+      "gap_count": 166,
+      "max_gap_s": 0.21166668057446714,
+      "visible_pct": 72.46
+    },
+    "revised": {
+      "gap_count": 2,
+      "max_gap_s": 0.6233333715796334,
+      "visible_pct": 93.81
+    }
+  },
+  {
+    "x": 4.12,
+    "y": 11.43,
+    "observed_interval_s": 12.600000657141209,
+    "previous": {
+      "gap_count": 157,
+      "max_gap_s": 0.6783333715796402,
+      "visible_pct": 68.53
+    },
+    "revised": {
+      "gap_count": 0,
+      "max_gap_s": 0.0,
+      "visible_pct": 100.0
+    }
+  },
+  {
+    "x": -4.12,
+    "y": 11.43,
+    "observed_interval_s": 14.866667442023754,
+    "previous": {
+      "gap_count": 131,
+      "max_gap_s": 1.4783334133029484,
+      "visible_pct": 48.46
+    },
+    "revised": {
+      "gap_count": 3,
+      "max_gap_s": 0.22333335071800775,
+      "visible_pct": 97.29
+    }
+  }
+]

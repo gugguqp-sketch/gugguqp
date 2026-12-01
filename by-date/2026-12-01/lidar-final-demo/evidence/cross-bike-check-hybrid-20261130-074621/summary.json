@@ -1,0 +1,128 @@
+{
+  "outcome": "completed",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 1.9333333333333333,
+      "stop": true,
+      "ids": [
+        4
+      ]
+    },
+    {
+      "sim_s": 4.233333333333333,
+      "stop": false,
+      "ids": []
+    },
+    {
+      "sim_s": 7.333333333333333,
+      "stop": true,
+      "ids": [
+        195
+      ]
+    },
+    {
+      "sim_s": 8.3,
+      "stop": false,
+      "ids": [
+        195
+      ]
+    },
+    {
+      "sim_s": 10.466666666666667,
+      "stop": true,
+      "ids": [
+        195
+      ]
+    },
+    {
+      "sim_s": 11.3,
+      "stop": false,
+      "ids": []
+    }
+  ],
+  "min_body_gap_m": 1.1263695153129243,
+  "minimum_background_gap_m": 2.1976428584125967,
+  "cars": 3,
+  "moving_cars": 0,
+  "pedestrians": 4,
+  "west_traffic": 0,
+  "west_vehicle_risk": {},
+  "first_crosswalk_completed_s": 4.366666666666666,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": true,
+  "motorcycle_risk": {
+    "sim_s": 7.333333333333333,
+    "track_id": 195
+  },
+  "motorcycle_observed": {
+    "sim_s": 0.5333333333333333,
+    "track_id": 93
+  },
+  "motorcycle_peak_kmh": 68.95717978477478,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": 5.533333333333333,
+  "north_clear_s": 0.03333333333333333,
+  "enter_s": 5.5,
+  "launch_requests": [
+    {
+      "enter_s": 0.6,
+      "accepted": false,
+      "block_reason": "첫 보행자가 아직 횡단 중입니다"
+    },
+    {
+      "enter_s": 5.5,
+      "accepted": true,
+      "planned_launch_s": 5.5
+    }
+  ],
+  "planned_launch_s": 5.5,
+  "input_source": "pedestrian_window",
+  "motorcycle_pass_seed": 7,
+  "motorcycle_target_gap_m": 1.1266829353832137,
+  "motorcycle_initial_kmh": 52.0,
+  "motorcycle_target_kmh": 62.0,
+  "motorcycle_target_gap_range_m": [
+    0.9,
+    1.6
+  ],
+  "motorcycle_observed_after_enter_s": 5.633333333333333,
+  "motorcycle_risk_after_enter_s": 7.333333333333333,
+  "motorcycle_brake_s": 7.333333333333333,
+  "motorcycle_min_gap_after_enter_m": 1.1263695153129243,
+  "motorcycle_gap_at_pass_m": 1.1267362619640053,
+  "first_input_s": 1.3666666666666667,
+  "walker_brake_s": 1.9333333333333333,
+  "walker_resume_s": 5.0,
+  "snow": {
+    "mode": "hybrid",
+    "initial_mode": "hybrid",
+    "seed": 72,
+    "fraction": 0.15,
+    "filter_request_id": null,
+    "filter_switches": [],
+    "packets": 712,
+    "snow_points": 303959,
+    "removed_snow_points": 179229,
+    "removed_scene_points": 23859,
+    "processing_total_ms": 16981.250805987656,
+    "point_support": true,
+    "sweep_support": true,
+    "visible_snow_samples": 16732,
+    "discarded_without_sweep_support": 133894,
+    "crossing_observed_s": 0.03333333333333333,
+    "crossing_risk_s": 1.9333333333333333,
+    "crossing_risk_during_brake_s": 1.9333333333333333,
+    "resumed_after_crosswalk_s": 4.766666666666667,
+    "mean_packet_processing_ms": 23.850071356724236
+  },
+  "motorcycle_pass_center_x": -0.956864193107974,
+  "enter_ego_y": 16.46222686767578,
+  "enter_bike_distance_m": 17.539133071899414,
+  "bike_pass_ego_s": 6.7,
+  "actual_stop": true,
+  "duration_s": 23.733333333333334,
+  "rolling_seconds": 1.6666666666666685,
+  "stopped_seconds": 3.433333333333331
+}

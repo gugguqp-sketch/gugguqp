@@ -1,0 +1,65 @@
+{
+  "input_mode": "manual",
+  "spec": {
+    "seed": 1,
+    "road": 1,
+    "cross_s": 3.0,
+    "side": -1,
+    "speed": 2.0101380514788434,
+    "trigger_gap": 15.477175435459705,
+    "absent": false
+  },
+  "status": "실패",
+  "errors": [
+    "Traceback (most recent call last):\n  File \"/home/jm8973/autonomous-driving-sim/deliverables/yongam-integrated-20261127/scripts/random_pedestrian_trial.py\", line 84, in run\n    walker_ui = NativeWalker(world, (w,), owned, initial_yaws=(math.degrees(angle)-90,))\n  File \"/home/jm8973/autonomous-driving-sim/deliverables/yongam-integrated-20261127/results/display-box-check/check.py\", line 51, in __init__\n    self.car=next(iter(world.get_actors().filter('vehicle.tesla.model3')))\nStopIteration\n"
+  ],
+  "collisions": [],
+  "events": [],
+  "minimum_gap_m": 1000000000.0,
+  "snow": {
+    "mode": "hybrid",
+    "initial_mode": "hybrid",
+    "seed": 72,
+    "fraction": 0.15,
+    "filter_request_id": null,
+    "filter_switches": [],
+    "packets": 0,
+    "snow_points": 0,
+    "removed_snow_points": 0,
+    "removed_scene_points": 0,
+    "processing_total_ms": 0.0,
+    "point_support": true,
+    "sweep_support": true,
+    "visible_snow_samples": 0,
+    "discarded_without_sweep_support": 0
+  },
+  "manual_ui": "gtk",
+  "criteria": {
+    "route_completed": false,
+    "no_vehicle_collision": true,
+    "clearance": true,
+    "crossed": false,
+    "responded": false,
+    "resumed": false,
+    "no_false_stop": true
+  },
+  "all_criteria_passed": false,
+  "cleanup": {
+    "A": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 694,
+      "confirmed_frame": 94576,
+      "absent": true,
+      "rpc_error": null
+    },
+    "W": {
+      "cleanup_status": "성공",
+      "cleanup_method": "동기식 배치 제거 후 새 프레임 부재 확인",
+      "actor_id": 695,
+      "confirmed_frame": 94576,
+      "absent": true,
+      "rpc_error": null
+    }
+  }
+}
