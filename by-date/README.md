@@ -7,9 +7,10 @@
 2. 정차 차량 뒤에서 튀어나오는 어린이
 
 **문서**
+- 단계별(초기 → 중간 → 최종) 목차: [CODE.md](../CODE.md) 코드 · [RUN_LOGS.md](../RUN_LOGS.md) 실행 기록 · [ISSUES.md](../ISSUES.md) 이슈
 - [개발 과정과 반복 시험](../docs/DEVELOPMENT_HISTORY.md)
 - [CHANGELOG.md](../CHANGELOG.md): 날짜별 개선사항
-- [ISSUES.md](../ISSUES.md): 날짜별 이슈와 해결 상태
+- [ISSUES.md](../ISSUES.md): 단계·날짜별 이슈와 해결 상태
 
 ## 2026-12-01 최종발표 자료
 
