@@ -12,15 +12,15 @@
 
 | 단계 | 기간 | 마지막 실행본 |
 |---|---|---|
-| [초기](#초기) | 9월 ~ 10월 31일 | [scripts/](scripts/) · Town04 십자 교차로 양보 시험 |
-| [중간](#중간) | 11월 1일 ~ 11월 12일 | [demo-20261112/](demo-20261112/) · 11월 12일 발표 시연본 |
-| [최종](#최종) | 11월 13일 ~ 12월 1일 | [by-date/2026-12-01/lidar-final-demo/](by-date/2026-12-01/lidar-final-demo/README.md) · 최종발표 시연본 |
+| [초기](#초기) | 9월 ~ 10월 8일 | [scripts/](scripts/) · Town04 십자 교차로 양보 시험 |
+| [중간](#중간) | 10월 8일 ~ 11월 12일 | [demo-20261112/](demo-20261112/) · 11월 12일 발표 시연본 |
+| [최종](#최종) | 11월 12일 이후 ~ 12월 1일 | [by-date/2026-12-01/lidar-final-demo/](by-date/2026-12-01/lidar-final-demo/README.md) · 최종발표 시연본 |
 
 ---
 
 ## 초기
 
-**9월 ~ 10월 31일** · CARLA 기본 맵에서 차량 1대 주행·정지선부터 시작해 비신호 T자·십자 교차로 양보까지 시험했습니다. 10월 말에 용암동 모티브 맵을 만들었습니다.
+**9월 ~ 10월 8일** · CARLA 기본 맵에서 차량 1대 주행·정지선부터 시작해 비신호 T자·십자 교차로 양보까지 시험했습니다.
 
 | 날짜 | 코드 위치 | 내용 | 대표 실행 |
 |---|---|---|---|
@@ -28,8 +28,6 @@
 | 9월 29일 ~ 10월 4일 | [scripts/](scripts/) · [configs/cross_turn/](configs/cross_turn/) | Town04 십자 교차로에서 A 좌회전·B 우회전 동시 접근, 상대 확인 후 정지, 양보 합의 | `.venv-carla/bin/python -B scripts/cross_turn_encounter_trial.py --plan configs/cross_turn/plan.json --output results/encounter-001` |
 | 10월 4일 | [archive/2026-10-04/README.original.md](archive/2026-10-04/README.original.md) | 위 코드의 당시 설명서(파일별 역할, 실행 전제, 한계) | 양보 시험: `scripts/cross_turn_yield_trial.py` (당시 미완성) |
 | 10월 7일 | [melon-musk-github-setup.zip](by-date/2026-10-07/melon-musk-github-setup.zip) | GitHub 이슈 양식, `.gitignore` | – |
-| 10월 30일 | [by-date/2026-10-30/](by-date/2026-10-30/) | 용암 CARLA 맵(`yongam_carla/`), 용암 맵 초안, 멜론 맵 초안 | – |
-| 10월 31일 | [run_scenario.py](by-date/2026-10-31/run_scenario.py) | 용암동 맵 시나리오 실행기 첫 버전: 맞은편 차 양보, 추월 오토바이, 정차 승합차 앞 어린이 | `python run_scenario.py` (먼저 10월 30일 [yongam_carla/load_map.py](by-date/2026-10-30/yongam_carla/load_map.py)로 맵 불러오기) |
 
 - `scripts/tracking_ambiguity.py`는 11월 27일에 추가된 빈 파일이라 초기 코드와 관계없습니다.
 - 루트 `scripts/` 자동 검사(서버 없이): `.venv-carla/bin/python -B -m unittest discover -s scripts -p test_turn_yield_agreement.py`
@@ -38,10 +36,13 @@
 
 ## 중간
 
-**11월 1일 ~ 11월 12일** · 용암 교차로 좌회전, 정차 밴 뒤 어린이, T자 우회전, 내리막, 갓길 주차를 한 번에 잇고 LiDAR 모니터를 붙였습니다. 11월 5일 중간발표 뒤에는 v29·flow, 사람이 모는 오토바이, 무단횡단, 카메라 차선 유지를 더했습니다.
+**10월 8일 ~ 11월 12일** · 교수 피드백에 따라 판단을 실제 LiDAR 점군으로 바꾸고 용암동 모티브 맵을 만들었습니다. 용암 교차로 좌회전, 정차 밴 뒤 어린이, T자 우회전, 내리막, 갓길 주차를 한 번에 잇고 LiDAR 모니터를 붙였습니다. 11월 5일 중간발표 준비본 뒤에는 v29·flow, 사람이 모는 오토바이, 무단횡단, 카메라 차선 유지를 더해 11월 12일 발표 시연본을 만들었습니다.
 
 | 날짜 | 코드 위치 | 내용 | 대표 실행 |
 |---|---|---|---|
+| 10월 29일 | [left_turn_lidar_probe.py](simulation/scripts/left_turn_lidar_probe.py) · [설명](simulation/docs/feedback-sensor-plan.md) | 교수 피드백 반영 첫 단계: 일반 LiDAR 점 수신 → 물체 후보 → 추적 → LiDAR만으로 제동 | 실행 명령은 [10월 29일 기록](simulation/docs/history/2026-10-29.md) 참고 |
+| 10월 30일 | [by-date/2026-10-30/](by-date/2026-10-30/) · [맵 개발 기록](simulation/docs/yongam-development.md) | 용암 CARLA 맵(`yongam_carla/`), 용암 맵 초안, 멜론 맵 초안 | – |
+| 10월 31일 | [run_scenario.py](by-date/2026-10-31/run_scenario.py) | 용암동 맵 시나리오 실행기 첫 버전: 맞은편 차 양보, 추월 오토바이, 정차 승합차 앞 어린이 | `python run_scenario.py` (먼저 10월 30일 [yongam_carla/load_map.py](by-date/2026-10-30/yongam_carla/load_map.py)로 맵 불러오기) |
 | 11월 1일 ~ 5일 | [simulation/](simulation/README.md) | **중간발표 준비본** (주행 v20 · 배경 v13). 전체 구간 연결, LiDAR 주행 모니터 | `cd simulation && bash run_demo.sh signal` |
 | 11월 2일 | [m_choreography.png](by-date/2026-11-02/m_choreography.png) | 오토바이 M 동선 그림 | – |
 | 11월 4일 ~ 5일 | [by-date/2026-11-04/](by-date/2026-11-04/) · [by-date/2026-11-05/](by-date/2026-11-05/) | 무작위 끼어들기 v1~v3, 회전 중 끼어들기 v4, LiDAR 표시 v5, 용암 CARLA 맵 묶음 | 압축을 풀어 덮어쓰기 |
@@ -59,7 +60,7 @@
 
 ## 최종
 
-**11월 13일 ~ 12월 1일** · 구간 단위 검증과 수동 보행자를 더했습니다. 맞은편 트럭 가림 오토바이 시험(①~⑬), 실시간 LiDAR 시연 화면, 합성 눈 필터를 거쳐 12월 1일 최종발표 시연본을 만들었습니다.
+**11월 12일 이후 ~ 12월 1일** · 구간 단위 검증과 수동 보행자를 더했습니다. 맞은편 트럭 가림 오토바이 시험(①~⑬), 실시간 LiDAR 시연 화면, 합성 눈 필터를 거쳐 12월 1일 최종발표 시연본을 만들었습니다.
 
 | 날짜 | 코드 위치 | 내용 | 대표 실행 |
 |---|---|---|---|

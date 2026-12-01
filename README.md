@@ -8,14 +8,14 @@
 
 | 단계 | 기간 | 한 일 | 코드 | 실행 기록 | 이슈 |
 |---|---|---|---|---|---|
-| **초기** | 9월 ~ 10월 31일 | 기본 맵 주행·정지선 → 비신호 교차로 두 차량 양보 → 용암동 맵 | [코드](CODE.md#초기) | [실행 기록](RUN_LOGS.md#초기) | [이슈](ISSUES.md#초기) |
-| **중간** | 11월 1일 ~ 11월 12일 | 전체 구간 연결 → 중간발표(11/5) → v29·flow, 사람이 모는 오토바이, 무단횡단, 카메라 차선 → 11/12 발표 시연 | [코드](CODE.md#중간) | [실행 기록](RUN_LOGS.md#중간) | [이슈](ISSUES.md#중간) |
-| **최종** | 11월 13일 ~ 12월 1일 | 구간 검증 → 트럭 가림 시험 ①~⑬ → LiDAR 시연 화면·합성 눈 필터 → 최종발표(12/1) | [코드](CODE.md#최종) | [실행 기록](RUN_LOGS.md#최종) | [이슈](ISSUES.md#최종) |
+| **초기** | 9월 ~ 10월 8일 | 기본 맵 주행·정지선 → T자·십자 교차로 → 비신호 교차로 두 차량 양보 | [코드](CODE.md#초기) | [실행 기록](RUN_LOGS.md#초기) | [이슈](ISSUES.md#초기) |
+| **중간** | 10월 8일 ~ 11월 12일 | 실제 LiDAR 판단·용암동 맵 → 전체 구간 연결 → 11/5 중간발표 준비본 → v29·flow, 사람이 모는 오토바이, 무단횡단, 카메라 차선 → 11/12 발표 시연 | [코드](CODE.md#중간) | [실행 기록](RUN_LOGS.md#중간) | [이슈](ISSUES.md#중간) |
+| **최종** | 11월 12일 이후 ~ 12월 1일 | 구간 검증 → 트럭 가림 시험 ①~⑬ → LiDAR 시연 화면·합성 눈 필터 → 최종발표(12/1) | [코드](CODE.md#최종) | [실행 기록](RUN_LOGS.md#최종) | [이슈](ISSUES.md#최종) |
 
 - **코드** [CODE.md](CODE.md): 단계별 코드 위치, 내용, 대표 실행 명령
 - **실행 기록** [RUN_LOGS.md](RUN_LOGS.md): 실제로 돌린 회차의 요약·CSV·영상 위치와 결과, 실제 CARLA인지 코드 검사인지 구분
 - **이슈** [ISSUES.md](ISSUES.md): 생긴 문제와 해결 상태(✅ ⚠️ ❌ 🔎), 맨 위에 남은 이슈 표
-- 발표 자료: [초기 T자 계획 초안](simulation/docs/t-junction-presentation-20260929/t-junction-plan-draft.pptx) · [중간발표 영상·그래프](simulation/presentation/2026-11-05/README.md) · [최종발표 PPT](by-date/2026-12-01/lidar-final-demo/presentation/용암_LiDAR_최종발표_그래프통계수정본.pptx)
+- 발표 자료: [초기 T자 계획 초안](simulation/docs/t-junction-presentation-20260929/t-junction-plan-draft.pptx) · [11/5 중간발표 준비 영상·그래프](simulation/presentation/2026-11-05/README.md) · [11/12 발표 시연](DEMO_20261112.md) · [최종발표 PPT](by-date/2026-12-01/lidar-final-demo/presentation/용암_LiDAR_최종발표_그래프통계수정본.pptx)
 - 날짜순으로 보기: [날짜별 파일](by-date/README.md) · [날짜별 개선사항(CHANGELOG)](CHANGELOG.md) · [개발 과정과 반복 시험](docs/DEVELOPMENT_HISTORY.md)
 
 ## 최종 시연 실행
@@ -39,7 +39,7 @@ bash run_demo.sh prepare-signal
 파일은 옮기지 않았습니다. 예전 링크는 그대로 동작합니다.
 
 <details>
-<summary>예전 첫 화면 (11월 5일 중간발표 기준으로 쓰고 날짜별 바로 가기를 위에 덧붙인 것)</summary>
+<summary>예전 첫 화면 (11월 5일 중간발표 준비본 기준으로 쓰고 날짜별 바로 가기를 위에 덧붙인 것)</summary>
 
 > [개발 과정과 반복 시험](docs/DEVELOPMENT_HISTORY.md) · 초기 양보 제어부터 보행자·오토바이와 눈 필터 검증까지의 기록
 

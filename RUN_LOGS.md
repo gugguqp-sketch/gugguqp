@@ -12,9 +12,9 @@
 
 | 단계 | 기간 | 발표 자료 |
 |---|---|---|
-| [초기](#초기) | 9월 ~ 10월 31일 | [T자 계획 초안 9/28](simulation/docs/t-junction-presentation-20260928/t-junction-plan-draft.pptx) · [9/29](simulation/docs/t-junction-presentation-20260929/t-junction-plan-draft.pptx) · [초기 계획](simulation/docs/archive/INITIAL_PROJECT_PLAN.md) (10/4 계획 발표 PPT는 저장소에 없음) |
-| [중간](#중간) | 11월 1일 ~ 11월 12일 | [중간발표 영상 3개와 그래프](simulation/presentation/2026-11-05/README.md) · [발표 구성](simulation/docs/MIDTERM_PRESENTATION_PLAN.md) · [예상 질문](simulation/docs/MIDTERM_QA.md) |
-| [최종](#최종) | 11월 13일 ~ 12월 1일 | [최종발표 PPT](by-date/2026-12-01/lidar-final-demo/presentation/용암_LiDAR_최종발표_그래프통계수정본.pptx) |
+| [초기](#초기) | 9월 ~ 10월 8일 | [T자 계획 초안 9/28](simulation/docs/t-junction-presentation-20260928/t-junction-plan-draft.pptx) · [9/29](simulation/docs/t-junction-presentation-20260929/t-junction-plan-draft.pptx) · [초기 계획](simulation/docs/archive/INITIAL_PROJECT_PLAN.md) (10/4 계획 발표 PPT는 저장소에 없음) |
+| [중간](#중간) | 10월 8일 ~ 11월 12일 | [11/5 중간발표 준비 영상 3개와 그래프](simulation/presentation/2026-11-05/README.md) · [발표 구성](simulation/docs/MIDTERM_PRESENTATION_PLAN.md) · [예상 질문](simulation/docs/MIDTERM_QA.md) · [11/12 발표 시연](DEMO_20261112.md) |
+| [최종](#최종) | 11월 12일 이후 ~ 12월 1일 | [최종발표 PPT](by-date/2026-12-01/lidar-final-demo/presentation/용암_LiDAR_최종발표_그래프통계수정본.pptx) |
 
 ---
 
@@ -22,7 +22,7 @@
 
 | 날짜 | 기록 위치 | 돌린 것 | 결과 | 확인 |
 |---|---|---|---|---|
-| 9월 9일 ~ 10월 31일 | [simulation/docs/history/](simulation/docs/history/README.md) | 날짜별 작업 기록(실패 과정 포함) | – | – |
+| 9월 9일 ~ 10월 4일 | [simulation/docs/history/](simulation/docs/history/README.md) | 날짜별 작업 기록(실패 과정 포함) | – | – |
 | 9월 | [단일 차량](simulation/docs/single-vehicle-path-first-run.md) · [정지선](simulation/docs/stop-line-test.md) · [T자](simulation/docs/t-junction-first-run.md) · [두 차량](simulation/docs/two-vehicle-test.md) · [반복 3회](simulation/docs/repeatability.md) | 차량 1대 주행·정지, 정지선, T자 진입, 두 차량 순서 주행 | 문서별 결과 참고(두 차량 시험은 준비 단계 기록) | 실제 CARLA / 코드 검사 |
 | 10월 3일 | [turn-A-live-result.md](simulation/docs/turn-A-live-result.md) · [dual-turn-encounter-20261003.md](simulation/docs/dual-turn-encounter-20261003.md) | A 단독 회전·회피·정지, 두 차량 동시 회전 중 마주침·정지 | A 단독 1회 성공 뒤 서버 Signal 11. 두 차량 결과는 문서 참고 | 실제 CARLA |
 | 10월 4일 | [evidence/encounter-01/](evidence/encounter-01/) | Town04 두 차량 동시 회전 → 상대 확인 → 정지 유지 | **성공**(종료 코드 0). 41.769초, 상대 확인 중심거리 5.194 m, 최소 차체 간격 1.348 m, 충돌 0 | 실제 CARLA |
@@ -36,10 +36,13 @@
 
 | 날짜 | 기록 위치 | 돌린 것 | 결과 | 확인 |
 |---|---|---|---|---|
+| 10월 29일 ~ 11월 5일 | [simulation/docs/history/](simulation/docs/history/README.md) | 날짜별 작업 기록(실패 과정 포함) | – | – |
+| 10월 29일 | [10/29 기록](simulation/docs/history/2026-10-29.md) · [센서 계획](simulation/docs/feedback-sensor-plan.md) | 교수 피드백 반영: 일반 LiDAR 수신 → 후보 → 추적 → LiDAR만으로 제동, LiDAR로 상대 통과를 확인한 뒤 좌회전 | 문서 참고 | 실제 CARLA |
+| 10월 30일 ~ 31일 | [10/30 기록](simulation/docs/history/2026-10-30.md) · [10/31 기록](simulation/docs/history/2026-10-31.md) · [용암 맵 개발](simulation/docs/yongam-development.md) | 용암 새 맵과 배경, B 차로 변경 + A LiDAR 감속·추종, 정차 차량 뒤 어린이 출현 → 정지 → 재출발 | 10/31 A 단독 주행·정지 성공(66.15초) 등, 문서 참고 | 실제 CARLA |
 | 11월 1일 | [simulation/evidence/2026-11-01/](simulation/evidence/README.md) | 전체 구간, 보행자 출현·비출현 고정 조건 | 138.03초 / 133.43초, 전체 검사 통과. 이후 주차 접근 점군 변수 오류를 찾아 완성 검증으로는 쓰지 않음 | 실제 CARLA |
 | 11월 2일 | [simulation/evidence/2026-11-02/](simulation/evidence/2026-11-02/README.md) | 신호 포함 전체 주행 | 141.97초, 오류·충돌 0, 위험 대응·정지·신호·내리막·주차 검사 통과(원래 PC 고정 조건) | 실제 CARLA |
 | 11월 3일 | [simulation/evidence/2026-11-04/](simulation/evidence/2026-11-04/README.md) | v18 실제 15회차 | 완주·충돌 0, 무정차 기준 실패 | 실제 CARLA |
-| 11월 4일 | [team-signal-20261104-234759-75364](simulation/evidence/2026-11-05/README.md) | **중간발표 기본 주행**(v20) | 126.53초, 오류·충돌 0, 정지선·신호·주차 검사 통과 | 실제 CARLA |
+| 11월 4일 | [team-signal-20261104-234759-75364](simulation/evidence/2026-11-05/README.md) | **중간발표 준비본 기본 주행**(v20) | 126.53초, 오류·충돌 0, 정지선·신호·주차 검사 통과 | 실제 CARLA |
 | 11월 4일 | [고정 12회](simulation/docs/MIDTERM_FROZEN_RESULTS_20261104.md) · [원본 요약](simulation/evidence/2026-11-05/) | 정상·비출현·단일 기능 제거 8회 + 보행자 거리 기준 4회 | 8회 완주·검사 통과, 거리 기준 4회는 장시간 대기로 실패 | 실제 CARLA |
 | 11월 4일 | [MIDTERM_RESULTS_20261104.md](simulation/docs/MIDTERM_RESULTS_20261104.md) | LiDAR 점 누락 10%·30% | 30% 누락 0/2(최소 0.372 m, 충돌 0), 10% 누락 통과 | 실제 CARLA |
 | 11월 4일 | [browser-verification](simulation/evidence/2026-11-05/browser-verification/) | 브라우저 모니터 표시 확인 | 화면 캡처와 확인 기록 | – |
