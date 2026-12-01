@@ -22,13 +22,14 @@ def main(fd, socket_fd, width, height, count, overtake=0):
     memory = mmap.mmap(fd, HEADER.size + width * height * 4, access=mmap.ACCESS_READ)
     sock = socket.socket(fileno=socket_fd)
     sock.setblocking(False)
-    window = Gtk.Window(title='CARLA 횡단보도 · 오토바이' if overtake else 'CARLA 보행자 조작')
+    window = Gtk.Window(title=('CARLA 횡단보도 · 트럭 뒤 오토바이' if overtake == 2 else
+                               'CARLA 횡단보도 · 오토바이' if overtake else 'CARLA 보행자 조작'))
     window.set_default_size(width, height + 58)
     layout = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
     window.add(layout)
     controls = Gtk.Box(spacing=8, margin=7)
     layout.pack_start(controls, False, False, 0)
-    start = Gtk.Button(label='주행 시작 (Enter)')
+    start = Gtk.Button(label='장면 준비 (Enter)' if overtake == 2 else '주행 시작 (Enter)')
     start.set_property('can-focus', False)
     controls.pack_start(start, False, False, 0)
     hint = Gtk.Label(label='↑↓←→ 이동   Shift 달리기   드래그 시점 회전')
@@ -50,7 +51,7 @@ def main(fd, socket_fd, width, height, count, overtake=0):
         nonlocal ready
         ready = True
         start.set_sensitive(False)
-        start.set_label('주행 시작됨')
+        start.set_label('준비됨 · Space 또는 방향키로 출발' if overtake == 2 else '주행 시작됨')
 
     def set_key(_, event, held):
         nonlocal selected, launch_count
@@ -141,7 +142,9 @@ def main(fd, socket_fd, width, height, count, overtake=0):
     canvas.connect('draw', draw)
     if count > 1:
         hint.set_text('1·2 보행자 선택   방향키 이동   Shift 달리기   드래그 시점')
-    if overtake:
+    if overtake == 2:
+        hint.set_text('방향키 보행 · Shift 달리기 · Space 트럭 뒤 오토바이(횡단은 선택)')
+    elif overtake:
         hint.set_text('방향키 보행 · Shift 달리기 · 횡단 후 Space 오토바이')
     window.show_all()
     print('GTK 보행자 창 표시 완료', flush=True)

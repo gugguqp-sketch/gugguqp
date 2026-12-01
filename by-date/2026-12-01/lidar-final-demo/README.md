@@ -5,6 +5,7 @@
 - [최종발표 PPT · 그래프와 통계 반영](presentation/용암_LiDAR_최종발표_그래프통계수정본.pptx)
 - [전체 개발 과정과 반복 시험](../../../docs/DEVELOPMENT_HISTORY.md)
 - [눈 필터 설계와 조건별 기록](docs/SNOW_LIDAR_TRIAL.md)
+- [맞은편 트럭 뒤 오토바이 시연(12월 1일 추가, 실제 CARLA 미확인)](docs/CROSS_TRUCK_DEMO.md)
 
 ## 실행
 
@@ -23,7 +24,10 @@ bash run_demo.sh prepare-signal
 | --- | --- | --- |
 | 정차 밴 뒤 보행자 | `bash run_demo.sh demo-walk-parked-snow` | 보행자 창에서 Enter로 시작합니다. 방향키로 진입한 뒤 같은 쪽 보도로 돌아옵니다. |
 | 횡단보도와 오토바이 | `bash run_demo.sh demo-cross-bike` | Enter로 시작해 방향키로 횡단합니다. 횡단을 마치고 자율차가 다시 움직일 때 같은 창에서 Space로 추월을 요청합니다. |
+| 맞은편 트럭 뒤 오토바이 | `bash run_demo.sh demo-cross-truck [hybrid\|raw] [눈 시드] [오토바이 시드]` | Enter 뒤 자율차는 첫 입력을 기다립니다. Space를 누르면 출발하고, 맞은편 정지선 트럭 뒤 오토바이가 자율차의 중앙선 진입에 맞춰 나옵니다. 방향키로 횡단부터 해도 됩니다. 이 시연만 LiDAR 64채널·초당 256,000점입니다. [설명](docs/CROSS_TRUCK_DEMO.md) |
 | 눈 필터 비교 | `bash run_demo.sh demo-busy-snow hybrid 72` | 모니터의 **필터 전/후**로 같은 관측을 비교합니다. 주행 중 **눈 필터 켜기/끄기**로 처리 모드를 바꿀 수 있습니다. |
+
+⚠ **고칠 점:** 맞은편 트럭 뒤 오토바이 장면에서 LiDAR가 오토바이를 점군으로 인식하지 못합니다. 약 10 m 앞에서야 처음 관측했고, 위험 판단과 제동이 없었습니다. v4에서 이 시연만 LiDAR를 64채널로 올렸고 실제 CARLA에서는 아직 확인하지 않았습니다. [원인 분석과 기록](docs/CROSS_TRUCK_DEMO.md#고칠-점)
 
 보행자 창에서 드래그로 시점을 바꾸고, Shift로 달립니다. 회차가 끝나면 `results/`에서 요약과 센서 표시 기록을 확인합니다. 통합 횡단 시연은 방향·속도 입력과 차량 상태를 `manual_input.csv`에 함께 저장합니다.
 

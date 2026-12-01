@@ -14,6 +14,7 @@
 ## 2026-12-01 최종발표 자료
 
 - [시연 실행본, 성능 기록, 발표 PPT](2026-12-01/lidar-final-demo/README.md)
+- [맞은편 트럭 뒤 오토바이 + 보행자 직접 조작 v4](2026-12-01/lidar-final-demo/docs/CROSS_TRUCK_DEMO.md) · `bash run_demo.sh demo-cross-truck` · ⚠ 고칠 점: LiDAR가 오토바이를 점군으로 인식하지 못함 · [실제 CARLA 기록](2026-12-01/lidar-final-demo/evidence/demo-cross-truck-20261201/README.md)
 
 ## 2026-11-28 실행본
 
@@ -159,6 +160,12 @@
 ### 2026-11-30
 
 - [⑬ 실제 CARLA 실행 기록: 스페이스 출발 오토바이 16판](2026-11-30/truck-13-real-runs/README.md) · A 9판·C 7판, 유효 16·충돌 3(`current`, 시드 7) · ⚠ 출발 뒤 멈칫멈칫 원인 찾음(추적 범위 끝 고정물을 다가오는 물체로 오인해 급정거 반복)
+
+### 2026-12-01
+
+- [lidar-final-demo](2026-12-01/lidar-final-demo/README.md) · 최종 시연 실행본, 검증 기록, 발표 PPT
+- [맞은편 트럭 뒤 오토바이 + 보행자 직접 조작 v4](2026-12-01/lidar-final-demo/docs/CROSS_TRUCK_DEMO.md) · 위 폴더에 추가. `demo-cross-truck`: Space로 시작(횡단은 선택), 우리 차 중앙선 진입에 맞춰 오토바이 출발, 이 시연만 LiDAR 64채널 · 보완: F3 ●●●, F4 ●●●, P2 ●●○, F7 ●●○, F5 ●○○
+  - ⚠ 다음에 고칠 점: **LiDAR가 오토바이를 점군으로 인식하지 못함**(v3 실제 기록: 약 10 m 앞에서야 첫 관측, 위험 판단·제동 없음, 최소 0.18 m) · [원인 분석](2026-12-01/lidar-final-demo/docs/CROSS_TRUCK_DEMO.md#고칠-점)
 
 ## 참고
 

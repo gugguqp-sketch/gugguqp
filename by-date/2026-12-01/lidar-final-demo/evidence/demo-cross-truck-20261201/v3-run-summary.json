@@ -1,0 +1,168 @@
+{
+  "outcome": "near",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 2.6333333333333333,
+      "stop": true,
+      "ids": [
+        137
+      ]
+    },
+    {
+      "sim_s": 4.233333333333333,
+      "stop": false,
+      "ids": []
+    }
+  ],
+  "min_body_gap_m": 0.18206411751663443,
+  "minimum_background_gap_m": 2.2001428823203124,
+  "cars": 4,
+  "moving_cars": 0,
+  "pedestrians": 4,
+  "west_traffic": 0,
+  "west_vehicle_risk": {},
+  "first_crosswalk_completed_s": 3.966666666666667,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": true,
+  "motorcycle_risk": null,
+  "motorcycle_observed": {
+    "sim_s": 12.233333333333333,
+    "track_id": 381
+  },
+  "motorcycle_peak_kmh": 74.46630620956422,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": 8.266666666666666,
+  "north_clear_s": 0.03333333333333333,
+  "enter_s": 8.0,
+  "launch_requests": [
+    {
+      "enter_s": 8.0,
+      "accepted": true,
+      "block_reason": null,
+      "after_center_line": false,
+      "launch_s": 8.033,
+      "case": "늦음"
+    }
+  ],
+  "planned_launch_s": 8.033333333333333,
+  "input_source": "pedestrian_window",
+  "motorcycle_pass_seed": 32701,
+  "motorcycle_target_gap_m": null,
+  "motorcycle_initial_kmh": 0.0,
+  "motorcycle_target_kmh": 72.144,
+  "motorcycle_target_gap_range_m": null,
+  "motorcycle_observed_after_enter_s": 12.233333333333333,
+  "motorcycle_risk_after_enter_s": null,
+  "motorcycle_brake_s": null,
+  "motorcycle_min_gap_after_enter_m": 0.18206411751663443,
+  "motorcycle_gap_at_pass_m": null,
+  "first_input_s": 0.03333333333333333,
+  "walker_brake_s": 2.6333333333333333,
+  "walker_resume_s": 5.0,
+  "minimum_walker_gap_m": 3.60482117712929,
+  "snow": {
+    "mode": "hybrid",
+    "initial_mode": "hybrid",
+    "seed": 72,
+    "fraction": 0.15,
+    "filter_request_id": null,
+    "filter_switches": [],
+    "packets": 376,
+    "snow_points": 160738,
+    "removed_snow_points": 94656,
+    "removed_scene_points": 12458,
+    "processing_total_ms": 5686.889894988781,
+    "point_support": true,
+    "sweep_support": true,
+    "visible_snow_samples": 8836,
+    "discarded_without_sweep_support": 69868,
+    "crossing_observed_s": 0.03333333333333333,
+    "crossing_risk_s": 2.6333333333333333,
+    "crossing_risk_during_brake_s": 2.6333333333333333,
+    "resumed_after_crosswalk_s": 4.766666666666667,
+    "mean_packet_processing_ms": 15.124707167523352
+  },
+  "scenario": "truck_occlusion_bike",
+  "truck_model": "vehicle.carlamotors.european_hgv",
+  "ego_center_line_route_s": 11.33189251072264,
+  "crosswalk_cap_until_route_s": 8.0,
+  "start_trigger": "walk",
+  "start_wait_s": 0.51,
+  "ego_center_line_s": 9.466666666666667,
+  "bike_line_s": 11.733333333333333,
+  "actual_stop": true,
+  "duration_s": 12.533333333333333,
+  "rolling_seconds": 0.49999999999999994,
+  "stopped_seconds": 1.5000000000000013,
+  "truck_bike": {
+    "seed": 32701,
+    "params": {
+      "kmh": 72.144,
+      "beside_gap_m": 0.666,
+      "pullout_back_m": 7.247,
+      "pullout_len_m": 11.44,
+      "return_len_m": 14.685,
+      "line_offset_s": -0.4
+    },
+    "target_kmh": 72.144,
+    "stop_line_y": -17.05,
+    "truck_front_y": -17.3,
+    "truck_tail_y": -25.236,
+    "moto_start_front_y": -62.05,
+    "pass_offset_m": 2.51,
+    "pullout_y": [
+      -43.92,
+      -32.48
+    ],
+    "return_y": [
+      -15.57,
+      -0.89
+    ],
+    "hold_center_y": -45.42,
+    "wait_center_y": -51.42,
+    "armed_s": 8.0,
+    "release_s": 8.033333333333333,
+    "plan": {
+      "case": "늦음",
+      "a": 7.0,
+      "t_wait": 0.0,
+      "t_arrive": 3.6769375534644997,
+      "v_arrive": 20.040000000000003,
+      "late_s": 3.215342329391089,
+      "T_need": 0.462,
+      "after_center_line": false,
+      "t_ego_center_pred": 0.862,
+      "target_line_s": 8.495,
+      "planned_line_s": 11.71,
+      "start_center_y": -63.07,
+      "start_speed_kmh": 0.0
+    },
+    "requests": [
+      {
+        "enter_s": 8.0,
+        "accepted": true,
+        "block_reason": null,
+        "after_center_line": false,
+        "launch_s": 8.033,
+        "case": "늦음"
+      }
+    ],
+    "replans": 68,
+    "reveal": {
+      "sim_s": 10.3,
+      "speed_kmh": 57.1,
+      "last_case": "중앙선 넘음",
+      "t_ego_center_pred": null,
+      "ego_center_pred_s": null,
+      "target_line_s": null
+    },
+    "preroll_s": null,
+    "ego_wait_frames": 0,
+    "hidden_wait_frames": 0,
+    "walker_hold_frames": 0
+  },
+  "meet_target_s": -0.4,
+  "meet_offset_s": 2.267
+}

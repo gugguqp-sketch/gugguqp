@@ -26,6 +26,7 @@ if [[ "$ACTION" == "help" ]]; then
     echo '혼잡 교차로에서 합성 눈 시험: demo-busy-snow [hybrid|raw] [시드]'
     echo '수동 보행자 합성 눈 시험: demo-walk-cross-snow 또는 demo-walk-parked-snow [hybrid|raw] [시드]'
     echo '같은 교차로에서 수동 횡단과 오토바이 출발: demo-cross-bike [hybrid|raw] [눈 시드]'
+    echo '맞은편 트럭 뒤 오토바이(Space로 시작, 횡단은 선택, LiDAR 64채널): demo-cross-truck [hybrid|raw] [눈 시드] [오토바이 시드]'
     echo '눈 점군 비교: prepare-signal → snow-lidar [프레임 수] [시드]'
     echo '발표 모니터: monitor → http://127.0.0.1:8765/demo'
     echo '센서 화면: 별도 터미널에서 monitor → 브라우저 http://127.0.0.1:8765'
@@ -50,19 +51,26 @@ case "$ACTION" in
         if [[ "$ACTION" == "prepare-signal" ]]; then SCENE_CONFIG=maps/yongam-parking-v3/korean-shops-signal-v14.json; fi
         "$DEMO_PYTHON" -B scripts/yongam_urban_scene.py --config "$SCENE_CONFIG" --output "results/team-scene-$RUN_TAG"
         exec "$DEMO_PYTHON" -B scripts/yongam_corner_finish.py --output "results/team-corner-$RUN_TAG" ;;
-    demo-busy-intersection|demo-busy-west|demo-busy-bike|demo-busy-flow|demo-busy-enter|demo-busy-snow|demo-cross-bike)
+    demo-busy-intersection|demo-busy-west|demo-busy-bike|demo-busy-flow|demo-busy-enter|demo-busy-snow|demo-cross-bike|demo-cross-truck)
         "$DEMO_PYTHON" -B scripts/team_check.py --server
         ARGS=()
-        if [[ "$ACTION" != "demo-busy-intersection" && "$ACTION" != "demo-cross-bike" ]]; then ARGS+=(--west-traffic); fi
+        if [[ "$ACTION" != "demo-busy-intersection" && "$ACTION" != "demo-cross-bike" && "$ACTION" != "demo-cross-truck" ]]; then ARGS+=(--west-traffic); fi
         if [[ "$ACTION" == "demo-busy-bike" || "$ACTION" == "demo-busy-flow" ]]; then ARGS+=(--motorcycle); fi
         if [[ "$ACTION" == "demo-busy-flow" || "$ACTION" == "demo-busy-enter" ]]; then ARGS+=(--rolling); fi
-        if [[ "$ACTION" == "demo-busy-enter" || "$ACTION" == "demo-busy-snow" || "$ACTION" == "demo-cross-bike" ]]; then
+        if [[ "$ACTION" == "demo-busy-enter" || "$ACTION" == "demo-busy-snow" || "$ACTION" == "demo-cross-bike" || "$ACTION" == "demo-cross-truck" ]]; then
             export PYTHONPATH="$PROJECT_ROOT/truck-team/scripts${PYTHONPATH:+:$PYTHONPATH}"
             ARGS+=(--enter-overtake)
             if [[ "$ACTION" == "demo-busy-snow" ]]; then
                 ARGS+=(--rolling --snow-mode "${2:-hybrid}" --snow-seed "${3:-72}" --overtake-seed 7)
             elif [[ "$ACTION" == "demo-cross-bike" ]]; then
                 ARGS+=(--manual-crosswalk --rolling --overtake-seed 7 --snow-mode "${2:-hybrid}" --snow-seed "${3:-72}")
+            elif [[ "$ACTION" == "demo-cross-truck" ]]; then
+                # 오토바이 시드(속도 50~80 km/h·트럭 옆 간격 등)를 안 주면 매번 무작위. 같은 판은 summary.json 의 시드로 다시 실행
+                # 먼 거리의 작은 오토바이를 보려고 LiDAR 를 촘촘하게(기본 64채널·초당 256,000점, 기존 32채널·96,000점).
+                # 바꾸려면 예: LIDAR_PPS=384000 bash run_demo.sh demo-cross-truck / 기존 값 비교: LIDAR_CHANNELS=32 LIDAR_PPS=96000
+                ARGS+=(--manual-crosswalk --truck-occlusion --rolling --overtake-seed "${4:-$RANDOM}"
+                       --snow-mode "${2:-hybrid}" --snow-seed "${3:-72}"
+                       --lidar-channels "${LIDAR_CHANNELS:-64}" --lidar-pps "${LIDAR_PPS:-256000}")
             elif [[ -n "${2:-}" ]]; then
                 ARGS+=(--overtake-seed "$2")
             fi

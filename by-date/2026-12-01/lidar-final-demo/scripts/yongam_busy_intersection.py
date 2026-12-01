@@ -113,6 +113,59 @@ def clear_overtake_frame(request_frame, bike, path_after_release, traffic):
     return None
 
 
+TRUCK_MODELS = ('vehicle.carlamotors.european_hgv', 'vehicle.carlamotors.carlacola',
+                'vehicle.mitsubishi.fusorosa', 'vehicle.tesla.cybertruck')
+
+
+def truck_blueprint(world):
+    lib = world.get_blueprint_library()
+    for name in TRUCK_MODELS:
+        if lib.filter(name):
+            return name
+    raise RuntimeError('트럭 차량 모델을 찾지 못했습니다')
+
+
+def lane_height_table(road_map, y0=-110., y1=60., step=.5):
+    """남북 차로 높이(y → z). 북쪽 도로는 내리막이라 지도에서 읽는다(차량이 땅속에 묻히지 않게)."""
+    ys, zs, z = [], [], 0.
+    k = 0
+    while y0 + k * step <= y1 + 1e-9:
+        y = y0 + k * step
+        w = None
+        if y < -10.6:
+            w = road_map.get_waypoint_xodr(3, 1, -y - 10.6)
+        elif y > 10.6:
+            w = road_map.get_waypoint_xodr(1, -1, y - 10.6)
+        else:
+            z = 0.
+        if w is not None:
+            z = w.transform.location.z
+        ys.append(y)
+        zs.append(z)
+        k += 1
+
+    def lane_z(y):
+        if y <= ys[0]:
+            return zs[0]
+        if y >= ys[-1]:
+            return zs[-1]
+        i = int((y - y0) // step)
+        f = (y - ys[i]) / step
+        return zs[i] + (zs[i + 1] - zs[i]) * f
+    return lane_z
+
+
+def actor_transform(actor, x, y, yaw, lane_z):
+    """차체 중심 (x, y)·방향 yaw 에 놓을 actor 위치. 차로 높이와 오르막·내리막 기울기를 반영한다."""
+    box = actor.bounding_box
+    r = math.radians(yaw)
+    fx, fy, rx, ry = math.cos(r), math.sin(r), -math.sin(r), math.cos(r)
+    ox = x - (box.location.x * fx + box.location.y * rx)
+    oy = y - (box.location.x * fy + box.location.y * ry)
+    pitch = math.degrees(math.atan2(lane_z(oy + .5 * fy) - lane_z(oy - .5 * fy), 1.))
+    return carla.Transform(carla.Location(ox, oy, lane_z(oy) + .05), carla.Rotation(pitch=pitch, yaw=yaw))
+
+
 def rolling_target(state, decision, route, index, tracks):
     distance = decision.get('first_conflict_m')
     if distance is None:
@@ -128,7 +181,8 @@ def rolling_target(state, decision, route, index, tracks):
 
 
 def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_overtake=False,
-        overtake_seed=None, snow_mode=None, snow_seed=72, manual_crosswalk=False):
+        overtake_seed=None, snow_mode=None, snow_seed=72, manual_crosswalk=False, truck_occlusion=False,
+        lidar_channels=None, lidar_pps=None):
     release_s = None
     pending_launch_frame = None
     if enter_overtake:
@@ -150,6 +204,12 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
             return path_after_release(0. if release_s is None else now - release_s)
     else:
         bike_path = overtake_pose
+    truck_scene = None
+    if truck_occlusion:
+        if not manual_crosswalk:
+            raise ValueError('트럭 뒤 오토바이 장면은 수동 횡단(보행자 창)과 함께만 씁니다')
+        # 맞은편 트럭 뒤 오토바이(트럭 시험 스크립트 경로 필요: run_demo.sh 가 PYTHONPATH 에 넣음)
+        from yongam_truck_cross import TruckBikeScene, center_line_s, route_arc, route_position, truck_step
     client = carla.Client('localhost', 2000)
     client.set_timeout(15)
     world = client.get_world()
@@ -233,7 +293,32 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                 movers.append((v, path))
                 other.append(v)
                 west_ids[v.id] = name
-        if motorcycle:
+        if motorcycle and truck_occlusion:
+            # 북쪽 정지선에 서서 우리 좌회전에 양보하는 트럭과, 그 뒤 같은 차로에 가려진 오토바이.
+            # 크기는 생성한 뒤 실제 차체로 재고 제자리로 옮긴다(물리 끔, 정해진 위치로만 이동).
+            stop_line_y = road_map.get_waypoint_xodr(3, 1, 6.45).transform.location.y
+            parked = lambda y: carla.Transform(carla.Location(-1.65, y, 40.), carla.Rotation(yaw=90.))
+            truck = spawn(world, owned, truck_blueprint(world), parked(-70.), 'T')
+            truck.set_simulate_physics(False)
+            bike = spawn(world, owned, 'vehicle.kawasaki.ninja', parked(-85.), 'M')
+            bike.set_simulate_physics(False)
+            tb, mb = truck.bounding_box, bike.bounding_box
+            truck_scene = TruckBikeScene(overtake_seed, stop_line_y, 2. * tb.extent.x, tb.extent.y,
+                                         2. * mb.extent.x, mb.extent.y)
+            lane_z = lane_height_table(road_map)
+            truck.set_transform(actor_transform(truck, truck_scene.lane_x, truck_scene.truck_center_y, 90., lane_z))
+
+            def bike_path(now):
+                x, yc, yaw = truck_scene.center_at(truck_scene.s)
+                return actor_transform(bike, x, yc, yaw, lane_z)
+            bike.set_transform(bike_path(0.))
+            movers.append((bike, bike_path))
+            other.extend((truck, bike))
+            result['cars'] += 1                                     # 서 있는 트럭(주차 차량처럼 cars 에만 셈)
+            result.update(scenario='truck_occlusion_bike', truck_model=truck.type_id,
+                          motorcycle_target_kmh=truck_scene.p['kmh'], motorcycle_initial_kmh=0.,
+                          motorcycle_target_gap_m=None, motorcycle_target_gap_range_m=None)
+        elif motorcycle:
             bike = spawn(world, owned, 'vehicle.kawasaki.ninja', bike_path(0.), 'M')
             bike.set_simulate_physics(False)
             if enter_overtake:
@@ -267,8 +352,14 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
             owned.append((name+'_collision', sensor))
 
         lidar_bp = world.get_blueprint_library().find('sensor.lidar.ray_cast')
-        points_per_second = 96000 if snow is not None else 128000
-        for key, value in dict(channels=32, range=45, points_per_second=points_per_second, rotation_frequency=10,
+        # 기본값은 기존 시연과 같음. 트럭 뒤 오토바이 시연은 run_demo.sh 가 더 촘촘한 값(64채널 등)을 넘김
+        channels = lidar_channels or 32
+        points_per_second = lidar_pps or (96000 if snow is not None else 128000)
+        result['lidar'] = dict(channels=channels, points_per_second=points_per_second, rotation_hz=10, range_m=45,
+                               upper_fov_deg=5, lower_fov_deg=-35, points_per_packet=round(points_per_second * DT),
+                               horizontal_step_deg=round(360. * 10 * channels / points_per_second, 3),
+                               vertical_step_deg=round(40. / (channels - 1), 3))
+        for key, value in dict(channels=channels, range=45, points_per_second=points_per_second, rotation_frequency=10,
                                upper_fov=5, lower_fov=-35, dropoff_general_rate=0.,
                                atmosphere_attenuation_rate=ATTENUATION).items():
             lidar_bp.set_attribute(key, str(value))
@@ -282,9 +373,10 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
             title += ' · 오토바이 추월'
         if manual_crosswalk:
             from yongam_walker_native import NativeWalker
-            walker_ui = NativeWalker(world, (walkers[0],), owned, initial_yaws=(180.,), overtake=True)
-            title = '교차로 수동 횡단 · 오토바이 추월'
-        monitor.configure(route=route, sensor=dict(channels=32, range=45, rotation_frequency=10, points_per_second=points_per_second),
+            walker_ui = NativeWalker(world, (walkers[0],), owned, initial_yaws=(180.,),
+                                     overtake=2 if truck_occlusion else True)
+            title = '교차로 수동 횡단 · 맞은편 트럭 뒤 오토바이' if truck_occlusion else '교차로 수동 횡단 · 오토바이 추월'
+        monitor.configure(route=route, sensor=dict(channels=channels, range=45, rotation_frequency=10, points_per_second=points_per_second),
                           scenario=dict(demo='traffic', title=title, enter_overtake=enter_overtake, manual_crosswalk=manual_crosswalk,
                                         snow_mode=snow_mode, snow_fraction=DEMO_FRACTION if snow_mode else None,
                                         snow_point_support=point_support, snow_switch=snow is not None,
@@ -333,7 +425,41 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
         minimum_ego_y = 11.8 if manual_crosswalk else None
         overtake_message = ''
         crosswalk_clear = False
-        if walker_ui:
+        pending_space = False
+        if truck_scene is not None:
+            route_s = route_arc(route)
+            s_center = center_line_s(route, route_s, lambda p: body(ego, p))
+            result['ego_center_line_route_s'] = s_center
+            ego_pose0 = pose(ego.get_transform())
+            prev = dict(ego=dict(ego_pose0, speed=0.), ego_poly=body(ego, ego_pose0),
+                        walker_poly=body(walkers[0], pose(walkers[0].get_transform())))
+            # 횡단보도 옆 보행자 때문에 저속 접근(CrosswalkApproach)이 풀리는 경로 위치: 횡단보도 중심 2 m 지난 곳
+            fx, fy = crosswalk.forward
+            cap_until_s = route_position(route, route_s, crosswalk.x + 2. * fx, crosswalk.y + 2. * fy)
+            result['crosswalk_cap_until_route_s'] = round(cap_until_s, 3)
+            # 시연용 시작 대기: 첫 입력(방향키 = 횡단 시작, Space = 트럭 뒤 오토바이)까지 우리 차는 출발 위치에서 기다림.
+            # 사람이 Space를 서둘러 누르지 않아도 오토바이 출발 시각을 맞출 수 있게 하려는 것(자율차 판단과는 무관)
+            phase = '방향키(횡단) 또는 Space(트럭 뒤 오토바이)를 누르면 자율차가 출발합니다(횡단은 선택)'
+            monitor.write(dict(run_id=out.name, mode='waiting', phase=phase, metadata=monitor.metadata))
+            print(phase, flush=True)
+            wait_started = time.monotonic()
+            while True:
+                if time.monotonic() - wait_started > 600:
+                    raise RuntimeError('시작 입력 대기 시간 초과')
+                world.tick(10)
+                while not scans.empty():
+                    scans.get_nowait()
+                _, first_control = next(walker_ui.controls())
+                if walker_ui.take_launch_request():
+                    pending_space = True
+                    break
+                if first_control.speed > 0.:
+                    break
+                time.sleep(.03)
+            result['start_trigger'] = 'space' if pending_space else 'walk'
+            result['start_wait_s'] = round(time.monotonic() - wait_started, 2)
+            print('시작 · ' + ('Space(트럭 뒤 오토바이 예약)' if pending_space else '방향키(횡단)'), flush=True)
+        elif walker_ui:
             print('방향키로 횡단한 뒤 보행자 창에서 Space로 오토바이 출발을 요청하세요.', flush=True)
         elif input_enabled:
             print(f'주행 중입니다. 원하는 순간 Enter로 오토바이 출발 · 목표 옆 간격 {target_gap:.2f} m · q 뒤 Enter로 종료',
@@ -355,6 +481,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                 if control.speed > 0. and result['first_input_s'] is None:
                     result['first_input_s'] = now
                 request_launch = walker_ui.take_launch_request()
+                if pending_space:                              # 시작 대기 중에 누른 Space
+                    request_launch, pending_space = True, False
             elif input_enabled and select.select([sys.stdin], [], [], 0)[0]:
                 line = sys.stdin.readline()
                 if not line:
@@ -363,7 +491,19 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                     result['outcome'] = 'cancelled'
                     break
                 request_launch = line in ('\n', '\r\n')
-            if request_launch and release_s is None and pending_launch_frame is None:
+            if truck_scene is not None:
+                # 직전 칸의 우리 차·보행자 상태로 판단하고, 이번 칸 오토바이 위치를 정한 뒤 시뮬레이션을 한 칸 진행
+                st = truck_step(truck_scene, now, DT, request_launch, prev, route, route_s, s_center,
+                                follower.index, free_speed)
+                if st['request'] and st['reason'] is None and result.get('enter_s') is None:
+                    result['enter_s'] = now - DT
+                if st['event'] == 'launch':
+                    release_s = truck_scene.release_s
+                    result['planned_launch_s'] = release_s
+                for message in st['messages']:
+                    overtake_message = message
+                    print(f'{now:.2f}초 · {message}', flush=True)
+            if request_launch and truck_scene is None and release_s is None and pending_launch_frame is None:
                 request_frame = i - 1
                 requested_s = request_frame * DT
                 reason = overtake_block_reason(ego, bike, crosswalk_clear, launch_y, minimum_ego_y)
@@ -443,6 +583,7 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
             if curb_approach:
                 desired = min(desired, 1.05)
                 decision['reason'] = '횡단보도 가장자리에 물체가 있어 저속 접근'
+            curb_cap = desired if curb_approach else None
             if rolling:
                 if desired == 0.:
                     clear_to_move_since = None
@@ -475,6 +616,14 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
 
             states = [pose(snapshot.find(actor.id).get_transform()) for actor in pawns]
             polygons = [body(actor, p) for actor, p in zip(pawns, states)]
+            if truck_scene is not None:
+                # 다음 칸 오토바이 판단 재료(우리 차 상태·저속 접근 상한, 보행자 차체)
+                prev.update(ego=dict(state), ego_poly=polygons[0], walker_poly=polygons[-len(walkers)], ego_target=desired,
+                            cap_speed=curb_cap, cap_until_s=cap_until_s if curb_cap is not None else None)
+                if result.get('ego_center_line_s') is None and min(x for x, _ in polygons[0]) <= 0.:
+                    result['ego_center_line_s'] = now
+                if result.get('bike_line_s') is None and truck_scene.front_y() >= truck_scene.stop_y:
+                    result['bike_line_s'] = now
             walker_state = states[-len(walkers)]
             crosswalk_clear = walker_state['x'] <= CROSSWALK_FAR_SIDE_X
             if manual_crosswalk:
@@ -549,9 +698,11 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                     gap = polygon_distance(polygons[0], bike_poly)
                     prior_gap = result['motorcycle_min_gap_after_enter_m']
                     result['motorcycle_min_gap_after_enter_m'] = gap if prior_gap is None else min(prior_gap, gap)
+                    southbound = truck_scene is not None
                     if ('bike_pass_ego_s' not in result and last_bike_location is not None
-                            and last_bike_location.y > state['y'] >= bike_location.y
-                            and abs(bike_location.x - state['x']) < 5.):
+                            and ((last_bike_location.y < state['y'] <= bike_location.y) if southbound
+                                 else (last_bike_location.y > state['y'] >= bike_location.y))
+                            and abs(bike_location.x - state['x']) < (8. if southbound else 5.)):
                         result['bike_pass_ego_s'] = now
                         result['motorcycle_gap_at_pass_m'] = gap
                 if result['motorcycle_observed'] is None or first_after_enter:
@@ -568,7 +719,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                             break
                 if last_bike_location is not None:
                     speed_kmh = bike_location.distance(last_bike_location)*3.6/DT
-                    if speed_kmh > 5. and result['motorcycle_launch_s'] is None:
+                    # 트럭 장면은 예약 뒤 트럭 뒤로 천천히 다가가는 것(출발 전)을 실제 출발로 세지 않음
+                    if speed_kmh > 5. and result['motorcycle_launch_s'] is None and (truck_scene is None or bike_in_motion):
                         result['motorcycle_launch_s'] = now
                         if enter_overtake:
                             print(f'오토바이 실제 출발 {now:.2f}초', flush=True)
@@ -577,6 +729,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
             ego_gap = min(polygon_distance(polygons[0], poly) for poly in polygons[1:])
             minimum = min(minimum, ego_gap)
             for a, b in combinations(range(1, len(pawns)), 2):
+                if truck_scene is not None and {pawns[a].id, pawns[b].id} == {truck.id, bike.id}:
+                    continue        # 오토바이가 트럭 옆을 0.3~0.8 m 로 일부러 스쳐 지나감(배경 간격 중단에서 제외)
                 if abs(states[a]['x']-states[b]['x']) < 8 and abs(states[a]['y']-states[b]['y']) < 8:
                     background_minimum = min(background_minimum, polygon_distance(polygons[a], polygons[b]))
             while not hits.empty():
@@ -593,11 +747,17 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                             'motorcycle_brake_s', 'motorcycle_target_gap_m', 'motorcycle_min_gap_after_enter_m',
                             'motorcycle_gap_at_pass_m', 'bike_pass_ego_s'):
                     measurement[key] = result.get(key)
+                if truck_scene is not None:
+                    for key in ('bike_line_s', 'ego_center_line_s', 'planned_launch_s'):
+                        measurement[key] = result.get(key)
             if manual_crosswalk:
                 if result.get('bike_pass_ego_s') is not None:
                     step = '오토바이 통과 · 자율차 좌회전 확인'
                 elif bike_in_motion:
-                    step = '오토바이 추월 중'
+                    step = '트럭 뒤 오토바이 접근 중' if truck_scene is not None else '오토바이 추월 중'
+                elif truck_scene is not None:
+                    step = overtake_message or ('오토바이 출발 대기 · 우리 차 중앙선 진입에 맞춤' if truck_scene.armed_s is not None
+                                                else 'Space로 트럭 뒤 오토바이 출발 (횡단은 선택)')
                 else:
                     step = overtake_message or ('횡단 완료 · Space로 오토바이 요청' if crosswalk_clear else '방향키로 횡단보도를 건너세요')
                 measurement.update(demo_step=step, first_input_s=result['first_input_s'],
@@ -660,11 +820,27 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
             spectator.set_transform(previous_view)
         except Exception as error:
             result.setdefault('recording_errors', []).append(f'관전 시점 복원: {error}')
+        if truck_scene is not None:
+            result['truck_bike'] = truck_scene.summary()
+            result['launch_requests'] = truck_scene.requests
+            # 목표: 오토바이가 우리 차 앞끝 중앙선 진입 0~1 초 전에 정지선 통과(truck_bike.params.line_offset_s)
+            result['meet_target_s'] = truck_scene.p['line_offset_s']
+            reveal = truck_scene.reveal or {}
+            if result.get('bike_line_s') is not None:
+                if result.get('ego_center_line_s') is not None:
+                    # 실제 차이. 우리 차가 오토바이를 보고 서면 그만큼 커짐(자율차 반응 포함)
+                    result['meet_offset_s'] = round(result['bike_line_s'] - result['ego_center_line_s'], 3)
+                if reveal.get('target_line_s') is not None:
+                    # 장면 실행 정확도: 보이기 시작할 때 정한 목표 시각 대비 오토바이 정지선 통과 오차
+                    result['bike_line_error_s'] = round(result['bike_line_s'] - reveal['target_line_s'], 3)
+            if result.get('ego_center_line_s') is not None and reveal.get('ego_center_pred_s') is not None:
+                # 오토바이가 보인 뒤 우리 차가 예상보다 늦게 중앙선에 닿은 시간(+ = 양보·감속)
+                result['ego_delay_after_reveal_s'] = round(result['ego_center_line_s'] - reveal['ego_center_pred_s'], 3)
         summary = out / 'summary.json'
         pending_summary = summary.with_suffix('.json.tmp')
         pending_summary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         pending_summary.replace(summary)
-        if enter_overtake and snow is None:
+        if enter_overtake and snow is None and truck_scene is None:
             try:
                 collect(out.parent)
             except (OSError, ValueError) as error:
@@ -683,9 +859,16 @@ if __name__ == '__main__':
     parser.add_argument('--snow-mode', choices=('raw', 'hybrid'), help='합성 눈 필터 끔 또는 켬')
     parser.add_argument('--snow-seed', type=int, default=72)
     parser.add_argument('--manual-crosswalk', action='store_true', help='횡단보도는 방향키, 오토바이 출발은 Space')
+    parser.add_argument('--lidar-channels', type=int, help='LiDAR 채널 수(기본 32)')
+    parser.add_argument('--lidar-pps', type=int, help='LiDAR 초당 점 수(기본 눈 96000, 맑음 128000)')
+    parser.add_argument('--truck-occlusion', action='store_true',
+                        help='오토바이를 맞은편 트럭 뒤에서 나오게(--manual-crosswalk 와 함께, 횡단은 선택)')
     args = parser.parse_args()
+    if args.truck_occlusion and not args.manual_crosswalk:
+        parser.error('--truck-occlusion에는 --manual-crosswalk가 필요합니다')
     if args.manual_crosswalk and not args.enter_overtake:
         parser.error('--manual-crosswalk에는 --enter-overtake가 필요합니다')
     run(args.output, add_west_traffic=args.west_traffic, motorcycle=args.motorcycle,
         rolling=args.rolling, enter_overtake=args.enter_overtake, overtake_seed=args.overtake_seed,
-        snow_mode=args.snow_mode, snow_seed=args.snow_seed, manual_crosswalk=args.manual_crosswalk)
+        snow_mode=args.snow_mode, snow_seed=args.snow_seed, manual_crosswalk=args.manual_crosswalk,
+        truck_occlusion=args.truck_occlusion, lidar_channels=args.lidar_channels, lidar_pps=args.lidar_pps)
