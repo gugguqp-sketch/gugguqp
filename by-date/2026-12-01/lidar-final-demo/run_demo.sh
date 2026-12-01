@@ -27,6 +27,9 @@ if [[ "$ACTION" == "help" ]]; then
     echo '수동 보행자 합성 눈 시험: demo-walk-cross-snow 또는 demo-walk-parked-snow [hybrid|raw] [시드]'
     echo '같은 교차로에서 수동 횡단과 오토바이 출발: demo-cross-bike [hybrid|raw] [눈 시드]'
     echo '맞은편 트럭 뒤 오토바이(Space로 시작, 횡단은 선택, LiDAR 64채널): demo-cross-truck [hybrid|raw] [눈 시드] [오토바이 시드]'
+    echo 'LiDAR 흐름 차선(차 흔적으로 차로 추론, 제어 미사용): demo-lanes [clear|hybrid|raw] [눈 시드]'
+    echo '도색 반사 차선 인식(+주행 연결): demo-paint-lanes [지도 오차 m, 왼쪽 +] [follow|map]  예) demo-paint-lanes 0.6 follow'
+    echo '흐름 차선으로 차로 유지 주행: demo-lanes-drive [지도 오차 m, 왼쪽 +] [follow|map] [memory|fresh]  예) demo-lanes-drive 0.6 map'
     echo '눈 점군 비교: prepare-signal → snow-lidar [프레임 수] [시드]'
     echo '발표 모니터: monitor → http://127.0.0.1:8765/demo'
     echo '센서 화면: 별도 터미널에서 monitor → 브라우저 http://127.0.0.1:8765'
@@ -75,6 +78,42 @@ case "$ACTION" in
                 ARGS+=(--overtake-seed "$2")
             fi
         fi
+        exec "$DEMO_PYTHON" -B -u scripts/yongam_busy_intersection.py --output "results/$ACTION-$RUN_TAG" "${ARGS[@]}" ;;
+    demo-lanes)
+        # demo-busy-flow와 같은 교통(서쪽 직진 차량, 오토바이 자동 추월)에 흐름 차선 표시만 더한다.
+        "$DEMO_PYTHON" -B scripts/team_check.py --server
+        ARGS=(--west-traffic --motorcycle --rolling --flow-lanes)
+        case "${2:-clear}" in
+            clear) ;;
+            hybrid|raw) ARGS+=(--snow-mode "$2" --snow-seed "${3:-72}") ;;
+            *) echo 'demo-lanes [clear|hybrid|raw] [눈 시드]'; exit 2 ;;
+        esac
+        exec "$DEMO_PYTHON" -B -u scripts/yongam_busy_intersection.py --output "results/$ACTION-$RUN_TAG" "${ARGS[@]}" ;;
+    demo-paint-lanes)
+        # 도색 반사 차선 인식을 1순위로, 흐름 차선을 보조로 쓴다. 흔적 기억 없이 첫 주행부터 동작하는지 본다.
+        "$DEMO_PYTHON" -B scripts/team_check.py --server
+        ARGS=(--west-traffic --motorcycle --rolling --flow-lanes --paint-lanes --map-offset "${2:-0.6}")
+        case "${3:-follow}" in
+            follow) ARGS+=(--lane-follow) ;;
+            map) ;;
+            *) echo 'demo-paint-lanes [지도 오차 m] [follow|map]'; exit 2 ;;
+        esac
+        exec "$DEMO_PYTHON" -B -u scripts/yongam_busy_intersection.py --output "results/$ACTION-$RUN_TAG" "${ARGS[@]}" ;;
+    demo-lanes-drive)
+        # 같은 교통에서 직선 구간의 차로 안 위치를 흐름 차선 중심으로 맞춘다(follow) 또는 지도만 따른다(map).
+        "$DEMO_PYTHON" -B scripts/team_check.py --server
+        ARGS=(--west-traffic --motorcycle --rolling --flow-lanes --map-offset "${2:-0}")
+        case "${3:-follow}" in
+            follow) ARGS+=(--lane-follow) ;;
+            map) ;;
+            *) echo 'demo-lanes-drive [지도 오차 m] [follow|map] [memory|fresh]'; exit 2 ;;
+        esac
+        # memory: 가장 최근의 맑은 날 demo-lanes 흔적을 기억해 출발부터 차로를 쓴다. fresh: 이번 주행 흔적만.
+        case "${4:-memory}" in
+            memory) ARGS+=(--lane-memory auto) ;;
+            fresh) ;;
+            *) echo 'demo-lanes-drive [지도 오차 m] [follow|map] [memory|fresh]'; exit 2 ;;
+        esac
         exec "$DEMO_PYTHON" -B -u scripts/yongam_busy_intersection.py --output "results/$ACTION-$RUN_TAG" "${ARGS[@]}" ;;
     demo-walk-cross|demo-walk-parked|demo-walk-cross-snow|demo-walk-parked-snow|demo-parked-control|demo-motorcycle|demo-motorcycle-baseline)
         "$DEMO_PYTHON" -B scripts/team_check.py --server

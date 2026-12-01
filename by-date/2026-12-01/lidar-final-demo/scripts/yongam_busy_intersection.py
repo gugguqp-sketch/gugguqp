@@ -9,6 +9,7 @@ from pathlib import Path
 from queue import SimpleQueue
 import random
 import select
+from statistics import median
 import sys
 import time
 
@@ -16,6 +17,8 @@ import carla
 
 from carla_trial_cleanup import cleanup_owned
 from collect_busy_overtake_runs import collect
+from flow_lanes import FlowLanes, LaneFollow, LaneTruth, offset_route, retarget
+from paint_lanes import PaintLaneDetector, PaintReflectivity, paint_override
 from minimal_drive_stop import pose
 from route_obstacle_guard import CrosswalkApproach, RouteObstacleGuard
 from t_junction_fixture import polygon_distance
@@ -180,10 +183,32 @@ def rolling_target(state, decision, route, index, tracks):
     return min(1.7, cap) if cap >= .45 else 0.
 
 
+def latest_lane_memory(results):
+    """흔적 기억으로 쓸 가장 최근의 맑은 날 demo-lanes 완료 회차."""
+    for source in sorted(results.glob('demo-lanes-2*/flow-lanes-input.jsonl'), key=lambda p: p.stat().st_mtime, reverse=True):
+        try:
+            summary = json.loads((source.parent / 'summary.json').read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        if summary.get('outcome') == 'completed' and 'snow' not in summary:
+            return source.parent
+    return None
+
+
 def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_overtake=False,
         overtake_seed=None, snow_mode=None, snow_seed=72, manual_crosswalk=False, truck_occlusion=False,
-        lidar_channels=None, lidar_pps=None):
+        lidar_channels=None, lidar_pps=None, flow_lanes=False,
+        lane_follow=False, map_offset=0., lane_memory=None, paint_lanes=False):
     release_s = None
+    paint_model = detector = None
+    paint_errors = []
+    lanes = lane_truth = keeper = None
+    lane_seen = None
+    lane_evaluation, lane_evaluated_at = None, -math.inf
+    lane_alerts = {}
+    keeper_planned = None
+    drive_errors = []
+    drive_test = flow_lanes and (lane_follow or map_offset != 0.)
     pending_launch_frame = None
     if enter_overtake:
         from yongam_manual_moto import dist_profile
@@ -260,6 +285,11 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
         settings.fixed_delta_seconds = DT
         world.apply_settings(settings)
         route = build_route(road_map, 'A', 9.)
+        if map_offset:
+            # 시험 조건: 지도·위치 오차를 일부러 넣는다. 차량은 정답 위치에서 출발하고 경로만 옆으로 어긋난다.
+            route = offset_route(route, map_offset)
+        if drive_test:
+            result['lane_drive'] = dict(mode='follow' if lane_follow else 'map', map_offset_m=map_offset)
         start = road_map.get_waypoint_xodr(1, 1, 9.).transform
         start.location.z += .3
         bp = world.get_blueprint_library().find('vehicle.tesla.model3')
@@ -376,11 +406,38 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
             walker_ui = NativeWalker(world, (walkers[0],), owned, initial_yaws=(180.,),
                                      overtake=2 if truck_occlusion else True)
             title = '교차로 수동 횡단 · 맞은편 트럭 뒤 오토바이' if truck_occlusion else '교차로 수동 횡단 · 오토바이 추월'
+        if flow_lanes:
+            # 지도 차로는 평가 파일로만 남긴다. 흐름 차선 계산에는 LiDAR 추적 후보와 자기 위치만 넣는다.
+            lane_truth = LaneTruth.from_map(road_map, ROI)
+            lane_truth.save(out / 'flow-lanes-truth.json')
+            lanes = FlowLanes(log_path=out / 'flow-lanes-input.jsonl')
+            title += ' · LiDAR 흐름 차선'
+            if lane_memory:
+                memory_run = latest_lane_memory(out.parent) if lane_memory == 'auto' else Path(lane_memory)
+                if memory_run is None or not (memory_run / 'flow-lanes-input.jsonl').is_file():
+                    raise RuntimeError('기억할 이전 흐름 차선 주행이 없습니다. 먼저 demo-lanes를 실행하세요')
+                result['flow_lanes_memory'] = lanes.preload(memory_run)
+                title += ' · 이전 주행 흔적 기억'
+            if map_offset:
+                title += f' · 지도 경로 오차 {map_offset:+.1f} m'
+            if drive_test:
+                title += ' · 흐름 차선으로 차로 유지' if lane_follow else ' · 지도 경로만 추종(비교)'
         monitor.configure(route=route, sensor=dict(channels=channels, range=45, rotation_frequency=10, points_per_second=points_per_second),
                           scenario=dict(demo='traffic', title=title, enter_overtake=enter_overtake, manual_crosswalk=manual_crosswalk,
                                         snow_mode=snow_mode, snow_fraction=DEMO_FRACTION if snow_mode else None,
                                         snow_point_support=point_support, snow_switch=snow is not None,
-                                        bounds=[-31, 27, -26, 31]))
+                                        flow_lanes=flow_lanes, lane_follow=lane_follow, map_offset=map_offset,
+                                        bounds=[-34, 30, -36, 38] if flow_lanes else [-31, 27, -26, 31]))
+        if lane_truth is not None:
+            monitor.metadata['lane_truth'] = lane_truth.outline()
+        if paint_lanes:
+            title = 'LiDAR 차선 인식(도색 반사) · 혼잡 교차로' + (f' · 일부러 틀린 지도 {map_offset:+.1f} m' if map_offset else '')
+            monitor.metadata['scenario']['title'] = title
+            # 시뮬레이터 쪽 센서 모델(도색 반사율)과 인식 쪽 검출기를 분리한다. 검출기는 도색 위치를 모른다.
+            scene = json.loads((Path(__file__).resolve().parents[1] / 'maps/yongam-parking-v3/korean-shops-signal-v14.json').read_text())
+            paint_model = PaintReflectivity(MAP.read_text(), scene.get('marking_clear_ranges'))
+            detector = PaintLaneDetector()
+            result['paint_lanes'] = dict(sensor_model='도색 반사율을 LiDAR 노면 점에 추가(CARLA 기본 LiDAR에 없음)')
         waiting = '보행자 창에서 Enter를 눌러주세요' if walker_ui else '교차로 시연 준비'
         monitor.write(dict(run_id=out.name, mode='waiting', phase=waiting, metadata=monitor.metadata))
         fixed_follow(spectator, start)
@@ -401,6 +458,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
         geometry = steering_geometry(ego.get_physics_control(), ego.get_transform(), ego.bounding_box)
         follower = RouteFollower(route, geometry['wheelbase_m'], geometry['rear_x_m'],
                                  geometry['max_angle_deg'], lookahead=2.7, steer_rate=1.2)
+        if lane_follow:
+            keeper = LaneFollow(route)
         tracking = WestLidar(roi=ROI, merge_gap=None if point_support else .65,
                              max_velocity=23. if motorcycle else 18., max_group_y_m=7.,
                              bootstrap_association=True, require_edge_motion=True, point_support=point_support, display_tracking=True)
@@ -465,7 +524,7 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
             print(f'주행 중입니다. 원하는 순간 Enter로 오토바이 출발 · 목표 옆 간격 {target_gap:.2f} m · q 뒤 Enter로 종료',
                   flush=True)
         pawns = [ego, *other]
-        last_frame = 1350 if snow is not None or manual_crosswalk else 1050 if add_west_traffic else 750
+        last_frame = 1350 if snow is not None or manual_crosswalk or drive_test else 1050 if add_west_traffic else 750
         for i in range(1, last_frame + 1):
             now = i * DT
             tick = time.monotonic()
@@ -549,6 +608,7 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                                                         speed=1.15 if now < 4. else 0.))
             frame = world.tick()
             snapshot = world.get_snapshot()
+            paint_points = []
             while True:
                 scan_frame, timestamp, sensor_pose, raw = scans.get(timeout=2.)
                 if snow_lidar is not None:
@@ -559,6 +619,10 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                 else:
                     points = world_points(sensor_pose, raw, ROI, height_band=(-2.5, 3.3))
                 cloud.append(points)
+                if paint_model is not None:
+                    location = sensor_pose.location
+                    sensor_xyz = (location.x, location.y, location.z)
+                    paint_points.extend(paint_model.measure([p[:3] for p in points], sensor_xyz))
                 tracking.ingest_points(timestamp, [
                     p for p in points if (.55 if point_support else .3) < p[2] < 2.3
                 ])
@@ -569,6 +633,57 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
             own = snapshot.find(ego.id)
             transform = own.get_transform()
             state = dict(**pose(transform), speed=own.get_velocity().length())
+            paint_view = None
+            if detector is not None:
+                detection = detector.update(now, paint_points, sensor_xyz, state)
+                paint_view = detector.view()
+                if detection['status'] in ('both', 'one') and lane_truth is not None:
+                    # 평가 전용: 검출한 내 차로 중심(5 m 앞)이 지도 차로 중심에서 벗어난 거리.
+                    yaw = math.radians(state['yaw'])
+                    ax, ay = state['x'] + 5. * math.cos(yaw), state['y'] + 5. * math.sin(yaw)
+                    cl = detection['c0'] + detection['c1'] * 5.
+                    error = lane_truth.lateral_error(ax + cl * math.sin(yaw), ay - cl * math.cos(yaw), state['yaw'])
+                    if error is not None:
+                        paint_errors.append((now, error, detection['status']))
+                        paint_view['truth_error_m'] = round(error, 3)
+                paint_view['detected_ratio'] = round(detector.detected_frames / detector.frames, 3)
+            lane_view = None
+            if lanes is not None:
+                # 표시·기록 전용. 아래 제어 판단(guard, 속도)은 흐름 차선을 읽지 않는다.
+                if tracking.last_update != lane_seen:
+                    lane_seen = tracking.last_update
+                    lanes.observe(lane_seen, tracking.tracks, (state['x'], state['y']))
+                lane_view = lanes.view(now, ego=state)
+                if now - lane_evaluated_at >= 1.:
+                    lane_evaluated_at = now
+                    lane_evaluation = lane_truth.evaluate(lane_view)
+                lane_view['evaluation'] = lane_evaluation
+                for alert in lane_view['alerts']:
+                    lane_alerts.setdefault((alert['id'], alert['kind']), dict(alert, first_s=now, matched_motorcycle=False))
+                lane_view['events'] = {kind + '_s': min((a['first_s'] for a in lane_alerts.values() if a['kind'] == kind),
+                                                        default=None) for kind in ('center_line', 'wrong_way')}
+                if keeper is not None:
+                    # 주행 연결: 흐름 차선이 갱신되면 보정 목표를 다시 잡고, 경로를 조금씩 옮긴다.
+                    if lanes.last_extract != keeper_planned:
+                        keeper_planned = lanes.last_extract
+                        keeper.plan(lanes)
+                    if detector is not None:
+                        paint_override(keeper, detection)   # 도색 차선 > 흐름 차선 > 지도 경로
+                    keeper.step(DT)
+                    keeper.apply(route)
+                    retarget(follower, route)
+                if drive_test:
+                    info = keeper.at(follower.index) if keeper is not None else dict(kind=None, shift_m=0., target_m=0., active=False)
+                    # 평가 전용: 정답 지도 차로 중심에서 자기 차량이 벗어난 거리.
+                    error = lane_truth.lateral_error(state['x'], state['y'], state['yaw'])
+                    if error is not None and state['speed'] > .3:
+                        drive_errors.append((now, error, info['active']))
+                    if info['active'] and 'first_active_s' not in result['lane_drive']:
+                        result['lane_drive']['first_active_s'] = now
+                    lane_view['drive'] = dict(info, mode='follow' if keeper is not None else 'map', map_offset_m=map_offset,
+                                              truth_error_m=None if error is None else round(error, 3),
+                                              map_route=keeper.map_route(follower.index) if keeper is not None and map_offset else None,
+                                              first_active_s=result['lane_drive'].get('first_active_s'))
             camera = fixed_follow(spectator, transform)
             steer, _ = follower.update(state['x'], state['y'], math.radians(state['yaw']), now)
             decision = guard.update(now, state, tracking.tracks, route, follower.index, free_speed,
@@ -690,6 +805,17 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                 bike_poly = polygons[pawns.index(bike)]
                 if abs(bike_location.y) > 10.6 and not all(paved_contains_for_overtaker(road_map,x,y) for x,y in bike_poly):
                     result['motorcycle_outside_road_frames'] += 1
+                if lane_view is not None and abs(bike_location.y) > 10.6:
+                    # 평가 전용: CARLA 위치로 본 오토바이의 중앙선(x=0) 침범 시각과 흐름 차선 경고를 맞춘다.
+                    truth_events = result.setdefault('flow_lanes_truth', dict(motorcycle_touch_center_s=None,
+                                                                             motorcycle_center_left_s=None))
+                    if truth_events['motorcycle_touch_center_s'] is None and min(x for x, _ in bike_poly) < 0.:
+                        truth_events['motorcycle_touch_center_s'] = now
+                    if truth_events['motorcycle_center_left_s'] is None and bike_location.x < 0.:
+                        truth_events['motorcycle_center_left_s'] = now
+                    for alert in lane_view['alerts']:
+                        if math.hypot(alert['x'] - bike_location.x, alert['y'] - bike_location.y) < 1.5:
+                            lane_alerts[(alert['id'], alert['kind'])]['matched_motorcycle'] = True
                 if result['north_clear_s'] is None and all(min(y for _,y in pp) > 10.6
                                                            for actor,pp in zip(pawns,polygons) if actor.id in north_ids):
                     result['north_clear_s'] = now
@@ -772,19 +898,57 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                 lambda: [p for scan in cloud for p in scan if p[2] > .3], tracking.tracks, route, follower.index,
                 decision=dict(active=decision['stop'], ids=decision['ids'], kind='traffic', label='교차로 위험',
                               mode='slow' if low_speed else 'stop'),
-                evaluation=measurement, projection_time=snapshot.timestamp.elapsed_seconds)
+                evaluation=measurement, projection_time=snapshot.timestamp.elapsed_seconds,
+                extra={k: v for k, v in (('lanes', lane_view), ('paint', paint_view)) if v is not None} or None)
             if result['collisions'] or min(ego_gap, background_minimum) < .5:
                 result['outcome'] = 'near' if not result['collisions'] else 'collision'
                 break
-            if state['x'] < -16.:
+            # 주행 연결 시험은 좌회전 뒤 서쪽 직선 구간에서 차로 유지까지 보도록 더 간다.
+            if state['x'] < (-30. if drive_test else -16.):
                 result['outcome'] = 'completed'
                 break
             time.sleep(max(0., DT - (time.monotonic() - tick)))
+        if lanes is not None:
+            lanes.last_extract = -math.inf
+            final_lanes = lanes.view(now, ego=state)
+            result['flow_lanes'] = dict(lanes.summary(), evaluation=lane_truth.evaluate(final_lanes),
+                                        alerts=sorted(lane_alerts.values(), key=lambda alert: alert['first_s']))
+        def spread(values):
+            ordered = sorted(abs(v) for v in values)
+            if not ordered:
+                return None
+            return dict(frames=len(ordered), median_m=round(median(ordered), 3),
+                        p90_m=round(ordered[int(.9 * (len(ordered) - 1))], 3), max_m=round(ordered[-1], 3),
+                        mean_signed_m=round(sum(values) / len(values), 3))
+        if detector is not None:
+            result['paint_lanes'].update(frames=detector.frames, detected_frames=detector.detected_frames,
+                                         center_error=spread([e for _, e, _ in paint_errors]),
+                                         center_error_both=spread([e for _, e, s in paint_errors if s == 'both']))
+        if drive_test:
+            def spread(values):
+                ordered = sorted(abs(v) for v in values)
+                if not ordered:
+                    return None
+                return dict(frames=len(ordered), median_m=round(median(ordered), 3),
+                            p90_m=round(ordered[int(.9 * (len(ordered) - 1))], 3), max_m=round(ordered[-1], 3),
+                            mean_signed_m=round(sum(values) / len(values), 3))
+            result['lane_drive'].update(
+                scope='CARLA 지도 차로 중심과 비교(평가 전용) · 교차로 안·정지 중 제외 · 왼쪽 +',
+                all=spread([e for _, e, _ in drive_errors]),
+                lidar_active=spread([e for _, e, active in drive_errors if active]),
+                map_only=spread([e for _, e, active in drive_errors if not active]),
+                disagreements=keeper.disagreements if keeper is not None else None)
+            with (out / 'lane-drive-errors.csv').open('w', encoding='utf-8', newline='') as f:
+                writer = csv.writer(f)
+                writer.writerow(['sim_s', 'lateral_error_m', 'lidar_lane_active'])
+                writer.writerows([(round(t, 3), round(e, 4), int(a)) for t, e, a in drive_errors])
         result.update(min_body_gap_m=minimum if math.isfinite(minimum) else None,
                       minimum_background_gap_m=background_minimum if math.isfinite(background_minimum) else None,
                       actual_stop=actual_stop, duration_s=now, rolling_seconds=rolling_seconds,
                       stopped_seconds=stopped_seconds)
     finally:
+        if lanes is not None and lanes.log:
+            lanes.log.close()
         if walker_ui:
             walker_ui.close()
         if walker_frames:
@@ -863,12 +1027,29 @@ if __name__ == '__main__':
     parser.add_argument('--lidar-pps', type=int, help='LiDAR 초당 점 수(기본 눈 96000, 맑음 128000)')
     parser.add_argument('--truck-occlusion', action='store_true',
                         help='오토바이를 맞은편 트럭 뒤에서 나오게(--manual-crosswalk 와 함께, 횡단은 선택)')
+    parser.add_argument('--flow-lanes', action='store_true',
+                        help='LiDAR 추적 후보의 이동 흔적으로 차로를 추론해 모니터에 표시')
+    parser.add_argument('--lane-follow', action='store_true',
+                        help='직선 구간의 차로 안 좌우 위치를 흐름 차선 중심으로 맞춰 주행(--flow-lanes 필요)')
+    parser.add_argument('--map-offset', type=float, default=0.,
+                        help='시험용 지도 경로 오차(m, 진행 방향 왼쪽 +). 차량은 정답 위치에서 출발')
+    parser.add_argument('--paint-lanes', action='store_true',
+                        help='도색 반사율 센서 모델 + 반사 강도 차선 검출(주행 연결은 --lane-follow와 함께)')
+    parser.add_argument('--lane-memory', help='이전 주행의 흐름 차선 흔적을 미리 쌓음: 회차 폴더 또는 auto(최근 맑은 날 demo-lanes)')
     args = parser.parse_args()
     if args.truck_occlusion and not args.manual_crosswalk:
         parser.error('--truck-occlusion에는 --manual-crosswalk가 필요합니다')
+    if args.lane_memory and not args.flow_lanes:
+        parser.error('--lane-memory에는 --flow-lanes가 필요합니다')
     if args.manual_crosswalk and not args.enter_overtake:
         parser.error('--manual-crosswalk에는 --enter-overtake가 필요합니다')
+    if (args.lane_follow or args.map_offset) and not args.flow_lanes:
+        parser.error('--lane-follow, --map-offset에는 --flow-lanes가 필요합니다')
+    if not -1. <= args.map_offset <= 1.:
+        parser.error('--map-offset은 -1~1 m 범위로 지정하세요')
     run(args.output, add_west_traffic=args.west_traffic, motorcycle=args.motorcycle,
         rolling=args.rolling, enter_overtake=args.enter_overtake, overtake_seed=args.overtake_seed,
         snow_mode=args.snow_mode, snow_seed=args.snow_seed, manual_crosswalk=args.manual_crosswalk,
-        truck_occlusion=args.truck_occlusion, lidar_channels=args.lidar_channels, lidar_pps=args.lidar_pps)
+        truck_occlusion=args.truck_occlusion, lidar_channels=args.lidar_channels, lidar_pps=args.lidar_pps,
+        flow_lanes=args.flow_lanes, lane_follow=args.lane_follow, map_offset=args.map_offset,
+        lane_memory=args.lane_memory, paint_lanes=args.paint_lanes)

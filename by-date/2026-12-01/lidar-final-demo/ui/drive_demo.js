@@ -8,6 +8,183 @@ const params = new URLSearchParams(location.search);
 const replay = params.get('run');
 let last, latest, run, samples = [], pinned = false, snowBefore = params.get('view') === 'before';
 let filterPending, filterError = '';
+let showLanes = params.get('lanes') !== 'off', showHeat = params.get('heat') !== 'off', showTruth = params.get('truth') === 'on';
+// 도색 차선 시연에서는 흐름 차선(보조) 층을 기본으로 숨겨 화면을 단순하게 한다.
+let showFlow = params.get('flow') === 'on';
+const flowVisible = data => showLanes && (!data.paint || showFlow);
+
+// 흐름 차선 색: CARLA 좌표에서 0°=동, 90°=남, 180°=서, 270°=북.
+const laneColors = {0: '#b79bff', 90: '#ffbd7a', 180: '#9be37f', 270: '#69e1d2'};
+const compass = {0: '동', 90: '남', 180: '서', 270: '북'};
+const quadrant = deg => ((Math.round(deg / 90) % 4) + 4) % 4 * 90;
+const directionColor = deg => finite(deg) ? laneColors[quadrant(deg)] : '#8aa4bd';
+const withAlpha = (hex, a) => hex + Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, '0');
+
+function band(c, a, b, half, fill, stroke, dash = []) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], length = Math.hypot(dx, dy) || 1;
+  const nx = -dy / length * half, ny = dx / length * half;
+  c.beginPath();
+  c.moveTo(a[0] + nx, a[1] + ny);
+  c.lineTo(b[0] + nx, b[1] + ny);
+  c.lineTo(b[0] - nx, b[1] - ny);
+  c.lineTo(a[0] - nx, a[1] - ny);
+  c.closePath();
+  if (fill) { c.fillStyle = fill; c.fill(); }
+  if (stroke) { c.setLineDash(dash); c.strokeStyle = stroke; c.lineWidth = 1; c.stroke(); c.setLineDash([]); }
+}
+
+function chevrons(c, a, b, deg, color, scale) {
+  const length = Math.hypot(b[0] - a[0], b[1] - a[1]), spacing = Math.max(36, 7 * scale);
+  const ux = Math.cos(deg * Math.PI / 180), uy = Math.sin(deg * Math.PI / 180), size = Math.max(4, .55 * scale);
+  c.strokeStyle = color;
+  c.lineWidth = 1.6;
+  for (let t = spacing / 2; t < length; t += spacing) {
+    const x = a[0] + (b[0] - a[0]) * t / length, y = a[1] + (b[1] - a[1]) * t / length;
+    c.beginPath();
+    c.moveTo(x - ux * size - uy * size * .8, y - uy * size + ux * size * .8);
+    c.lineTo(x, y);
+    c.lineTo(x - ux * size + uy * size * .8, y - uy * size - ux * size * .8);
+    c.stroke();
+  }
+}
+
+function tag(c, [x, y], label, color) {
+  c.font = '10px system-ui';
+  const width = c.measureText(label).width + 8;
+  c.fillStyle = '#0b131ee0';
+  c.fillRect(x - width / 2, y - 8, width, 15);
+  c.fillStyle = color;
+  c.textAlign = 'center';
+  c.fillText(label, x, y + 3);
+  c.textAlign = 'left';
+}
+
+function drawLanes(c, pin, scale, data) {
+  const lanes = data.lanes;
+  if (!lanes || !flowVisible(data)) return;
+  if (showHeat) {
+    const size = (lanes.heat_cell_m || 1) * scale;
+    for (const [x, y, w, deg] of lanes.heat || []) {
+      const [px, py] = pin([x, y]);
+      c.fillStyle = withAlpha(directionColor(deg), Math.min(.6, .14 + .15 * w));
+      c.fillRect(px - size / 2, py - size / 2, size, size);
+    }
+  }
+  if (showTruth) {
+    for (const [a, b] of data.metadata?.lane_truth?.lanes || []) path(c, [pin(a), pin(b)], '#cfd8e3aa', 1, [1, 3]);
+    for (const [a, b] of data.metadata?.lane_truth?.centers || []) path(c, [pin(a), pin(b)], '#cfd8e3', 1.2);
+  }
+  for (const corners of lanes.junctions || []) {
+    const points = corners.map(pin);
+    path(c, [...points, points[0]], '#b79bff99', 1, [3, 4]);
+    const middle = [points.reduce((s, p) => s + p[0], 0) / points.length, points.reduce((s, p) => s + p[1], 0) / points.length];
+    tag(c, middle, '흐름 교차 구역', '#cdb8ff');
+  }
+  for (const lane of lanes.lanes || []) {
+    const [a, b] = lane.p.map(pin), half = lane.width / 2 * scale;
+    const observed = lane.kind === 'observed', color = observed ? directionColor(lane.deg) : '#8aa4bd';
+    band(c, a, b, half, withAlpha(color, observed ? .09 : .04), null);
+    path(c, [a, b], withAlpha(color, observed ? .8 : .5), 1, observed ? [2, 5] : [1, 6]);
+    if (finite(lane.deg)) chevrons(c, a, b, lane.deg, withAlpha(color, observed ? .95 : .6), scale);
+    if (!observed && Math.hypot(b[0] - a[0], b[1] - a[1]) > 50) {
+      tag(c, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], lane.kind === 'inferred' ? '추정 차로' : '미관측 차로', '#a9bccb');
+    }
+  }
+  for (const divider of lanes.dividers || []) {
+    path(c, divider.p.map(pin), divider.kind === 'divider' ? '#e8eef5cc' : '#8aa4bd88', 1.3, [6, 6]);
+  }
+  for (const conflict of lanes.conflicts || []) {
+    const [a, b] = conflict.p.map(pin);
+    band(c, a, b, conflict.width / 2 * scale, '#ff5d6c26', '#ff5d6caa', [4, 3]);
+    chevrons(c, a, b, conflict.deg, '#ff8b99', scale);
+    tag(c, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], '역방향 흔적', '#ffb3bc');
+  }
+  for (const center of lanes.centers || []) {
+    const [a, b] = center.p.map(pin), candidate = center.status === 'candidate';
+    path(c, [a, b], candidate ? '#ffd34daa' : '#ffd34d', candidate ? 1.5 : 2.4, candidate ? [7, 5] : []);
+    if (candidate && Math.hypot(b[0] - a[0], b[1] - a[1]) > 40) tag(c, [(a[0] * 2 + b[0]) / 3, (a[1] * 2 + b[1]) / 3], '중앙선 후보', '#ffd34d');
+  }
+}
+
+function drawPaint(c, pin, data) {
+  const paint = data.paint;
+  if (!paint || !showLanes) return;
+  c.fillStyle = '#ffffffcc';
+  for (const p of paint.points || []) { const [x, y] = pin(p); c.fillRect(x - 1.2, y - 1.2, 2.4, 2.4); }
+  for (const b of paint.boundaries || []) {
+    path(c, b.p.map(pin), b.kind === 'center' ? '#ffd34d' : '#7dff9a', 2.4, b.kind === 'dashed' ? [6, 5] : []);
+  }
+  if (paint.center) path(c, paint.center.map(pin), '#7dff9a', 1.6, [2, 3]);
+}
+
+function drawLaneAlerts(c, pin, data) {
+  if (!data.lanes || !flowVisible(data)) return;
+  const pulse = .6 + .4 * Math.abs(Math.sin(Date.now() / 260));
+  for (const alert of data.lanes.alerts || []) {
+    const [x, y] = pin([alert.x, alert.y]), color = alert.kind === 'wrong_way' ? '#ff5d6c' : '#ffbd7a';
+    c.strokeStyle = withAlpha(color, pulse);
+    c.lineWidth = 2.2;
+    c.beginPath();
+    c.arc(x, y, 13, 0, 2 * Math.PI);
+    c.stroke();
+    tag(c, [x, y - 22], alert.text + ' #' + alert.id, color);
+  }
+}
+
+function laneSummary(lanes) {
+  const s = lanes.stats || {};
+  const parts = ['차량 흔적 ' + fixed(s.path_m, 0) + ' m(이동 물체 ' + (s.vehicles || 0) + '개' +
+    (lanes.memory ? ' · 이전 주행 기억 ' + fixed(lanes.memory.path_m, 0) + ' m 포함' : '') + ')'];
+  const kinds = [['관측', s.lanes_observed], ['추정', s.lanes_inferred], ['미관측', s.lanes_unobserved]].filter(([, n]) => n);
+  parts.push(kinds.length ? '차로 ' + kinds.map(([k, n]) => k + ' ' + n).join('·') : '아직 차로를 정할 흔적이 부족해요');
+  const centers = [['확정', s.centers_certain], ['규칙', s.centers_rule], ['후보', s.centers_candidate]].filter(([, n]) => n);
+  if (centers.length) parts.push('중앙선 ' + centers.map(([k, n]) => k + ' ' + n).join('·'));
+  if (s.widths?.length) parts.push('차로 폭 ' + s.widths.map(w => fixed(w, 2)).join('/') + ' m');
+  if (finite(lanes.first_lane_s)) parts.push('첫 차로 ' + fixed(lanes.first_lane_s, 1) + ' s');
+  return parts.join(' · ');
+}
+
+function laneEgo(lanes) {
+  const ego = lanes.ego;
+  if (!ego) return '';
+  const offset = finite(ego.offset_m) ? (Math.abs(ego.offset_m) < .05 ? ' · 차로 중앙' :
+    ' · 중앙에서 ' + (ego.offset_m > 0 ? '왼쪽 ' : '오른쪽 ') + fixed(Math.abs(ego.offset_m), 2) + ' m') : '';
+  const label = {observed: '다른 차가 지나간 차로', inferred: '우측통행 규칙으로 추정한 차로', unobserved: '방향을 아직 모르는 미관측 차로',
+                 junction: '흐름 교차 구역 안', outside: '추론한 차로 밖', none: '아직 흔적이 없는 도로'}[ego.status] || ego.status;
+  return '<b>내 차로</b> ' + label + offset + (ego.direction_ok === false ? ' · 진행 방향 반대!' : '');
+}
+
+function laneDrive(lanes) {
+  const drive = lanes.drive;
+  if (!drive) return '';
+  const side = value => (value > 0 ? '왼쪽 ' : '오른쪽 ') + fixed(Math.abs(value), 2) + ' m';
+  const kinds = {paint: 'LiDAR가 본 차선 도색', observed: '다른 차가 지나간 차로', inferred: '우측통행 규칙으로 추정한 차로', unobserved: '미관측 차로'};
+  let text;
+  if (drive.mode === 'map') {
+    text = '<b>주행</b> 비교 시험 · 지도 경로만 따라가요(흐름 차선은 표시만)';
+  } else if (drive.active) {
+    text = '<b>주행</b> 흐름 차선 중심을 따라가는 중(' + (kinds[drive.kind] || drive.kind) + ')' +
+      (Math.abs(drive.shift_m) >= .01 ? ' · 지도 경로보다 ' + side(drive.shift_m) + ' 보정' : '');
+  } else {
+    text = '<b>주행</b> 지금은 지도 경로 그대로' + (drive.kind === 'disagree' ? '(흐름 차선과 1 m 넘게 달라 보정 안 함)' : '(흐름 차선 없음 · 회전·교차 구역)');
+  }
+  if (finite(drive.map_offset_m) && drive.map_offset_m) text += ' · 시험용 지도 오차 ' + side(drive.map_offset_m);
+  if (finite(drive.truth_error_m)) text += ' · <b>평가</b> 정답 차로 중심에서 ' + side(drive.truth_error_m);
+  return text;
+}
+
+function laneEvaluation(lanes) {
+  const e = lanes.evaluation;
+  if (!e) return '';
+  const cm = value => finite(value) ? fixed(value * 100, 1) + ' cm' : '—';
+  const parts = ['차로 중심 오차 ' + cm(e.lane_center_error_m) + '(90% ' + cm(e.lane_center_error_p90_m) + ')'];
+  if (finite(e.center_line_error_m)) parts.push('중앙선 오차 ' + cm(e.center_line_error_m));
+  const candidates = (e.candidates || []).filter(c => finite(c.error_m));
+  if (candidates.length) parts.push('중앙선 후보 ' + candidates.length + '개 중 정답 근처 ' + candidates.filter(c => c.error_m < .5).length + '개');
+  if (finite(e.map_lanes)) parts.push('지도 차로 ' + e.map_lanes + '개 중 ' + e.map_lanes_found + '개 확인');
+  if (e.wrong_direction_lanes) parts.push('방향 틀린 차로 ' + e.wrong_direction_lanes + '개');
+  return '<b>평가</b>(지도 정답과 비교 · 추론에는 미사용) ' + parts.join(' · ');
+}
 
 function surface(id) {
   const canvas = byId(id);
@@ -37,6 +214,8 @@ function path(c, points, color, width = 1, dash = []) {
 }
 
 function worldBounds(data) {
+  // 도색 차선 시연: 내 차 주변 40 m만 확대해 차선이 잘 보이게 한다.
+  if (data.paint && Number.isFinite(data.ego?.x)) return [data.ego.x - 18, data.ego.x + 18, data.ego.y - 20, data.ego.y + 20];
   const full = data.metadata?.overview_routes?.flat() || [];
   if (data.metadata?.scenario?.bounds) return data.metadata.scenario.bounds;
   const route = full.length ? full : data.route || [];
@@ -75,10 +254,14 @@ function drawMap(data) {
   c.beginPath();
   c.rect(corner[0], corner[1], (x1 - x0) * scale, (y1 - y0) * scale);
   c.clip();
+  drawLanes(c, pin, scale, data);
+  const mapRoute = data.lanes?.drive?.map_route;
+  if (mapRoute?.length && showLanes) path(c, mapRoute.map(pin), '#a9bccb99', 1.6, [5, 5]);
   path(c, (data.route || []).map(pin), colors.path, 2.8);
   for (const [x, y, z] of data.points || []) {
     const [px, py] = pin([x, y]);
-    c.fillStyle = z > 1.2 ? '#88f0de' : '#4a99a2';
+    if (data.paint && z <= 1.2) continue;
+    c.fillStyle = data.paint ? '#88f0de55' : z > 1.2 ? '#88f0de' : '#4a99a2';
     c.fillRect(px, py, 1.8, 1.8);
   }
   if (snowBefore) {
@@ -94,6 +277,8 @@ function drawMap(data) {
     const snowMode = data.metadata?.scenario?.snow_mode;
     const boxes = track.display_boxes;
     if (!focused && (track.hits || 0) < (snowMode ? 3 : 2)) continue;
+    // 도색 차선 시연에서는 움직이는 물체만 남긴다(건물·볼라드 상자 숨김).
+    if (data.paint && !focused && Math.hypot(track.vx || 0, track.vy || 0) < 1) continue;
     if (!boxes && !focused && snowMode && ((!data.metadata?.scenario?.snow_point_support && snowMode !== 'hybrid') ||
         !track.observed || Math.max(track.hi[0] - track.lo[0], track.hi[1] - track.lo[1]) > 5 ||
         track.hi[2] - track.lo[2] < .18)) continue;
@@ -124,6 +309,8 @@ function drawMap(data) {
       c.fillText('#' + track.id, Math.min(w - 33, labelAt[0]), Math.max(11, labelAt[1] - 5));
     }
   }
+  drawPaint(c, pin, data);
+  drawLaneAlerts(c, pin, data);
   c.restore();
   c.save();
   c.translate(...at);
@@ -142,6 +329,16 @@ function drawMap(data) {
 function markers(data) {
   const evaluation = data.evaluation || {};
   const scenario = data.metadata?.scenario;
+  if (data.paint) return [['차선 추종 시작', data.lanes?.drive?.first_active_s], ['정지', data.timeline?.at(-1)?.stopped_at]];
+  if (scenario?.flow_lanes) {
+    const events = data.lanes?.events || {};
+    if (scenario.lane_follow) {
+      return [['첫 차로 추론', data.lanes?.first_lane_s], ['흐름 차선 추종 시작', data.lanes?.drive?.first_active_s],
+              ['역방향 경고', events.wrong_way_s], ['정지', data.timeline?.at(-1)?.stopped_at]];
+    }
+    return [['첫 차로 추론', data.lanes?.first_lane_s], ['중앙선 위 경고', events.center_line_s],
+            ['역방향 경고', events.wrong_way_s], ['정지', data.timeline?.at(-1)?.stopped_at]];
+  }
   if (scenario?.manual_crosswalk) {
     return [['보행자 관련 제동', evaluation.walker_brake_s], ['횡단 완료', evaluation.first_crosswalk_completed_s],
             ['오토바이 출발', evaluation.motorcycle_launch_s], ['오토바이 관련 제동', evaluation.motorcycle_brake_s]];
@@ -322,6 +519,53 @@ function render(data) {
     item.append(name, value);
     return item;
   }));
+  const lanes = data.lanes, paint = data.paint, simple = Boolean(paint);
+  const flow = Boolean(lanes) && flowVisible(data);
+  byId('map').classList.toggle('tall', Boolean(scenario?.flow_lanes));
+  byId('lane-control').hidden = !lanes && !paint;
+  for (const key of document.querySelectorAll('.lane-key')) key.hidden = !flow;
+  for (const key of document.querySelectorAll('.paint-key')) key.hidden = !paint || !showLanes;
+  for (const key of document.querySelectorAll('.simple-hide')) key.hidden = simple;
+  byId('truth-legend').hidden = !(lanes || paint) || !showLanes || !showTruth;
+  // 도색 시연: [차선 인식] [흐름 차선(보조)] [지도 정답] / 흐름 시연: [흐름 차선] [차량 흔적] [지도 정답]
+  text('lane-show', simple ? '차선 인식' : '흐름 차선');
+  text('lane-heat', simple ? '흐름 차선(보조)' : '차량 흔적');
+  byId('lane-show').setAttribute('aria-pressed', String(showLanes));
+  byId('lane-heat').setAttribute('aria-pressed', String(simple ? showFlow : showHeat));
+  byId('lane-truth').setAttribute('aria-pressed', String(showTruth));
+  byId('lane-heat').disabled = byId('lane-truth').disabled = !showLanes;
+  text('lane-status', lanes && flow ? laneSummary(lanes) : '');
+  byId('lane-status').hidden = !(lanes && flow);
+  const laneAlerts = flow ? lanes?.alerts || [] : [];
+  byId('lane-alert').hidden = !laneAlerts.length;
+  text('lane-alert', laneAlerts.map(alert => '⚠ ' + alert.text + ' · 후보 #' + alert.id).join('   '));
+  const egoText = lanes && flow ? laneEgo(lanes) : '', evaluationText = lanes && flow ? laneEvaluation(lanes) : '';
+  byId('lane-ego').hidden = !egoText;
+  byId('lane-ego').innerHTML = egoText;
+  byId('lane-eval').hidden = !evaluationText;
+  byId('lane-eval').innerHTML = evaluationText;
+  let driveText = lanes ? laneDrive(lanes) : '';
+  const drive = lanes?.drive;
+  if (simple && drive) {
+    const side = v => (v > 0 ? '왼쪽 ' : '오른쪽 ') + fixed(Math.abs(v), 2) + ' m';
+    driveText = '<b>주행</b> ' + (drive.mode === 'map' ? '지도 경로만 따라감(비교 시험)' :
+      drive.kind === 'paint' ? '인식한 차선의 가운데를 따라가는 중' : drive.active ? '흐름 차선(보조)으로 따라가는 중' : '차선이 안 보여 지도 경로 사용') +
+      (drive.map_offset_m ? ' · 일부러 틀린 지도(' + side(drive.map_offset_m) + ', 회색 점선)' +
+        (drive.mode !== 'map' && Math.abs(drive.shift_m) >= .01 ? '를 ' + fixed(Math.abs(drive.shift_m), 2) + ' m 바로잡음' : '') : '');
+  }
+  byId('lane-drive').hidden = !driveText;
+  byId('lane-drive').innerHTML = driveText;
+  let paintText = '';
+  if (paint) {
+    const status = {both: '양쪽 차선 보임', one: '한쪽 차선만 보임', none: '차선 안 보임'}[paint.status] || paint.status;
+    paintText = '<b>차선 인식</b> ' + status +
+      (finite(paint.width_m) ? ' · 차로 폭 ' + fixed(paint.width_m, 2) + ' m' : '') +
+      (finite(paint.offset_m) ? ' · 내 차는 차로 가운데에서 ' + (Math.abs(paint.offset_m) < .05 ? '거의 0 m' :
+        (paint.offset_m > 0 ? '왼쪽 ' : '오른쪽 ') + fixed(Math.abs(paint.offset_m), 2) + ' m') : '') +
+      (finite(paint.truth_error_m) ? ' <small>(정답과 차이 ' + fixed(Math.abs(paint.truth_error_m) * 100, 0) + ' cm)</small>' : '');
+  }
+  byId('paint-note').hidden = !paintText;
+  byId('paint-note').innerHTML = paintText;
   drawMap(data);
   drawChart(data);
 }
@@ -402,6 +646,9 @@ byId('snow-pin').addEventListener('click', () => {
   pinned = !pinned;
   if (last) render(pinned ? last : latest || last);
 });
+byId('lane-show').addEventListener('click', () => { showLanes = !showLanes; if (last) render(last); });
+byId('lane-heat').addEventListener('click', () => { if (last?.paint) showFlow = !showFlow; else showHeat = !showHeat; if (last) render(last); });
+byId('lane-truth').addEventListener('click', () => { showTruth = !showTruth; if (last) render(last); });
 window.addEventListener('resize', () => { if (last) render(last); });
 render({mode: 'waiting'});
 if (replay) archive(); else live();

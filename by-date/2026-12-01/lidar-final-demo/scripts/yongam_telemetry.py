@@ -49,7 +49,7 @@ class Telemetry:
         if route:self.metadata['overview_routes'].append([[p['x'],p['y']] for p in route[::8]])
         if stop_line is not None:self.metadata['stop_lines'].append(dict(axis='y',value=stop_line))
 
-    def publish(self,row,points,tracks,route,index,events=None,decision=None,evaluation=None,*,projection_time=None):
+    def publish(self,row,points,tracks,route,index,events=None,decision=None,evaluation=None,*,projection_time=None,extra=None):
         # 표시 주기와 별개로 제어 프레임마다 반응 시각 기록. 제어기는 읽지 않는다.
         self.decision=dict(decision or {})
         if evaluation is not None:
@@ -75,6 +75,8 @@ class Telemetry:
             value.update(decision=self.decision,focus=focus_metrics(value['ego'],tracks,self.decision.get('ids',[])) if value['ego'].get('x') is not None else None,
                          evaluation=self.evaluation,timeline=self.timeline.report(),metadata=self.metadata,
                          processing=dict(publications=self.count,lidar_dropped=self.evaluation.get('lidar_dropped',0)))
+            # 선택 표시층(예: 흐름 차선). 제어기는 읽지 않는다.
+            if extra:value.update(extra)
             self.write(value);self.log.write(json.dumps(value,ensure_ascii=False,separators=(',',':'))+'\n')
             self.history.append(slim(value))
             self.latest=value;self.last=now;self.count+=1

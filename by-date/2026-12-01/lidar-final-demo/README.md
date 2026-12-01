@@ -44,4 +44,8 @@ bash run_demo.sh prepare-signal
 
 PPT의 눈 필터 그래프는 여섯 회차의 누적 정지 시간 값 6개를 사용했습니다. 횡단 재진입 그래프는 두 회차에서 차량 위치 값 84개씩 총 168개를 사용했습니다. [영역 조정 입력·위치 기록](evidence/crosswalk-entry-check-20261201/revised-paused-155138/manual_input.csv) · [진입 이력 적용 입력·위치 기록](evidence/crosswalk-entry-check-20261201/revised-paused-155525/manual_input.csv)
 
+## 추가 실험: LiDAR 차선 인식
+
+`bash run_demo.sh demo-lanes`는 위 교차로 교통에 흐름 차선 표시만 더합니다. 이 맵의 차선 도색은 LiDAR에 잡히지 않으므로, 다른 차들이 지나간 흔적으로 차로·중앙선을 추론하고 반대 방향 차로·중앙선 위 주행을 표시합니다. `bash run_demo.sh demo-lanes-drive 0.6 follow`는 일부러 0.6 m 틀린 지도 경로를 흐름 차선으로 보정해 차로를 유지합니다. 도색 반사로 실제 차선을 인식해 주행하는 `bash run_demo.sh demo-paint-lanes 0.6 follow`는 [도색 반사 차선 설명](docs/PAINT_LANES.md)에 있습니다. 방법·결과·한계는 [흐름 차선 설명](docs/FLOW_LANES.md)에 있습니다.
+
 서로 다른 출발·종료 조건의 회차는 각각의 요약으로 확인합니다. [11월 28일 필터 전환 실행본](../../2026-11-28/lidar-snow-demo/README.md) · [11월 30일 팀 PC 트럭 가림 시험](../../2026-11-30/truck-13-real-runs/README.md)

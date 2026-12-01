@@ -16,12 +16,21 @@
 .snow-control button:disabled{color:var(--muted);border-color:var(--line);cursor:default}
 .snow-error{color:var(--amber);padding:0 13px 8px;font-size:12px}
 .snow-compare output{color:var(--muted);font-size:12px}
+.map.tall{height:clamp(320px,64vh,660px)}
+.lane-control{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 13px 8px;padding:7px 9px;background:#0b131e;border:1px solid var(--line);border-radius:6px}
+.lane-control div{display:flex;flex-wrap:wrap;gap:5px}
+.lane-control button{font:inherit;font-size:12px;padding:4px 9px;color:var(--muted);background:#0b131e;border:1px solid var(--line);border-radius:5px;cursor:pointer}
+.lane-control button[aria-pressed="true"]{color:#ffd34d;border-color:#8a7a3c}
+.lane-control output{color:var(--muted);font-size:12px;line-height:1.45}
+.lane-alert{margin:0 13px 8px;padding:6px 9px;border-radius:6px;background:#3a1820;border:1px solid #84404c;color:#ffb3bc;font-size:13px}
+.lane-note{padding:0 13px 9px;color:var(--muted);font-size:12px;line-height:1.45}
+.lane-note b{color:#e6f0f6;font-weight:600}
 </style>
 <header><div><h1>LiDAR 시연 모니터</h1><p id="scenario">시연 준비 중</p></div><span id="connection" class="pill" aria-live="polite">대기</span></header>
 <input type="range" id="archive" min="0" max="0" value="0" aria-label="저장 기록 시점" hidden>
 <section class="panel">
   <div class="head"><h2>LiDAR로 본 주변</h2><small id="clock">— s</small></div>
-  <div class="snow-control">
+  <div class="snow-control simple-hide">
     <button id="snow-switch" type="button" aria-describedby="snow-switch-hint" disabled>눈 필터 켜기/끄기</button>
     <small id="snow-switch-hint" role="status">눈 시연 주행 중에 조작할 수 있어요.</small>
   </div>
@@ -34,14 +43,36 @@
     <output id="snow-packet"></output>
   </div>
   <small id="snow-error" class="snow-error" role="status" hidden></small>
-  <canvas id="map" class="map" aria-label="LiDAR가 잡은 점, 위험으로 본 물체, 자율차 예정 경로"></canvas>
+  <div class="lane-control" id="lane-control" hidden>
+    <div role="group" aria-label="흐름 차선 표시">
+      <button id="lane-show" type="button" aria-pressed="true">흐름 차선</button>
+      <button id="lane-heat" type="button" aria-pressed="true">차량 흔적</button>
+      <button id="lane-truth" type="button" aria-pressed="false">지도 정답 겹쳐보기</button>
+    </div>
+    <output id="lane-status"></output>
+  </div>
+  <p class="lane-alert" id="lane-alert" role="status" hidden></p>
+  <canvas id="map" class="map" aria-label="LiDAR가 잡은 점, 위험으로 본 물체, 자율차 예정 경로, LiDAR 흐름 차선"></canvas>
   <div class="legend">
-    <span class="key" id="point-legend" style="--swatch:#69e1d2">LiDAR가 잡은 점</span>
+    <span class="key simple-hide" id="point-legend" style="--swatch:#69e1d2">LiDAR가 잡은 점</span>
     <span class="key" id="removed-legend" style="--swatch:#ff9b4c" hidden>제거한 점 일부</span>
     <span class="key" style="--swatch:#75aaff">예정 경로</span>
-    <span class="key" style="--swatch:#ff8b99">위험으로 본 물체</span>
+    <span class="key simple-hide" style="--swatch:#ff8b99">위험으로 본 물체</span>
     <span class="key" id="probe-legend" style="--swatch:#ffbd7a" hidden>시야 확인 지점</span>
+    <span class="key lane-key" style="--swatch:linear-gradient(90deg,#69e1d2,#ffbd7a,#b79bff,#9be37f)" hidden>차량 흔적(색 = 진행 방향 북·남·동·서)</span>
+    <span class="key lane-key" style="--swatch:#ffd34d" hidden>중앙선 추론(점선 = 후보)</span>
+    <span class="key lane-key" style="--swatch:#e8eef5" hidden>차로 경계 추론</span>
+    <span class="key lane-key" style="--swatch:#ff5d6c" hidden>역방향 흔적·경고</span>
+    <span class="key paint-key" style="--swatch:#ffffff" hidden>LiDAR가 본 차선 도색(밝은 점)</span>
+    <span class="key paint-key" style="--swatch:#7dff9a" hidden>인식한 차선</span>
+    <span class="key paint-key" style="--swatch:#ffd34d" hidden>인식한 중앙선</span>
+    <span class="key paint-key" style="--swatch:#a9bccb" hidden>틀린 지도 경로(시험용)</span>
+    <span class="key lane-key" id="truth-legend" style="--swatch:#cfd8e3" hidden>지도 정답(평가용)</span>
   </div>
+  <p class="lane-note" id="paint-note" hidden></p>
+  <p class="lane-note" id="lane-ego" hidden></p>
+  <p class="lane-note" id="lane-drive" hidden></p>
+  <p class="lane-note" id="lane-eval" hidden></p>
 </section>
 <section class="panel">
   <div class="readout">
@@ -68,6 +99,18 @@
     <dd>북쪽 접근로에서 보이는지 확인하는 세 지점입니다. 가려진 지점 수는 시야 판단에 쓴 지점 수입니다.</dd>
     <dt>목표 속도 · 브레이크 명령</dt>
     <dd>목표 속도는 제어기가 정한 속도입니다. 브레이크 명령은 0~100%로, 차량에 얼마나 강하게 브레이크를 요구했는지 보여줍니다. 오토바이 비교에서는 처음 10%를 넘은 시각을 기록합니다.</dd>
+    <dt>흐름 차선 · 차량 흔적</dt>
+    <dd>이 맵의 차선 도색은 화면에만 그린 선이라 LiDAR에 잡히지 않습니다. 그래서 도색 대신, LiDAR로 추적한 다른 차들이 실제로 지나간 자리를 진행 방향과 함께 쌓아 차로를 추론합니다. 색칠된 칸이 차량 흔적이고 색은 진행 방향입니다. 지도 차선·카메라·물체 종류는 쓰지 않습니다. demo-lanes는 표시·경고만 하고, demo-lanes-drive에서만 차로 유지에 씁니다.</dd>
+    <dt>중앙선 · 추정 차로 · 미관측 차로</dt>
+    <dd>반대 방향 흐름 사이에 중앙선을 놓습니다. 한쪽 흐름만 보이면 우측통행 규칙으로 그 왼쪽에 중앙선과 반대 차로를 추정합니다. 차가 지나가지 않은 차로는 방향을 정하지 않고 미관측으로 남깁니다. 중앙선 위치가 둘 이상 가능하면 점선 후보로 모두 표시합니다.</dd>
+    <dt>역방향 흔적 · 경고</dt>
+    <dd>더 많은 차량이 한 방향으로 지나간 차로에 반대 방향 흔적이 겹치면 차로로 쓰지 않고 역방향 흔적으로 따로 표시합니다. 주행 중인 후보가 반대 방향 차로에 있거나 중앙선 위에 있으면 경고합니다.</dd>
+    <dt>흐름 차선 주행 연결</dt>
+    <dd>지도 경로는 어느 길로 갈지(좌회전)만 정하고, 직선 구간에서 차로 안의 좌우 위치는 흐름 차선 중심을 따릅니다. 흐름 차선이 없거나 교차 구역 안이거나 지도와 1 m 넘게 다르면 지도 경로를 그대로 씁니다. 지도 경로 오차 시험에서는 경로를 일부러 옆으로 옮기고, 회색 점선이 그 지도 경로입니다.</dd>
+    <dt>도색 반사 차선 인식</dt>
+    <dd>차선 도료는 아스팔트보다 LiDAR 반사가 강합니다. CARLA 기본 LiDAR는 재질 반사율을 계산하지 않아, 화면 도색과 같은 정의로 반사율을 센서 모델에 추가했습니다. 인식 코드는 점의 위치와 반사 강도만 받아 밝은 노면 점(흰 점)을 모으고, 직선을 맞춰 차선(초록)과 내 차로 중심을 찾습니다. 주행 연결 시 도색 차선이 1순위, 흐름 차선이 2순위, 지도 경로가 마지막입니다.</dd>
+    <dt>지도 정답 비교</dt>
+    <dd>CARLA 지도의 차로 중심과 비교한 오차입니다. 평가에만 쓰고 추론에는 넣지 않습니다.</dd>
     <dt>가장 가까웠던 간격</dt>
     <dd>시험 중 자율차와 보행자 또는 오토바이 사이의 가장 짧은 거리를 CARLA 위치 기록으로 계산합니다. 물체 중심까지 거리는 별도로 표시합니다.</dd>
   </dl>
