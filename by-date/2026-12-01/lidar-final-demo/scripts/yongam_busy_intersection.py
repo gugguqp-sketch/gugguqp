@@ -19,6 +19,8 @@ from carla_trial_cleanup import cleanup_owned
 from collect_busy_overtake_runs import collect
 from flow_lanes import FlowLanes, LaneFollow, LaneTruth, offset_route, retarget
 from paint_lanes import PaintLaneDetector, PaintReflectivity, paint_override
+from tracking_eval import TrackingRecorder
+from static_gate import RobustLidar
 from minimal_drive_stop import pose
 from route_obstacle_guard import CrosswalkApproach, RouteObstacleGuard
 from t_junction_fixture import polygon_distance
@@ -198,8 +200,9 @@ def latest_lane_memory(results):
 def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_overtake=False,
         overtake_seed=None, snow_mode=None, snow_seed=72, manual_crosswalk=False, truck_occlusion=False,
         lidar_channels=None, lidar_pps=None, flow_lanes=False,
-        lane_follow=False, map_offset=0., lane_memory=None, paint_lanes=False):
+        lane_follow=False, map_offset=0., lane_memory=None, paint_lanes=False, record_tracking=False, robust_tracking=False):
     release_s = None
+    recorder = None
     paint_model = detector = None
     paint_errors = []
     lanes = lane_truth = keeper = None
@@ -245,6 +248,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
     if original.synchronous_mode or any(a.type_id.startswith(('vehicle.', 'walker.', 'sensor.')) for a in world.get_actors()):
         raise RuntimeError('다른 시연이 진행 중입니다')
     out.mkdir(parents=True)
+    if record_tracking:
+        recorder = TrackingRecorder(out)   # 평가 전용 기록
     owned, other, movers, walkers = [], [], [], []
     scans, hits = SimpleQueue(), SimpleQueue()
     monitor = None
@@ -253,7 +258,7 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
     extra = 3 if add_west_traffic else 0
     moving_cars = 0 if manual_crosswalk else 5
     point_support = snow_mode is not None or manual_crosswalk
-    result = dict(outcome='error', collisions=[], events=[], min_body_gap_m=None,
+    result = dict(robust_tracking=robust_tracking, outcome='error', collisions=[], events=[], min_body_gap_m=None,
                   minimum_background_gap_m=None, cars=moving_cars+extra+3, moving_cars=moving_cars+extra,
                   pedestrians=4, west_traffic=extra, west_vehicle_risk={},
                   first_crosswalk_completed_s=None,
@@ -460,7 +465,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                                  geometry['max_angle_deg'], lookahead=2.7, steer_rate=1.2)
         if lane_follow:
             keeper = LaneFollow(route)
-        tracking = WestLidar(roi=ROI, merge_gap=None if point_support else .65,
+        # robust_tracking: 벽면·작은 조각에 붙은 가짜 속도를 0으로(static_gate.py). 기본은 기존 추적기.
+        tracking = (RobustLidar if robust_tracking else WestLidar)(roi=ROI, merge_gap=None if point_support else .65,
                              max_velocity=23. if motorcycle else 18., max_group_y_m=7.,
                              bootstrap_association=True, require_edge_motion=True, point_support=point_support, display_tracking=True)
         crosswalk = None
@@ -623,9 +629,10 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                     location = sensor_pose.location
                     sensor_xyz = (location.x, location.y, location.z)
                     paint_points.extend(paint_model.measure([p[:3] for p in points], sensor_xyz))
-                tracking.ingest_points(timestamp, [
-                    p for p in points if (.55 if point_support else .3) < p[2] < 2.3
-                ])
+                tracked_points = [p for p in points if (.55 if point_support else .3) < p[2] < 2.3]
+                if recorder is not None:
+                    recorder.scan(timestamp, tracked_points)
+                tracking.ingest_points(timestamp, tracked_points)
                 if scan_frame == frame:
                     break
                 if scan_frame > frame:
@@ -731,6 +738,10 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
 
             states = [pose(snapshot.find(actor.id).get_transform()) for actor in pawns]
             polygons = [body(actor, p) for actor, p in zip(pawns, states)]
+            if recorder is not None:
+                names = {actor.id: name for name, actor in owned}
+                recorder.truth(snapshot.timestamp.elapsed_seconds, state,
+                               [(names.get(actor.id, '?'), actor, st) for actor, st in zip(pawns[1:], states[1:])])
             if truck_scene is not None:
                 # 다음 칸 오토바이 판단 재료(우리 차 상태·저속 접근 상한, 보행자 차체)
                 prev.update(ego=dict(state), ego_poly=polygons[0], walker_poly=polygons[-len(walkers)], ego_target=desired,
@@ -947,6 +958,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                       actual_stop=actual_stop, duration_s=now, rolling_seconds=rolling_seconds,
                       stopped_seconds=stopped_seconds)
     finally:
+        if recorder is not None:
+            recorder.close()
         if lanes is not None and lanes.log:
             lanes.log.close()
         if walker_ui:
@@ -1035,6 +1048,8 @@ if __name__ == '__main__':
                         help='시험용 지도 경로 오차(m, 진행 방향 왼쪽 +). 차량은 정답 위치에서 출발')
     parser.add_argument('--paint-lanes', action='store_true',
                         help='도색 반사율 센서 모델 + 반사 강도 차선 검출(주행 연결은 --lane-follow와 함께)')
+    parser.add_argument('--robust-tracking', action='store_true', help='가짜 이동 억제 추적기 사용')
+    parser.add_argument('--record-tracking', action='store_true', help='추적 평가용 LiDAR 입력·정답 위치 저장')
     parser.add_argument('--lane-memory', help='이전 주행의 흐름 차선 흔적을 미리 쌓음: 회차 폴더 또는 auto(최근 맑은 날 demo-lanes)')
     args = parser.parse_args()
     if args.truck_occlusion and not args.manual_crosswalk:
@@ -1052,4 +1067,5 @@ if __name__ == '__main__':
         snow_mode=args.snow_mode, snow_seed=args.snow_seed, manual_crosswalk=args.manual_crosswalk,
         truck_occlusion=args.truck_occlusion, lidar_channels=args.lidar_channels, lidar_pps=args.lidar_pps,
         flow_lanes=args.flow_lanes, lane_follow=args.lane_follow, map_offset=args.map_offset,
-        lane_memory=args.lane_memory, paint_lanes=args.paint_lanes)
+        lane_memory=args.lane_memory, paint_lanes=args.paint_lanes, record_tracking=args.record_tracking,
+        robust_tracking=args.robust_tracking)

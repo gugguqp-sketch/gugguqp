@@ -78,7 +78,7 @@ case "$ACTION" in
                 ARGS+=(--overtake-seed "$2")
             fi
         fi
-        exec "$DEMO_PYTHON" -B -u scripts/yongam_busy_intersection.py --output "results/$ACTION-$RUN_TAG" "${ARGS[@]}" ;;
+        exec "$DEMO_PYTHON" -B -u scripts/yongam_busy_intersection.py --output "results/$ACTION-$RUN_TAG" "${ARGS[@]}" ${ROBUST_TRACKING:+--robust-tracking} ;;
     demo-lanes)
         # demo-busy-flow와 같은 교통(서쪽 직진 차량, 오토바이 자동 추월)에 흐름 차선 표시만 더한다.
         "$DEMO_PYTHON" -B scripts/team_check.py --server
@@ -88,7 +88,7 @@ case "$ACTION" in
             hybrid|raw) ARGS+=(--snow-mode "$2" --snow-seed "${3:-72}") ;;
             *) echo 'demo-lanes [clear|hybrid|raw] [눈 시드]'; exit 2 ;;
         esac
-        exec "$DEMO_PYTHON" -B -u scripts/yongam_busy_intersection.py --output "results/$ACTION-$RUN_TAG" "${ARGS[@]}" ;;
+        exec "$DEMO_PYTHON" -B -u scripts/yongam_busy_intersection.py --output "results/$ACTION-$RUN_TAG" "${ARGS[@]}" ${ROBUST_TRACKING:+--robust-tracking} ;;
     demo-paint-lanes)
         # 도색 반사 차선 인식을 1순위로, 흐름 차선을 보조로 쓴다. 흔적 기억 없이 첫 주행부터 동작하는지 본다.
         "$DEMO_PYTHON" -B scripts/team_check.py --server
@@ -98,7 +98,7 @@ case "$ACTION" in
             map) ;;
             *) echo 'demo-paint-lanes [지도 오차 m] [follow|map]'; exit 2 ;;
         esac
-        exec "$DEMO_PYTHON" -B -u scripts/yongam_busy_intersection.py --output "results/$ACTION-$RUN_TAG" "${ARGS[@]}" ;;
+        exec "$DEMO_PYTHON" -B -u scripts/yongam_busy_intersection.py --output "results/$ACTION-$RUN_TAG" "${ARGS[@]}" ${ROBUST_TRACKING:+--robust-tracking} ;;
     demo-lanes-drive)
         # 같은 교통에서 직선 구간의 차로 안 위치를 흐름 차선 중심으로 맞춘다(follow) 또는 지도만 따른다(map).
         "$DEMO_PYTHON" -B scripts/team_check.py --server
@@ -114,7 +114,7 @@ case "$ACTION" in
             fresh) ;;
             *) echo 'demo-lanes-drive [지도 오차 m] [follow|map] [memory|fresh]'; exit 2 ;;
         esac
-        exec "$DEMO_PYTHON" -B -u scripts/yongam_busy_intersection.py --output "results/$ACTION-$RUN_TAG" "${ARGS[@]}" ;;
+        exec "$DEMO_PYTHON" -B -u scripts/yongam_busy_intersection.py --output "results/$ACTION-$RUN_TAG" "${ARGS[@]}" ${ROBUST_TRACKING:+--robust-tracking} ;;
     demo-walk-cross|demo-walk-parked|demo-walk-cross-snow|demo-walk-parked-snow|demo-parked-control|demo-motorcycle|demo-motorcycle-baseline)
         "$DEMO_PYTHON" -B scripts/team_check.py --server
         if [[ "$ACTION" == "demo-motorcycle"* ]]; then
