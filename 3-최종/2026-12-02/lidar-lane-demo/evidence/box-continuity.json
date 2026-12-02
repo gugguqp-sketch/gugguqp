@@ -1,0 +1,248 @@
+{
+  "P1": {
+    "previous": {
+      "gaps": 314,
+      "max_gap_s": 0.012,
+      "visible_pct": 82.5
+    },
+    "revised": {
+      "gaps": 0,
+      "max_gap_s": 0.0,
+      "visible_pct": 100.0
+    }
+  },
+  "P2": {
+    "previous": {
+      "gaps": 264,
+      "max_gap_s": 1.012,
+      "visible_pct": 72.6
+    },
+    "revised": {
+      "gaps": 0,
+      "max_gap_s": 0.0,
+      "visible_pct": 100.0
+    }
+  },
+  "P3": {
+    "previous": {
+      "gaps": 311,
+      "max_gap_s": 0.412,
+      "visible_pct": 78.7
+    },
+    "revised": {
+      "gaps": 0,
+      "max_gap_s": 0.0,
+      "visible_pct": 100.0
+    }
+  },
+  "P4": {
+    "previous": {
+      "gaps": 238,
+      "max_gap_s": 2.745,
+      "visible_pct": 58.3
+    },
+    "revised": {
+      "gaps": 0,
+      "max_gap_s": 0.0,
+      "visible_pct": 100.0
+    }
+  },
+  "N1": {
+    "previous": {
+      "gaps": 86,
+      "max_gap_s": 1.078,
+      "visible_pct": 68.2
+    },
+    "revised": {
+      "gaps": 1,
+      "max_gap_s": 0.1,
+      "visible_pct": 98.6
+    },
+    "risk_draws": {
+      "previous": 67,
+      "revised": 70
+    },
+    "paired_samples": 87,
+    "center_m": {
+      "previous": 0.703,
+      "revised": 0.21
+    },
+    "yaw_deg": {
+      "previous": 15.376,
+      "revised": 0.021
+    },
+    "length_m": {
+      "previous": 1.006,
+      "revised": 0.219
+    },
+    "width_m": {
+      "previous": 0.553,
+      "revised": 0.151
+    }
+  },
+  "N2": {
+    "previous": {
+      "gaps": 70,
+      "max_gap_s": 0.945,
+      "visible_pct": 56.6
+    },
+    "revised": {
+      "gaps": 3,
+      "max_gap_s": 0.5,
+      "visible_pct": 85.8
+    },
+    "risk_draws": {
+      "previous": 22,
+      "revised": 24
+    },
+    "paired_samples": 71,
+    "center_m": {
+      "previous": 0.699,
+      "revised": 0.242
+    },
+    "yaw_deg": {
+      "previous": 10.116,
+      "revised": 0.008
+    },
+    "length_m": {
+      "previous": 1.204,
+      "revised": 0.492
+    },
+    "width_m": {
+      "previous": 0.568,
+      "revised": 0.003
+    }
+  },
+  "N3": {
+    "previous": {
+      "gaps": 72,
+      "max_gap_s": 0.212,
+      "visible_pct": 77.1
+    },
+    "revised": {
+      "gaps": 1,
+      "max_gap_s": 0.167,
+      "visible_pct": 96.8
+    },
+    "risk_draws": {
+      "previous": 36,
+      "revised": 37
+    },
+    "paired_samples": 73,
+    "center_m": {
+      "previous": 0.731,
+      "revised": 0.268
+    },
+    "yaw_deg": {
+      "previous": 9.664,
+      "revised": 0.013
+    },
+    "length_m": {
+      "previous": 1.176,
+      "revised": 0.627
+    },
+    "width_m": {
+      "previous": 0.412,
+      "revised": 0.283
+    }
+  },
+  "WE1": {
+    "previous": {
+      "gaps": 25,
+      "max_gap_s": 0.078,
+      "visible_pct": 79.3
+    },
+    "revised": {
+      "gaps": 1,
+      "max_gap_s": 0.033,
+      "visible_pct": 98.1
+    },
+    "risk_draws": {
+      "previous": 26,
+      "revised": 26
+    },
+    "paired_samples": 26,
+    "center_m": {
+      "previous": 0.47,
+      "revised": 0.08
+    },
+    "yaw_deg": {
+      "previous": 10.263,
+      "revised": 0.048
+    },
+    "length_m": {
+      "previous": 0.5,
+      "revised": 0.318
+    },
+    "width_m": {
+      "previous": 0.323,
+      "revised": 0.055
+    }
+  },
+  "WE2": {
+    "previous": {
+      "gaps": 34,
+      "max_gap_s": 0.212,
+      "visible_pct": 75.8
+    },
+    "revised": {
+      "gaps": 1,
+      "max_gap_s": 0.167,
+      "visible_pct": 93.2
+    },
+    "risk_draws": {
+      "previous": 35,
+      "revised": 35
+    },
+    "paired_samples": 35,
+    "center_m": {
+      "previous": 0.467,
+      "revised": 0.053
+    },
+    "yaw_deg": {
+      "previous": 9.886,
+      "revised": 0.017
+    },
+    "length_m": {
+      "previous": 0.499,
+      "revised": 0.318
+    },
+    "width_m": {
+      "previous": 0.262,
+      "revised": 0.055
+    }
+  },
+  "WE3": {
+    "previous": {
+      "gaps": 33,
+      "max_gap_s": 0.012,
+      "visible_pct": 82.5
+    },
+    "revised": {
+      "gaps": 0,
+      "max_gap_s": 0.0,
+      "visible_pct": 100.0
+    },
+    "risk_draws": {
+      "previous": 34,
+      "revised": 34
+    },
+    "paired_samples": 34,
+    "center_m": {
+      "previous": 0.456,
+      "revised": 0.061
+    },
+    "yaw_deg": {
+      "previous": 10.112,
+      "revised": 0.012
+    },
+    "length_m": {
+      "previous": 0.419,
+      "revised": 0.302
+    },
+    "width_m": {
+      "previous": 0.218,
+      "revised": 0.055
+    }
+  }
+}

@@ -8,6 +8,10 @@
 
 ## 대표 실행본
 
+**2026-12-02 차선 인식 시연**
+
+- [차량·볼라드 박스 보정 시연본](2026-12-02/lidar-lane-demo/README.md) · CARLA와 브라우저 표시 보정, 재시연 결과
+
 **2026-12-01 최종발표 자료**
 - [시연 실행본, 성능 기록, 발표 PPT](2026-12-01/lidar-final-demo/README.md)
 - [맞은편 트럭 뒤 오토바이 + 보행자 직접 조작 v4](2026-12-01/lidar-final-demo/docs/CROSS_TRUCK_DEMO.md) · `bash run_demo.sh demo-cross-truck` · ⚠ 고칠 점: LiDAR가 오토바이를 점군으로 인식하지 못함 · [실제 CARLA 기록](2026-12-01/lidar-final-demo/evidence/demo-cross-truck-20261201/README.md)
