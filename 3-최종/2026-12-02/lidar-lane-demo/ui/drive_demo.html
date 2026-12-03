@@ -16,6 +16,7 @@
 .snow-control button:disabled{color:var(--muted);border-color:var(--line);cursor:default}
 .snow-error{color:var(--amber);padding:0 13px 8px;font-size:12px}
 .snow-compare output{color:var(--muted);font-size:12px}
+.driver{display:block;width:100%;height:clamp(260px,46vh,480px);background:#06101c}
 .map.tall{height:clamp(320px,64vh,660px)}
 .lane-control{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 13px 8px;padding:7px 9px;background:#0b131e;border:1px solid var(--line);border-radius:6px}
 .lane-control div{display:flex;flex-wrap:wrap;gap:5px}
@@ -52,6 +53,7 @@
     <output id="lane-status"></output>
   </div>
   <p class="lane-alert" id="lane-alert" role="status" hidden></p>
+  <canvas id="driver" class="driver" aria-label="운전자 시점: LiDAR로 인식한 차선과 주변 차량" hidden></canvas>
   <canvas id="map" class="map" aria-label="LiDAR가 잡은 점, 위험으로 본 물체, 자율차 예정 경로, LiDAR 흐름 차선"></canvas>
   <div class="legend">
     <span class="key simple-hide" id="point-legend" style="--swatch:#69e1d2">LiDAR가 잡은 점</span>

@@ -224,6 +224,113 @@ function worldBounds(data) {
           Math.min(...route.map(p => p[1])) - 8, Math.max(...route.map(p => p[1])) + 8];
 }
 
+// ---- 운전자 시점: LiDAR로 인식한 차선(빛나는 선)과 주변 차량(입체 상자) ----
+const snowFlakes = Array.from({length: 260}, (_, i) => [((i * 7919) % 1000) / 1000, ((i * 104729) % 1000) / 1000, .5 + ((i * 31) % 10) / 10]);
+
+function drawDriver(data) {
+  const canvas = byId('driver');
+  canvas.hidden = !data.paint || !showLanes;
+  if (canvas.hidden) return;
+  const {c, w, h} = surface('driver');
+  const ego = data.ego || {};
+  const sky = c.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, '#0d1f33'); sky.addColorStop(.36, '#1f3a55'); sky.addColorStop(.40, '#152637'); sky.addColorStop(1, '#070c14');
+  c.fillStyle = sky; c.fillRect(0, 0, w, h);
+  if (!finite(ego.x)) return;
+  const yaw = (ego.yaw || 0) * Math.PI / 180, hx = Math.cos(yaw), hy = Math.sin(yaw);
+  const ground = finite(ego.z) ? ego.z : 0, camH = 1.5, f = w / (2 * Math.tan(30 * Math.PI / 180)), horizon = h * .38;
+  // 세계 좌표 → 화면: 앞(a), 왼쪽(l), 높이(u)
+  const local = (x, y, z = ground) => { const dx = x - ego.x, dy = y - ego.y; return [dx * hx + dy * hy + 1.2, dx * hy - dy * hx, z - ground]; };
+  const screen = ([a, l, u]) => [w / 2 - f * l / a, horizon + f * (camH - u) / a];
+  const near = 1.5;
+  const segment = (p, q, color, width, glow) => {
+    let A = local(...p), B = local(...q);
+    if (A[0] < near && B[0] < near) return;
+    if (A[0] < near || B[0] < near) { const t = (near - A[0]) / (B[0] - A[0]), M = A.map((v, i) => v + t * (B[i] - v)); if (A[0] < near) A = M; else B = M; }
+    const [x0, y0] = screen(A), [x1, y1] = screen(B);
+    c.save(); c.strokeStyle = color; c.lineWidth = width; c.shadowColor = color; c.shadowBlur = glow; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); c.restore();
+  };
+  const paint = data.paint;
+  // 인식한 내 차로 바닥을 은은하게 칠한다(양쪽 차선이 보일 때).
+  if (paint.status === 'both' && paint.center && finite(paint.width_m)) {
+    const [[x0, y0], [x1, y1]] = paint.center, len = Math.hypot(x1 - x0, y1 - y0) || 1;
+    const nx = -(y1 - y0) / len * paint.width_m / 2, ny = (x1 - x0) / len * paint.width_m / 2;
+    const quad = [[x0 + nx, y0 + ny], [x1 + nx, y1 + ny], [x1 - nx, y1 - ny], [x0 - nx, y0 - ny]].map(([x, y]) => local(x, y));
+    if (quad.every(q => q[0] > near)) {
+      const g = quad.map(screen); const grad = c.createLinearGradient(0, g[1][1], 0, h);
+      grad.addColorStop(0, '#35e7ff00'); grad.addColorStop(1, '#35e7ff33');
+      c.fillStyle = grad; c.beginPath(); g.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fill();
+    }
+  }
+  // 인식한 차선: 점선은 3 m 칠·5 m 띄움으로 원근에 맞춰 그린다.
+  for (const b of paint.boundaries || []) {
+    const [[x0, y0], [x1, y1]] = b.p, len = Math.hypot(x1 - x0, y1 - y0) || 1;
+    const color = b.kind === 'center' ? '#ffc94d' : '#35e7ff';
+    const width = Math.max(2, w / 260);
+    if (b.kind === 'dashed') {
+      for (let s = 0; s < len; s += 8) {
+        const e = Math.min(len, s + 3);
+        segment([x0 + (x1 - x0) * s / len, y0 + (y1 - y0) * s / len], [x0 + (x1 - x0) * e / len, y0 + (y1 - y0) * e / len], color, width * 1.6, 18);
+      }
+    } else if (b.kind === 'center') {
+      const nx = -(y1 - y0) / len * .15, ny = (x1 - x0) / len * .15;
+      segment([x0 + nx, y0 + ny], [x1 + nx, y1 + ny], color, width, 14);
+      segment([x0 - nx, y0 - ny], [x1 - nx, y1 - ny], color, width, 14);
+    } else segment([x0, y0], [x1, y1], color, width * 1.6, 18);
+  }
+  // 내 차로 중심(가는 점선)
+  if (paint.center) {
+    const [[x0, y0], [x1, y1]] = paint.center;
+    for (let t = 0; t < 1; t += .1) segment([x0 + (x1 - x0) * t, y0 + (y1 - y0) * t], [x0 + (x1 - x0) * (t + .04), y0 + (y1 - y0) * (t + .04)], '#7dff9a88', 1.5, 6);
+  }
+  // LiDAR가 본 도색 반사점
+  c.fillStyle = '#e9fbff';
+  for (const [x, y] of paint.points || []) {
+    const q = local(x, y); if (q[0] < near) continue;
+    const [sx, sy] = screen(q); const r = Math.max(.6, 3 / q[0] * 3);
+    c.globalAlpha = .4; c.fillRect(sx - r / 2, sy - r / 2, r, r);
+  }
+  c.globalAlpha = 1;
+  // 주변 차량: 입체 상자 + 거리
+  const risk = new Set(data.decision?.ids || []);
+  const items = [];
+  for (const t of data.tracks || []) {
+    const box = t.display_boxes?.[0];
+    const moving = Math.hypot(t.vx || 0, t.vy || 0) >= 1;
+    if (!box || (!moving && !risk.has(t.id))) continue;
+    const [cx, cy] = box.center, [ex, ey] = box.extent, by = box.yaw * Math.PI / 180;
+    if (Math.max(ex, ey) < .3) continue;
+    const q = local(cx, cy); if (q[0] < 3 || q[0] > 60) continue;
+    items.push({t, cx, cy, ex: Math.max(ex, .5), ey: Math.max(ey, .4), by, a: q[0], top: Math.max(1.2, (t.hi?.[2] ?? 1.5) - ground)});
+  }
+  items.sort((p, q) => q.a - p.a);
+  for (const it of items) {
+    const color = risk.has(it.t.id) && data.decision?.active ? '#ff5d6c' : it.a < 15 ? '#7dff9a' : '#7fd8ff';
+    const cs = Math.cos(it.by), sn = Math.sin(it.by);
+    const base = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [it.cx + i * it.ex * cs - j * it.ey * sn, it.cy + i * it.ex * sn + j * it.ey * cs]);
+    const pts = [...base.map(([x, y]) => local(x, y, ground)), ...base.map(([x, y]) => local(x, y, ground + it.top))];
+    if (pts.some(p => p[0] < near)) continue;
+    const s = pts.map(screen);
+    c.save(); c.strokeStyle = color; c.lineWidth = 1.6; c.shadowColor = color; c.shadowBlur = 10;
+    c.fillStyle = color + '14';
+    c.beginPath(); [4, 5, 6, 7].forEach((k, i) => i ? c.lineTo(...s[k]) : c.moveTo(...s[k])); c.closePath(); c.fill();
+    for (const [i, j] of [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]) { c.beginPath(); c.moveTo(...s[i]); c.lineTo(...s[j]); c.stroke(); }
+    c.restore();
+    const topY = Math.min(...s.map(p => p[1])), leftX = Math.min(...s.map(p => p[0]));
+    c.font = `${Math.max(10, Math.min(15, 240 / it.a))}px system-ui`; c.fillStyle = color;
+    c.fillText(Math.round(it.a - 1.2) + ' m', leftX, topY - 5);
+  }
+  // 눈 시연이면 눈송이
+  if (data.metadata?.scenario?.snow_mode) {
+    const tt = Date.now() / 1000; c.fillStyle = '#ffffffb0';
+    for (const [u, v, s] of snowFlakes) { const x = ((u + Math.sin(tt * .3 + v * 9) * .01) % 1) * w, y = ((v + tt * .08 * s) % 1) * h; c.fillRect(x, y, s * 1.6, s * 1.6); }
+  }
+  // 상태 글자
+  const status = {both: '양쪽 차선 인식', one: '한쪽 차선 인식', none: '차선 찾는 중'}[paint.status] || '';
+  c.font = '12px system-ui'; c.fillStyle = '#cfe9ff'; c.fillText(status + (finite(paint.offset_m) ? ' · 차로 가운데에서 ' + fixed(Math.abs(paint.offset_m), 2) + ' m' : ''), 14, h - 14);
+}
+
 function drawMap(data) {
   const {c, w, h} = surface('map');
   const [x0, x1, y0, y1] = worldBounds(data);
@@ -567,6 +674,7 @@ function render(data) {
   }
   byId('paint-note').hidden = !paintText;
   byId('paint-note').innerHTML = paintText;
+  drawDriver(data);
   drawMap(data);
   drawChart(data);
 }
