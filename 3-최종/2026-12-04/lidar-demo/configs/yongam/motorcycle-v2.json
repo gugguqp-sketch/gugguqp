@@ -1,0 +1,90 @@
+{
+  "version": 2,
+  "description": "속도 상향 / B는 A를 기다리지 않고 계속 우회전·차로 변경 / M은 A를 따라오다가 관측 위험 추월",
+  "vehicles": {
+    "A": {
+      "start_s": 20,
+      "launch_s": 3,
+      "cruise_m_s": 6.5,
+      "max_speed_m_s": 7.5,
+      "turn_m_s": 4.0,
+      "end_s": 64.0
+    },
+    "C": {
+      "start_s": 24,
+      "launch_s": 3,
+      "cruise_m_s": 8.5,
+      "max_speed_m_s": 9.5,
+      "end_s": 42.0
+    },
+    "B": {
+      "start_s": 31.2,
+      "launch_s": 3.2,
+      "cruise_m_s": 6.5,
+      "turn_m_s": 3.4,
+      "exit_m_s": 4.5,
+      "max_speed_m_s": 7.2,
+      "end_s": 78.0,
+      "merge_m_s": 2.6
+    },
+    "M": {
+      "start_s": 31.4,
+      "launch_s": 3.0,
+      "cruise_m_s": 7.0,
+      "max_speed_m_s": 8.5
+    }
+  },
+  "following": true,
+  "show_following": true,
+  "evaluate_tail": true,
+  "max_entry_headway_s": 9.0,
+  "max_speed_m_s": 10.0,
+  "random_used": false,
+  "seed": null,
+  "merge_start_s": 5.0,
+  "merge_end_s": 23.0,
+  "merge_trigger_A_x": -3.0,
+  "parked_vehicles": [
+    {
+      "s": 24,
+      "color": "95,95,95",
+      "role": "차로 변경 유도"
+    },
+    {
+      "s": 34,
+      "color": "235,235,235",
+      "role": "정차 배경 및 간격 시험"
+    },
+    {
+      "s": 44,
+      "color": "75,75,100",
+      "role": "정차 배경 및 간격 시험"
+    },
+    {
+      "s": 54,
+      "color": "215,215,215",
+      "role": "향후 어린이 가림 후보·미검증"
+    },
+    {
+      "s": 64,
+      "color": "80,100,90",
+      "role": "정차 배경 및 간격 시험"
+    },
+    {
+      "s": 74,
+      "color": "110,95,85",
+      "role": "정차 배경 및 간격 시험"
+    },
+    {
+      "s": 84,
+      "color": "220,220,230",
+      "role": "정차 배경 및 간격 시험"
+    }
+  ],
+  "pedestrian_future": {
+    "parked_name": "P4",
+    "implemented": false,
+    "occlusion_verified": false
+  },
+  "M_launch_after_A_release_s": 0.0
+}
