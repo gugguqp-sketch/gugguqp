@@ -8,6 +8,10 @@
 
 ## 대표 실행본
 
+**2026-12-05 LiDAR 통합 시연과 발표 자료**
+
+- [시연·발표 자료](2026-12-05/README.md) · 트럭 뒤 오토바이 Space 출발, 수동 보행자, 차량 박스 보정, 눈 필터 가속, 공간 관측 재생 및 22회 개발 기록
+
 **2026-12-04 서쪽 도로 밴 앞 보행자 + 오토바이**
 
 - [시연본](2026-12-04/lidar-demo/README.md) · `demo-rear-bike`(A: 우리 뒤 추월 오토바이, 최고 72 km/h) · `demo-cross-truck`(B: 트럭 뒤 오토바이) · 보행자는 밴 뒤 LiDAR 사각지대에서 사람이 조종, 오토바이는 Space 순간 출발, 눈 필터 hybrid · [설명](2026-12-04/lidar-demo/docs/WEST_WALKER_BIKE_DEMO.md)

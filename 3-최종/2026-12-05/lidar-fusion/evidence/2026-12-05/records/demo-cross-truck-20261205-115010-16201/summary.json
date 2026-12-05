@@ -1,0 +1,276 @@
+{
+  "robust_tracking": false,
+  "outcome": "near",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 5.333333333333333,
+      "stop": true,
+      "ids": [
+        280
+      ]
+    }
+  ],
+  "min_body_gap_m": 0.4875763944758267,
+  "minimum_background_gap_m": 5.44363194494528,
+  "cars": 4,
+  "moving_cars": 0,
+  "pedestrians": 4,
+  "west_traffic": 0,
+  "west_vehicle_risk": {},
+  "first_crosswalk_completed_s": null,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": true,
+  "motorcycle_risk": {
+    "sim_s": 5.5,
+    "track_id": 290
+  },
+  "motorcycle_observed": {
+    "sim_s": 4.5,
+    "track_id": 36
+  },
+  "motorcycle_peak_kmh": 60.947309732437134,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": 2.1666666666666665,
+  "north_clear_s": 0.03333333333333333,
+  "enter_s": 1.9,
+  "launch_requests": [
+    {
+      "enter_s": 1.9,
+      "accepted": true,
+      "block_reason": null,
+      "after_center_line": false,
+      "launch_s": 1.933,
+      "case": "수동"
+    }
+  ],
+  "planned_launch_s": 1.9333333333333333,
+  "input_source": "pedestrian_window",
+  "motorcycle_pass_seed": 7,
+  "motorcycle_target_gap_m": null,
+  "motorcycle_initial_kmh": 0.0,
+  "motorcycle_target_kmh": 59.715,
+  "motorcycle_target_gap_range_m": null,
+  "motorcycle_observed_after_enter_s": 4.5,
+  "motorcycle_risk_after_enter_s": 5.5,
+  "motorcycle_brake_s": 5.5,
+  "motorcycle_min_gap_after_enter_m": 0.4875763944758267,
+  "motorcycle_gap_at_pass_m": null,
+  "first_input_s": null,
+  "walker_brake_s": null,
+  "walker_resume_s": null,
+  "minimum_walker_gap_m": 34.10216647768934,
+  "walker_zone": "west_van",
+  "truck_turn": true,
+  "bike_now": true,
+  "snow": {
+    "mode": "hybrid",
+    "initial_mode": "hybrid",
+    "seed": 72,
+    "optical_profile": null,
+    "fraction": 0.15,
+    "filter_request_id": null,
+    "filter_switches": [],
+    "packets": 175,
+    "snow_points": 250299,
+    "removed_snow_points": 111563,
+    "removed_scene_points": 13079,
+    "processing_total_ms": 3775.5308240016348,
+    "point_support": true,
+    "sweep_support": true,
+    "visible_snow_samples": 1392,
+    "filter_algorithm": "intensity",
+    "indexed_radius": true,
+    "discarded_without_sweep_support": 225137,
+    "crossing_observed_s": null,
+    "crossing_risk_s": null,
+    "crossing_risk_during_brake_s": null,
+    "resumed_after_crosswalk_s": null,
+    "mean_packet_processing_ms": 21.574461851437913
+  },
+  "scenario": "truck_occlusion_bike",
+  "truck_model": "vehicle.carlamotors.european_hgv",
+  "west_layout": {
+    "van_model": "vehicle.mercedes.sprinter",
+    "van_center": [
+      -30.0,
+      -4.95
+    ],
+    "van_size_m": [
+      5.915,
+      1.988,
+      2.561
+    ],
+    "walker": [
+      -33.708,
+      -6.1
+    ],
+    "walker_ahead_of_van_m": 0.75,
+    "blind_check": {
+      "index": 87,
+      "x": -29.72,
+      "y": -1.65,
+      "dx_to_walker_m": 3.99
+    }
+  },
+  "lidar": {
+    "channels": 64,
+    "points_per_second": 320000,
+    "rotation_hz": 15,
+    "range_m": 45,
+    "upper_fov_deg": 5,
+    "lower_fov_deg": -35,
+    "points_per_packet": 10667,
+    "horizontal_step_deg": 1.08,
+    "vertical_step_deg": 0.635
+  },
+  "ego_free_speed_m_s": 3.5,
+  "ego_exit_speed_m_s": 5.2,
+  "ego_center_line_route_s": 11.33189251072264,
+  "minimum_truck_gap_m": 20.375,
+  "bike_line_s": 4.566666666666666,
+  "ego_center_line_s": 5.133333333333333,
+  "actual_stop": true,
+  "duration_s": 5.833333333333333,
+  "rolling_seconds": 0.0,
+  "stopped_seconds": 0.06666666666666667,
+  "driving_wall_s": 10.432,
+  "walker_camera": {
+    "width": 640,
+    "height": 360,
+    "target_sim_hz": 30,
+    "received_frames": 176,
+    "frames_per_wall_s": 16.87
+  },
+  "road_occupancy": {
+    "updates": 30,
+    "marks": {
+      "hit": 8,
+      "passed": 937,
+      "unknown": 742
+    },
+    "cell_m": 0.6,
+    "interval_s": 0.2
+  },
+  "truck_bike": {
+    "seed": 7,
+    "manual": true,
+    "close_start": true,
+    "params": {
+      "kmh": 59.715,
+      "beside_gap_m": 0.375,
+      "pullout_back_m": 9.207,
+      "pullout_len_m": 6.435,
+      "return_len_m": 16.287,
+      "line_offset_s": -0.634
+    },
+    "target_kmh": 59.715,
+    "stop_line_y": -17.05,
+    "truck_front_y": -17.3,
+    "truck_tail_y": -25.236,
+    "moto_start_front_y": -41.056,
+    "pass_offset_m": 2.219,
+    "pullout_y": [
+      -40.88,
+      -34.44
+    ],
+    "return_y": [
+      -15.57,
+      0.72
+    ],
+    "hold_center_y": -41.48,
+    "wait_center_y": -42.08,
+    "armed_s": 1.9,
+    "release_s": 1.9333333333333333,
+    "plan": {
+      "case": "수동",
+      "a": 7.0,
+      "t_wait": 0.0,
+      "late_s": null,
+      "after_center_line": false,
+      "t_ego_center_pred": 2.557,
+      "target_line_s": null,
+      "planned_line_s": 4.565,
+      "start_center_y": -42.08,
+      "start_speed_kmh": 0.0
+    },
+    "requests": [
+      {
+        "enter_s": 1.9,
+        "accepted": true,
+        "block_reason": null,
+        "after_center_line": false,
+        "launch_s": 1.933,
+        "case": "수동"
+      }
+    ],
+    "replans": 0,
+    "reveal": {
+      "sim_s": 3.067,
+      "speed_kmh": 28.6,
+      "last_case": null,
+      "t_ego_center_pred": 1.558,
+      "ego_center_pred_s": null,
+      "target_line_s": null
+    },
+    "preroll_s": null,
+    "ego_wait_frames": 0,
+    "hidden_wait_frames": 0,
+    "walker_hold_frames": 0
+  },
+  "meet_target_s": null,
+  "meet_offset_s": -0.567,
+  "truck_turn_detail": {
+    "path": {
+      "turn_y": -10.0,
+      "turn_end_x": -18.0,
+      "k_south": 12.0,
+      "k_west": 4.0,
+      "lane_y": -4.95,
+      "end_x": -45.0
+    },
+    "check": {
+      "sidewalk_intrusion_m": 0.0,
+      "inner_lane_reach_y": -1.337,
+      "inner_lane_overlap_m": 1.963,
+      "wheelbase_m": 5.158
+    },
+    "bike_cleared_s": 4.8,
+    "start_s": null,
+    "start_ego_east_x": null,
+    "turned_s": null,
+    "stopped_s": null,
+    "wait_ego_frames": 32,
+    "follow_frames": 0,
+    "other_hold_frames": 0,
+    "stop_front_x": -24.042,
+    "max_speed_m_s": 0.0,
+    "min_gap_x_m": null,
+    "gap_rule_m": 3.0,
+    "front_overhang_m": 1.19,
+    "rear_overhang_m": 1.587
+  },
+  "west_walker": {
+    "start": [
+      -33.708,
+      -6.1
+    ],
+    "first_input_s": null,
+    "entered_road_s": null,
+    "returned_s": null,
+    "max_into_road_m": 0.0,
+    "first_seen_s": null,
+    "first_seen_ego_x": null,
+    "first_seen_dx_m": null,
+    "seen_before_input": false,
+    "seen_still_frames": 0,
+    "seen_early_frames": 0,
+    "blind_spot_held": true,
+    "risk_s": null,
+    "brake_s": null,
+    "resume_s": null,
+    "restart_after_return_s": null,
+    "minimum_gap_m": 34.102
+  }
+}
