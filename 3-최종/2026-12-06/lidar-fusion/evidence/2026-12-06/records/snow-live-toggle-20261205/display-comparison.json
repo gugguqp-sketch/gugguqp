@@ -1,0 +1,12 @@
+{
+  "before": {
+    "sample_s": "17.57 s",
+    "removed_legend_hidden": false,
+    "screenshot": "same-frame-before.png"
+  },
+  "after": {
+    "sample_s": "17.57 s",
+    "removed_legend_hidden": true,
+    "screenshot": "same-frame-after.png"
+  }
+}

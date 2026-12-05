@@ -1,0 +1,39 @@
+{
+  "source_sha256": "b6f028a78456534134510d43a5eb4b1c373faa99b6005ca6435d396b70f8d3bb",
+  "sha256": "44dfad4c787bd704162718c9b9f92f69df485e2ba321ec43ad79c07b8bd89fe9",
+  "old_central_bounds_m": [
+    -10.3,
+    10.3,
+    -13.6,
+    13.6
+  ],
+  "new_central_bounds_m": [
+    -10.3,
+    10.3,
+    -10.6,
+    10.6
+  ],
+  "approach_depth_reduction_percent": 22.058823529411764,
+  "changed_roads": [
+    1,
+    3,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116
+  ],
+  "unchanged": "차로폭/동서도로2·4/외곽/T자 신호/주차/기존 건물 좌표",
+  "physical_validation": "실제 주행 검증 전"
+}

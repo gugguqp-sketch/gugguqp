@@ -1,0 +1,7 @@
+﻿run,space_input_s,outcome,collision_events,minimum_motorcycle_gap_m,minimum_walker_gap_m,simulation_s,wall_s,van_draw_updates,van_display_gaps,motorcycle_brake_to_0_5mps_s,walker_brake_to_0_5mps_s
+creep-090-space-070,0.7,completed,0,1.732,0.556,34.15,46.947,59,0,1.4,1.65
+creep-090-space-295,2.95,completed,0,1.076,0.743,33.15,45.783,58,0,1.55,1.55
+creep-090-space-425,4.25,completed,0,0.661,0.741,33.1,45.682,56,0,1.5,1.45
+space-070,0.7,completed,0,1.732,0.743,29.75,41.27,57,0,1.4,1.45
+space-295,2.95,completed,0,0.944,0.743,29.65,40.719,58,0,1.55,1.55
+space-425,4.25,near,0,0.49,,8.2,10.865,0,,,

@@ -1,0 +1,21 @@
+{
+  "source_sha256": "21dffe835e5f1c15b6f1e9ccbf7a1782dd4a82642adea9d50b05b35447adaf3e",
+  "sha256": "daa713f6f9085e9ac553db723dbf15799a6e0d54b5655bfd26760a73fbb7abc5",
+  "road": 8,
+  "lane": 2,
+  "type": "parking",
+  "full_width_m": 3.0,
+  "full_width_s": [
+    55,
+    85
+  ],
+  "taper_s": [
+    45,
+    55,
+    85,
+    95
+  ],
+  "sidewalk_width_preserved": true,
+  "style": "전진 갓길 진입·정차. 후진 평행주차 아님",
+  "physical_surface_verified": false
+}

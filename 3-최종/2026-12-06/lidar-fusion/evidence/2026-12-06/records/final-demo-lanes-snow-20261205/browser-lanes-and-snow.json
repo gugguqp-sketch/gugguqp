@@ -1,0 +1,11 @@
+{
+  "snowVisible": true,
+  "snowEnabled": true,
+  "lanesVisible": true,
+  "laneText": "차선 인식 양쪽 차선 보임 · 차로 폭 3.43 m · 내 차는 차로 가운데에서 오른쪽 0.11 m (정답과 차이 9 cm)",
+  "crosswalkLegend": "차선·횡단보도 도색 반사점",
+  "crosswalkLegendVisible": true,
+  "sim_s": 24.233333333333334,
+  "paint_points": 786,
+  "lane_boundaries": 3
+}

@@ -1,0 +1,4 @@
+﻿step,run_id,motorcycle_brake_to_0_5mps_s,walker_brake_to_0_5mps_s
+기본 재출발,final-demo-bike-caution-295-20261205,2.25,2.0
+대기 단축,final-demo-verified-restart-295-20261205,1.9,1.85
+초반 가속,final-demo-van-restart-recheck-20261205,1.55,1.55
