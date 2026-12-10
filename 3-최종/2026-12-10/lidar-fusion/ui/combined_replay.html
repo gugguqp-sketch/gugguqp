@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiDAR 통합 재생</title>
+<style>
+  :root { color-scheme: dark; font: 14px system-ui, sans-serif; background: #080e15; color: #e6f0f6; }
+  * { box-sizing: border-box; }
+  body { max-width: 1800px; margin: auto; padding: 14px; }
+  h1 { margin: 0; font-size: clamp(20px, 3vw, 27px); }
+  p { margin: 4px 0 0; color: #a4b8c8; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 12px 0; }
+  button { padding: 6px 10px; background: #152632; color: inherit; border: 1px solid #486272; border-radius: 6px; cursor: pointer; }
+  button:disabled { color: #a4b8c8; cursor: default; }
+  input { flex: 1 1 160px; accent-color: #69e1d2; }
+  output { min-width: 11ch; font-variant-numeric: tabular-nums; }
+  .panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  iframe { display: block; width: 100%; height: max(540px, calc(100dvh - 122px)); border: 1px solid #293f4f; border-radius: 10px; background: #10191d; }
+  @media (max-width: 760px) { .panes { grid-template-columns: 1fr; } }
+</style>
+<header>
+  <h1>LiDAR 통합 재생</h1>
+  <p id="status" role="status">저장된 CARLA 주행 기록을 불러오는 중</p>
+</header>
+<div class="controls" role="group" aria-label="공통 재생 조작">
+  <button id="play" type="button" disabled>재생</button>
+  <input id="timeline" type="range" min="0" max="0" value="0" aria-label="두 화면의 재생 시점" disabled>
+  <output id="clock" for="timeline">—</output>
+  <button id="launch" type="button" hidden>Space 입력</button>
+  <button id="bike" type="button" hidden>오토바이 제동</button>
+  <button id="walker" type="button" hidden>보행자 제동</button>
+</div>
+<main class="panes">
+  <iframe id="monitor" title="LiDAR 시연 모니터"></iframe>
+  <iframe id="space" title="LiDAR 공간 관측 지도"></iframe>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const slider = byId('timeline');
+const play = byId('play');
+let timer = null;
+
+function loadPane(id, url) {
+  const frame = byId(id);
+  return new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error('재생 화면 연결 시간 초과')), 25000);
+    frame.addEventListener('load', () => {
+      try {
+        if (frame.contentWindow.location.href === 'about:blank') return;
+        clearTimeout(timeout);
+        resolve(frame.contentWindow);
+      } catch (error) {
+        clearTimeout(timeout);
+        reject(error);
+      }
+    });
+    frame.src = url;
+  });
+}
+
+async function initialize() {
+  const [monitor, space] = await Promise.all([
+    loadPane('monitor', '/demo?run=%40combined&embed=1'),
+    loadPane('space', '/combined-space/index.html?embed=1'),
+  ]);
+  const [seekMonitor, recording] = await Promise.all([monitor.demoReplayReady, space.spaceReplay]);
+  if (!seekMonitor || !recording?.times.length) throw new Error('재생 기록 누락');
+  const {times, events} = recording;
+  byId('status').textContent = '저장된 CARLA 주행 · ' + recording.scene;
+  slider.max = times.length - 1;
+  slider.disabled = play.disabled = false;
+
+  function show(index) {
+    slider.value = index;
+    const time = times[index];
+    seekMonitor(time);
+    recording.show(index);
+    byId('clock').textContent = `${time.toFixed(2)} / ${times.at(-1).toFixed(2)}초`;
+  }
+
+  function pause() {
+    cancelAnimationFrame(timer);
+    timer = null;
+    play.textContent = '재생';
+  }
+
+  const eventIndex = time => {
+    const index = times.findIndex(frameTime => frameTime + 0.0001 >= time);
+    return index < 0 ? times.length - 1 : index;
+  };
+  for (const [id, time] of [['launch', events.launch_request_s], ['bike', events.motorcycle_brake_s],
+                            ['walker', events.walker_brake_s]]) {
+    if (!Number.isFinite(time)) continue;
+    const button = byId(id);
+    button.hidden = false;
+    button.addEventListener('click', () => { pause(); show(eventIndex(time)); });
+  }
+  slider.addEventListener('input', () => { pause(); show(Number(slider.value)); });
+  play.addEventListener('click', () => {
+    if (timer !== null) { pause(); return; }
+    if (slider.value === slider.max) show(0);
+    const startedAt = performance.now();
+    const initialTime = times[Number(slider.value)];
+    play.textContent = '일시정지';
+    const tick = now => {
+      const time = initialTime + (now - startedAt) / 1000;
+      let index = Number(slider.value);
+      while (index < times.length - 1 && times[index + 1] <= time) index++;
+      if (index !== Number(slider.value)) show(index);
+      if (index === times.length - 1) pause();
+      else timer = requestAnimationFrame(tick);
+    };
+    timer = requestAnimationFrame(tick);
+  });
+  show(Number.isFinite(events.motorcycle_brake_s) ? eventIndex(events.motorcycle_brake_s) : 0);
+}
+
+initialize().catch(() => {
+  byId('status').textContent = '재생 기록을 읽지 못했어요. 서버가 실행 중인지 확인하고 새로고침해 주세요.';
+});
+</script>
+</html>

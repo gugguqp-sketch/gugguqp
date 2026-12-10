@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiDAR 시연 모니터</title>
+<style>
+:root{color-scheme:dark;font:14px system-ui,sans-serif;background:#090f17;color:#e6f0f6;--muted:#a4b8c8;--line:#223343;--cyan:#69e1d2;--blue:#75aaff;--amber:#ffbd7a;--red:#ff8b99}
+*{box-sizing:border-box}body{max-width:960px;margin:auto;padding:clamp(10px,2vw,22px);font-variant-numeric:tabular-nums}header,.head,.legend,.readout,.result{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:13px}h1,h2,p{margin:0}h1{font-size:clamp(19px,4vw,27px)}h2{font-size:15px}header p,small,.legend,.result{color:var(--muted)}.pill{flex:none;padding:5px 9px;border:1px solid var(--line);border-radius:20px;color:var(--cyan);font-size:12px}.panel{margin-top:10px;background:#101a26;border:1px solid var(--line);border-radius:13px;overflow:hidden}.head,.legend,.result{padding:9px 13px}.map{display:block;width:100%;height:clamp(230px,39vh,400px)}.chart{display:block;width:100%;height:clamp(110px,16vh,155px)}.legend{justify-content:flex-start;flex-wrap:wrap;gap:7px 14px;font-size:12px}.key::before{content:"";display:inline-block;width:10px;height:3px;margin-right:5px;border-radius:2px;background:var(--swatch);vertical-align:middle}.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:9px 13px}.readout div+div{border-left:1px solid var(--line);padding-left:10px}strong{font-size:clamp(18px,4vw,28px);letter-spacing:-.03em;white-space:nowrap}.reason{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 13px;border-top:1px solid var(--line);color:var(--amber);min-height:32px}.moments{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:7px 13px 10px}.moments small{display:block}.moments b{font-size:14px}.result{border-top:1px solid var(--line);flex-wrap:wrap}.result b{font-size:15px;color:#e6f0f6}.result b[data-failed="true"]{color:var(--red)}.glossary{margin-top:10px;color:var(--muted);font-size:13px;padding:8px 13px}.glossary summary{cursor:pointer;color:#e6f0f6}.glossary dl{margin:8px 0 2px}.glossary dt{color:#e6f0f6;font-weight:600;margin-top:7px}.glossary dd{margin:2px 0 0;line-height:1.45}#archive{width:100%;accent-color:var(--cyan);margin:2px 0 8px} [hidden]{display:none!important}
+
+.snow-compare{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:0 13px 8px}
+.snow-compare div{display:flex;flex-wrap:wrap;gap:5px}
+.snow-compare button,.snow-control button{font:inherit;font-size:12px;padding:4px 9px;color:var(--muted);background:#0b131e;border:1px solid var(--line);border-radius:5px;cursor:pointer}
+.snow-compare button[aria-pressed="true"]{color:var(--cyan);border-color:var(--cyan)}
+.snow-control{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 13px 9px;padding:7px 9px;background:#0b131e;border:1px solid var(--line);border-radius:6px}
+.snow-control button{color:#e6f0f6;border-color:#48727b}
+.snow-control button:disabled{color:var(--muted);border-color:var(--line);cursor:default}
+.snow-error{color:var(--amber);padding:0 13px 8px;font-size:12px}
+.snow-compare output{color:var(--muted);font-size:12px}
+.driver{display:block;width:100%;height:clamp(260px,46vh,480px);background:#06101c}
+.map.tall{height:clamp(320px,64vh,660px)}
+.lane-control{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 13px 8px;padding:7px 9px;background:#0b131e;border:1px solid var(--line);border-radius:6px}
+.lane-control div{display:flex;flex-wrap:wrap;gap:5px}
+.lane-control button{font:inherit;font-size:12px;padding:4px 9px;color:var(--muted);background:#0b131e;border:1px solid var(--line);border-radius:5px;cursor:pointer}
+.lane-control button[aria-pressed="true"]{color:#ffd34d;border-color:#8a7a3c}
+.lane-control output{color:var(--muted);font-size:12px;line-height:1.45}
+.lane-alert{margin:0 13px 8px;padding:6px 9px;border-radius:6px;background:#3a1820;border:1px solid #84404c;color:#ffb3bc;font-size:13px}
+.lane-note{padding:0 13px 9px;color:var(--muted);font-size:12px;line-height:1.45}
+.lane-note b{color:#e6f0f6;font-weight:600}
+.embedded body{padding:10px 12px;max-width:none}
+.embedded .snow-control{display:none}
+.embedded .map,.embedded .map.tall{height:clamp(230px,45vh,360px)}
+.embedded .driver,.embedded .chart{height:clamp(100px,18vh,165px)}
+.turn-status{padding:8px 13px;border-top:1px solid var(--line);color:#ffd27a}
+.turn-status b{display:block;font-size:14px}.turn-status[data-stage="braking"]{color:#ff9da9}
+.turn-status[data-stage="passed"]{color:var(--cyan)}
+</style>
+<header><div><h1>LiDAR 시연 모니터</h1><p id="scenario">시연 준비 중</p></div><span id="connection" class="pill" aria-live="polite">대기</span></header>
+<input type="range" id="archive" min="0" max="0" value="0" aria-label="저장 기록 시점" hidden>
+<section class="panel">
+  <div class="head"><h2>LiDAR로 본 주변</h2><small id="clock">— s</small></div>
+  <div id="turn-status" class="turn-status" role="status" hidden><b id="turn-title"></b><small id="turn-detail"></small></div>
+  <div class="snow-control simple-hide">
+    <button id="snow-switch" type="button" aria-describedby="snow-switch-hint" disabled>눈 필터 켜기/끄기</button>
+    <small id="snow-switch-hint" role="status">눈 시연 주행 중에 조작할 수 있어요.</small>
+  </div>
+  <div class="snow-compare" id="snow-compare" hidden>
+    <div role="group" aria-label="점군 비교">
+      <button id="snow-before" type="button" aria-pressed="false">필터 전</button>
+      <button id="snow-after" type="button" aria-pressed="true">필터 후</button>
+      <button id="snow-pin" type="button" aria-pressed="false">화면 고정</button>
+    </div>
+    <output id="snow-packet"></output>
+  </div>
+  <small id="snow-error" class="snow-error" role="status" hidden></small>
+  <div class="lane-control" id="lane-control" hidden>
+    <div role="group" aria-label="차선 표시">
+      <button id="lane-show" type="button" aria-pressed="true">흐름 차선</button>
+      <button id="lane-heat" type="button" aria-pressed="true">차량 흔적</button>
+      <button id="lane-truth" type="button" aria-pressed="false">지도 정답 겹쳐보기</button>
+    </div>
+    <output id="lane-status"></output>
+  </div>
+  <p class="lane-alert" id="lane-alert" role="status" hidden></p>
+  <canvas id="driver" class="driver" aria-label="운전자 시점: LiDAR로 인식한 차선과 주변 차량" hidden></canvas>
+  <canvas id="map" class="map" aria-label="LiDAR가 잡은 점, 위험으로 본 물체, 자율차 예정 경로, LiDAR 흐름 차선"></canvas>
+  <div class="legend">
+    <span class="key simple-hide" id="point-legend" style="--swatch:#69e1d2">LiDAR가 잡은 점</span>
+    <span class="key" id="removed-legend" style="--swatch:#ff9b4c" hidden>제거한 점 일부</span>
+    <span class="key" style="--swatch:#75aaff">예정 경로</span>
+    <span class="key simple-hide" style="--swatch:#ff8b99">위험으로 본 물체</span>
+    <span class="key" id="probe-legend" style="--swatch:#ffbd7a" hidden>시야 확인 지점</span>
+    <span class="key lane-key" style="--swatch:linear-gradient(90deg,#69e1d2,#ffbd7a,#b79bff,#9be37f)" hidden>차량 흔적(색 = 진행 방향 북·남·동·서)</span>
+    <span class="key lane-key" style="--swatch:#ffd34d" hidden>중앙선 추론(점선 = 후보)</span>
+    <span class="key lane-key" style="--swatch:#e8eef5" hidden>차로 경계 추론</span>
+    <span class="key lane-key" style="--swatch:#ff5d6c" hidden>역방향 흔적·경고</span>
+    <span class="key paint-key" style="--swatch:#ffffff" hidden>차선·횡단보도 도색 반사점</span>
+    <span class="key paint-key" style="--swatch:#7dff9a" hidden>인식한 차선</span>
+    <span class="key paint-key" style="--swatch:#ffd34d" hidden>인식한 중앙선</span>
+    <span class="key" id="map-offset-legend" style="--swatch:#a9bccb" hidden>틀린 지도 경로(시험용)</span>
+    <span class="key lane-key" id="truth-legend" style="--swatch:#cfd8e3" hidden>지도 정답(평가용)</span>
+  </div>
+  <p class="lane-note" id="paint-note" hidden></p>
+  <p class="lane-note" id="lane-ego" hidden></p>
+  <p class="lane-note" id="lane-drive" hidden></p>
+  <p class="lane-note" id="lane-eval" hidden></p>
+</section>
+<section class="panel">
+  <div class="readout">
+    <div><small>실제 속도</small><br><strong id="speed">—</strong> <small>km/h</small></div>
+    <div><small>목표 속도</small><br><strong id="target">—</strong> <small>km/h</small></div>
+    <div><small>브레이크 명령</small><br><strong id="brake">—</strong> <small>%</small></div>
+  </div>
+  <p class="reason"><span id="reason">시험 시작을 기다리는 중</span><small id="evidence"></small></p>
+  <div class="head" id="occupancy-chart-head" hidden><h2>예정 경로에서 LiDAR가 아직 확인 못 한 칸</h2><small id="occupancy-count">관측 대기 중</small></div>
+  <canvas id="history" class="chart" aria-label="시간에 따른 실제 속도, 목표 속도와 브레이크 명령"></canvas>
+  <div class="legend" id="speed-chart-legend"><span class="key" style="--swatch:#69e1d2">실제 속도</span><span class="key" style="--swatch:#75aaff">목표 속도</span><span class="key" style="--swatch:#ffbd7a">브레이크 명령</span></div>
+  <div class="moments" id="moments"></div>
+  <div class="result"><span><span id="gap-label">시험 기록 · 가장 가까웠던 간격</span> <b id="gap">—</b></span><span id="gap-target" hidden></span><span id="outcome"></span></div>
+</section>
+<details class="panel glossary" id="terms">
+  <summary>수치와 표시의 뜻</summary>
+  <dl>
+    <dt>LiDAR가 잡은 점 · 첫 반사점</dt>
+    <dd>레이저가 물체에 닿아 돌아온 위치를 점으로 표시합니다. 오토바이의 첫 반사점은 시험 기록에서 오토바이 차체와 처음 일치한 점입니다. 물체를 분류한 시각은 별도로 봅니다.</dd>
+    <dt>눈 필터 전·후</dt>
+    <dd>실시간의 눈 필터 켜기·끄기는 차량에 들어가는 점군을 바꿉니다. 필터 전·후는 표시만 바꿉니다. 필터 전의 주황색은 제거한 점 일부입니다. 화면 고정 중에도 CARLA는 주행합니다.</dd>
+    <dt>예정 경로 · 위험으로 본 물체</dt>
+    <dd>파란 선은 차가 갈 길입니다. 분홍 테두리는 차가 그 길을 따라갈 때 위험하다고 판단하는 데 쓰인 물체를 표시합니다.</dd>
+    <dt>시야 확인 지점</dt>
+    <dd>북쪽 접근로에서 보이는지 확인하는 세 지점입니다. 가려진 지점 수는 시야 판단에 쓴 지점 수입니다.</dd>
+    <dt>목표 속도 · 브레이크 명령</dt>
+    <dd>목표 속도는 제어기가 정한 속도입니다. 브레이크 명령은 0~100%로, 차량에 얼마나 강하게 브레이크를 요구했는지 보여줍니다. 오토바이 비교에서는 처음 10%를 넘은 시각을 기록합니다.</dd>
+    <dt>LiDAR가 아직 확인 못 한 경로</dt>
+    <dd>차 앞 2.6~12 m의 마름모 격자 중 최근 LiDAR 샘플에 광선 통과나 반사점이 기록되지 않은 칸의 비율입니다.</dd>
+    <dt>좌회전 중 노란 표시</dt>
+    <dd>노란 경로선은 가림으로 인한 감속을, 노란 박스는 LiDAR로 확인한 접근 물체를 뜻합니다. 위험한 경로 겹침을 확인하면 분홍 박스로 표시합니다.</dd>
+    <dt>흐름 차선 · 차량 흔적</dt>
+    <dd>이 맵의 차선 도색은 화면에만 그린 선이라 LiDAR에 잡히지 않습니다. 그래서 도색 대신, LiDAR로 추적한 다른 차들이 실제로 지나간 자리를 진행 방향과 함께 쌓아 차로를 추론합니다. 색칠된 칸이 차량 흔적이고 색은 진행 방향입니다. 지도 차선·카메라·물체 종류는 쓰지 않습니다. demo-lanes는 표시·경고만 하고, demo-lanes-drive에서만 차로 유지에 씁니다.</dd>
+    <dt>중앙선 · 추정 차로 · 미관측 차로</dt>
+    <dd>반대 방향 흐름 사이에 중앙선을 놓습니다. 한쪽 흐름만 보이면 우측통행 규칙으로 그 왼쪽에 중앙선과 반대 차로를 추정합니다. 차가 지나가지 않은 차로는 방향을 정하지 않고 미관측으로 남깁니다. 중앙선 위치가 둘 이상 가능하면 점선 후보로 모두 표시합니다.</dd>
+    <dt>역방향 흔적 · 경고</dt>
+    <dd>더 많은 차량이 한 방향으로 지나간 차로에 반대 방향 흔적이 겹치면 차로로 쓰지 않고 역방향 흔적으로 따로 표시합니다. 주행 중인 후보가 반대 방향 차로에 있거나 중앙선 위에 있으면 경고합니다.</dd>
+    <dt>흐름 차선 주행 연결</dt>
+    <dd>지도 경로는 어느 길로 갈지(좌회전)만 정하고, 직선 구간에서 차로 안의 좌우 위치는 흐름 차선 중심을 따릅니다. 흐름 차선이 없거나 교차 구역 안이거나 지도와 1 m 넘게 다르면 지도 경로를 그대로 씁니다. 지도 경로 오차 시험에서는 경로를 일부러 옆으로 옮기고, 회색 점선이 그 지도 경로입니다.</dd>
+    <dt>도색 반사 차선 인식</dt>
+    <dd>차선 도료는 아스팔트보다 LiDAR 반사가 강합니다. CARLA 기본 LiDAR는 재질 반사율을 계산하지 않아, 화면 도색과 같은 정의로 반사율을 센서 모델에 추가했습니다. 인식 코드는 점의 위치와 반사 강도만 받아 밝은 노면 점(흰 점)을 모으고, 직선을 맞춰 차선(초록)과 내 차로 중심을 찾습니다. 주행 연결 시 도색 차선이 1순위, 흐름 차선이 2순위, 지도 경로가 마지막입니다.</dd>
+    <dt>지도 정답 비교</dt>
+    <dd>CARLA 지도의 차로 중심과 비교한 오차입니다. 평가에만 쓰고 추론에는 넣지 않습니다.</dd>
+    <dt>가장 가까웠던 간격</dt>
+    <dd>시험 중 자율차와 보행자 또는 오토바이 사이의 가장 짧은 거리를 CARLA 위치 기록으로 계산합니다. 물체 중심까지 거리는 별도로 표시합니다.</dd>
+  </dl>
+</details>
+<script src="/drive_demo.js"></script>
+</html>
