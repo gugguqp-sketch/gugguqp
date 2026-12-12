@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LiDAR 주차장 게이트</title>
+<style>
+  :root { color-scheme:dark; --bg:#0c141b; --surface:#131f28; --border:#2a3c47;
+          --text:#edf4f5; --muted:#a8bac4; --green:#72e1ad; --amber:#ffc276; --risk:#ff91a4; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 system-ui,sans-serif }
+  main { max-width:1060px; margin:auto; padding:24px }
+  header { display:flex; align-items:center; gap:16px; justify-content:space-between; margin-bottom:14px }
+  h1 { font-size:clamp(22px,4vw,32px); margin:0 }
+  h2 { font-size:17px; margin:0 0 10px }
+  p { margin:4px 0; color:var(--muted) }
+  a { color:var(--green); font-size:.87rem }
+  button { padding:8px 14px; border:1px solid var(--border); border-radius:7px; background:#182730;
+           color:var(--text); font:inherit; cursor:pointer }
+  button[aria-pressed=true] { border-color:var(--green); color:var(--green) }
+  button:disabled { opacity:.4; cursor:default }
+  button:focus-visible,a:focus-visible { outline:2px solid var(--green); outline-offset:3px }
+  .switch { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px }
+  .panel { padding:14px; background:var(--surface); border:1px solid var(--border); border-radius:11px; margin-bottom:12px }
+  .topline { display:flex; gap:8px 14px; align-items:baseline; justify-content:space-between; flex-wrap:wrap }
+  #decision { font-size:17px; font-weight:700; color:var(--amber) }
+  #decision[data-phase=pass] { color:var(--green) }
+  #decision[data-phase=stop] { color:var(--risk) }
+  dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:8px 0 12px }
+  dl div { background:#0e191f; padding:7px 10px; border-radius:6px }
+  dt { color:var(--muted); font-size:12px }
+  dd { margin:2px 0 0; font-size:clamp(17px,3vw,25px); font-variant-numeric:tabular-nums; font-weight:680 }
+  canvas { display:block; background:#0e191f; width:100%; height:clamp(185px,34vh,270px); border-radius:6px }
+  .key { display:flex; flex-wrap:wrap; gap:7px 18px; color:var(--muted); font-size:12px; margin-top:8px }
+  .symbol { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:5px }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums }
+  th,td { padding:7px 8px; text-align:left; border-bottom:1px solid var(--border) }
+  th { color:var(--muted); font-weight:500; font-size:12px }
+  tbody tr:last-child td { border:0 }
+  td:last-child { font-weight:700 }
+  @media(max-width:520px) { main { padding:12px } th,td { padding:6px 3px; font-size:11px } header { flex-wrap:wrap } }
+</style>
+<main>
+  <header>
+    <div>
+      <h1>LiDAR로 확인하는 주차장 게이트</h1>
+      <p id="scenario">좌회전 후 건물 안 내리막 · 가로봉 아래 통과 여유 확인</p>
+    </div>
+    <a href="/demo">교차로 모니터 ↗</a>
+  </header>
+  <div class="switch" aria-label="표시할 장면">
+    <button data-view="live" aria-pressed="true">실시간</button>
+    <button data-view="high" disabled aria-pressed="false">높은 차단봉 기록</button>
+    <button data-view="low" disabled aria-pressed="false">낮은 차단봉 기록</button>
+    <button data-view="unknown" hidden disabled aria-pressed="false">관측 없음 기록</button>
+  </div>
+  <section class="panel">
+    <div class="topline">
+      <h2>옆에서 본 LiDAR 점군</h2>
+      <span id="decision" aria-live="polite">시연 대기</span>
+    </div>
+    <dl>
+      <div><dt id="slot-1">LiDAR가 잰 차단봉 아랫면</dt><dd id="estimate">—</dd></div>
+      <div><dt id="slot-2">차량 지붕 높이</dt><dd id="roof">—</dd></div>
+      <div><dt id="slot-3">지붕 위 여유</dt><dd id="gap">—</dd></div>
+    </dl>
+    <canvas id="profile" aria-label="가로축은 차량 앞 거리, 세로축은 해당 지점 노면에서 잰 높이"></canvas>
+    <div class="key">
+      <span><i class="symbol" style="background:#708a99"></i>LiDAR 반사점</span>
+      <span><i class="symbol" style="background:#ffc276"></i>차단봉 반사점</span>
+      <span><i class="symbol" style="background:#83c8fe"></i>차량 지붕 높이</span>
+      <span><i class="symbol" style="background:#72e1ad"></i>통과에 필요한 높이 (지붕 + 18cm)</span>
+    </div>
+    <p id="note">경사로에서는 LiDAR가 본 노면을 따라 높이의 기준을 맞춥니다.</p>
+  </section>
+  <section class="panel">
+    <h2 id="result-title">같은 위치에서 높이만 바꿔 비교</h2>
+    <table>
+      <thead id="result-head"><tr><th>장면</th><th>설치 높이</th><th>LiDAR 측정</th><th>지붕 위 여유</th><th>결과</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+'use strict';
+const names = {auto:'자동 차단봉',high:'높은 차단봉', low:'낮은 차단봉', unknown:'가려진 점군'};
+const outcomes = {entry:'지하주차장 진입 완료','entry-unverified':'진입 기록 확인 필요',pass:'통과', stop:'정지', 'unknown-stop':'관측 부족으로 정지', timeout:'시간 초과', collision:'접촉', error:'실행 오류'};
+const byId = id => document.getElementById(id);
+const eventLabels = {
+  closed_observed_s:'LiDAR 닫힌 봉 관측', vehicle_stopped_s:'자율차 정지',
+  lift_s:'봉 상승 시작', fully_raised_s:'봉이 다 올라감',
+  lidar_clear_s:'LiDAR 통과 공간 확인', crossed_s:'자율차가 게이트 통과'
+};
+const buttons = [...document.querySelectorAll('[data-view]')];
+const canvas = byId('profile');
+const ctx = canvas.getContext('2d');
+const metres = value => Number.isFinite(value) ? value.toFixed(2) + ' m' : '—';
+let view = 'live';
+let state = {live:null, cases:{}};
+let lastRun;
+let lastBody;
+buttons.forEach(button => button.addEventListener('click', () => { view = button.dataset.view; render(); }));
+
+function draw(frame) {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const dpi = window.devicePixelRatio || 1;
+  canvas.width = w*dpi;
+  canvas.height = h*dpi;
+  ctx.scale(dpi,dpi);
+  const left=45, top=19, right=w-20, bottom=h-41;
+  const x = value => left + value/20*(right-left);
+  const y = value => bottom - value/4*(bottom-top);
+  function line(x1,y1,x2,y2,color,dash=[]) {
+    ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;
+    ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+  }
+  ctx.fillStyle='#a8bac4';
+  ctx.font='11px system-ui';
+  for (let m=0;m<=4;m++) {
+    line(left,y(m),right,y(m),'#283d49');
+    ctx.fillText(String(m),left-15,y(m)+4);
+  }
+  for (let m=0;m<=20;m+=5) {
+    line(x(m),top,x(m),bottom,'#22343f');
+    ctx.fillText(String(m),x(m)-5,bottom+16);
+  }
+  ctx.fillText('노면 위 높이 (m)',left+3,12);
+  ctx.fillText('차량 앞 거리 (m)',left+(right-left)/2-34,h-5);
+  if (!frame) return;
+  const roof=frame.roof_height_m;
+  if (Number.isFinite(roof)) {
+    line(left,y(roof),right,y(roof),'#83c8fe',[5,4]);
+    line(left,y(roof+frame.margin_m),right,y(roof+frame.margin_m),'#72e1ad',[5,4]);
+  }
+  for (const [distance,height] of frame.points || []) {
+    if (distance<0 || distance>20 || height<-.1 || height>4) continue;
+    const highlighted=Number.isFinite(frame.beam_distance_m) &&
+      Math.abs(frame.beam_distance_m-distance)<.48 && height>.65 && height<3;
+    ctx.fillStyle=highlighted?'#ffc276':'#708a99';
+    ctx.fillRect(x(distance)-1,y(Math.max(0,height))-1,highlighted?3:2,highlighted?3:2);
+  }
+}
+
+function render() {
+  const rows=state.cases || {};
+  buttons.forEach(button => {
+    const key=button.dataset.view;
+    button.disabled=key!=='live' && !rows[key]?.profile;
+    button.hidden = (key !== 'live' && state.live?.mode === 'auto') ||
+                    (key==='unknown' && !rows[key]);
+    button.setAttribute('aria-pressed',String(key===view));
+  });
+  const saved = view==='live' ? null : rows[view];
+  const frame = saved?.profile || state.live;
+  const phase = byId('decision');
+  const liveMode = frame?.mode;
+  const title = names[liveMode] || '';
+  const statuses = {pass:'통과 여유 확인',stop:'차량 지붕과 겹쳐 정지',measuring:'차단봉 높이 확인 중'};
+  const current = state.finished ? rows[liveMode] : null;
+  let description = frame?.turn_completed === false ? '좌회전해 내리막에 진입 중' : statuses[frame?.decision];
+  if (saved || current) description = outcomes[(saved || current).status] || '검사 중';
+  const automated = liveMode === 'auto';
+  const liveSteps = {
+    approach:'차단봉에 접근 중', waiting:'내려간 봉 앞에서 정지', confirm:'봉이 올라가며 통과 공간 확인 중',
+    entry:'LiDAR 확인 완료 · 출발', downhill:'좌회전 후 내리막 진입', deck:'지하 주차층 도착'
+  };
+  if (automated && !current) description = liveSteps[frame.gate_stage];
+  phase.textContent = frame ? [title, description].filter(Boolean).join(' · ') : '시연 대기';
+  phase.dataset.phase = frame?.decision || '';
+  if (automated) {
+    byId('slot-1').textContent = '입구 LiDAR 차단점';
+    byId('slot-2').textContent = '빛이 통과한 구역';
+    byId('slot-3').textContent = '차단봉 각도 · 시뮬레이션';
+    byId('estimate').textContent = frame.gate_blocking_points + '점';
+    byId('roof').textContent = frame.gate_ray_groups.filter(n => n>=2).length + ' / 4';
+    byId('gap').textContent = frame.gate_angle_deg.toFixed(0) + '°';
+    byId('scenario').textContent = '용암 서쪽 교차로 · 자동 차단봉 · 지하 진입';
+    byId('note').textContent = '차량은 차로의 네 구역에 LiDAR 광선이 통과하는지 확인한 뒤 다시 출발합니다.';
+  } else {
+    byId('slot-1').textContent = 'LiDAR가 잰 차단봉 아랫면';
+    byId('slot-2').textContent = '차량 지붕 높이';
+    byId('slot-3').textContent = '지붕 위 여유';
+    byId('estimate').textContent = metres(saved?.estimated_height_m ?? frame?.confirmed_height_m ?? frame?.detected_height_m);
+    byId('roof').textContent = metres(frame?.roof_height_m);
+    byId('gap').textContent = metres(saved?.estimated_clearance_m ?? frame?.clearance_m);
+    byId('note').textContent = frame && Number.isFinite(frame.road_grade_pct) && Math.abs(frame.road_grade_pct)>.5
+      ? '관측한 노면 경사 ' + frame.road_grade_pct.toFixed(1) + '% · 차단봉 바로 아래 노면에서 높이를 계산'
+      : '경사로에서는 LiDAR가 본 노면을 따라 높이의 기준을 맞춥니다.';
+    byId('scenario').textContent = frame?.scene === 'straight'
+      ? '평지에서 높이 추정과 차량 반응 확인'
+      : '좌회전 후 건물 안 내리막 · 차단봉 아래 통과 여유 확인';
+  }
+  const body=byId('results');
+  body.replaceChildren();
+  byId('result-title').textContent = automated ? '장면별 기록' : '같은 위치에서 높이만 바꿔 비교';
+  byId('result-head').hidden = automated;
+  function addRow(values) {
+    const tr=document.createElement('tr');
+    for (const value of values) {
+      const td=document.createElement('td');
+      td.textContent=value;
+      tr.append(td);
+    }
+    body.append(tr);
+  }
+  if (automated) {
+    for (const [key,t] of Object.entries(frame.gate_events).filter(([name]) => eventLabels[name]).sort((a,b) => a[1]-b[1])) {
+      addRow([eventLabels[key], t.toFixed(2)+'초']);
+    }
+    draw(frame);
+    return;
+  }
+  for (const mode of ['high','low','unknown']) {
+    const run=rows[mode];
+    if (!run && mode==='unknown') continue;
+    addRow([names[mode],metres(run?.placed_height_m),metres(run?.estimated_height_m),
+            metres(run?.estimated_clearance_m),outcomes[run?.status]||'대기']);
+  }
+  draw(frame);
+}
+async function poll() {
+  try {
+    const response=await fetch('/api/clearance',{cache:'no-store'});
+    if (response.ok) {
+      const body=await response.text();
+      if (body!==lastBody) {
+        const next=JSON.parse(body);
+        if (lastRun!==next.run) view='live';
+        lastRun=next.run;
+        lastBody=body;
+        state=next;
+        render();
+      }
+    }
+  } catch (_) {
+    byId('decision').textContent='모니터 연결 확인 중';
+  } finally {
+    setTimeout(poll,300);
+  }
+}
+window.addEventListener('resize',render);
+render();
+poll();
+</script>
+</html>

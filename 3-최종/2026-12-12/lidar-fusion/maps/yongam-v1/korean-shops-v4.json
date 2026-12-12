@@ -1,0 +1,48 @@
+{
+  "version": 4,
+  "layout": "korean-shops",
+  "description": "정돈된 저층 원본 모델·배율 중심 보정·원래 창문 유지·옆면 간판/문 윤곽",
+  "building_mix": [
+    {
+      "asset": "/Game/Carla/Static/Building/SM_Block10_3.SM_Block10_3",
+      "scale": 0.9
+    },
+    {
+      "asset": "/Game/Carla/Static/Building/SM_Block10_2.SM_Block10_2",
+      "scale": 0.6
+    },
+    {
+      "asset": "/Game/Carla/Static/Building/SM_Block10_1.SM_Block10_1",
+      "scale": 0.5
+    }
+  ],
+  "name_sources": [
+    "https://www.mega-mgccoffee.com/",
+    "https://www.genesiskorea.co.kr/company/summary.asp"
+  ],
+  "fictional_names": [
+    "오늘국밥",
+    "리셋 PC방",
+    "용암 당구클럽",
+    "포커스 독서실",
+    "골목포차",
+    "한결부동산",
+    "마음 영어학원",
+    "봄날 헤어",
+    "용암 약국",
+    "온기 식당"
+  ],
+  "refurbish": false,
+  "neutral_texture": false,
+  "side_signs": true,
+  "approach_building": {
+    "asset": "/Game/Carla/Static/Building/SM_Apartment02_1.SM_Apartment02_1",
+    "scale": 1.3
+  },
+  "approach_stations": [
+    -57,
+    -40,
+    40,
+    57
+  ]
+}

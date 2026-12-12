@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiDAR 공간 관측 재생</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #10191d; color: #ebf4f3; }
+  body { max-width: 960px; margin: 36px auto; padding: 0 18px 32px; }
+  h1 { margin: 0; font-size: clamp(1.55rem, 4vw, 2.25rem); }
+  p { line-height: 1.55; }
+  .muted { color: #a7bdc3; }
+  .controls, .legend, .values { display: flex; flex-wrap: wrap; gap: .65rem 1rem; align-items: center; }
+  .controls { margin: 18px 0 10px; }
+  button, select { padding: 7px 9px; border: 1px solid #4a626b; border-radius: 5px; background: #203239; }
+  button { cursor: pointer; }
+  input[type=range] { flex: 1 1 190px; accent-color: #72d9bb; }
+  .legend { margin: 10px 0 14px; font-size: .9rem; }
+  .legend i { display: inline-block; height: .65em; width: .65em; margin-right: 5px; border-radius: 1px; }
+  .values { padding: 13px 0; color: #d6e9e7; }
+  .values strong { color: #f8fcfb; margin-left: .25em; }
+  canvas { display: block; width: 100%; height: auto; border: 1px solid #415760; border-radius: 6px; }
+  a { color: #9bcaff; }
+  .embedded body { box-sizing: border-box; max-width: none; margin: 0; padding: 10px 12px; }
+  .embedded h1 { font-size: clamp(19px, 4vw, 27px); }
+  .embedded p { margin: .5rem 0; font-size: .85rem; }
+  .embedded .controls, .embedded .legend { margin: 9px 0; gap: .4rem .8rem; font-size: .85rem; }
+  .embedded .playback { display: none; }
+  .embedded #map { box-sizing: border-box; }
+  .embedded #counts { padding: 9px 0 2px; font-size: .9rem; }
+</style>
+<main>
+  <h1 id="scene">LiDAR가 확인한 공간과 사각지대</h1>
+  <p class="muted">CARLA LiDAR 기록의 높이와 시간을 바꿔 신호가 닿은 범위를 확인할 수 있습니다.</p>
+  <div class="controls">
+    <button id="play" class="playback" type="button">재생</button>
+    <input id="timeline" class="playback" type="range" min="0" value="0" aria-label="재생 시점">
+    <output id="time" for="timeline"></output>
+    <label>노면 위 <select id="height"></select></label>
+    <label><input type="checkbox" id="walker" checked> 보행자·오토바이 실제 위치</label>
+  </div>
+  <div class="controls">
+    <button id="before" class="playback" type="button">보행 시작 직전</button>
+    <button id="launch" class="playback" type="button" hidden>Space 입력 순간</button>
+    <button id="bike-brake" class="playback" type="button" hidden>오토바이 제동</button>
+    <button id="walker-brake" class="playback" type="button" hidden>보행자 제동</button>
+    <button id="braking" class="playback" type="button">정지 판단 무렵</button>
+    <button id="after" class="playback" type="button">첫 정지 판단이 풀린 뒤</button>
+    <label><input type="checkbox" id="hits"> 반사점만 표시</label>
+  </div>
+  <div class="legend">
+    <span><i style="background:#f59980"></i>반사점이 닿음</span>
+    <span><i style="background:#3c8c80"></i>광선이 지나감</span>
+    <span><i style="background:#26363e"></i>관측 근거 없음</span>
+    <span><i style="background:#8bbcff"></i>예정 경로</span>
+    <span><i style="background:#f6e18e"></i>보행자 위치</span>
+    <span id="bike-key" hidden><i style="background:#d3abff"></i>오토바이 위치</span>
+  </div>
+  <canvas id="map" width="1000" height="400" aria-label="LiDAR 공간 관측 지도"></canvas>
+  <div class="values" id="counts"></div>
+  <p class="muted" id="diagnostic" hidden></p>
+  <p class="muted" id="cell">지도에서 칸을 누르면 이 높이의 관측 상태가 표시됩니다.</p>
+  <p class="muted">집계는 예정 경로를 따라 2.6–12m 구간의 주행 폭에 속한 칸 기준입니다. 지도는 합성 눈을 더하기 전 센서 기록으로 계산합니다. 눈 필터 상태와 정지 판단, 보행자·오토바이 위치는 원래 주행 기록입니다.</p>
+  <p><a href="path-evidence.csv">경로 관측 CSV</a> · <a href="summary.json">재생 요약</a> · <a href="https://www.youtube.com/watch?v=ODSJsviD_SU&amp;t=4331s">Tesla AI Day 공개 발표</a></p>
+</main>
+<script id="record" type="application/json">__OCCUPANCY_DATA__</script>
+<script>
+const data = JSON.parse(document.getElementById('record').textContent);
+const id = name => document.getElementById(name);
+const canvas = id('map');
+const embedded = new URLSearchParams(location.search).get('embed') === '1' && window.parent !== window;
+if (embedded) {
+  document.documentElement.classList.add('embedded');
+  canvas.width = 780;
+  canvas.height = 490;
+}
+const ctx = canvas.getContext('2d');
+const slider = id('timeline');
+const height = id('height');
+const names = {west_truck: '트럭 뒤 오토바이와 밴 뒤 보행자', west_rear: '후방 추월 오토바이와 밴 뒤 보행자'};
+if (!embedded && names[data.scene]) id('scene').textContent = names[data.scene] + ' · LiDAR 공간 재생';
+id('launch').hidden = data.launch_request_s === null;
+id('bike-key').hidden = !names[data.scene];
+const events = data.events || {};
+for (const [idName, stamp] of [['bike-brake', events.motorcycle_brake_s], ['walker-brake', events.walker_brake_s]]) {
+  if (Number.isFinite(stamp)) {
+    id(idName).hidden = false;
+    id(idName).addEventListener('click', () => jump(stamp));
+  }
+}
+const [x0, y0, x1, y1] = data.box;
+const nx = x1 - x0, ny = y1 - y0;
+const unit = Math.min((canvas.width - 32) / nx, (canvas.height - 32) / ny);
+const ox = (canvas.width - nx * unit) / 2, oy = (canvas.height - ny * unit) / 2;
+const pos = ([x, y]) => [ox + (x / data.resolution - x0) * unit,
+                         oy + (y1 - y / data.resolution) * unit];
+slider.max = data.frames.length - 1;
+for (const [i, h] of data.layers.entries()) {
+  const option = new Option(h.toFixed(1) + ' m', i);
+  height.append(option);
+}
+height.value = 2;
+
+function paintCells(cells, color) {
+  ctx.fillStyle = color;
+  for (const index of cells) {
+    ctx.fillRect(ox + (index % nx) * unit, oy + (ny - Math.floor(index / nx) - 1) * unit, unit - .5, unit - .5);
+  }
+}
+
+let selected = null;
+const stateLabel = {hit: '반사점이 닿음', passed: '광선이 지나감', unknown: '관측 근거 없음'};
+
+function draw() {
+  const frame = data.frames[Number(slider.value)];
+  const layer = Number(height.value);
+  ctx.fillStyle = '#15232b';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#26363e';
+  ctx.fillRect(ox, oy, nx * unit, ny * unit);
+  const [hits, rays] = frame.layers[layer];
+  if (!id('hits').checked) paintCells(rays, '#3c8c80');
+  paintCells(hits, '#f59980');
+  const [start, ...rest] = frame.path.map(pos);
+  ctx.strokeStyle = '#8bbcff';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([8, 6]);
+  ctx.beginPath();
+  ctx.moveTo(...start);
+  for (const point of rest) ctx.lineTo(...point);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  const [x, y] = pos(frame.ego);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(-frame.ego[2] * Math.PI / 180);
+  ctx.fillStyle = '#84aefd';
+  ctx.fillRect(-2.4 / data.resolution * unit, -1.08 / data.resolution * unit,
+               4.8 / data.resolution * unit, 2.16 / data.resolution * unit);
+  ctx.fillStyle = '#18283e';
+  ctx.fillRect(1.6 / data.resolution * unit, -1.08 / data.resolution * unit,
+               .5 / data.resolution * unit, 2.16 / data.resolution * unit);
+  ctx.restore();
+  if (id('walker').checked && frame.walker) {
+    const [wx, wy] = pos(frame.walker);
+    ctx.strokeStyle = '#f6e18e';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(wx, wy, 8, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  if (id('walker').checked && frame.bike) {
+    const [bx, by] = pos(frame.bike);
+    ctx.strokeStyle = '#d3abff';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(bx - 5, by - 5, 10, 10);
+  }
+  id('diagnostic').hidden = !frame.coverage;
+  if (frame.coverage) {
+    const state = frame.coverage.hold ? '앞쪽 관측 부족 · 정지 요청' :
+      frame.coverage.ready ? '앞쪽 관측 확인' : '앞쪽 관측 확인 중';
+    id('diagnostic').textContent = (frame.snow_mode === 'hybrid' ? '눈 필터 켬' :
+      frame.snow_mode === 'raw' ? '눈 필터 끔' : '합성 눈 없음') + ' · ' + state;
+  }
+  const describe = index => stateLabel[hits.includes(index) ? 'hit' : rays.includes(index) ? 'passed' : 'unknown'];
+  if (selected !== null) {
+    const [, iy, ix] = selected;
+    ctx.strokeStyle = '#faf7cd';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(ox + ix * unit, oy + (ny - iy - 1) * unit, unit, unit);
+    id('cell').textContent = '선택한 칸 · ' + describe(selected[0]);
+  } else if (id('walker').checked && frame.walker) {
+    const [wx, wy] = frame.walker;
+    const ix = Math.floor(wx / data.resolution) - x0;
+    const iy = Math.floor(wy / data.resolution) - y0;
+    id('cell').textContent = '보행자 위치의 격자 · ' + describe(iy * nx + ix);
+  } else {
+    id('cell').textContent = '지도에서 칸을 누르면 관측 상태가 표시됩니다.';
+  }
+  id('time').textContent = frame.t.toFixed(2) + '초' + (frame.stopped ? ' · 기존 기록 정지 판단' : '');
+  id('counts').textContent = frame.counts[layer].map((n, i) =>
+    ['반사점', '광선 통과', '관측 근거 없음'][i] + ' ' + n + '칸').join('　·　');
+}
+
+function jump(t) {
+  const index = data.frames.findIndex(f => f.t >= t);
+  slider.value = index >= 0 ? index : slider.max;
+  draw();
+}
+
+let timer = null;
+function stopPlayback() {
+  clearInterval(timer);
+  timer = null;
+  id('play').textContent = '재생';
+}
+id('play').addEventListener('click', () => {
+  if (timer !== null) {
+    stopPlayback();
+    return;
+  }
+  if (slider.value === slider.max) slider.value = 0;
+  id('play').textContent = '일시정지';
+  timer = setInterval(() => {
+    slider.value = Number(slider.value) + 1;
+    draw();
+    if (slider.value === slider.max) stopPlayback();
+  }, 100);
+});
+for (const name of ['timeline', 'height', 'hits', 'walker']) id(name).addEventListener('input', draw);
+canvas.addEventListener('click', event => {
+  const bounds = canvas.getBoundingClientRect();
+  const ix = Math.floor(((event.clientX - bounds.left) * canvas.width / bounds.width - ox) / unit);
+  const iy = ny - 1 - Math.floor(((event.clientY - bounds.top) * canvas.height / bounds.height - oy) / unit);
+  selected = ix >= 0 && ix < nx && iy >= 0 && iy < ny ? [iy * nx + ix, iy, ix] : null;
+  draw();
+});
+id('before').addEventListener('click', () => jump(Math.max(0., (data.walker_input_s ?? 0.) - .3)));
+id('launch').addEventListener('click', () => jump(data.launch_request_s ?? 0.));
+id('braking').addEventListener('click', () => jump(data.first_stop_s ?? 0.));
+id('after').addEventListener('click', () => {
+  const resumed = data.frames.find(f => f.t > (data.first_stop_s ?? 0.) && !f.stopped);
+  jump(resumed?.t ?? data.frames.at(-1).t);
+});
+if (embedded) {
+  window.spaceReplay = {
+    scene: names[data.scene] || 'CARLA 주행',
+    times: data.frames.map(frame => frame.t),
+    events: { ...events, launch_request_s: data.launch_request_s, walker_input_s: data.walker_input_s },
+    show(index) {
+      slider.value = index;
+      draw();
+    },
+  };
+}
+jump(Math.max(0., (data.walker_input_s ?? 0.) - .3));
+</script>
+</html>
