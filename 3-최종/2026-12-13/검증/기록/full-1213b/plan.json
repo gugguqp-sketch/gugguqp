@@ -1,0 +1,29 @@
+[
+  {
+    "case_id": "T28",
+    "scope": "full",
+    "space_frame": 65,
+    "walker_x_trigger": -24,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "T29",
+    "scope": "full",
+    "space_frame": 20,
+    "walker_x_trigger": -18,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "T30",
+    "scope": "full",
+    "space_frame": 52,
+    "walker_x_trigger": -23,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  }
+]

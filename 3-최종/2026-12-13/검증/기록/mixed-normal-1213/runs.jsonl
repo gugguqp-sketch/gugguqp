@@ -1,0 +1,2 @@
+{"case_id": "R00000000000004bd-01", "scope": "full", "space_frame": 82, "walker_x_trigger": -20.1, "run": false, "bike_seed": 7, "snow_seed": 72, "folder": "demo-cross-truck-parking-20261213-055014-129574", "exit_code": 0, "outcome": "completed"}
+{"case_id": "R00000000000004bd-02", "scope": "full", "space_frame": 33, "walker_x_trigger": -25.9, "run": false, "bike_seed": 7, "snow_seed": 72, "folder": "demo-cross-truck-parking-20261213-055202-130454", "exit_code": 1, "outcome": "error"}

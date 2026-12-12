@@ -1,0 +1,119 @@
+[
+  {
+    "case_id": "T14",
+    "scope": "segment",
+    "space_frame": 0,
+    "walker_x_trigger": -21,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "T15",
+    "scope": "segment",
+    "space_frame": 34,
+    "walker_x_trigger": -21,
+    "run": true,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "T16",
+    "scope": "segment",
+    "space_frame": 0,
+    "walker_x_trigger": -24,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "T17",
+    "scope": "segment",
+    "space_frame": 34,
+    "walker_x_trigger": -24,
+    "run": true,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "T18",
+    "scope": "segment",
+    "space_frame": 0,
+    "walker_x_trigger": -26,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "T19",
+    "scope": "segment",
+    "space_frame": 34,
+    "walker_x_trigger": -26,
+    "run": true,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "T20",
+    "scope": "segment",
+    "space_frame": 52,
+    "walker_x_trigger": -23,
+    "run": false,
+    "bike_seed": 17,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "T21",
+    "scope": "segment",
+    "space_frame": 34,
+    "walker_x_trigger": -18,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "T22",
+    "scope": "segment",
+    "space_frame": 34,
+    "walker_x_trigger": -21,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "T23",
+    "scope": "segment",
+    "space_frame": 34,
+    "walker_x_trigger": -24,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "T24",
+    "scope": "segment",
+    "space_frame": 34,
+    "walker_x_trigger": -26,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "T25",
+    "scope": "segment",
+    "space_frame": 87,
+    "walker_x_trigger": null,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "T26",
+    "scope": "segment",
+    "space_frame": 89,
+    "walker_x_trigger": null,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  }
+]

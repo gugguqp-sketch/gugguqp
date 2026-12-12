@@ -1,0 +1,29 @@
+[
+  {
+    "case_id": "R54eb14a286a8deb6-01",
+    "scope": "full",
+    "space_frame": 30,
+    "walker_x_trigger": -19.7,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "R54eb14a286a8deb6-02",
+    "scope": "full",
+    "space_frame": 59,
+    "walker_x_trigger": -26.0,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "R54eb14a286a8deb6-03",
+    "scope": "full",
+    "space_frame": 82,
+    "walker_x_trigger": -22.1,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "mode": "auto",
+  "expected": "entry",
+  "collisions": [],
+  "status": "error",
+  "parked_cars": 9,
+  "handoff": {
+    "sim_s": 23.05,
+    "frame": 33242,
+    "x": -40.1563835144043,
+    "y": -1.650261402130127,
+    "speed_m_s": 5.136117547389796
+  },
+  "background_cross_delay_s": 0.0,
+  "placed_height_m": 1.04,
+  "roof_height_m": 1.4815665244823322,
+  "min_expected_clearance_m": 0.18,
+  "control_speed_m_s": 2.0,
+  "lidar_rotation_hz": 10,
+  "ego_actor_id": 2292,
+  "lidar_actor_id": 2312,
+  "used_lidar_data": true,
+  "scene": "garage",
+  "actors_restored": true,
+  "verified": false
+}

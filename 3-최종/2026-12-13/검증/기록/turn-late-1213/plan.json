@@ -1,0 +1,11 @@
+[
+  {
+    "case_id": "R00000000000004bd-01",
+    "scope": "full",
+    "space_frame": 82,
+    "walker_x_trigger": -20.1,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  }
+]
