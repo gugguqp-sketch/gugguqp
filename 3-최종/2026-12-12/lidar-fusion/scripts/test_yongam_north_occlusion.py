@@ -11,6 +11,23 @@ class TurnPassageTest(unittest.TestCase):
         return dict(id=track_id, hits=5, observed=observed, velocity_confirmed=True,
                     age_s=0., vy=8., lo=(-2., y, .6), hi=(-1.4, y + .8, 1.2))
 
+    def test_manual_turn_requires_observed_motion_for_extra_slowdown(self):
+        sight = NorthOcclusion(((0., 10.),))
+        sight.samples = [(.1, ['blocked'])]
+        self.assertTrue(sight.blocked_approach(.1))
+        for i in range(1, 6):
+            sight.watch_crossing(i / 10., self.window, [dict(self.track(1, -4.), vy=0.)])
+            self.assertFalse(sight.needs_caution(.6, require_motion=True))
+        self.assertTrue(sight.needs_caution(.6, require_motion=False))
+        sight.watch_crossing(.6, self.window, [self.track(2, -3.)])
+        self.assertTrue(sight.needs_caution(.6, require_motion=True))
+        sight.watch_crossing(.65, self.window, [])
+        self.assertTrue(sight.needs_caution(.65, require_motion=True))
+        self.assertFalse(sight.needs_caution(.83, require_motion=True))
+        sight.watch_crossing(.85, self.window, [self.track(2, -1.)])
+        sight.watch_crossing(.95, self.window, [self.track(2, 8.)])
+        self.assertFalse(sight.needs_caution(.95, require_motion=True))
+
     def test_slow_while_hidden_or_temporarily_lost(self):
         sight = NorthOcclusion(())
         self.assertEqual(sight.crossing_limit(3.5, 0.), .9)

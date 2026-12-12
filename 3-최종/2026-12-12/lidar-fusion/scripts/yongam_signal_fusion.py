@@ -179,17 +179,19 @@ class SignalReader:
 class MarketApproach:
     """직선 끝의 지도 정지선까지 감속하고 두 센서의 녹색 확인으로만 통과한다."""
 
-    def __init__(self, world, owned, vehicle, stop, output):
+    def __init__(self, world, owned, vehicle, stop, output, *, stop_margin_m=STOP_MARGIN_M):
         self.world = world
         self.owned = owned
         self.vehicle = vehicle
         self.stop = stop
         self.output = output
         self.reader = None
+        self.stop_margin_m = stop_margin_m
         self.events = {}
         self.allowed = False
         self.stopped_gap = None
         self.passed = False
+        self.committed = False
 
     def limit(self, now, frame, dt, gap, speed, target):
         if self.passed or gap > 30:
@@ -201,21 +203,27 @@ class MarketApproach:
             self.events['crossed'] = round(now, 3)
             self.reader.close()
             return target
+        if self.committed:
+            return target
         if self.reader is None:
             self.reader = SignalReader(self.world, self.owned, self.vehicle, self.stop, self.output)
         self.allowed = self.reader.update(frame, dt, now)
         if frame % 3 == 0:
             self.reader.draw(self.world.debug)
         if self.allowed:
+            if gap <= 2.5:
+                # 문턱에 가까워지면 신호등이 카메라 화각 위로 벗어난다.
+                # 여유가 남아 있을 때부터 녹색이 연속 확인된 주행만 통과를 끝낸다.
+                self.committed = True
             if 'release' not in self.events:
                 self.events['release'] = round(now, 3)
                 print('마트 앞 녹색 신호 3회 연속 확인 · 직진', flush=True)
             return target
-        if speed < .08 and gap < 4. and self.stopped_gap is None:
+        if speed < .08 and gap < self.stop_margin_m + 2. and self.stopped_gap is None:
             self.events['stopped'] = round(now, 3)
             self.stopped_gap = round(gap, 3)
             print(f'마트 앞 정지선까지 {gap:.2f} m · 신호 확인 중', flush=True)
-        return min(target, math.sqrt(2*2.1*max(0., gap-STOP_MARGIN_M)))
+        return min(target, math.sqrt(2*2.1*max(0., gap-self.stop_margin_m)))
 
     def record(self, gap):
         reader = self.reader

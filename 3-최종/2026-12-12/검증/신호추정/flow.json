@@ -1,0 +1,708 @@
+{
+  "green-departure": [
+    {
+      "time_s": 0.0,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.15,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.3,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.45,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.6,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.75,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.9,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.05,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.2,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.35,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.5,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.65,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.8,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.95,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.1,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.25,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.4,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.55,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.7,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.85,
+      "reference": "green",
+      "estimate": "green",
+      "motion": [
+        -107.74,
+        -1.65,
+        1.8
+      ]
+    },
+    {
+      "time_s": 3.0,
+      "reference": "green",
+      "estimate": "green",
+      "motion": [
+        -108.28,
+        -1.65,
+        2.4
+      ]
+    },
+    {
+      "time_s": 3.15,
+      "reference": "green",
+      "estimate": "green",
+      "motion": [
+        -108.93,
+        -1.65,
+        3.1
+      ]
+    },
+    {
+      "time_s": 3.3,
+      "reference": "green",
+      "estimate": "green",
+      "motion": [
+        -109.555,
+        -1.74,
+        3.5
+      ]
+    },
+    {
+      "time_s": 3.45,
+      "reference": "green",
+      "estimate": "green",
+      "motion": [
+        -110.48,
+        -1.65,
+        4.2
+      ]
+    },
+    {
+      "time_s": 3.6,
+      "reference": "green",
+      "estimate": "green",
+      "motion": [
+        -111.34,
+        -1.65,
+        4.8
+      ]
+    },
+    {
+      "time_s": 3.75,
+      "reference": "green",
+      "estimate": "green",
+      "motion": [
+        -112.4,
+        -1.65,
+        5.5
+      ]
+    },
+    {
+      "time_s": 3.9,
+      "reference": "green",
+      "estimate": "green",
+      "motion": [
+        -113.27,
+        -1.65,
+        5.8
+      ]
+    },
+    {
+      "time_s": 4.05,
+      "reference": "green",
+      "estimate": "green",
+      "motion": [
+        -114.67,
+        -1.65,
+        6.8
+      ]
+    },
+    {
+      "time_s": 4.2,
+      "reference": "green",
+      "estimate": "green",
+      "motion": [
+        -115.22,
+        -1.65,
+        6.3
+      ]
+    },
+    {
+      "time_s": 4.35,
+      "reference": "green",
+      "estimate": "green",
+      "motion": [
+        -117.305,
+        -1.65,
+        8.0
+      ]
+    },
+    {
+      "time_s": 4.5,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 4.65,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 4.8,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 4.95,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    }
+  ],
+  "red-departure": [
+    {
+      "time_s": 0.0,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.15,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.3,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.45,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.6,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.75,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.9,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.05,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.2,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.35,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.5,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.65,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.8,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.95,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.1,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.25,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.4,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.55,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.7,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.85,
+      "reference": "red",
+      "estimate": "green",
+      "motion": [
+        -107.74,
+        -1.65,
+        1.8
+      ]
+    },
+    {
+      "time_s": 3.0,
+      "reference": "red",
+      "estimate": "green",
+      "motion": [
+        -108.28,
+        -1.65,
+        2.4
+      ]
+    },
+    {
+      "time_s": 3.15,
+      "reference": "red",
+      "estimate": "green",
+      "motion": [
+        -108.93,
+        -1.65,
+        3.1
+      ]
+    },
+    {
+      "time_s": 3.3,
+      "reference": "red",
+      "estimate": "green",
+      "motion": [
+        -109.555,
+        -1.74,
+        3.5
+      ]
+    },
+    {
+      "time_s": 3.45,
+      "reference": "red",
+      "estimate": "green",
+      "motion": [
+        -110.48,
+        -1.65,
+        4.2
+      ]
+    },
+    {
+      "time_s": 3.6,
+      "reference": "red",
+      "estimate": "green",
+      "motion": [
+        -111.34,
+        -1.65,
+        4.8
+      ]
+    },
+    {
+      "time_s": 3.75,
+      "reference": "red",
+      "estimate": "green",
+      "motion": [
+        -112.4,
+        -1.65,
+        5.5
+      ]
+    },
+    {
+      "time_s": 3.9,
+      "reference": "red",
+      "estimate": "green",
+      "motion": [
+        -113.27,
+        -1.65,
+        5.8
+      ]
+    },
+    {
+      "time_s": 4.05,
+      "reference": "red",
+      "estimate": "green",
+      "motion": [
+        -114.67,
+        -1.65,
+        6.8
+      ]
+    },
+    {
+      "time_s": 4.2,
+      "reference": "red",
+      "estimate": "green",
+      "motion": [
+        -115.22,
+        -1.65,
+        6.3
+      ]
+    },
+    {
+      "time_s": 4.35,
+      "reference": "red",
+      "estimate": "green",
+      "motion": [
+        -117.305,
+        -1.65,
+        8.0
+      ]
+    },
+    {
+      "time_s": 4.5,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 4.65,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 4.8,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 4.95,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    }
+  ],
+  "empty-green": [
+    {
+      "time_s": 0.0,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.15,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.3,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.45,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.6,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.75,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 0.9,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.05,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.2,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.35,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.5,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.65,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.8,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 1.95,
+      "reference": "red",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.1,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.25,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.4,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.55,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.7,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 2.85,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 3.0,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 3.15,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 3.3,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 3.45,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 3.6,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 3.75,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 3.9,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 4.05,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 4.2,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 4.35,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 4.5,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 4.65,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 4.8,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    },
+    {
+      "time_s": 4.95,
+      "reference": "green",
+      "estimate": "unknown",
+      "motion": null
+    }
+  ]
+}

@@ -53,6 +53,11 @@ body.late .readout strong{font-size:clamp(16px,3vw,24px)}
 </style>
 <header><div><h1>LiDAR 시연 모니터</h1><p id="scenario">시연 준비 중</p></div><span id="connection" class="pill" aria-live="polite">대기</span></header>
 <div id="review" hidden><button id="play" type="button">재생</button><small>아래 단계 이름을 눌러 장면 이동</small><a href="/demo">실시간 보기 ↗</a></div>
+<div class="head" id="rewind" hidden>
+<small id="rewind-info">막대를 끌어 지나온 장면 보기</small>
+<button type="button" id="resume-live">실시간 복귀</button>
+<a id="full-record" style="color:var(--cyan)" hidden>전체 기록 재생</a>
+</div>
 <input type="range" id="archive" min="0" max="0" value="0" aria-label="저장 기록 시점" hidden>
 <nav id="journey" aria-label="주행 단계" hidden></nav>
 <section class="panel">
@@ -122,7 +127,7 @@ body.late .readout strong{font-size:clamp(16px,3vw,24px)}
   <summary>수치와 표시의 뜻</summary>
   <dl>
     <dt>신호 추정과 출발 판단</dt>
-    <dd>LiDAR로 교차 차량이 지나가면 적색, 정지했던 앞차가 출발하면 녹색일 가능성을 표시합니다. 근거가 부족할 때는 판단을 보류합니다. 실제 출발은 상향 LiDAR로 위치를 찾고 카메라로 녹색을 3회 연속 확인한 뒤 결정합니다.</dd>
+    <dd>LiDAR로 교차 차량이 지나가면 적색, 정지했던 앞차가 출발하면 그 움직임을 표시합니다. 앞차가 신호를 위반해도 같은 움직임이 보일 수 있습니다. 근거가 부족할 때는 판단을 보류합니다. 실제 출발은 상향 LiDAR로 위치를 찾고 카메라로 녹색을 3회 연속 확인한 뒤 결정합니다.</dd>
     <dt>차단봉과 주차칸</dt><dd>차단봉 위치에서 통과할 공간을 네 구역으로 나눠 확인합니다. 지하에서는 지도에 있는 오른쪽 주차칸마다 바닥 9구역이 보이고 장애물 점이 3개 미만인지 확인합니다. 번호는 입구부터 센 칸 순서입니다.</dd>
     <dt>LiDAR가 잡은 점 · 첫 반사점</dt>
     <dd>레이저가 물체에 닿아 돌아온 위치를 점으로 표시합니다. 오토바이의 첫 반사점은 시험 기록에서 오토바이 차체와 처음 일치한 점입니다. 물체를 분류한 시각은 별도로 봅니다.</dd>

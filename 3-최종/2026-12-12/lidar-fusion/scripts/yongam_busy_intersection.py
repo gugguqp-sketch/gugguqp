@@ -650,6 +650,9 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
         exit_speed = min(8., free_speed + 1.7) if presentation_tuning else free_speed
         if continue_to_parking:
             exit_speed = min(8., free_speed + 4.5)
+        if bike_now and presentation_tuning:
+            # 교차로 기준 속도를 낮춰도 회전 후 직선의 기존 목표 속도는 유지한다.
+            exit_speed = max(exit_speed, 8. if continue_to_parking else 5.2)
         result['ego_free_speed_m_s'] = free_speed
         result['ego_exit_speed_m_s'] = exit_speed
         last_target = free_speed
@@ -984,15 +987,27 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                         turn_stage = 'passed'
                         decision['reason'] = '맞은편 물체 통과 확인 · 좌회전 속도 회복'
                         result.setdefault('north_passage_recovery_s', now)
-                    else:
+                    # 수동 시연은 트럭의 가림만으로 서행하지 않는다. 출발 키와 무관하게
+                    # LiDAR가 접근 움직임을 확인한 경우에만 추가 감속한다.
+                    elif north_sight.needs_caution(now, require_motion=bike_now):
                         room = window['t_in']   # 1 m/s로 계산한 접근 거리
                         cap = north_sight.crossing_limit(speed_limit, room)
-                        if desired > cap:
+                        if bike_now and room <= 1.1:
+                            # 접근이 확인되고 교차 지점까지 여유가 없으면 서행 재가속을 막는다.
+                            decision = dict(decision)
+                            desired = 0.
+                            turn_stage = 'braking'
+                            decision['reason'] = '맞은편 물체 접근 · 교차 지점 앞 정지'
+                            if approach_box is not None:
+                                decision['ids'] = [approach_box['id']]
+                            decision['stop'] = True
+                        elif desired > cap:
                             north_safety_cap = north_sight.crossing_safety_limit(desired, room)
                             desired = cap
                             north_caution = True
-                            turn_stage = turn_stage or 'occluded'
-                            decision['reason'] = '북쪽 시야 가림 · 좌회전 진입 감속'
+                            turn_stage = turn_stage or ('approaching' if bike_now else 'occluded')
+                            decision['reason'] = ('맞은편 물체 접근 감지 · 좌회전 감속' if bike_now or approach_box is not None
+                                                  else '북쪽 시야 가림 · 좌회전 진입 감속')
                             result.setdefault('north_occlusion_slow_s', now)
             accelerating_from_stop = False
             if rolling:
@@ -1026,7 +1041,7 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
             initial_throttle = .16 if accelerating_from_stop and state['speed'] < .65 and speed_error > .30 else 0.
             throttle = min(.56 if west_straight else .42, .42*speed_error + initial_throttle) if speed_error > 0 else 0.
             brake = 1. if stopping else min(.7 if rolling else .55, max(0., -.3*speed_error))
-            if north_caution:
+            if north_caution and not bike_now:
                 brake = north_sight.approach_brake(state['speed'], desired, last_brake, dt)
             ego.apply_control(carla.VehicleControl(steer=steer, throttle=throttle, brake=brake))
             last_brake = brake

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="550" viewBox="0 0 1060 550">
+<rect width="1060" height="550" fill="#0b1521"/>
+<g font-family="Noto Sans CJK KR,Malgun Gothic,sans-serif" fill="#edf4fb">
+<text x="38" y="48" font-weight="700" text-anchor="start" font-size="30" fill="#edf4fb">오토바이 출발 요청 시점별 최소 간격</text>
+<text x="40" y="84" font-weight="400" text-anchor="start" font-size="18" fill="#b6c7db">T04–T11  ·  오토바이 시드 7  ·  밴 앞 보행자 정지  ·  눈 필터 켬</text>
+<text x="38" y="129" font-weight="400" text-anchor="start" font-size="17" fill="#bacad9">오토바이와의 최소 간격 (m)</text>
+<line x1="110" x2="990" y1="435.0" y2="435.0" stroke="#294052" />
+<text x="92" y="441.0" font-weight="400" text-anchor="end" font-size="17" fill="#edf4fb">0</text>
+<line x1="110" x2="990" y1="378.0" y2="378.0" stroke="#294052" />
+<text x="92" y="384.0" font-weight="400" text-anchor="end" font-size="17" fill="#edf4fb">0.6</text>
+<line x1="110" x2="990" y1="321.0" y2="321.0" stroke="#294052" />
+<text x="92" y="327.0" font-weight="400" text-anchor="end" font-size="17" fill="#edf4fb">1.2</text>
+<line x1="110" x2="990" y1="264.0" y2="264.0" stroke="#294052" />
+<text x="92" y="270.0" font-weight="400" text-anchor="end" font-size="17" fill="#edf4fb">1.8</text>
+<line x1="110" x2="990" y1="207.0" y2="207.0" stroke="#294052" />
+<text x="92" y="213.0" font-weight="400" text-anchor="end" font-size="17" fill="#edf4fb">2.4</text>
+<line x1="110" x2="990" y1="150.0" y2="150.0" stroke="#294052" />
+<text x="92" y="156.0" font-weight="400" text-anchor="end" font-size="17" fill="#edf4fb">3</text>
+<text x="277.6190476190476" y="464" font-weight="400" text-anchor="middle" font-size="17" fill="#edf4fb">1</text>
+<text x="394.95238095238096" y="464" font-weight="400" text-anchor="middle" font-size="17" fill="#edf4fb">1.7</text>
+<text x="545.8095238095239" y="464" font-weight="400" text-anchor="middle" font-size="17" fill="#edf4fb">2.6</text>
+<text x="654.7619047619048" y="464" font-weight="400" text-anchor="middle" font-size="17" fill="#edf4fb">3.25</text>
+<text x="763.7142857142857" y="464" font-weight="400" text-anchor="middle" font-size="17" fill="#edf4fb">3.9</text>
+<text x="814.0" y="464" font-weight="400" text-anchor="middle" font-size="17" fill="#edf4fb">4.2</text>
+<text x="881.0476190476189" y="464" font-weight="400" text-anchor="middle" font-size="17" fill="#edf4fb">4.6</text>
+<text x="948.0952380952381" y="464" font-weight="400" text-anchor="middle" font-size="17" fill="#edf4fb">5</text>
+<line x1="110" x2="110" y1="150" y2="435" stroke="#91a4bb" />
+<text x="550" y="502" font-weight="400" text-anchor="middle" font-size="19" fill="#edf4fb">자율차 주행 시작부터 Space 입력까지 (초)</text>
+<line x1="110" x2="990" y1="387.5" y2="387.5" stroke="#ffc671" stroke-dasharray="6 5" stroke-width="2"/>
+<text x="38" y="533" font-weight="400" text-anchor="start" font-size="15" fill="#ffc671">주황 점선은 0.50 m 근접 중단 기준입니다. 각 점은 한 회차이며 선은 측정점을 이은 것입니다.</text>
+<text x="480" y="128" font-weight="700" text-anchor="start" font-size="17" fill="#5ee2cb">교차로 부분 시험 8회</text>
+<polyline points="277.6190476190476,262.366 394.95238095238096,259.4818 545.8095238095239,282.65895 654.7619047619048,314.711 763.7142857142857,357.57595 814.0,377.46325 881.0476190476189,433.1247 948.0952380952381,431.98755" fill="none" stroke="#5ee2cb" stroke-width="3"/>
+<circle cx="277.6190476190476" cy="262.366" r="6" fill="#5ee2cb" stroke="#0b1521" stroke-width="1.5"/>
+<text x="277.6190476190476" y="249.36599999999999" font-weight="700" text-anchor="middle" font-size="16" fill="#5ee2cb">1.82</text>
+<circle cx="394.95238095238096" cy="259.4818" r="6" fill="#5ee2cb" stroke="#0b1521" stroke-width="1.5"/>
+<text x="394.95238095238096" y="246.48180000000002" font-weight="700" text-anchor="middle" font-size="16" fill="#5ee2cb">1.85</text>
+<circle cx="545.8095238095239" cy="282.65895" r="6" fill="#5ee2cb" stroke="#0b1521" stroke-width="1.5"/>
+<text x="545.8095238095239" y="269.65895" font-weight="700" text-anchor="middle" font-size="16" fill="#5ee2cb">1.60</text>
+<circle cx="654.7619047619048" cy="314.711" r="6" fill="#5ee2cb" stroke="#0b1521" stroke-width="1.5"/>
+<text x="654.7619047619048" y="301.711" font-weight="700" text-anchor="middle" font-size="16" fill="#5ee2cb">1.27</text>
+<circle cx="763.7142857142857" cy="357.57595" r="6" fill="#5ee2cb" stroke="#0b1521" stroke-width="1.5"/>
+<text x="763.7142857142857" y="344.57595" font-weight="700" text-anchor="middle" font-size="16" fill="#5ee2cb">0.81</text>
+<circle cx="814.0" cy="377.46325" r="6" fill="#5ee2cb" stroke="#0b1521" stroke-width="1.5"/>
+<text x="814.0" y="364.46325" font-weight="700" text-anchor="middle" font-size="16" fill="#5ee2cb">0.61</text>
+<circle cx="881.0476190476189" cy="433.1247" r="6" fill="#5ee2cb" stroke="#0b1521" stroke-width="1.5"/>
+<text x="881.0476190476189" y="420.1247" font-weight="700" text-anchor="middle" font-size="16" fill="#5ee2cb">0.02</text>
+<circle cx="948.0952380952381" cy="431.98755" r="6" fill="#5ee2cb" stroke="#0b1521" stroke-width="1.5"/>
+<text x="948.0952380952381" y="418.98755" font-weight="700" text-anchor="middle" font-size="16" fill="#5ee2cb">0.03</text>
+</g></svg>

@@ -1,0 +1,147 @@
+{
+  "mode": "auto",
+  "expected": "entry",
+  "collisions": [],
+  "status": "entry",
+  "parked_cars": 9,
+  "placed_height_m": 1.04,
+  "roof_height_m": 1.47741867066361,
+  "min_expected_clearance_m": 0.18,
+  "control_speed_m_s": 2.0,
+  "lidar_rotation_hz": 10,
+  "ego_actor_id": 4707,
+  "lidar_actor_id": 4709,
+  "used_lidar_data": true,
+  "scene": "garage",
+  "tick_spacing": {
+    "count": 1266,
+    "median_ms": 24.81,
+    "p95_ms": 34.95,
+    "max_ms": 57.84,
+    "over_75_ms": 0
+  },
+  "gate_events": {
+    "closed_observed_s": 8.55,
+    "request_s": 13.75,
+    "vehicle_stopped_s": 13.75,
+    "lift_s": 14.8,
+    "fully_raised_s": 16.5,
+    "lidar_clear_s": 16.6,
+    "crossed_s": 18.45,
+    "deck_reached_s": 38.15
+  },
+  "gate_opening_verified": true,
+  "descended_m": 2.459,
+  "entry_preview_saved": false,
+  "frames": 1267,
+  "duration_s": 63.35,
+  "final_speed_m_s": 5.607863694946163e-05,
+  "bumper_to_beam_m": null,
+  "estimated_height_m": null,
+  "estimated_clearance_m": null,
+  "verified": true,
+  "turn_completed": true,
+  "max_measured_grade_pct": 14.38,
+  "parking": {
+    "phase": "parked",
+    "bay_s": 60.21,
+    "events": {
+      "selected_s": 41.300000000000004,
+      "reverse_s": 49.25,
+      "parked_s": 63.150000000000006
+    },
+    "error": {
+      "center_m": 0.057,
+      "depth_m": 0.03,
+      "yaw_deg": 1.55,
+      "line_margin_m": 0.015
+    },
+    "evidence": {
+      "60.21": {
+        "obstacle_points": 0,
+        "floor_cells": 9,
+        "scans": 88
+      },
+      "62.95": {
+        "obstacle_points": 28678,
+        "floor_cells": 9,
+        "scans": 90
+      },
+      "65.69": {
+        "obstacle_points": 1446,
+        "floor_cells": 9,
+        "scans": 74
+      },
+      "68.43": {
+        "obstacle_points": 24269,
+        "floor_cells": 8,
+        "scans": 57
+      },
+      "71.17": {
+        "obstacle_points": 638,
+        "floor_cells": 7,
+        "scans": 21
+      },
+      "73.91": {
+        "obstacle_points": 0,
+        "floor_cells": 0,
+        "scans": 0
+      }
+    },
+    "verified": true
+  },
+  "profile": {
+    "time_s": 63.3,
+    "frame": 48112,
+    "path_m": 32.153,
+    "speed_m_s": 0.0,
+    "clearance_m": null,
+    "detected_height_m": null,
+    "confirmed_height_m": null,
+    "beam_distance_m": null,
+    "return_points": 0,
+    "decision": "parked",
+    "brake": 0.800000011920929,
+    "road_grade_pct": 0.0,
+    "turn_completed": true,
+    "ego_x": -159.89,
+    "ego_y": 44.507,
+    "ego_z": -2.409,
+    "yaw_deg": -1.55,
+    "steer": 0.0,
+    "camera_x": -151.2501,
+    "camera_y": 41.6644,
+    "camera_z": 0.745,
+    "gate_events": {
+      "closed_observed_s": 8.55,
+      "request_s": 13.75,
+      "vehicle_stopped_s": 13.75,
+      "lift_s": 14.8,
+      "fully_raised_s": 16.5,
+      "lidar_clear_s": 16.6,
+      "crossed_s": 18.45,
+      "deck_reached_s": 38.15
+    },
+    "gate_angle_deg": 90.0,
+    "gate_blocking_points": 0,
+    "gate_ray_groups": [
+      32,
+      25,
+      26,
+      30
+    ],
+    "gate_stage": "deck",
+    "target_m_s": 0.0,
+    "parking_phase": "parked",
+    "bay_s": 60.21,
+    "reverse": true,
+    "gate_gap_m": -20.015,
+    "roof_height_m": 1.477,
+    "margin_m": 0.18,
+    "placed_height_m": 1.04,
+    "points": [],
+    "mode": "auto",
+    "scene": "garage"
+  },
+  "actors_restored": true
+}

@@ -34,6 +34,20 @@ LIDAR_Z_M = 1.72
 CUBE_M = 0.32
 MARGIN_M = 0.18
 MAX_MPS = 2.0
+RAMP_MPS = 12.0 / 3.6  # parking-ramp-demo.xodr의 제한 속도
+
+
+def ramp_target(station):
+    """차단봉 뒤 회전이 풀리면 가속하고 주차층 1m 전까지 원래 속도로 복귀."""
+    def blend(t):
+        t = max(0., min(1., t))
+        return t*t*(3.-2.*t)
+
+    if station < garage_scene.RAMP_S:
+        return 2.65 + (RAMP_MPS - 2.65)*blend((station-19.)/7.)
+    return MAX_MPS + (RAMP_MPS - MAX_MPS)*blend((garage_scene.DECK_START_S-1.-station)/8.)
+
+
 GATE_CHECK_WAIT_S = 6.0
 CASES = {'high': (2.12, 'pass'), 'low': (1.17, 'stop'), 'unknown': (2.12, 'unknown-stop'),
          'auto': (1.04, 'entry')}
@@ -301,19 +315,41 @@ def run_case(client, world, root, case, wall_pace, publish, garage, hold_final=0
                 signal_cycle = TSignal(world, signal_config)
                 install_backplate(world, owned, signal_cycle.lights['91001'])
                 stop = road.get_waypoint_xodr(4, -1, signal_config['stop_s']).transform.location
-                approach = MarketApproach(world, owned, vehicle, stop, output)
+                # 앞차 한 대가 정지선 앞에 대기할 공간을 포함한다.
+                approach = MarketApproach(world, owned, vehicle, stop, output, stop_margin_m=7.4)
                 from yongam_journey import Journey
                 if monitor is not None:
                     journey = Journey(monitor, handoff.sim_s, stop, gate_location, route)
                 # 203번 직진 연결로의 교차 차량. 동작은 시험 환경에서만 지정한다.
                 def cross_pose(s):
-                    pose = road.get_waypoint_xodr(203,-1,s).transform
+                    if s < 27.2:
+                        lane = road.get_waypoint_xodr(203, -1, s)
+                    else:
+                        lane = road.get_waypoint_xodr(5, -1, max(.05, s - 27.2))
+                    pose = lane.transform
                     pose.location.z += .04
                     return pose
                 cross_car = world.spawn_actor(world.get_blueprint_library().find('vehicle.audi.tt'),cross_pose(.1))
                 owned.append(('market-cross',cross_car))
                 cross_car.set_simulate_physics(False)
                 cross_start = None
+                lead_departure = None
+                left_length = 19.4792
+
+                def lead_pose(distance):
+                    if distance < 9.:
+                        lane = road.get_waypoint_xodr(4, -1, 97. + distance)
+                    elif distance < 9. + left_length:
+                        lane = road.get_waypoint_xodr(202, -1, max(.05, distance - 9.))
+                    else:
+                        lane = road.get_waypoint_xodr(5, -1, max(.05, distance - 9. - left_length))
+                    pose = lane.transform
+                    pose.location.z += .07
+                    return pose
+
+                lead = world.spawn_actor(world.get_blueprint_library().find('vehicle.audi.tt'), lead_pose(0.))
+                owned.append(('market-lead', lead))
+                lead.set_simulate_physics(False)
         nose_m = box.extent.x + box.location.x
         beam_bottom = relative_height
         if props:
@@ -492,17 +528,27 @@ def run_case(client, world, root, case, wall_pace, publish, garage, hold_final=0
                         blend = max(0., min(1., (nose_distance-6.)/4.))
                     speed_limit = max(speed_limit, 2.65 + .9*blend*blend*(3.-2.*blend))
                 signal_gap = location.x - nose_m - approach.stop.x
+                if lead_departure is not None and now - lead_departure < 5.6:
+                    elapsed = now - lead_departure
+                    travel = min(8*elapsed - 5, 39.) if elapsed >= 1.25 else 3.2*elapsed**2
+                    lead.set_transform(lead_pose(travel))
+                if cross_start is None and signal_gap < 10.:
+                    cross_start = now
+                if cross_start is not None and now-cross_start < 9.:
+                    cross_car.set_transform(cross_pose(min(52., .1+6.2*(now-cross_start))))
                 if not approach.passed:
-                    if cross_start is None and signal_gap < 10.:
-                        cross_start = now
-                    if cross_start is not None and now-cross_start < 5.:
-                        cross_car.set_transform(cross_pose(min(27.1,.1+6.2*(now-cross_start))))
-                    signal_cycle.update(now, dict(pose=dict(x=location.x, y=location.y), speed=speed),
-                                        [(location.x - nose_m, location.y)])
+                    if cross_start is not None and now - cross_start >= 4.4:
+                        signal_cycle.update(now, dict(pose=dict(x=location.x, y=location.y), speed=speed),
+                                            [(location.x - nose_m, location.y)])
+                    if lead_departure is None and signal_cycle.stage == 'EGO_GREEN':
+                        lead_departure = now
                     speed_limit = approach.limit(now, frame, dt, signal_gap, speed, speed_limit)
                     if speed_limit == 0.:
                         command = 'signal-stop'
                         must_stop = True
+            if (automatic and garage and gate_clear and not must_stop and custom is None
+                    and 19. <= station < garage_scene.DECK_START_S and (not approach or approach.passed)):
+                speed_limit = ramp_target(station)
             if must_stop:
                 control = carla.VehicleControl(steer=steering, brake=0.62)
             else:
@@ -541,8 +587,10 @@ def run_case(client, world, root, case, wall_pace, publish, garage, hold_final=0
                               gate_stage=('deck' if 'deck_reached_s' in gate_events
                                           else 'downhill' if turn_completed else 'entry' if gate_clear
                                           else 'confirm' if barrier.angle > 0 else 'waiting' if must_stop else 'approach'))
+            if automatic:
+                record['target_m_s'] = 0. if must_stop else round(speed_limit, 3)
             if approach:
-                record.update(approach.record(signal_gap), target_m_s=0. if must_stop else round(speed_limit, 3))
+                record.update(approach.record(signal_gap))
             if parking:
                 record.update(parking_phase=parking.phase if 'deck_reached_s' in gate_events else '',
                               bay_s=parking.bay, reverse=control.reverse)

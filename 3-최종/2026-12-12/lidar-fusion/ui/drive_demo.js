@@ -261,7 +261,7 @@ function journeyView(data) {
   const dist = d => fixed(Math.max(0,d));
   if(j.stage==='signal'){
     const lamp = {red:'적색',green:'녹색',yellow:'황색'}[j.color] || '미확인';
-    const guess = {red:'교차 차량 이동 중 · 적색 추정',green:'앞차 출발 · 녹색 추정',unknown:'교통 흐름만으로는 신호 판단 보류'};
+    const guess = {red:'교차 차량 이동 중 · 적색 추정',green:'앞차 출발 관측 · 신호색은 카메라에서 확인',unknown:'교통 흐름만으로는 신호 판단 보류'};
     show(guess[j.estimate], (j.motion?'관측 속도 '+fixed(Math.abs(j.motion[2])*3.6)+' km/h  ·  ':'')+
       'LiDAR로 신호등 위치를 찾고 카메라로 녹색을 3회 연속 확인하면 출발합니다.',
       '흰 점선  정지선'+(j.motion?'　주황 원  이동 관측':''));
@@ -694,17 +694,13 @@ function readableReason(value) {
 
 function render(data) {
   if (run !== data.run_id && !replay) {
-    samples = [];
+    samples = liveRows;
     filterPending = null;
     filterError = '';
   }
   run = data.run_id;
   last = data;
   const ego = data.ego || {}, evaluation = data.evaluation || {};
-  if (!replay && finite(data.sim_s) && samples.at(-1)?.frame !== data.frame && data.ego) {
-    samples.push({frame: data.frame, sim_s: data.sim_s, ego, evaluation: {road_occupancy: evaluation.road_occupancy}});
-    if (samples.length > 400) samples.shift();
-  }
   const scenario = data.journey ? {} : data.metadata?.scenario;
   const snow = data.journey ? null : evaluation.snow;
   const filterMode = snow?.mode || scenario?.snow_mode;
@@ -866,13 +862,66 @@ function render(data) {
   drawChart(data);
 }
 
+// 시뮬레이터에는 입력을 보내지 않고 브라우저가 받은 관측만 되감는다.
+const liveRows = [];
+const scrub = byId('archive');
+function updateScrub() {
+  const end = liveRows.length - 1;
+  scrub.hidden = byId('rewind').hidden = end < 0;
+  scrub.max = Math.max(0, end);
+  if (!pinned) scrub.value = scrub.max;
+  byId('resume-live').hidden = !pinned;
+  text('resume-live', latest?.finished ? '마지막 장면' : '실시간 복귀');
+  text('rewind-info', pinned ? '이전 장면 · ' + fixed(last?.sim_s, 1) + '초' :
+       '막대를 끌어 지나온 장면 보기');
+  const link = byId('full-record');
+  link.hidden = !latest?.finished;
+  if (!link.hidden) link.href = '/demo?run=' + encodeURIComponent(latest.run_id);
+  const buttons = byId('journey').children;
+  for (let i=0; i<buttons.length; i++) {
+    const k = liveRows.findIndex(row => (row.journey?.stage || 'road') === stages[i]);
+    buttons[i].disabled = k < 0;
+    if (k >= 0) buttons[i].dataset.index = k;
+    else delete buttons[i].dataset.index;
+  }
+}
+if (!replay) {
+  scrub.setAttribute('aria-label','지나온 주행 시점');
+  scrub.addEventListener('input', () => {
+    const row = liveRows[Number(scrub.value)];
+    if (!row) return;
+    pinned = row !== liveRows.at(-1);
+    render(row);
+    updateScrub();
+  });
+  byId('resume-live').onclick = () => {
+    pinned = false;
+    render(latest);
+    updateScrub();
+  };
+}
 async function live() {
   try {
     const response = await fetch('/api/telemetry', {cache: 'no-store'});
     if (!response.ok) throw new Error();
     latest = await response.json();
-    if (pinned && latest.run_id !== run && latest.mode === 'live' && !latest.finished) pinned = false;
+    if (latest.run_id !== run) {
+      pinned = false;
+      liveRows.length = 0;
+      samples = [];
+      filterError = '';
+      filterPending = null;
+    }
+    if (latest.ego && finite(latest.sim_s) && latest.sim_s !== liveRows.at(-1)?.sim_s) {
+      liveRows.push(latest);
+      samples = liveRows;
+      if (liveRows.length > 900) {
+        liveRows.shift();
+        if (pinned) scrub.value = Math.max(0, Number(scrub.value)-1);
+      }
+    }
     if (!pinned) render(latest);
+    updateScrub();
   } catch {
     if (!pinned) text('connection', '연결 끊김');
   }
@@ -997,6 +1046,7 @@ byId('snow-after').addEventListener('click', () => { snowBefore = false; if (las
 byId('snow-pin').addEventListener('click', () => {
   pinned = !pinned;
   if (last) render(pinned ? last : latest || last);
+  updateScrub();
 });
 byId('lane-show').addEventListener('click', () => { showLanes = !showLanes; if (last) render(last); });
 byId('lane-heat').addEventListener('click', () => { if (last?.paint || last?.metadata?.scenario?.paint_lanes) showFlow = !showFlow; else showHeat = !showHeat; if (last) render(last); });

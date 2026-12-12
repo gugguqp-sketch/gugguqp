@@ -12,6 +12,7 @@ class NorthOcclusion:
         self.crossing_observations = []
         self.approach_blocked = False
         self.approach_box = None
+        self.last_approach_s = -math.inf
 
     def ingest(self, timestamp, origin, points):
         evidence = []
@@ -82,10 +83,12 @@ class NorthOcclusion:
         if candidates:
             track_id, lo, hi = max(candidates, key=lambda box: box[2][1])
             self.approach_box = dict(id=track_id, lo=lo, hi=hi)
+            self.last_approach_s = now
         if moving_in or self.approaching_ids:
             self.passage_confirmed = False
         elif observed_pass or moving_out:
             self.passage_confirmed = True
+            self.last_approach_s = -math.inf
 
     def _match_positions(self, now, edge, boxes):
         # 빠른 이륜차의 추적 ID가 바뀌어도, 3번 이상 이어진 실측 위치로 통과를 확인한다.
@@ -111,6 +114,10 @@ class NorthOcclusion:
                     moving_out = True
         self.crossing_observations = history + current
         return moving_in, moving_out
+
+    def needs_caution(self, now, *, require_motion):
+        """수동 교차로에서는 가림과 실제 접근을 구분한다."""
+        return not self.passage_confirmed and (not require_motion or 0. <= now - self.last_approach_s <= .22)
 
     def crossing_limit(self, speed, distance):
         # 교차 범위에 닿기 전에 목표 저속에 도달할 수 있도록 여유 거리에서부터 감속한다.

@@ -19,7 +19,7 @@ class TrafficFlow:
             if .32 < z < 1.95:
                 if -19 < x-self.x < -13 and abs(y) < 12:
                     cross.append((y,x))
-                if -15 < x-self.x < -1 and abs(y-self.y)<1.3:
+                if -15 < x-self.x < 5 and abs(y-self.y)<1.3:
                     lead.append((-x,y))
         result = dict(estimate='unknown', motion=None)
         for key, cloud in [('cross',cross),('lead',lead)]:
@@ -29,7 +29,7 @@ class TrafficFlow:
             if len(cloud)<9:
                 continue
             a,b = zip(*cloud)
-            if not 1.2 < max(a)-min(a) < 6.2 or max(b)-min(b)>3.2:
+            if not .8 < max(a)-min(a) < 6.2 or max(b)-min(b)>3.2:
                 continue
             hist.append((now,median(a)))
             if len(hist)<3 or now-hist[0][0]<.25:
@@ -41,7 +41,7 @@ class TrafficFlow:
                 if abs(speed)<.35:
                     self.seen_stop=now
                 if (self.seen_stop is not None and now-self.seen_stop<2 and speed>1.5
-                        and result['estimate']=='unknown' and not cross):
+                        and result['estimate']=='unknown' and not any(abs(y-self.y)<7 for y,_ in cross)):
                     result.update(estimate='green',motion=[-median(a),median(b),round(speed,1)])
         return result
 

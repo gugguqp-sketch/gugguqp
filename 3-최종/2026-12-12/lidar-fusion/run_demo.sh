@@ -33,7 +33,7 @@ if [[ "$ACTION" == "help" ]]; then
     echo '서쪽 도로 밴 앞 보행자(보행자 창 방향키로 직접 조종) + Space를 누른 순간 출발하는 오토바이, 합성 눈 필터(hybrid):'
     echo '    demo-rear-bike [hybrid|raw] [눈 시드]                    · 우리 뒤에서 추월하는 오토바이, 최고 72 km/h(BIKE_KMH=60 처럼 바꿈)'
     echo '    demo-cross-truck [hybrid|raw] [눈 시드] [오토바이 시드]   · 맞은편 트럭 뒤 오토바이(50~80 km/h), LiDAR 64채널, 트럭은 뒤에 서쪽 도로로 우회전'
-    echo '    공통: 보행자 창 Enter = 자율차 출발, 자율차 속도 기본 3.5 m/s(EGO_SPEED=4.2 bash run_demo.sh demo-rear-bike 처럼 바꿈)'
+    echo '    공통: 보행자 창 Enter = 자율차 출발, 자율차 기본 목표 속도 후방 3.5 m/s, 트럭 교차로 2.45 m/s(EGO_SPEED=4.2 bash run_demo.sh demo-rear-bike 처럼 바꿈)'
     echo '횡단보도 보행자 장면(demo-walk-cross, demo-walk-cross-snow)은 12월 3일 시연본부터 뺐고, demo-cross-bike 는 demo-rear-bike 로 바뀌었습니다.'
     echo 'LiDAR 흐름 차선(차 흔적으로 차로 추론, 제어 미사용): demo-lanes [clear|hybrid|raw] [눈 시드]'
     echo '도색 반사 차선 인식(+주행 연결): demo-paint-lanes [지도 오차 m, 왼쪽 +] [follow|map]  예) demo-paint-lanes 0.6 follow'
@@ -119,9 +119,11 @@ case "$ACTION" in
                 # 오토바이 시드(속도 50~80 km/h·트럭 옆 간격 등)를 안 주면 매번 무작위. 같은 판은 summary.json 의 시드로 다시 실행
                 # 기본 시연은 30 Hz 물리·15 Hz LiDAR, 조작 모드는 20 Hz 물리·10 Hz LiDAR를 쓴다.
                 simulation_hz="${DEMO_SIM_HZ:-$sim_hz_default}"
+                truck_ego_default=3.5
                 TRUCK_PPS=256000
                 if [[ "${PRESENTATION_TUNING:-1}" == 1 ]]; then
                     ARGS+=(--presentation-tuning)
+                    truck_ego_default=2.45
                     TRUCK_PPS=320000
                     if [[ "$simulation_hz" == 20 ]]; then TRUCK_PPS=220000; fi
                 fi
@@ -129,11 +131,11 @@ case "$ACTION" in
                 # 바꾸려면 예: LIDAR_PPS=384000 bash run_demo.sh demo-cross-truck / 기존 값 비교: LIDAR_CHANNELS=32 LIDAR_PPS=96000
                 # 12월 4일: 보행자는 서쪽 도로 밴 앞 사각지대(보행자 창으로 직접 조종, --west-walker), 오토바이는 Space 를 누른
                 # 순간 바로 출발(--bike-now, 자동 시각 맞춤 없음), 위에서 본 창 없음. 트럭은 오토바이를 보내고 우리 차가 지나간 뒤
-                # 서쪽 도로 바깥 차로로 우회전해 밴 3 m 뒤에 섬(--truck-turn). 자율차 속도 3.5 m/s(12.6 km/h).
+                # 서쪽 도로 바깥 차로로 우회전해 밴 3 m 뒤에 섬(--truck-turn). 교차로 목표 속도 2.45 m/s(8.82 km/h).
                 # 속도를 바꾸려면 예: EGO_SPEED=4.2 bash run_demo.sh demo-cross-truck (빠를수록 오토바이에 반응할 시간이 줄어듦)
                 ARGS+=(--manual-crosswalk --truck-occlusion --west-walker --bike-now --truck-turn --rolling
                        --simulation-hz "$simulation_hz"
-                       --overtake-seed "${4:-$RANDOM}" --snow-mode "${2:-hybrid}" --snow-seed "${3:-72}" --ego-speed "${EGO_SPEED:-3.5}"
+                       --overtake-seed "${4:-$RANDOM}" --snow-mode "${2:-hybrid}" --snow-seed "${3:-72}" --ego-speed "${EGO_SPEED:-$truck_ego_default}"
                        --lidar-channels "${LIDAR_CHANNELS:-64}" --lidar-pps "${LIDAR_PPS:-$TRUCK_PPS}")
             elif [[ -n "${2:-}" ]]; then
                 ARGS+=(--overtake-seed "$2")

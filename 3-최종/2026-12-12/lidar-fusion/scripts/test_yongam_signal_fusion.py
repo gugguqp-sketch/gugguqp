@@ -1,11 +1,11 @@
 from collections import deque
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import carla
 from yongam_deck_parking import DeckParking, BAYS
-from yongam_signal_fusion import SignalReader, read_lamps
+from yongam_signal_fusion import MarketApproach, SignalReader, read_lamps
 
 
 class SignalTest(unittest.TestCase):
@@ -34,6 +34,19 @@ class SignalTest(unittest.TestCase):
             self.assertEqual(r.update(i,.05,i*.05),i==6)
             self.assertEqual(r.update(i,.05,i*.05),i==6)
         self.assertFalse(r.update(15,.05,.75))
+
+    def test_close_range_requires_confirmed_green(self):
+        approach = MarketApproach(None, [], None, None, None, stop_margin_m=7.4)
+        approach.reader = Mock()
+        approach.reader.update.side_effect = [False, True]
+        self.assertEqual(approach.limit(0., 1, .05, 2.4, 1., 4.), 0.)
+        self.assertFalse(approach.committed)
+        self.assertEqual(approach.limit(.05, 2, .05, 2.3, 1., 4.), 4.)
+        self.assertTrue(approach.committed)
+        self.assertEqual(approach.limit(.10, 3, .05, .5, 2., 4.), 4.)
+        self.assertEqual(approach.limit(.15, 4, .05, -.1, 2., 4.), 4.)
+        self.assertTrue(approach.passed)
+        approach.reader.close.assert_called_once()
 
     def test_bay_needs_floor_and_clearance(self):
         p = DeckParking.__new__(DeckParking)

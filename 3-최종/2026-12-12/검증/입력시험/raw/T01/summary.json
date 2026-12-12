@@ -1,0 +1,578 @@
+{
+  "robust_tracking": false,
+  "outcome": "completed",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 5.45,
+      "stop": true,
+      "ids": [
+        192
+      ]
+    },
+    {
+      "sim_s": 6.45,
+      "stop": false,
+      "ids": []
+    },
+    {
+      "sim_s": 17.35,
+      "stop": true,
+      "ids": [
+        618
+      ]
+    },
+    {
+      "sim_s": 18.35,
+      "stop": false,
+      "ids": []
+    }
+  ],
+  "min_body_gap_m": 1.219021942056657,
+  "minimum_background_gap_m": 5.316776534895114,
+  "cars": 4,
+  "moving_cars": 0,
+  "pedestrians": 4,
+  "west_traffic": 0,
+  "west_vehicle_risk": {},
+  "first_crosswalk_completed_s": null,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": true,
+  "motorcycle_risk": {
+    "sim_s": 5.45,
+    "track_id": 192
+  },
+  "motorcycle_observed": {
+    "sim_s": 4.95,
+    "track_id": 185
+  },
+  "motorcycle_peak_kmh": 60.947075843811035,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": 1.9500000000000002,
+  "north_clear_s": 0.05,
+  "enter_s": 1.6500000000000001,
+  "launch_requests": [
+    {
+      "enter_s": 1.65,
+      "accepted": true,
+      "block_reason": null,
+      "after_center_line": false,
+      "launch_s": 1.7,
+      "case": "수동"
+    }
+  ],
+  "planned_launch_s": 1.7000000000000002,
+  "input_source": "pedestrian_window",
+  "motorcycle_pass_seed": 7,
+  "motorcycle_target_gap_m": null,
+  "motorcycle_initial_kmh": 0.0,
+  "motorcycle_target_kmh": 59.715,
+  "motorcycle_target_gap_range_m": null,
+  "motorcycle_observed_after_enter_s": 4.95,
+  "motorcycle_risk_after_enter_s": 5.45,
+  "motorcycle_brake_s": 5.45,
+  "motorcycle_min_gap_after_enter_m": 1.8475611610100175,
+  "motorcycle_gap_at_pass_m": 1.8534921823859105,
+  "first_input_s": 16.35,
+  "walker_brake_s": 17.35,
+  "walker_resume_s": 18.7,
+  "minimum_walker_gap_m": 2.3681998090091034,
+  "walker_zone": "west_van",
+  "truck_turn": true,
+  "bike_now": true,
+  "snow": {
+    "mode": "hybrid",
+    "initial_mode": "hybrid",
+    "seed": 72,
+    "optical_profile": null,
+    "fraction": 0.15,
+    "filter_request_id": null,
+    "filter_switches": [],
+    "packets": 438,
+    "snow_points": 648372,
+    "removed_snow_points": 290453,
+    "removed_scene_points": 32701,
+    "processing_total_ms": 9998.611373026506,
+    "point_support": true,
+    "sweep_support": true,
+    "visible_snow_samples": 5736,
+    "filter_algorithm": "intensity",
+    "indexed_radius": true,
+    "discarded_without_sweep_support": 576508,
+    "crossing_observed_s": null,
+    "crossing_risk_s": null,
+    "crossing_risk_during_brake_s": null,
+    "resumed_after_crosswalk_s": null,
+    "walker_visible_snow_samples": 2151,
+    "mean_packet_processing_ms": 22.82787984709248
+  },
+  "scenario": "truck_occlusion_bike",
+  "truck_model": "vehicle.carlamotors.european_hgv",
+  "west_layout": {
+    "van_model": "vehicle.mercedes.sprinter",
+    "van_center": [
+      -30.0,
+      -4.95
+    ],
+    "van_size_m": [
+      5.915,
+      1.988,
+      2.561
+    ],
+    "walker": [
+      -33.708,
+      -6.1
+    ],
+    "walker_ahead_of_van_m": 0.75,
+    "blind_check": {
+      "index": 87,
+      "x": -29.72,
+      "y": -1.65,
+      "dx_to_walker_m": 3.99
+    }
+  },
+  "simulation_hz": 20,
+  "lidar": {
+    "channels": 64,
+    "points_per_second": 220000,
+    "rotation_hz": 10,
+    "range_m": 45,
+    "upper_fov_deg": 5,
+    "lower_fov_deg": -35,
+    "points_per_packet": 11000,
+    "horizontal_step_deg": 1.047,
+    "vertical_step_deg": 0.635
+  },
+  "ego_actor_id": 5291,
+  "lidar_actor_id": 5311,
+  "paint_lanes": {
+    "sensor_model": "도색 반사율을 LiDAR 노면 점에 추가(CARLA 기본 LiDAR에 없음)",
+    "frames": 219,
+    "detected_frames": 162,
+    "center_error": {
+      "frames": 107,
+      "median_m": 0.074,
+      "p90_m": 0.226,
+      "max_m": 1.179,
+      "mean_signed_m": -0.017
+    },
+    "center_error_both": {
+      "frames": 66,
+      "median_m": 0.075,
+      "p90_m": 0.191,
+      "max_m": 0.539,
+      "mean_signed_m": 0.008
+    }
+  },
+  "ego_free_speed_m_s": 2.45,
+  "ego_exit_speed_m_s": 8.0,
+  "ego_center_line_route_s": 11.33189251072264,
+  "minimum_truck_gap_m": 14.836,
+  "flow_lanes_truth": {
+    "motorcycle_touch_center_s": 0.05,
+    "motorcycle_center_left_s": 0.05
+  },
+  "bike_line_s": 4.3500000000000005,
+  "north_occlusion_slow_s": 5.15,
+  "bike_pass_ego_s": 6.050000000000001,
+  "north_passage_recovery_s": 6.45,
+  "ego_center_line_s": 8.450000000000001,
+  "tick_spacing": {
+    "count": 437,
+    "median_ms": 57.45,
+    "p95_ms": 83.55,
+    "max_ms": 109.76,
+    "over_75_ms": 53
+  },
+  "flow_lanes": {
+    "stats": {
+      "vehicles": 2,
+      "path_m": 15.5,
+      "roads": 1,
+      "lanes_observed": 1,
+      "lanes_inferred": 1,
+      "lanes_unobserved": 0,
+      "centers_certain": 0,
+      "centers_rule": 1,
+      "centers_candidate": 0,
+      "widths": [
+        3.25
+      ]
+    },
+    "counters": {
+      "updates": 219,
+      "candidates": 3010,
+      "sized_moving": 31,
+      "steady": 13,
+      "deposits": 11,
+      "corrected": 10,
+      "merged": 3
+    },
+    "first_lane_s": 7.1000000000000005,
+    "memory": null,
+    "lanes": [
+      {
+        "p": [
+          [
+            -2.034,
+            4.867
+          ],
+          [
+            -2.206,
+            19.062
+          ]
+        ],
+        "deg": 91,
+        "kind": "observed",
+        "vehicles": 1,
+        "support_m": 14.6
+      },
+      {
+        "p": [
+          [
+            1.215,
+            4.907
+          ],
+          [
+            1.043,
+            19.101
+          ]
+        ],
+        "deg": 271,
+        "kind": "inferred",
+        "vehicles": 0,
+        "support_m": 0.0
+      }
+    ],
+    "centers": [
+      {
+        "p": [
+          [
+            -0.41,
+            4.887
+          ],
+          [
+            -0.581,
+            19.082
+          ]
+        ],
+        "status": "rule"
+      }
+    ],
+    "conflicts": [],
+    "junctions": [],
+    "evaluation": {
+      "scope": "CARLA 지도 차로와 비교(평가 전용, 추론에는 미사용)",
+      "lane_center_error_m": 0.499,
+      "lane_center_error_p90_m": 0.542,
+      "center_line_error_m": 0.524,
+      "candidates": [],
+      "wrong_direction_lanes": 0,
+      "coverage": 0.026,
+      "map_lanes": 12,
+      "map_lanes_found": 0,
+      "lanes": [
+        {
+          "kind": "observed",
+          "vehicles": 1,
+          "points": 10,
+          "error_m": 0.499,
+          "wrong_direction": false
+        },
+        {
+          "kind": "inferred",
+          "vehicles": 0,
+          "points": 10,
+          "error_m": 0.55,
+          "wrong_direction": false
+        }
+      ],
+      "centers": [
+        {
+          "status": "rule",
+          "points": 10,
+          "error_m": 0.524
+        }
+      ]
+    },
+    "alerts": []
+  },
+  "actual_stop": true,
+  "duration_s": 21.900000000000002,
+  "rolling_seconds": 0.25,
+  "stopped_seconds": 1.0500000000000003,
+  "driving_wall_s": 26.45,
+  "walker_camera": {
+    "width": 640,
+    "height": 360,
+    "target_sim_hz": 20,
+    "received_frames": 438,
+    "frames_per_wall_s": 16.56
+  },
+  "intersection_outcome": "completed",
+  "parking": {
+    "mode": "auto",
+    "expected": "entry",
+    "collisions": [],
+    "status": "entry",
+    "parked_cars": 9,
+    "handoff": {
+      "sim_s": 21.900000000000002,
+      "frame": 67402,
+      "x": -41.25692367553711,
+      "y": -1.650018572807312,
+      "speed_m_s": 5.612025738747275
+    },
+    "placed_height_m": 1.04,
+    "roof_height_m": 1.4814309501089156,
+    "min_expected_clearance_m": 0.18,
+    "control_speed_m_s": 2.0,
+    "lidar_rotation_hz": 10,
+    "ego_actor_id": 5291,
+    "lidar_actor_id": 5311,
+    "used_lidar_data": true,
+    "scene": "garage",
+    "traffic_flow_evaluation": {
+      "samples": 93,
+      "unknown": 72,
+      "correct": 21,
+      "false_green": 0
+    },
+    "tick_spacing": {
+      "count": 1479,
+      "median_ms": 50.13,
+      "p95_ms": 50.21,
+      "max_ms": 101.59,
+      "over_75_ms": 5
+    },
+    "gate_events": {
+      "closed_observed_s": 22.150000000000002,
+      "request_s": 26.3,
+      "vehicle_stopped_s": 26.3,
+      "lift_s": 27.35,
+      "fully_raised_s": 29.05,
+      "lidar_clear_s": 29.1,
+      "crossed_s": 30.55,
+      "deck_reached_s": 48.800000000000004
+    },
+    "gate_opening_verified": true,
+    "descended_m": 2.459,
+    "entry_preview_saved": false,
+    "frames": 1480,
+    "duration_s": 74.0,
+    "final_speed_m_s": 5.425068384033807e-05,
+    "bumper_to_beam_m": null,
+    "estimated_height_m": null,
+    "estimated_clearance_m": null,
+    "verified": true,
+    "turn_completed": true,
+    "max_measured_grade_pct": 10.0,
+    "parking": {
+      "phase": "parked",
+      "bay_s": 60.21,
+      "events": {
+        "selected_s": 52.0,
+        "reverse_s": 60.050000000000004,
+        "parked_s": 73.8
+      },
+      "error": {
+        "center_m": 0.058,
+        "depth_m": 0.041,
+        "yaw_deg": 1.55,
+        "line_margin_m": 0.025
+      },
+      "evidence": {
+        "60.21": {
+          "obstacle_points": 0,
+          "floor_cells": 9,
+          "scans": 89
+        },
+        "62.95": {
+          "obstacle_points": 43128,
+          "floor_cells": 9,
+          "scans": 92
+        },
+        "65.69": {
+          "obstacle_points": 1744,
+          "floor_cells": 9,
+          "scans": 75
+        },
+        "68.43": {
+          "obstacle_points": 35312,
+          "floor_cells": 7,
+          "scans": 58
+        },
+        "71.17": {
+          "obstacle_points": 846,
+          "floor_cells": 7,
+          "scans": 20
+        },
+        "73.91": {
+          "obstacle_points": 0,
+          "floor_cells": 0,
+          "scans": 0
+        }
+      },
+      "verified": true
+    },
+    "market_signal": {
+      "source": "상향 LiDAR 배경판 + RGB 점등 위치 + 지도 정지선",
+      "events": {
+        "red": 6.0,
+        "green": 16.7,
+        "confirmed_green": 16.9,
+        "stopped": 9.65,
+        "release": 16.9,
+        "crossed": 19.25
+      },
+      "stop_gap_m": 7.493,
+      "verified": true,
+      "cycle_for_evaluation": [
+        {
+          "event": "T910 신호 변경",
+          "sim_s": 0.0,
+          "stage": "CROSS_GREEN"
+        },
+        {
+          "event": "T910 신호 변경",
+          "sim_s": 14.05,
+          "stage": "CROSS_YELLOW"
+        },
+        {
+          "event": "T910 신호 변경",
+          "sim_s": 15.700000000000001,
+          "stage": "ALL_RED"
+        },
+        {
+          "event": "T910 신호 변경",
+          "sim_s": 16.55,
+          "stage": "EGO_GREEN"
+        }
+      ]
+    },
+    "actors_restored": true,
+    "summary": "parking/auto/summary.json"
+  },
+  "total_duration_s": 95.9,
+  "truck_bike": {
+    "seed": 7,
+    "manual": true,
+    "close_start": true,
+    "params": {
+      "kmh": 59.715,
+      "beside_gap_m": 0.375,
+      "pullout_back_m": 9.207,
+      "pullout_len_m": 6.435,
+      "return_len_m": 16.287,
+      "line_offset_s": -0.634
+    },
+    "target_kmh": 59.715,
+    "stop_line_y": -17.05,
+    "truck_front_y": -17.3,
+    "truck_tail_y": -25.236,
+    "moto_start_front_y": -41.056,
+    "pass_offset_m": 2.219,
+    "pullout_y": [
+      -40.88,
+      -34.44
+    ],
+    "return_y": [
+      -15.57,
+      0.72
+    ],
+    "hold_center_y": -41.48,
+    "wait_center_y": -42.08,
+    "armed_s": 1.6500000000000001,
+    "release_s": 1.7000000000000002,
+    "plan": {
+      "case": "수동",
+      "a": 7.0,
+      "t_wait": 0.0,
+      "late_s": null,
+      "after_center_line": false,
+      "t_ego_center_pred": 4.084,
+      "target_line_s": null,
+      "planned_line_s": 4.332,
+      "start_center_y": -42.08,
+      "start_speed_kmh": 0.0
+    },
+    "requests": [
+      {
+        "enter_s": 1.65,
+        "accepted": true,
+        "block_reason": null,
+        "after_center_line": false,
+        "launch_s": 1.7,
+        "case": "수동"
+      }
+    ],
+    "replans": 0,
+    "reveal": {
+      "sim_s": 2.85,
+      "speed_kmh": 29.0,
+      "last_case": null,
+      "t_ego_center_pred": 3.104,
+      "ego_center_pred_s": null,
+      "target_line_s": null
+    },
+    "preroll_s": null,
+    "ego_wait_frames": 0,
+    "hidden_wait_frames": 0,
+    "walker_hold_frames": 0
+  },
+  "meet_target_s": null,
+  "meet_offset_s": -4.1,
+  "truck_turn_detail": {
+    "path": {
+      "turn_y": -10.0,
+      "turn_end_x": -18.0,
+      "k_south": 12.0,
+      "k_west": 4.0,
+      "lane_y": -4.95,
+      "end_x": -45.0
+    },
+    "check": {
+      "sidewalk_intrusion_m": 0.0,
+      "inner_lane_reach_y": -1.337,
+      "inner_lane_overlap_m": 1.963,
+      "wheelbase_m": 5.158
+    },
+    "bike_cleared_s": 4.6000000000000005,
+    "start_s": 14.3,
+    "start_ego_east_x": -6.332,
+    "turned_s": 21.900000000000002,
+    "stopped_s": null,
+    "wait_ego_frames": 194,
+    "follow_frames": 0,
+    "other_hold_frames": 0,
+    "stop_front_x": -24.042,
+    "max_speed_m_s": 4.7,
+    "min_gap_x_m": 3.236,
+    "gap_rule_m": 3.0,
+    "front_overhang_m": 1.19,
+    "rear_overhang_m": 1.587
+  },
+  "west_walker": {
+    "start": [
+      -33.708,
+      -6.1
+    ],
+    "first_input_s": 16.35,
+    "entered_road_s": 16.95,
+    "returned_s": 18.55,
+    "max_into_road_m": 2.818,
+    "first_seen_s": 17.05,
+    "first_seen_ego_x": -25.18,
+    "first_seen_dx_m": 8.53,
+    "seen_before_input": false,
+    "seen_still_frames": 0,
+    "seen_early_frames": 0,
+    "blind_spot_held": true,
+    "risk_s": 17.35,
+    "brake_s": 17.35,
+    "resume_s": 18.7,
+    "restart_after_return_s": 0.15,
+    "minimum_gap_m": 2.368
+  }
+}
