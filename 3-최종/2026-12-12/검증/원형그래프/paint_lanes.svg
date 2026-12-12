@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" font-family="'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">LiDAR 도색 반사 차선 검출</title><desc id="d">13회 교차로 구간 LiDAR 프레임 합계: 차선 검출 2,075프레임, 검출 못함 599프레임</desc>
+<rect width="760" height="520" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f1f1f">LiDAR 도색 반사 차선 검출</text>
+<text x="32" y="72" font-size="14" fill="#5c5c5c">13회 교차로 구간 LiDAR 프레임 합계</text>
+<path d="M230,265 L230.00,100.00 A165,165 0 1 1 67.20,238.17 Z" fill="#257de0" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"><title>차선 검출: 2,075프레임 (77.6%)</title></path>
+<text x="296.2" y="349.0" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">78%</text>
+<path d="M230,265 L67.20,238.17 A165,165 0 0 1 230.00,100.00 Z" fill="#f47230" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"><title>검출 못함: 599프레임 (22.4%)</title></path>
+<text x="163.8" y="193.0" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">22%</text>
+<rect x="460" y="187" width="16" height="16" rx="3" fill="#257de0"/><text x="486" y="200" font-size="16" fill="#1f1f1f">차선 검출</text><text x="486" y="222" font-size="14" fill="#5c5c5c">2,075프레임 · 77.6%</text>
+<rect x="460" y="249" width="16" height="16" rx="3" fill="#f47230"/><text x="486" y="262" font-size="16" fill="#1f1f1f">검출 못함</text><text x="486" y="284" font-size="14" fill="#5c5c5c">599프레임 · 22.4%</text>
+<text x="460" y="330" font-size="14" fill="#5c5c5c">합계 2,674프레임</text>
+<text x="32" y="462" font-size="12" fill="#5c5c5c">도색 반사율은 시뮬레이터에서 LiDAR 노면 점에 추가했다(CARLA 기본 LiDAR에는 없음).</text>
+<text x="32" y="480" font-size="12" fill="#5c5c5c">검출기는 도색 위치를 모르고 x, y, z, 반사강도만 쓴다. 조향에는 쓰지 않고 모니터에 표시만 한다.</text>
+</svg>

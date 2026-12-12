@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" font-family="'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">주행 결과</title><desc id="d">자동 재현 입력 13회 (T01~T13) · 충돌 이벤트 0건: 완료 11회, 근접 중단 (간격 0.5m 미만) 2회</desc>
+<rect width="760" height="520" fill="#ffffff"/>
+<text x="32" y="44" font-size="22" font-weight="700" fill="#1f1f1f">주행 결과</text>
+<text x="32" y="72" font-size="14" fill="#5c5c5c">자동 재현 입력 13회 (T01~T13) · 충돌 이벤트 0건</text>
+<path d="M230,265 L230.00,100.00 A165,165 0 1 1 94.21,171.27 Z" fill="#257de0" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"><title>완료: 11회 (84.6%)</title></path>
+<text x="277.5" y="361.6" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">85%</text>
+<path d="M230,265 L94.21,171.27 A165,165 0 0 1 230.00,100.00 Z" fill="#f47230" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"><title>근접 중단 (간격 0.5m 미만): 2회 (15.4%)</title></path>
+<text x="182.5" y="180.4" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">15%</text>
+<rect x="460" y="187" width="16" height="16" rx="3" fill="#257de0"/><text x="486" y="200" font-size="16" fill="#1f1f1f">완료</text><text x="486" y="222" font-size="14" fill="#5c5c5c">11회 · 84.6%</text>
+<rect x="460" y="249" width="16" height="16" rx="3" fill="#f47230"/><text x="486" y="262" font-size="16" fill="#1f1f1f">근접 중단 (간격 0.5m 미만)</text><text x="486" y="284" font-size="14" fill="#5c5c5c">2회 · 15.4%</text>
+<text x="460" y="330" font-size="14" fill="#5c5c5c">합계 13회</text>
+<text x="32" y="462" font-size="12" fill="#5c5c5c">근접 중단은 모두 오토바이 출발 요청이 늦은 회차(4.6초, 5.0초)다. 충돌 이벤트가 없다고 안전하다는 뜻은 아니다.</text>
+</svg>
