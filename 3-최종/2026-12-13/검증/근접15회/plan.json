@@ -1,0 +1,227 @@
+[
+  {
+    "case_id": "D01",
+    "scope": "full",
+    "space_frame": 70,
+    "walker_x_trigger": -26.0,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D02",
+    "scope": "full",
+    "space_frame": 71,
+    "walker_x_trigger": -26.2,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D03",
+    "scope": "full",
+    "space_frame": 72,
+    "walker_x_trigger": -26.4,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D04",
+    "scope": "full",
+    "space_frame": 73,
+    "walker_x_trigger": -26.6,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D05",
+    "scope": "full",
+    "space_frame": 75,
+    "walker_x_trigger": -26.8,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D06",
+    "scope": "full",
+    "space_frame": 76,
+    "walker_x_trigger": -27.0,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D07",
+    "scope": "full",
+    "space_frame": 77,
+    "walker_x_trigger": -27.2,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D08",
+    "scope": "full",
+    "space_frame": 78,
+    "walker_x_trigger": -27.4,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D09",
+    "scope": "full",
+    "space_frame": 79,
+    "walker_x_trigger": -27.6,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D10",
+    "scope": "full",
+    "space_frame": 80,
+    "walker_x_trigger": -27.8,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D11",
+    "scope": "full",
+    "space_frame": 81,
+    "walker_x_trigger": -28.0,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D12",
+    "scope": "full",
+    "space_frame": 83,
+    "walker_x_trigger": -28.2,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D13",
+    "scope": "full",
+    "space_frame": 84,
+    "walker_x_trigger": -28.4,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D14",
+    "scope": "full",
+    "space_frame": 85,
+    "walker_x_trigger": -28.6,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D15",
+    "scope": "full",
+    "space_frame": 86,
+    "walker_x_trigger": -28.8,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D06",
+    "scope": "full",
+    "space_frame": 76,
+    "walker_x_trigger": -27.0,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D07",
+    "scope": "full",
+    "space_frame": 77,
+    "walker_x_trigger": -27.2,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D08",
+    "scope": "full",
+    "space_frame": 78,
+    "walker_x_trigger": -27.4,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D09",
+    "scope": "full",
+    "space_frame": 79,
+    "walker_x_trigger": -27.6,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D10",
+    "scope": "full",
+    "space_frame": 80,
+    "walker_x_trigger": -27.8,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D11",
+    "scope": "full",
+    "space_frame": 81,
+    "walker_x_trigger": -28.0,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D12",
+    "scope": "full",
+    "space_frame": 83,
+    "walker_x_trigger": -28.2,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D13",
+    "scope": "full",
+    "space_frame": 84,
+    "walker_x_trigger": -28.4,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D14",
+    "scope": "full",
+    "space_frame": 85,
+    "walker_x_trigger": -28.6,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "D15",
+    "scope": "full",
+    "space_frame": 86,
+    "walker_x_trigger": -28.8,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  }
+]
