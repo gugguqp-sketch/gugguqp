@@ -128,6 +128,12 @@ case "$ACTION" in
                     if [[ "$simulation_hz" == 20 ]]; then TRUCK_PPS=220000; fi
                 fi
                 if [[ "${BIKE_CLOSE_START:-1}" == 1 ]]; then ARGS+=(--bike-close-start); fi
+                if [[ -n "${TRUCK_BIKE_KMH:-}" ]]; then ARGS+=(--truck-bike-kmh "$TRUCK_BIKE_KMH"); fi
+                if [[ -n "${TRUCK_LIDAR_HZ:-}" ]]; then ARGS+=(--lidar-rotation-hz "$TRUCK_LIDAR_HZ"); fi
+                if [[ -n "${TRUCK_LIDAR_SCAN_OFFSET:-}" ]]; then
+                    ARGS+=(--lidar-scan-offset-deg "$TRUCK_LIDAR_SCAN_OFFSET")
+                fi
+                if [[ "${2:-hybrid}" != clear ]]; then ARGS+=(--snow-mode "${2:-hybrid}"); fi
                 # 바꾸려면 예: LIDAR_PPS=384000 bash run_demo.sh demo-cross-truck / 기존 값 비교: LIDAR_CHANNELS=32 LIDAR_PPS=96000
                 # 12월 4일: 보행자는 서쪽 도로 밴 앞 사각지대(보행자 창으로 직접 조종, --west-walker), 오토바이는 Space 를 누른
                 # 순간 바로 출발(--bike-now, 자동 시각 맞춤 없음), 위에서 본 창 없음. 트럭은 오토바이를 보내고 우리 차가 지나간 뒤
@@ -135,7 +141,7 @@ case "$ACTION" in
                 # 속도를 바꾸려면 예: EGO_SPEED=4.2 bash run_demo.sh demo-cross-truck (빠를수록 오토바이에 반응할 시간이 줄어듦)
                 ARGS+=(--manual-crosswalk --truck-occlusion --west-walker --bike-now --truck-turn --rolling
                        --simulation-hz "$simulation_hz"
-                       --overtake-seed "${4:-$RANDOM}" --snow-mode "${2:-hybrid}" --snow-seed "${3:-72}" --ego-speed "${EGO_SPEED:-$truck_ego_default}"
+                       --overtake-seed "${4:-$RANDOM}" --snow-seed "${3:-72}" --ego-speed "${EGO_SPEED:-$truck_ego_default}"
                        --lidar-channels "${LIDAR_CHANNELS:-64}" --lidar-pps "${LIDAR_PPS:-$TRUCK_PPS}")
             elif [[ -n "${2:-}" ]]; then
                 ARGS+=(--overtake-seed "$2")

@@ -127,11 +127,13 @@ class TruckBikeScene:
     def __init__(self, seed, stop_line_y, truck_len, truck_half_w, moto_len, moto_half_w,
                  run_up_m=45., lane_x=LANE_X, end_center_y=45., a_pred=1.2, a_min=2., a_max=7., a_nom=4.,
                  walker_brake=6., a_dec=4., hold_margin_m=1.5, keep_going_s=.25,
-                 a_roll=2., v_roll=6., wait_back_m=6., manual=False, close_start=False):
+                 a_roll=2., v_roll=6., wait_back_m=6., manual=False, close_start=False, target_kmh=None):
         # manual: Space를 누른 순간 바로 최대 가속(a_max)으로 출발. 우리 차 시각에 맞추지 않고 다시 계획하지 않음
         self.manual = manual
         self.seed = seed
         self.p = p = sample_params(seed)
+        if target_kmh is not None:
+            p['kmh'] = target_kmh
         self.vt = p['kmh'] / 3.6
         self.lane_x = lane_x
         self.stop_y = stop_line_y

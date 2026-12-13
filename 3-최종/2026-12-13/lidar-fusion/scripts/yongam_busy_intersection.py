@@ -222,7 +222,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
         lane_follow=False, map_offset=0., lane_memory=None, paint_lanes=False, record_tracking=False, robust_tracking=False,
         ego_speed=None, truck_turn=False, west_walker=False, bike_now=False, overtake_kmh=None,
         record_space=False, forward_guard=False, road_occupancy=False, presentation_tuning=False,
-        bike_close_start=False, simulation_hz=30, continue_to_parking=False):
+        bike_close_start=False, simulation_hz=30, continue_to_parking=False,
+        truck_bike_kmh=None, lidar_rotation_hz=None, lidar_scan_offset_deg=0):
     # ego_speed: 자율차 최고 목표 속도(m/s). 없으면 기존 값(눈 2.6, 맑음 3.5).
     # truck_turn: 맞은편 트럭이 오토바이를 보내고 우리 차가 지나간 뒤 서쪽 도로(바깥 차로)로 우회전. 트럭 장면 전용.
     # west_walker: 수동 보행자를 횡단보도 대신 서쪽 도로 정차 밴 앞 사각지대에 둠(yongam_west_walker). 보행자 창 장면 전용.
@@ -234,6 +235,13 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
         raise ValueError('가까운 오토바이 출발 위치는 Space 출발 장면에서만 씁니다')
     if simulation_hz not in (20, 30) or (simulation_hz != 30 and not truck_occlusion):
         raise ValueError('20 Hz 시뮬레이션은 트럭 뒤 오토바이 장면에서 지원합니다')
+    if truck_bike_kmh is not None and (not truck_occlusion or not 50 <= truck_bike_kmh <= 80):
+        raise ValueError('트럭 뒤 오토바이 목표 속도는 50~80 km/h입니다')
+    if lidar_rotation_hz is not None and (not truck_occlusion or lidar_rotation_hz not in (10, 15)):
+        raise ValueError('트럭 장면 LiDAR 비교는 10 Hz 또는 15 Hz입니다')
+    if lidar_scan_offset_deg and (not truck_occlusion or lidar_rotation_hz != 10
+                                 or simulation_hz != 30 or snow_mode is not None):
+        raise ValueError('스캔 시작 방향 비교는 합성 눈이 없는 10 Hz 트럭 장면에서만 사용합니다')
     dt = 1 / simulation_hz
     if west_walker and not manual_crosswalk:
         raise ValueError('서쪽 도로 보행자는 보행자 창 장면(--manual-crosswalk)에서만 씁니다')
@@ -417,7 +425,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
             bike.set_simulate_physics(False)
             tb, mb = truck.bounding_box, bike.bounding_box
             truck_scene = TruckBikeScene(overtake_seed, stop_line_y, 2. * tb.extent.x, tb.extent.y,
-                                         2. * mb.extent.x, mb.extent.y, manual=bike_now, close_start=bike_close_start)
+                                         2. * mb.extent.x, mb.extent.y, manual=bike_now, close_start=bike_close_start,
+                                         target_kmh=truck_bike_kmh)
             lane_z = lane_height_table(road_map)
             truck.set_transform(actor_transform(truck, truck_scene.lane_x, truck_scene.truck_center_y, 90., lane_z))
 
@@ -515,17 +524,19 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
         # 기본값은 기존 시연과 같음. 트럭 뒤 오토바이 시연은 run_demo.sh 가 더 촘촘한 값(64채널 등)을 넘김
         channels = lidar_channels or 32
         points_per_second = lidar_pps or (96000 if snow is not None else 128000)
-        rotation_hz = simulation_hz // 2 if presentation_tuning else 10
+        rotation_hz = lidar_rotation_hz or (simulation_hz // 2 if presentation_tuning else 10)
         result['simulation_hz'] = simulation_hz
         result['lidar'] = dict(channels=channels, points_per_second=points_per_second, rotation_hz=rotation_hz, range_m=45,
                                upper_fov_deg=5, lower_fov_deg=-35, points_per_packet=round(points_per_second * dt),
+                               scan_offset_deg=lidar_scan_offset_deg,
                                horizontal_step_deg=round(360. * rotation_hz * channels / points_per_second, 3),
                                vertical_step_deg=round(40. / (channels - 1), 3))
         for key, value in dict(channels=channels, range=45, points_per_second=points_per_second, rotation_frequency=rotation_hz,
                                upper_fov=5, lower_fov=-35, dropoff_general_rate=0.,
                                atmosphere_attenuation_rate=ATTENUATION).items():
             lidar_bp.set_attribute(key, str(value))
-        lidar = world.spawn_actor(lidar_bp, carla.Transform(carla.Location(z=2.2)), attach_to=ego)
+        lidar_mount = carla.Transform(carla.Location(z=2.2), carla.Rotation(yaw=lidar_scan_offset_deg))
+        lidar = world.spawn_actor(lidar_bp, lidar_mount, attach_to=ego)
         owned.append(('LiDAR', lidar))
         lidar.listen(lambda d: scans.put((d.frame, d.timestamp, d.transform, bytes(d.raw_data))))
         if continue_to_parking:
@@ -879,7 +890,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                 if snow_lidar is not None:
                     points = snow_lidar.process(scan_frame, sensor_pose, raw, ROI)
                 else:
-                    points = world_points(sensor_pose, raw, ROI, height_band=(-2.5, 3.3))
+                    points = world_points(sensor_pose, raw, ROI, height_band=(-2.5, 3.3),
+                                          mount_yaw_deg=lidar_scan_offset_deg)
                 tm_filter = time.perf_counter()
                 if road_view is not None:
                     road_view.measure(timestamp, sensor_pose.location, points)
@@ -1588,6 +1600,10 @@ if __name__ == '__main__':
     parser.add_argument('--road-occupancy', action='store_true', help='CARLA 도로 위에 LiDAR 공간 관측 칸 표시')
     parser.add_argument('--presentation-tuning', action='store_true', help='오토바이 센서 갱신, 주변 차량 박스, 좌회전 뒤 속도 조정')
     parser.add_argument('--continue-to-parking', action='store_true', help='서쪽 도로에서 차단봉과 지하 주차층까지 연속 주행')
+    parser.add_argument('--truck-bike-kmh', type=float, help='트럭 뒤 오토바이 목표 속도 고정')
+    parser.add_argument('--lidar-scan-offset-deg', type=int, choices=(0, 120, 240), default=0,
+                        help='맑은 날 10 Hz 트럭 시험에서 스캔 시작 방향 이동')
+    parser.add_argument('--lidar-rotation-hz', type=int, choices=(10, 15), help='트럭 시험의 LiDAR 회전수 고정')
     parser.add_argument('--simulation-hz', type=int, choices=(20, 30), default=30,
                         help='트럭 시연에서 20 Hz 화면 조작 모드 선택')
     args = parser.parse_args()
@@ -1619,6 +1635,8 @@ if __name__ == '__main__':
         west_walker=args.west_walker, bike_now=args.bike_now, overtake_kmh=args.overtake_kmh,
         record_space=args.record_space, forward_guard=args.forward_guard, road_occupancy=args.road_occupancy,
         presentation_tuning=args.presentation_tuning, bike_close_start=args.bike_close_start,
-        simulation_hz=args.simulation_hz, continue_to_parking=args.continue_to_parking)
+        simulation_hz=args.simulation_hz, continue_to_parking=args.continue_to_parking,
+        truck_bike_kmh=args.truck_bike_kmh, lidar_rotation_hz=args.lidar_rotation_hz,
+        lidar_scan_offset_deg=args.lidar_scan_offset_deg)
     if args.continue_to_parking and report['outcome'] != 'completed':
         raise SystemExit(1)

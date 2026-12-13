@@ -9,10 +9,20 @@ from lidar_tracking import Tracker,merge_fragments
 from lidar_display_box import fit_box
 
 
-def world_points(transform,raw,roi=(-116.,-8.,-6.6,0.),ground_z=0.,height_band=(.3,2.3), with_strength=False):
+def world_points(transform,raw,roi=(-116.,-8.,-6.6,0.),ground_z=0.,height_band=(.3,2.3), with_strength=False,
+                 *, mount_yaw_deg=0):
     matrix=transform.get_matrix();points=[]
+    yaw = math.radians(mount_yaw_deg)
+    c, s = math.cos(yaw), math.sin(yaw)
     for x,y,z,intensity in struct.iter_unpack('<ffff',raw):
-        if not (math.isfinite(x) and math.isfinite(y) and math.isfinite(z) and math.isfinite(intensity)) or (abs(x)<2.65 and abs(y)<1.3):continue
+        if not (math.isfinite(x) and math.isfinite(y) and math.isfinite(z) and math.isfinite(intensity)):
+            continue
+        if mount_yaw_deg:
+            car_x, car_y = x*c-y*s, x*s+y*c
+        else:
+            car_x, car_y = x, y
+        if abs(car_x) < 2.65 and abs(car_y) < 1.3:
+            continue
         wx=matrix[0][0]*x+matrix[0][1]*y+matrix[0][2]*z+matrix[0][3]
         wy=matrix[1][0]*x+matrix[1][1]*y+matrix[1][2]*z+matrix[1][3]
         wz=matrix[2][0]*x+matrix[2][1]*y+matrix[2][2]*z+matrix[2][3]

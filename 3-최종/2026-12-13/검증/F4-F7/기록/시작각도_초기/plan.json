@@ -1,0 +1,41 @@
+[
+  {
+    "case_id": "phase-000",
+    "target_kmh": 50,
+    "rotation_hz": 10,
+    "points_per_second": 220000,
+    "space_frame": 123,
+    "walker_x_trigger": null,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72,
+    "weather": "clear",
+    "scan_offset_deg": 0
+  },
+  {
+    "case_id": "phase-120",
+    "target_kmh": 50,
+    "rotation_hz": 10,
+    "points_per_second": 220000,
+    "space_frame": 123,
+    "walker_x_trigger": null,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72,
+    "weather": "clear",
+    "scan_offset_deg": 120
+  },
+  {
+    "case_id": "phase-240",
+    "target_kmh": 50,
+    "rotation_hz": 10,
+    "points_per_second": 220000,
+    "space_frame": 123,
+    "walker_x_trigger": null,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72,
+    "weather": "clear",
+    "scan_offset_deg": 240
+  }
+]

@@ -1,0 +1,4 @@
+﻿case_id,target_kmh,rotation_hz,points_per_second,space_frame,walker_x_trigger,run,bike_seed,snow_seed,weather,scan_offset_deg,requested_s,outcome,actual_peak_kmh,launch_s,first_match_s,first_match_from_launch_s,risk_s,brake_s,seen_to_brake_s,min_gap_m,collision_count,folder,exit_code
+phase-000,50,10,220000,123,,False,7,72,clear,0,4.1,near,51.03288996219635,4.333333333333333,7.066666666666666,2.733,7.466666666666667,7.466666666666667,0.4,0.4267048292804607,0,demo-cross-truck-20261213-200602-183131,0
+phase-120,50,10,220000,123,,False,7,72,clear,120,4.1,timeout,51.03288996219635,4.333333333333333,7.8,3.467,,,,1.8198184161876423,0,demo-cross-truck-20261213-200620-183471,0
+phase-240,50,10,220000,123,,False,7,72,clear,240,4.1,timeout,51.03288996219635,4.333333333333333,7.866666666666666,3.533,,,,1.8198184161876423,0,demo-cross-truck-20261213-200740-184999,0
