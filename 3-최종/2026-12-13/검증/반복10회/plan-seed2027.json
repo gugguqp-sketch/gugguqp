@@ -1,0 +1,92 @@
+[
+  {
+    "case_id": "R00000000000007eb-01",
+    "scope": "full",
+    "space_frame": 31,
+    "walker_x_trigger": -24.9,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "R00000000000007eb-02",
+    "scope": "full",
+    "space_frame": 18,
+    "walker_x_trigger": -18.4,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "R00000000000007eb-03",
+    "scope": "full",
+    "space_frame": 63,
+    "walker_x_trigger": -22.3,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "R00000000000007eb-04",
+    "scope": "full",
+    "space_frame": 2,
+    "walker_x_trigger": -21.8,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "R00000000000007eb-05",
+    "scope": "full",
+    "space_frame": 77,
+    "walker_x_trigger": -20.0,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "R00000000000007eb-06",
+    "scope": "full",
+    "space_frame": 57,
+    "walker_x_trigger": -20.8,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "R00000000000007eb-07",
+    "scope": "full",
+    "space_frame": 83,
+    "walker_x_trigger": -18.9,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "R00000000000007eb-08",
+    "scope": "full",
+    "space_frame": 46,
+    "walker_x_trigger": -25.5,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "R00000000000007eb-09",
+    "scope": "full",
+    "space_frame": 22,
+    "walker_x_trigger": -24.1,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "R00000000000007eb-10",
+    "scope": "full",
+    "space_frame": 96,
+    "walker_x_trigger": -23.0,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  }
+]

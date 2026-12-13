@@ -1,0 +1,11 @@
+﻿회차,space_프레임,보행자_시작_x_m,결과,충돌,오토바이_최소간격_m,보행자_최소간격_m,후진주차_검증,주차선_여유_cm,주행시간_s,결과폴더
+01,31,-24.9,completed,0,1.22,2.32,True,3.3,97.9,demo-cross-truck-parking-20261213-161609-47224
+02,18,-18.4,completed,0,1.22,3.18,True,2.9,98.05,demo-cross-truck-parking-20261213-161856-48000
+03,63,-22.3,completed,0,1.22,3.18,True,2.9,98.1,demo-cross-truck-parking-20261213-162140-48735
+04,2,-21.8,completed,0,1.22,3.18,True,2.6,98.2,demo-cross-truck-parking-20261213-162424-49510
+05,77,-20.0,completed,0,0.91,3.18,True,3.3,98.15,demo-cross-truck-parking-20261213-162707-50245
+06,57,-20.8,completed,0,1.22,3.18,True,3.5,97.8,demo-cross-truck-parking-20261213-162951-50987
+07,83,-18.9,error,0,,,,,,demo-cross-truck-parking-20261213-163235-51732
+08,46,-25.5,completed,0,1.22,2.24,True,3.1,99.7,demo-cross-truck-parking-20261213-163748-52279
+09,22,-24.1,completed,0,1.22,2.46,True,3.0,97.6,demo-cross-truck-parking-20261213-164036-53060
+10,96,-23.0,near,0,0.42,33.32,,,8.6,demo-cross-truck-parking-20261213-164319-53935

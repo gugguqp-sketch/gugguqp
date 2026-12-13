@@ -1,0 +1,19 @@
+Python: 3.10.22 CPU 구조: x86_64
+CARLA Python API: 0.9.15
+서버: 0.9.15 맵: Carla/Maps/OpenDriveMap
+검사 결과: 통과
+GTK 보행자 창 표시 완료
+Traceback (most recent call last):
+  File "scripts/validation_input.py", line 49, in <module>
+    runpy.run_path(sys.argv[0], run_name='__main__')
+  File "~/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "~/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "~/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "scripts/yongam_busy_intersection.py", line 1612, in <module>
+    report = run(args.output, add_west_traffic=args.west_traffic, motorcycle=args.motorcycle,
+  File "scripts/yongam_busy_intersection.py", line 619, in run
+    world.tick(10)
+RuntimeError: time-out of 15000ms while waiting for the simulator, make sure the simulator is ready and connected to localhost:2000

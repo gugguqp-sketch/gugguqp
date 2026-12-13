@@ -1,0 +1,219 @@
+{
+  "mode": "auto",
+  "expected": "entry",
+  "collisions": [],
+  "status": "entry",
+  "parked_cars": 9,
+  "handoff": {
+    "sim_s": 22.85,
+    "frame": 16025,
+    "x": -40.12443161010742,
+    "y": -1.6499993801116943,
+    "speed_m_s": 5.101261615769071
+  },
+  "background_cross_delay_s": 0.0,
+  "placed_height_m": 1.04,
+  "roof_height_m": 1.481563167530112,
+  "min_expected_clearance_m": 0.18,
+  "control_speed_m_s": 2.0,
+  "lidar_rotation_hz": 10,
+  "ego_actor_id": 1063,
+  "lidar_actor_id": 1083,
+  "used_lidar_data": true,
+  "scene": "garage",
+  "traffic_flow_evaluation": {
+    "samples": 94,
+    "unknown": 70,
+    "correct": 24,
+    "false_green": 0
+  },
+  "tick_spacing": {
+    "count": 1500,
+    "median_ms": 50.17,
+    "p95_ms": 107.82,
+    "max_ms": 211.89,
+    "over_75_ms": 209
+  },
+  "gate_events": {
+    "closed_observed_s": 22.900000000000002,
+    "request_s": 27.150000000000002,
+    "vehicle_stopped_s": 27.150000000000002,
+    "lift_s": 28.200000000000003,
+    "fully_raised_s": 29.900000000000002,
+    "lidar_clear_s": 30.1,
+    "crossed_s": 31.5,
+    "deck_reached_s": 49.800000000000004
+  },
+  "gate_opening_verified": true,
+  "descended_m": 2.459,
+  "entry_preview_saved": false,
+  "frames": 1501,
+  "duration_s": 75.05,
+  "final_speed_m_s": 5.124259438632991e-05,
+  "bumper_to_beam_m": null,
+  "estimated_height_m": null,
+  "estimated_clearance_m": null,
+  "verified": true,
+  "turn_completed": true,
+  "max_measured_grade_pct": 10.0,
+  "parking": {
+    "phase": "parked",
+    "bay_s": 60.21,
+    "events": {
+      "selected_s": 53.0,
+      "reverse_s": 61.150000000000006,
+      "parked_s": 74.85000000000001
+    },
+    "error": {
+      "edge_m": {
+        "low_s": 0.1653,
+        "high_s": 0.2814,
+        "aisle": 0.0329,
+        "back": 0.0377
+      },
+      "center_m": 0.057,
+      "depth_m": 0.053,
+      "yaw_deg": 1.56,
+      "line_margin_m": 0.033
+    },
+    "evidence": {
+      "60.21": {
+        "obstacle_points": 0,
+        "floor_cells": 9,
+        "scans": 91
+      },
+      "62.95": {
+        "obstacle_points": 43666,
+        "floor_cells": 9,
+        "scans": 93
+      },
+      "65.69": {
+        "obstacle_points": 1773,
+        "floor_cells": 9,
+        "scans": 76
+      },
+      "68.43": {
+        "obstacle_points": 36490,
+        "floor_cells": 7,
+        "scans": 60
+      },
+      "71.17": {
+        "obstacle_points": 867,
+        "floor_cells": 7,
+        "scans": 21
+      },
+      "73.91": {
+        "obstacle_points": 0,
+        "floor_cells": 0,
+        "scans": 0
+      }
+    },
+    "verified": true
+  },
+  "market_signal": {
+    "source": "상향 LiDAR 배경판 + RGB 점등 위치 + 지도 정지선",
+    "events": {
+      "red": 6.25,
+      "green": 16.95,
+      "confirmed_green": 17.15,
+      "stopped": 9.9,
+      "release": 17.15,
+      "crossed": 19.65
+    },
+    "veto_frames": 0,
+    "stop_gap_m": 7.537,
+    "verified": true,
+    "cross_observations": 17,
+    "cycle_for_evaluation": [
+      {
+        "event": "T910 신호 변경",
+        "sim_s": 0.0,
+        "stage": "CROSS_GREEN"
+      },
+      {
+        "event": "T910 신호 변경",
+        "sim_s": 14.3,
+        "stage": "CROSS_YELLOW"
+      },
+      {
+        "event": "T910 신호 변경",
+        "sim_s": 15.950000000000001,
+        "stage": "ALL_RED"
+      },
+      {
+        "event": "T910 신호 변경",
+        "sim_s": 16.8,
+        "stage": "EGO_GREEN"
+      }
+    ]
+  },
+  "lane_assist": {
+    "active_frames": 137,
+    "peak_m": 0
+  },
+  "profile": {
+    "time_s": 75.0,
+    "frame": 17525,
+    "path_m": 32.153,
+    "speed_m_s": 0.0,
+    "clearance_m": null,
+    "detected_height_m": null,
+    "confirmed_height_m": null,
+    "beam_distance_m": null,
+    "return_points": 0,
+    "decision": "parked",
+    "brake": 0.800000011920929,
+    "road_grade_pct": 0.0,
+    "turn_completed": true,
+    "ego_x": -159.867,
+    "ego_y": 44.507,
+    "ego_z": -2.409,
+    "yaw_deg": -1.56,
+    "steer": 0.0,
+    "camera_x": -151.2501,
+    "camera_y": 41.6644,
+    "camera_z": 0.745,
+    "gate_events": {
+      "closed_observed_s": 22.900000000000002,
+      "request_s": 27.150000000000002,
+      "vehicle_stopped_s": 27.150000000000002,
+      "lift_s": 28.200000000000003,
+      "fully_raised_s": 29.900000000000002,
+      "lidar_clear_s": 30.1,
+      "crossed_s": 31.5,
+      "deck_reached_s": 49.800000000000004
+    },
+    "gate_angle_deg": 90.0,
+    "gate_blocking_points": 0,
+    "gate_ray_groups": [
+      55,
+      41,
+      49,
+      37
+    ],
+    "gate_stage": "deck",
+    "target_m_s": 0.0,
+    "signal_gap_m": -51.992,
+    "signal_permitted": false,
+    "signal_color": null,
+    "signal_cross_hold": false,
+    "signal_frame": null,
+    "signal_points": 0,
+    "signal_rgb": [],
+    "signal_green_samples": 0,
+    "guide_segments": 0,
+    "lane_source": "map",
+    "lane_shift_m": 0.0,
+    "parking_phase": "parked",
+    "bay_s": 60.21,
+    "reverse": true,
+    "gate_gap_m": -19.992,
+    "roof_height_m": 1.482,
+    "margin_m": 0.18,
+    "placed_height_m": 1.04,
+    "points": [],
+    "mode": "auto",
+    "scene": "garage"
+  },
+  "actors_restored": true
+}
