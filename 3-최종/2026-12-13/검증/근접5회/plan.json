@@ -1,0 +1,47 @@
+[
+  {
+    "case_id": "C01",
+    "scope": "full",
+    "space_frame": 80,
+    "walker_x_trigger": -27.0,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "C02",
+    "scope": "full",
+    "space_frame": 84,
+    "walker_x_trigger": -28.5,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "C03",
+    "scope": "full",
+    "space_frame": 88,
+    "walker_x_trigger": -30.0,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "C04",
+    "scope": "full",
+    "space_frame": 90,
+    "walker_x_trigger": -31.5,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  },
+  {
+    "case_id": "C05",
+    "scope": "full",
+    "space_frame": 92,
+    "walker_x_trigger": -33.0,
+    "run": false,
+    "bike_seed": 7,
+    "snow_seed": 72
+  }
+]
