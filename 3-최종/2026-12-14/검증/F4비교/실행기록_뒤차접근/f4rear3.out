@@ -1,0 +1,26 @@
+prepare 종료코드 0
+기준 R20 {}
+demo-rear-bike-20261214-172845-14147 completed
+prepare 종료코드 0
+F R20 {'REAR_FOLLOW_FILTER': '1'}
+demo-rear-bike-20261214-173035-14938 completed
+prepare 종료코드 0
+기준 R45 {}
+demo-rear-bike-20261214-173156-15727 completed
+prepare 종료코드 0
+F R45 {'REAR_FOLLOW_FILTER': '1'}
+demo-rear-bike-20261214-173306-16506 completed
+prepare 종료코드 0
+기준 R70 {}
+demo-rear-bike-20261214-173415-17281 completed
+서버 재시작
+prepare 종료코드 0
+F R70 {'REAR_FOLLOW_FILTER': '1'}
+demo-rear-bike-20261214-173542-18257 completed
+prepare 종료코드 0
+기준 R95 {}
+demo-rear-bike-20261214-173655-19118 completed
+prepare 종료코드 0
+F R95 {'REAR_FOLLOW_FILTER': '1'}
+demo-rear-bike-20261214-173807-20010 completed
+서버·모니터 종료

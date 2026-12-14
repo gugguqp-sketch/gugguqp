@@ -1,0 +1,27 @@
+F D08 {'REAR_FOLLOW_FILTER': '1'}
+demo-cross-truck-parking-20261214-171726-11569 completed
+CF D06 {'TRACKER_UPDATE_S': '.049', 'REAR_FOLLOW_FILTER': '1'}
+demo-cross-truck-parking-20261214-172100-12179 completed
+기준 R20 {}
+None error
+서버 재시작
+F R20 {'REAR_FOLLOW_FILTER': '1'}
+None error
+서버 재시작
+서버·모니터 종료
+Traceback (most recent call last):
+  File "<임시폴더>/f4rear.py", line 62, in <module>
+    if not start_server(): print('서버 재시작 실패', flush=True); break
+  File "<임시폴더>/f4rear.py", line 48, in start_server
+    if server_ok(): return True
+  File "<임시폴더>/f4rear.py", line 36, in server_ok
+    r = subprocess.run(['bash','run_demo.sh','check-server'], env=base, capture_output=True, text=True, timeout=120)
+  File "<경로>/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/subprocess.py", line 505, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "<경로>/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/subprocess.py", line 1154, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "<경로>/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/subprocess.py", line 2021, in _communicate
+    ready = selector.select(timeout)
+  File "<경로>/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/selectors.py", line 416, in select
+    fd_event_list = self._selector.poll(timeout)
+KeyboardInterrupt

@@ -1,0 +1,4 @@
+Python: 3.12.3 CPU 구조: x86_64
+확인 필요: 검증 환경은 Python3.10입니다. 다른 버전에서는 CARLA API 호환부터 확인하세요.
+확인 필요: PackageNotFoundError: No package metadata was found for carla
+검사 결과: 중단/보완 필요

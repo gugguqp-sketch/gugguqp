@@ -1,0 +1,8 @@
+{"condition": "G1", "case_id": "D14", "folder": "demo-cross-truck-parking-20261213-213306-87145", "exit_code": 1, "outcome": "near", "extra_folders": 0}
+{"condition": "G2", "case_id": "D14", "folder": "demo-cross-truck-parking-20261213-213402-87420", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "G1", "case_id": "D15", "folder": "demo-cross-truck-parking-20261213-213638-88322", "exit_code": 1, "outcome": "near", "extra_folders": 0}
+{"condition": "G2", "case_id": "D15", "folder": "demo-cross-truck-parking-20261213-213658-88568", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "G1", "case_id": "C05", "folder": "demo-cross-truck-parking-20261213-213916-89282", "exit_code": 1, "outcome": "near", "extra_folders": 0}
+{"condition": "G2", "case_id": "C05", "folder": "demo-cross-truck-parking-20261213-213953-89673", "exit_code": 1, "outcome": "near", "extra_folders": 0}
+{"condition": "G1", "case_id": "D13", "folder": "demo-cross-truck-parking-20261213-214049-89953", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "G2", "case_id": "D13", "folder": "demo-cross-truck-parking-20261213-214311-90796", "exit_code": 0, "outcome": "completed", "extra_folders": 0}

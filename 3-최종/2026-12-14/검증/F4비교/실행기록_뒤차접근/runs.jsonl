@@ -1,0 +1,13 @@
+{"condition": "F", "case_id": "D08", "folder": "demo-cross-truck-parking-20261214-171726-11569", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "CF", "case_id": "D06", "folder": "demo-cross-truck-parking-20261214-172100-12179", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "기준", "case_id": "R20", "folder": null, "exit_code": 1, "outcome": "error", "extra_folders": 0}
+{"condition": "F", "case_id": "R20", "folder": null, "exit_code": 1, "outcome": "error", "extra_folders": 0}
+{"condition": "기준", "case_id": "R20", "folder": null, "exit_code": 1, "outcome": "error", "extra_folders": 0}
+{"condition": "기준", "case_id": "R20", "folder": "demo-rear-bike-20261214-172845-14147", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "F", "case_id": "R20", "folder": "demo-rear-bike-20261214-173035-14938", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "기준", "case_id": "R45", "folder": "demo-rear-bike-20261214-173156-15727", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "F", "case_id": "R45", "folder": "demo-rear-bike-20261214-173306-16506", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "기준", "case_id": "R70", "folder": "demo-rear-bike-20261214-173415-17281", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "F", "case_id": "R70", "folder": "demo-rear-bike-20261214-173542-18257", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "기준", "case_id": "R95", "folder": "demo-rear-bike-20261214-173655-19118", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "F", "case_id": "R95", "folder": "demo-rear-bike-20261214-173807-20010", "exit_code": 0, "outcome": "completed", "extra_folders": 0}

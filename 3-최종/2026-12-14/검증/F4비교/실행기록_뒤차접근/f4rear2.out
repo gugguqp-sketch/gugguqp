@@ -1,0 +1,11 @@
+prepare 종료코드 0
+기준 R20 {}
+None error
+서버 재시작
+서버·모니터 종료
+Traceback (most recent call last):
+  File "<임시폴더>/f4rear.py", line 62, in <module>
+    if not start_server(): print('서버 재시작 실패', flush=True); break
+  File "<임시폴더>/f4rear.py", line 46, in start_server
+    time.sleep(5)
+KeyboardInterrupt
