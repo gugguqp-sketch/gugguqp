@@ -17,6 +17,16 @@ REAR_BIKE=1 DECK_LAYOUT=narrow bash run_deck.sh demo-cross-truck-parking hybrid 
 
 `BIKE_KMH`로 오토바이 최고 속도를 바꿀 수 있습니다(기본 72 km/h).
 
+### 정차 밴 옆 보행자 재출발 확인
+
+`lidar-fusion` 폴더에서 아래 명령을 실행하면 교차로부터 마트 앞 신호등 전까지 시연합니다. 보행자 창에서 Enter로 시작하고 방향키로 밴 옆 보행자를 조작합니다.
+
+```bash
+REAR_BIKE=0 DEMO_SIM_HZ=20 bash run_deck.sh demo-cross-truck hybrid 72 7
+```
+
+[보행자 통과 후 재출발 검증 5회](검증/보행자_통과후_재출발/README.md)에 수정 내용과 회차별 주행 기록을 정리했습니다.
+
 ## 바꾼 것
 
 | 파일 | 이전 | 이후(`REAR_BIKE=1`일 때만) |

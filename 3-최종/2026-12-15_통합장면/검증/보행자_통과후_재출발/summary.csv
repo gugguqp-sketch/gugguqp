@@ -1,0 +1,6 @@
+case,seed,run,outcome,collisions,brake_on_walker,min_gap_m,duration_s,final_y,final_exit_s,resume_s,resume_delay_s,recovery_s,rebrake_frames,after_release_creep_frames,post_exit_creep_s
+01-original,72,demo-cross-truck-20261215-162351-547367,completed,0,True,4.861,29.05,5.31,25.1,25.650000000000002,0.55,1.55,0,0,0.0
+02-hesitate-cross,55,demo-cross-truck-20261215-162424-548071,completed,0,True,5.481,23.25,5.1,18.25,18.75,0.5,1.55,0,0,0.0
+03-return-to-origin,72,demo-cross-truck-20261215-162450-548659,completed,0,True,3.749,23.9,-6.67,18.75,19.35,0.6,1.55,0,0,0.0
+04-slow-stop-and-go,83,demo-cross-truck-20261215-162517-549222,completed,0,True,5.848,23.75,5.47,18.650000000000002,19.150000000000002,0.5,1.55,0,0,0.0
+05-step-back-reenter,95,demo-cross-truck-20261215-162543-549848,completed,0,True,7.508,24.8,8.41,19.950000000000003,20.450000000000003,0.5,1.55,0,0,0.0

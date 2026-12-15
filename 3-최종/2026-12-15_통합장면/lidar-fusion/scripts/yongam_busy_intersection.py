@@ -1050,6 +1050,7 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
             decision = guard.update(now, state, tracking.tracks, route, follower.index, speed_limit,
                                     early_ids=early_ids,
                                     fresh=not hold,
+                                    straight_history=tracking.history if west_walker and west_straight else None,
                                     visibility_points=[p for scan in cloud for p in scan])
             if edge_slowing and not decision['stop']:
                 decision['reason'] = '정차 물체 옆 가려진 구간에 감속 접근'
