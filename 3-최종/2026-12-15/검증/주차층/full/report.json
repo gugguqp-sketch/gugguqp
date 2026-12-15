@@ -1,0 +1,18 @@
+{
+  "layout": "full",
+  "final_speed": 0.005321803502738476,
+  "phase": "no-space",
+  "hits": [],
+  "nearest": 73.91,
+  "edges": {
+    "low_s": -1.9032278313688424,
+    "high_s": -0.1511179985957085,
+    "aisle": -4.5634501333992326,
+    "back": 7.31575609871304
+  },
+  "gap": null,
+  "radius": null,
+  "events": {},
+  "verified": false,
+  "expected_ok": true
+}

@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "description": "C 선두·B 짧은 간격 추종 후 일반 우회전, P 앞 지정 정지. 정답 상태 기반 개발용 / A 회전 및 출구 초기8m 저속 유지",
+  "vehicles": {
+    "A": {
+      "start_s": 20,
+      "launch_s": 3,
+      "cruise_m_s": 2.2,
+      "max_speed_m_s": 2.8,
+      "turn_m_s": 1.8
+    },
+    "C": {
+      "start_s": 24,
+      "launch_s": 3,
+      "cruise_m_s": 2.8,
+      "max_speed_m_s": 3.2
+    },
+    "B": {
+      "start_s": 31.2,
+      "launch_s": 3.2,
+      "cruise_m_s": 3.5,
+      "turn_m_s": 2.4,
+      "exit_m_s": 2.7,
+      "max_speed_m_s": 3.8,
+      "end_s": 35
+    }
+  },
+  "following": true,
+  "show_following": true,
+  "evaluate_tail": true,
+  "max_entry_headway_s": 5,
+  "max_speed_m_s": 3.8,
+  "parked": {
+    "road": 4,
+    "lane": -2,
+    "s": 45
+  },
+  "random_used": false,
+  "seed": null
+}

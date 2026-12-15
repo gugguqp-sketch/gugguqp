@@ -1,0 +1,20 @@
+{
+  "layout": "late",
+  "phase": "parked",
+  "hits": [],
+  "nearest": 68.43,
+  "edges": {
+    "low_s": 0.15939845598779367,
+    "high_s": 0.2855347669234618,
+    "aisle": 0.02814830523887757,
+    "back": 0.0420439797129859
+  },
+  "gap": 3.4856738507843463,
+  "radius": 4.6,
+  "events": {
+    "selected_s": 9.700000000000001,
+    "reverse_s": 18.1,
+    "parked_s": 34.15
+  },
+  "verified": true
+}

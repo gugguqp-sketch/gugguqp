@@ -1,0 +1,22 @@
+{
+  "layout": "moving",
+  "final_speed": 0.0,
+  "phase": "reverse",
+  "hits": [],
+  "nearest": 65.69,
+  "edges": {
+    "low_s": -1.0938876219204916,
+    "high_s": -1.043992451117461,
+    "aisle": -4.715855006976254,
+    "back": 7.274511679202615
+  },
+  "gap": 3.413642527668922,
+  "radius": 4.3,
+  "events": {
+    "selected_s": 4.6000000000000005,
+    "reverse_s": 12.3
+  },
+  "verified": false,
+  "expected_ok": true,
+  "insertion_tick": 266
+}

@@ -1,0 +1,21 @@
+{
+  "layout": "obstacle",
+  "final_speed": 0.0,
+  "phase": "reverse",
+  "hits": [],
+  "nearest": 65.69,
+  "edges": {
+    "low_s": -0.8435557684906643,
+    "high_s": -1.2097143683529197,
+    "aisle": -4.563740192901122,
+    "back": 7.316992088902385
+  },
+  "gap": 3.413642527668922,
+  "radius": 4.3,
+  "events": {
+    "selected_s": 4.6000000000000005,
+    "reverse_s": 12.3
+  },
+  "verified": false,
+  "expected_ok": true
+}
