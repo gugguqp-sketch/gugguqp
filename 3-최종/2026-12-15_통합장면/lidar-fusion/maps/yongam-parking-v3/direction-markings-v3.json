@@ -1,0 +1,109 @@
+{
+  "source": "https://www.law.go.kr/flDownload.do?bylClsCd=110201&flSeq=146448457",
+  "source_revision": "2024-11-14 별표6 537/538",
+  "length_m": 5,
+  "stem_width_m": 0.15,
+  "markings": [
+    {
+      "road": 5,
+      "lane": -1,
+      "s": 148.0,
+      "kind": "straight_left",
+      "label": "출발 좌회전 접근",
+      "connectors": [
+        213,
+        214
+      ]
+    },
+    {
+      "road": 5,
+      "lane": -1,
+      "s": 158.0,
+      "kind": "straight_left",
+      "label": "출발 좌회전 접근",
+      "connectors": [
+        213,
+        214
+      ]
+    },
+    {
+      "road": 1,
+      "lane": 1,
+      "s": 17.0,
+      "kind": "straight_left",
+      "label": "중앙 교차로 접근",
+      "connectors": [
+        101,
+        102
+      ]
+    },
+    {
+      "road": 1,
+      "lane": 1,
+      "s": 31.0,
+      "kind": "straight_left",
+      "label": "중앙 교차로 접근",
+      "connectors": [
+        101,
+        102
+      ]
+    },
+    {
+      "road": 8,
+      "lane": 1,
+      "s": 140.0,
+      "kind": "straight",
+      "label": "내리막/주차 도로 직진",
+      "connectors": []
+    },
+    {
+      "road": 8,
+      "lane": 1,
+      "s": 100.0,
+      "kind": "straight",
+      "label": "내리막/주차 도로 직진",
+      "connectors": []
+    },
+    {
+      "road": 4,
+      "lane": -1,
+      "s": 82.0,
+      "kind": "left",
+      "label": "T자 1차로 좌회전 전용",
+      "connectors": [
+        202
+      ]
+    },
+    {
+      "road": 4,
+      "lane": -2,
+      "s": 82.0,
+      "kind": "right",
+      "label": "T자 2차로 우회전 전용",
+      "connectors": [
+        201
+      ]
+    },
+    {
+      "road": 4,
+      "lane": -1,
+      "s": 94.0,
+      "kind": "left",
+      "label": "T자 1차로 좌회전 전용",
+      "connectors": [
+        202
+      ]
+    },
+    {
+      "road": 4,
+      "lane": -2,
+      "s": 94.0,
+      "kind": "right",
+      "label": "T자 2차로 우회전 전용",
+      "connectors": [
+        201
+      ]
+    }
+  ],
+  "scope": "주행 차로 방향 표시·T자 1차로 좌회전/2차로 우회전 분리"
+}

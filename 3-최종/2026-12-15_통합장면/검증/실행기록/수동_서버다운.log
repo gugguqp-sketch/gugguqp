@@ -1,0 +1,11 @@
+Python: 3.10.22 CPU 구조: x86_64
+CARLA Python API: 0.9.15
+서버: 0.9.15 맵: Carla/Maps/OpenDriveMap
+검사 결과: 통과
+GTK 보행자 창 표시 완료
+Traceback (most recent call last):
+  File "<경로>/gugguqp/3-최종/2026-12-15_통합장면/lidar-fusion/scripts/yongam_busy_intersection.py", line 1690, in <module>
+    report = run(args.output, add_west_traffic=args.west_traffic, motorcycle=args.motorcycle,
+  File "<경로>/gugguqp/3-최종/2026-12-15_통합장면/lidar-fusion/scripts/yongam_busy_intersection.py", line 658, in run
+    world.tick(10)
+RuntimeError: time-out of 15000ms while waiting for the simulator, make sure the simulator is ready and connected to localhost:2000

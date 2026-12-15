@@ -1,0 +1,14 @@
+{"condition": "L", "case_id": "R120", "attempt": 1, "folder": "demo-rear-bike-20261215-132226-7014", "exit_code": 0, "outcome": "near", "extra_folders": 0}
+{"condition": "LF", "case_id": "R120", "attempt": 1, "folder": "demo-rear-bike-20261215-132315-7320", "exit_code": 0, "outcome": "near", "extra_folders": 0}
+{"condition": "L", "case_id": "R135", "attempt": 1, "folder": "demo-rear-bike-20261215-132403-7665", "exit_code": 0, "outcome": "near", "extra_folders": 0}
+{"condition": "LF", "case_id": "R135", "attempt": 1, "folder": "demo-rear-bike-20261215-132506-8080", "exit_code": 0, "outcome": "near", "extra_folders": 0}
+{"condition": "L", "case_id": "R150", "attempt": 1, "folder": "demo-rear-bike-20261215-132556-8420", "exit_code": 0, "outcome": "near", "extra_folders": 0}
+{"condition": "LF", "case_id": "R150", "attempt": 1, "folder": "demo-rear-bike-20261215-132646-8876", "exit_code": 0, "outcome": "near", "extra_folders": 0}
+{"condition": "L", "case_id": "R165", "attempt": 1, "folder": "demo-rear-bike-20261215-132755-9334", "exit_code": 0, "outcome": "near", "extra_folders": 0}
+{"condition": "LF", "case_id": "R165", "attempt": 1, "folder": "demo-rear-bike-20261215-132845-9686", "exit_code": 0, "outcome": "near", "extra_folders": 0}
+{"condition": "L", "case_id": "R180", "attempt": 1, "folder": "demo-rear-bike-20261215-132936-10029", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "LF", "case_id": "R180", "attempt": 1, "folder": "demo-rear-bike-20261215-133104-10956", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "L", "case_id": "R195", "attempt": 1, "folder": "demo-rear-bike-20261215-133214-11772", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "LF", "case_id": "R195", "attempt": 1, "folder": "demo-rear-bike-20261215-133322-12561", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "L", "case_id": "R210", "attempt": 1, "folder": "demo-rear-bike-20261215-133446-13526", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "LF", "case_id": "R210", "attempt": 1, "folder": "demo-rear-bike-20261215-133556-14314", "exit_code": 0, "outcome": "completed", "extra_folders": 0}

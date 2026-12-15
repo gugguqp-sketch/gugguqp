@@ -1,0 +1,4 @@
+{"condition": "L", "case_id": "R120", "folder": "demo-rear-bike-20261214-195139-27628", "exit_code": 0, "outcome": "near", "extra_folders": 0}
+{"condition": "L", "case_id": "R150", "folder": "demo-rear-bike-20261214-195304-28206", "exit_code": 0, "outcome": "near", "extra_folders": 0}
+{"condition": "L", "case_id": "R180", "folder": "demo-rear-bike-20261214-195429-28738", "exit_code": 0, "outcome": "completed", "extra_folders": 0}
+{"condition": "L", "case_id": "R210", "folder": "demo-rear-bike-20261214-195635-29789", "exit_code": 1, "outcome": "error", "extra_folders": 0}
