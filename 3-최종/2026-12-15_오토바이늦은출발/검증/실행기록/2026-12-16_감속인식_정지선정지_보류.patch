@@ -1,0 +1,382 @@
+--- a/lidar-fusion/scripts/yield_planner.py
++++ b/lidar-fusion/scripts/yield_planner.py
+@@ -28,6 +28,18 @@
+ 지난다. 트럭을 추월하며 우리 차로에 나온 물체도 교차로 전에 제 차로로 돌아온다고 본다. 단, 1초 안에 내 차 높이에
+ 닿는데 아직 우리 차로 쪽에 있고 돌아오는 움직임이 없으면 그 가로 범위를 그대로 쓴다(정면 충돌 대비).
+ 입력은 LiDAR 추적 후보와 내 차 상태·경로뿐이다(정답 위치를 쓰지 않는다).
++
++감속 인식(12/16 추가, decel_aware, 기본 끔 · BIKE_DECEL_AWARE=1): 맞은편 물체가 맞은편 차로 전에 서려고
++브레이크를 밟는 경우 지금은 마지막 속도로 계속 온다고 보므로, 물체가 완전히 서고 기억 시간이 지날 때까지 기다린다.
++그래서 확정 위협마다 최근 관측 상자 중심 y를 시각과 함께 모아(추적 ID가 넘어가도 이어 받음) 0.8초 창에서
++y = p0 + p1·τ + p2·τ² 로 맞춘다. 꾸준히 감속하고(감속도 1.5 m/s² 이상, 맞춤 오차 0.25 m 이하) 감속도를 70%만
++믿어도 앞끝이 내 차 y 범위보다 2 m 넘게 앞에서 선다고 0.15초 이어서 나오면 그 물체는 이번 판단에서 뺀다
++(기록은 지우지 않으므로 다시 가속하면 곧바로 위협으로 돌아온다). 거의 선 물체(속도 0.8 m/s 이하)도 같은 거리 조건으로 뺀다.
++보완(12/16 CARLA 1차 비교 뒤):
++- 상자 크기 흔들림으로 생기는 가짜 감속을 막으려고 추적기 속도도 창 안 최고값보다 1 m/s 넘게 줄었을 때만 믿는다.
++- 한 번 '선다'로 본 물체는 새 관측이 모자라(멈춰서 추적 ID가 바뀌는 등) 맞춤을 못 해도 그 판단을 유지한다.
++  새 관측으로 맞춘 결과가 '안 선다'일 때만 위협으로 되돌린다.
++- 같은 오토바이를 ID 없이 이은 조기 위협 사슬은, 앞끝이 '선다'고 본 물체의 정지 지점 + 1.5 m를 넘지 않는 동안 뺀다.
+ """
+ import math
+ 
+@@ -66,7 +78,9 @@
+                  first_margin_s=1.0, clear_margin_s=.3, after_margin_s=.3, front_margin_s=.3, speed_factor=1.2,
+                  min_crawl=.6, memory_s=1.5, min_vy=4.0, edge_buffer=.3, headon_s=1.0,
+                  early=True, early_min_vy=5.0, early_points=3, early_span_s=.15, early_memory_s=.8,
+-                 early_north_y=-8., occluded_approach=True, occluded_speed=1.0, occluded_decel=1.0, hold_zone_m=.5):
++                 early_north_y=-8., occluded_approach=True, occluded_speed=1.0, occluded_decel=1.0, hold_zone_m=.5,
++                 decel_aware=False, decel_window_s=.8, decel_min=1.5, decel_trust=.7, decel_stop_margin_m=2.,
++                 decel_hold_s=.15, decel_fit_rms_m=.25):
+         self.accel, self.soft_decel, self.cap_decel, self.max_decel = accel, soft_decel, cap_decel, max_decel
+         self.go_speed, self.go_accel = go_speed, go_accel
+         self.first_margin_s, self.clear_margin_s, self.after_margin_s = first_margin_s, clear_margin_s, after_margin_s
+@@ -77,6 +91,10 @@
+         self.early_span_s, self.early_memory_s, self.early_north_y = early_span_s, early_memory_s, early_north_y
+         self.occluded_approach, self.occluded_speed, self.occluded_decel = occluded_approach, occluded_speed, occluded_decel
+         self.hold_zone_m = hold_zone_m
++        self.decel_aware, self.decel_window_s, self.decel_min = decel_aware, decel_window_s, decel_min
++        self.decel_trust, self.decel_stop_margin_m = decel_trust, decel_stop_margin_m
++        self.decel_hold_s, self.decel_fit_rms_m = decel_hold_s, decel_fit_rms_m
++        self.decel_events = []     # 감속 인식으로 뺀/되돌린 순간 기록
+         self.chains, self.chain_seq, self.early_boxes = [], 0, {}   # 조기 위협 사슬(ID 무관)
+         self.debug = []            # 북쪽 도로 회랑 후보 기록(분석용, 최대 400개)
+         self.threats = {}          # 추적 ID → 마지막 관측(lo, hi, vx, vy, seen, early)
+@@ -86,7 +104,8 @@
+         self.last_early = None
+         self.stats = dict(first_crawl_s=None, first_stop_s=None, first_go_s=None, first_keep_s=None,
+                           min_yield_speed_m_s=None, crawl_s=0., stop_s=0., handed_over=0,
+-                          first_early_s=None, first_confirmed_s=None, early_only_s=0., first_caution_s=None, caution_s=0.)
++                          first_early_s=None, first_confirmed_s=None, early_only_s=0., first_caution_s=None, caution_s=0.,
++                          first_decel_yield_s=None, decel_yield_s=0.)
+ 
+     def params(self):
+         return dict(accel_m_s2=self.accel, soft_decel_m_s2=self.soft_decel, cap_decel_m_s2=self.cap_decel,
+@@ -98,7 +117,10 @@
+                     early=self.early, early_min_vy_m_s=self.early_min_vy, early_points=self.early_points,
+                     early_span_s=self.early_span_s, early_memory_s=self.early_memory_s, early_north_y=self.early_north_y,
+                     occluded_approach=self.occluded_approach, occluded_speed_m_s=self.occluded_speed,
+-                    occluded_decel_m_s2=self.occluded_decel, hold_zone_m=self.hold_zone_m)
++                    occluded_decel_m_s2=self.occluded_decel, hold_zone_m=self.hold_zone_m,
++                    decel_aware=self.decel_aware, decel_window_s=self.decel_window_s, decel_min_m_s2=self.decel_min,
++                    decel_trust=self.decel_trust, decel_stop_margin_m=self.decel_stop_margin_m,
++                    decel_hold_s=self.decel_hold_s, decel_fit_rms_m=self.decel_fit_rms_m)
+ 
+     # ---------- 맡을 물체와 기억 ----------
+     def owns(self, t):
+@@ -141,11 +163,23 @@
+                 self.debug.append((round(now, 2), t['id'], [round(v, 2) for v in t['lo']], [round(v, 2) for v in t['hi']],
+                                    t.get('hits'), bool(t.get('velocity_confirmed')), round(t.get('vy', 0.), 2)))
+             if self.owns(t):
++                prev = self.threats.get(t['id']) or {}
+                 self.threats[t['id']] = dict(lo=tuple(t['lo'][:2]), hi=tuple(t['hi'][:2]), vx=t.get('vx', 0.),
+                                              vy=t['vy'], seen=now, early=False)
++                if self.decel_aware:
++                    self.threats[t['id']].update({k: prev[k] for k in ('hist', 'yield_since', 'yield_state', 'stop_front', 'logged')
++                                                  if k in prev})
++                    self.threats[t['id']].setdefault('hist', [])
++                    self._add_obs(self.threats[t['id']], now, t)
+                 fresh.add(t['id'])
+                 if self.stats['first_confirmed_s'] is None:
+                     self.stats['first_confirmed_s'] = round(now, 2)
++        if self.decel_aware:
++            # 맡은 물체가 느려져 owns 조건(4 m/s)에서 빠져도 같은 추적 ID 관측은 감속 기록에 계속 넣는다.
++            for t in tracks:
++                th = self.threats.get(t['id'])
++                if th is not None and t['id'] not in fresh and not th.get('early'):
++                    self._add_obs(th, now, t)
+         for tid in list(self.threats):
+             th = self.threats[tid]
+             if tid in fresh or th.get('early'):
+@@ -161,12 +195,94 @@
+                 f = self.threats[fid]
+                 fx, fy = (f['lo'][0] + f['hi'][0]) / 2, (f['lo'][1] + f['hi'][1]) / 2
+                 if abs(fx - cx) <= 1.8 and -2.5 <= fy - cy <= 9.:
++                    if self.decel_aware:   # 감속 기록을 새 ID로 이어 준다
++                        merged = {o[0]: o for o in th.get('hist', []) + f.get('hist', [])}
++                        f['hist'] = [merged[k] for k in sorted(merged)][-40:]
++                        if th.get('yield_state') and not f.get('yield_state'):
++                            f.update(yield_state=True, yield_since=th.get('yield_since'), stop_front=th.get('stop_front'))
+                     del self.threats[tid]
+                     self.stats['handed_over'] += 1
+                     break
+         if self.early:
+             self._early_update(now, tracks)
+ 
++    def _add_obs(self, th, now, t):
++        """관측된(추정 아님) 상자만 (관측 시각, 중심 y, 앞끝 y)로 넣는다. 같은 상자가 다시 오면 넣지 않는다."""
++        if not t.get('observed', True):
++            return
++        stamp = round(now - (t.get('age_s') or 0.), 3)
++        cy, front = (t['lo'][1] + t['hi'][1]) / 2, t['hi'][1]
++        hist = th.setdefault('hist', [])
++        if hist and (stamp <= hist[-1][0] + 1e-6 or (abs(cy - hist[-1][1]) < 1e-4 and abs(front - hist[-1][2]) < 1e-4)):
++            return
++        hist.append((stamp, cy, front, t.get('vy', 0.)))
++        del hist[:-40]
++
++    def _decel_fit(self, th, now):
++        """최근 창의 중심 y를 2차식으로 맞춘 (마지막 관측 시각, 속도, 가속도, 맞춤 오차). 자료가 모자라면 None."""
++        hist = th.get('hist') or []
++        if not hist or now - hist[-1][0] > .3:
++            return None
++        t_end = hist[-1][0]
++        pts = [o for o in hist if t_end - o[0] <= self.decel_window_s]
++        if len(pts) < 5 or t_end - pts[0][0] < .35:
++            return None
++        # 정규방정식(τ = t - t_end): y = p0 + p1 τ + p2 τ²
++        s = [[0.] * 3 for _ in range(3)]
++        r = [0.] * 3
++        for t, y, *_ in pts:
++            tau = t - t_end
++            b = (1., tau, tau * tau)
++            for i in range(3):
++                r[i] += b[i] * y
++                for j in range(3):
++                    s[i][j] += b[i] * b[j]
++        try:
++            p = _solve3(s, r)
++        except ZeroDivisionError:
++            return None
++        rms = math.sqrt(sum((y - (p[0] + p[1] * (t - t_end) + p[2] * (t - t_end) ** 2)) ** 2 for t, y, *_ in pts) / len(pts))
++        vys = [o[3] for o in pts if len(o) > 3]
++        slowing = bool(vys) and vys[-1] <= max(vys) - 1.
++        return t_end, p[1], 2. * p[2], rms, slowing, (vys[-1] if vys else None)
++
++    def _decel_yielding(self, tid, th, now, ys):
++        """감속 인식: 이 물체가 내 차 y 범위보다 충분히 앞에서 선다고 볼 수 있으면 True(0.15초 이어질 때)."""
++        if not self.decel_aware or th.get('early'):
++            return False
++        fit = self._decel_fit(th, now)
++        ok, stop_front, info = None, None, None          # ok None: 새 관측이 모자라 판단 못 함
++        if fit is not None:
++            t_end, v, a, rms, slowing, vy_trk = fit
++            front = th['hist'][-1][2]
++            near = ys[0] - .4
++            ok = False
++            if rms <= self.decel_fit_rms_m:
++                if v <= .8 and (vy_trk is None or vy_trk <= 1.5):
++                    stop_front = front + max(0., v) * .5
++                elif a <= -self.decel_min and slowing:
++                    stop_front = front + v * v / (2. * self.decel_trust * -a)
++                if stop_front is not None:
++                    ok = stop_front <= near - self.decel_stop_margin_m
++            info = dict(v=round(v, 2), a=round(a, 2), rms=round(rms, 3), front=round(front, 2), slowing=slowing,
++                        vy_trk=None if vy_trk is None else round(vy_trk, 2),
++                        stop_front=None if stop_front is None else round(stop_front, 2), near=round(near, 2))
++        if ok is None:
++            state = bool(th.get('yield_state'))          # 관측이 모자라면 직전 판단 유지
++        elif ok:
++            if th.get('yield_since') is None:
++                th['yield_since'] = now
++            th['stop_front'] = stop_front
++            state = bool(th.get('yield_state')) or now - th['yield_since'] >= self.decel_hold_s
++        else:
++            th['yield_since'] = None
++            state = False
++        th['yield_state'] = state
++        if state != bool(th.get('logged')) and len(self.decel_events) < 100:
++            self.decel_events.append(dict(sim_s=round(now, 2), id=tid, yielding=state, **(info or {})))
++        th['logged'] = state
++        return state
++
+     def _near_confirmed(self, now, cx, front):
+         """조기 사슬이 이미 '속도 확정' 위협과 같은 물체인지(예측 앞끝 근처)."""
+         for th in self.threats.values():
+@@ -465,12 +581,30 @@
+             return self._caution(now, cross, plan, view_blocked, dt)
+         s_in, s_out, ys = cross
+         windows = []
++        decel_skipped = False
++        stops = []                         # 감속해 선다고 본 물체의 (가로 중심, 정지 앞끝)
++        pending = []
+         for tid, th in list(self.threats.items()):
+             w = self._window(th, now, ys)
+             if w is None:
+                 del self.threats[tid]      # 내 차 y 범위를 이미 지나감
+                 continue
++            if self._decel_yielding(tid, th, now, ys):
++                decel_skipped = True       # 감속해 띠 앞에서 서는 물체: 이번 판단에서 뺀다(기록은 유지)
++                stops.append(((th['lo'][0] + th['hi'][0]) / 2, th.get('stop_front')))
++                continue
++            pending.append((tid, th, w))
++        for tid, th, w in pending:
++            if th.get('early') and stops:
++                cx = (th['lo'][0] + th['hi'][0]) / 2
++                front = th['hi'][1]        # 마지막으로 관측한 앞끝(일정 속도 예측은 쓰지 않음)
++                if any(sf is not None and abs(cx - sx) <= 1.8 and front <= sf + 1.5 for sx, sf in stops):
++                    continue               # 선다고 본 물체를 ID 없이 다시 이은 조기 사슬
+             windows.append((tid, th, *w))
++        if decel_skipped:
++            self.stats['decel_yield_s'] += dt
++            if self.stats['first_decel_yield_s'] is None:
++                self.stats['first_decel_yield_s'] = round(now, 2)
+         if not windows:
+             return self._caution(now, cross, plan, view_blocked, dt)
+         early_only = all(th.get('early') for _, th, _, _ in windows)
+@@ -544,3 +678,18 @@
+         if self._headon(th, now, ego_ys) or th['lo'][0] <= OPP_LANE[1]:
+             hi = max(hi, th['hi'][0] + .2)
+         return lo, hi
++
++
++def _solve3(a, b):
++    """3x3 연립방정식(가우스 소거). 특이하면 ZeroDivisionError."""
++    m = [row[:] + [v] for row, v in zip(a, b)]
++    for c in range(3):
++        k = max(range(c, 3), key=lambda i: abs(m[i][c]))
++        if abs(m[k][c]) < 1e-12:
++            raise ZeroDivisionError
++        m[c], m[k] = m[k], m[c]
++        for i in range(3):
++            if i != c:
++                f = m[i][c] / m[c][c]
++                m[i] = [x - f * y for x, y in zip(m[i], m[c])]
++    return [m[i][3] / m[i][i] for i in range(3)]
+--- a/lidar-fusion/scripts/yongam_busy_intersection.py
++++ b/lidar-fusion/scripts/yongam_busy_intersection.py
+@@ -766,7 +766,8 @@
+                 ('early_min_vy', 'YIELD_EARLY_MIN_VY'), ('occluded_speed', 'YIELD_OCC_SPEED'),
+                 ('occluded_decel', 'YIELD_OCC_DECEL')) if os.environ.get(env)},
+                 early=os.environ.get('YIELD_EARLY', '1') == '1',   # 조기 위협(속도 확정 전 미리 서행). 끄려면 YIELD_EARLY=0
+-                occluded_approach=os.environ.get('OCCLUDED_APPROACH', '1') == '1')   # 가림 접근 서행. 끄려면 OCCLUDED_APPROACH=0
++                occluded_approach=os.environ.get('OCCLUDED_APPROACH', '1') == '1',   # 가림 접근 서행. 끄려면 OCCLUDED_APPROACH=0
++                decel_aware=os.environ.get('BIKE_DECEL_AWARE', '0') == '1')   # 12/16 감속 인식(띠 앞에서 서는 물체는 뺌). 기본 끔
+             result['yield_planner'] = yield_planner.params()
+             clear_through = None   # 서행 양보 판단기가 정지/빠져나가기까지 함께 맡는다.
+         if rear_follow_filter:
+@@ -1712,6 +1713,7 @@
+         if yield_planner is not None:
+             result['yield_events'] = yield_planner.events[:300]
+             result['yield_stats'] = yield_planner.stats
++            result['yield_decel_events'] = yield_planner.decel_events
+             if os.environ.get('YIELD_DEBUG') == '1':
+                 result['yield_debug'] = yield_planner.debug
+         if front_lidar_actor is not None and front_profile['packets']:
+--- a/lidar-fusion/scripts/yongam_truck_cross.py
++++ b/lidar-fusion/scripts/yongam_truck_cross.py
+@@ -130,6 +130,11 @@
+                  a_roll=2., v_roll=6., wait_back_m=6., manual=False, close_start=False):
+         # manual: Space를 누른 순간 바로 최대 가속(a_max)으로 출발. 우리 차 시각에 맞추지 않고 다시 계획하지 않음
+         self.manual = manual
++        # 12/16 시연 옵션: BIKE_STOP_AT_LINE=1 이면 출발한 오토바이가 정지선 0.3 m 앞에서 서고 그대로 기다린다(기본 끔)
++        import os
++        self.stop_at_line = os.environ.get('BIKE_STOP_AT_LINE', '0') == '1'
++        self.line_brake = 5.
++        self.line_stop_s = None
+         self.seed = seed
+         self.p = p = sample_params(seed)
+         self.vt = p['kmh'] / 3.6
+@@ -355,6 +360,16 @@
+                 v_cap = max(0., max(v_stop, self.v - self.walker_brake * dt)) if walker_ahead_m > 2. else 0.
+                 self.walker_holds += 1
+                 event = event or 'walker_hold'
++        if self.stop_at_line:
++            d = self.stop_y - .3 - self.front_y()
++            if d <= .02:
++                a, v_cap = -self.line_brake, 0.
++            else:
++                need = self.v * self.v / (2. * d)
++                if need >= .8 * self.line_brake:
++                    a = min(a, -need)
++            if self.line_stop_s is None and self.v + a * dt <= 0. and d < 1.:
++                self.line_stop_s = round(now, 3)
+         self._move(dt, a, v_cap, limit_c=self.hold_c if stay_hidden else None)
+         if self.reveal is None and self.start_c + self.s >= self.reveal_c:
+             # 보이기 시작한 순간의 목표(오토바이 정지선 통과 목표 시각, 우리 차 중앙선 도달 예상 시각)
+@@ -375,7 +390,7 @@
+                     armed_s=self.armed_s, release_s=self.release_s,
+                     plan=self.plan, requests=self.requests, replans=self.replans, reveal=self.reveal,
+                     preroll_s=self.preroll_s, ego_wait_frames=self.ego_waits, hidden_wait_frames=self.hidden_waits,
+-                    walker_hold_frames=self.walker_holds)
++                    walker_hold_frames=self.walker_holds, stop_at_line=self.stop_at_line, line_stop_s=self.line_stop_s)
+ 
+ 
+ def polygon_center(poly):
+--- a/lidar-fusion/run_demo.sh
++++ b/lidar-fusion/run_demo.sh
+@@ -150,6 +150,7 @@
+                 # + 빠른 물체 도로 방향 연결(20 m/s, 얇은 면·오래된 추적 제외) + 빠른 후보 점유 시간 검사
+                 # + 서행 양보(계속 / 지나간 뒤 닿도록 서행 / 맞은편 차로 앞 정지 / 띠 안이면 빠져나가기, YIELD_PLANNER=1)
+                 # 예전 '설지/빠져나갈지' 두 가지 선택으로 돌리려면 YIELD_PLANNER=0 CLEAR_THROUGH=1
++                # 12/16 감속 인식(기본 끔): BIKE_DECEL_AWARE=1 이면 맞은편 물체가 감속해 맞은편 차로 전에 선다고 보이면 위협에서 뺌
+                 # 전방 LiDAR 눈 처리는 배열 연산·노면 점 제외(프레임 드랍 대응). 예전 처리: FRONT_LIDAR_SLOW=1
+                 if [[ "${LATE_BIKE:-1}" == 1 ]]; then
+                     : "${FRONT_LIDAR:=1}" "${FRONT_LIDAR_FOV:=90}" "${FRONT_LIDAR_YAW:=20}" "${FRONT_LIDAR_PPS:=300000}"
+--- a/lidar-fusion/scripts/test_yield_planner_decel.py
++++ b/lidar-fusion/scripts/test_yield_planner_decel.py
+@@ -0,0 +1,75 @@
++# -*- coding: utf-8 -*-
++"""12/16 서행 양보 판단기 감속 인식(decel_aware) 검사. CARLA 없이 실행.
++
++실행: python3 -m unittest test_yield_planner_decel
++합성 관측: 맞은편 차로(x -1.5~-0.7)를 남쪽(+y)으로 10.7 m/s로 오는 물체, LiDAR 0.1초 간격, 상자 끝 잡음,
++1.0초·1.6초에 추적 ID가 바뀜. 내 차 y 범위는 -2~2 m.
++"""
++import random
++import unittest
++
++from yield_planner import YieldPlanner
++
++
++def first_yield(decel, *, seed=1, noise=.08, v0=10.7, y0=-31., accel_after=None, decel_aware=True):
++    """감속 인식으로 처음 뺀 시각, 끝까지 뺀 상태였는지."""
++    random.seed(seed)
++    yp = YieldPlanner(decel_aware=decel_aware)
++    tid, y, v, t = 100, y0, v0, 0.
++    ys = (-2., 2.)
++    first, last = None, False
++    while t < 3.:
++        t += .05
++        if accel_after is not None and t > accel_after:
++            v = min(12., v + 4. * .05)          # 다시 가속
++        elif decel and t > .4:
++            v = max(0., v - decel * .05)
++        y += v * .05
++        if round(t / .05) % 2 == 0:
++            if round(t, 2) in (1.0, 1.6):
++                tid += 1
++            track = dict(id=tid, lo=[-1.5, y - 1.1 + random.gauss(0, noise), 0.],
++                         hi=[-.7, y + 1.1 + random.gauss(0, noise), 1.4], vx=0., vy=max(v, .01), hits=6,
++                         age_s=0., observed=True, velocity_confirmed=True)
++            yp._remember(t, [track])
++        last = False
++        for key, th in list(yp.threats.items()):
++            if yp._window(th, t, ys) is None:
++                continue
++            if yp._decel_yielding(key, th, t, ys):
++                last = True
++                if first is None:
++                    first = round(t, 2)
++    return first, last
++
++
++class DecelAwareTest(unittest.TestCase):
++    def test_constant_speed_never_dropped(self):
++        for seed in range(10):
++            for noise in (.08, .15):
++                self.assertIsNone(first_yield(0., seed=seed, noise=noise)[0])
++
++    def test_gentle_brake_not_trusted(self):
++        # 2 m/s²로는 띠 앞에서 서지 못한다(70%만 믿으면 40 m 넘게 감) → 빼지 않는다.
++        for seed in range(6):
++            self.assertIsNone(first_yield(2., seed=seed)[0])
++
++    def test_hard_brake_dropped_within_a_second(self):
++        for decel in (4., 5.):
++            for seed in range(6):
++                first, _ = first_yield(decel, seed=seed)
++                self.assertIsNotNone(first)
++                self.assertLessEqual(first - .4, 1.0)   # 브레이크 시작(0.4초) 뒤 1초 안
++
++    def test_reaccelerate_returns_threat(self):
++        first, last = first_yield(5., seed=2, accel_after=1.6)
++        self.assertIsNotNone(first)
++        self.assertFalse(last)
++
++    def test_off_by_default(self):
++        self.assertIsNone(first_yield(5., decel_aware=False)[0])
++        self.assertFalse(YieldPlanner().decel_aware)
++
++
++if __name__ == '__main__':
++    unittest.main()

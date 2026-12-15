@@ -1,0 +1,15 @@
+[
+  {
+    "kind": "traffic",
+    "label": "교차로 위험",
+    "risk_at": 11.05,
+    "brake_at": 11.05,
+    "stopped_at": 11.25,
+    "clear_at": 11.15,
+    "resumed_at": null,
+    "source": null,
+    "candidate_ids": [],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": null
+  }
+]
