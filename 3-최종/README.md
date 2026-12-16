@@ -26,6 +26,7 @@ bash run_integrated.sh manual      # 보행자 창: Enter 출발, 방향키 보�
 - 기록된 입력으로 다시 돌리려면 `bash run_integrated.sh fixed-input`.
 - 내장 GPU와 NVIDIA GPU가 함께 있는 노트북은 서버를 NVIDIA로 켭니다(내장 GPU로 돌면 메모리 부족으로 꺼짐): `__NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json bash run_deck.sh server`
 - 판을 중간에 끄면 서버에 주차장 소품이 남을 수 있으니 `prepare-signal`부터 다시 합니다.
+- 멈추는 법(비상 정지 절차)과 라이선스·출처: [첫 화면 README의 안전·라이선스](../README.md#안전라이선스)
 
 ## 폴더 상태
 
