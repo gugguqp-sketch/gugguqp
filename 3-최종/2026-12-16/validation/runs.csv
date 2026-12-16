@@ -1,0 +1,7 @@
+﻿run,outcome,collisions,walker_gap_m,lane_frames,detected_frames,center_median_m,assist_frames,filter_switches
+manual-west-20261216-123103-1,completed,0,4.617,164,159,0.079,,0
+manual-west-20261216-123135-2,completed,0,3.882,145,142,0.075,,0
+manual-west-20261216-123207-3,completed,0,1.773,132,128,0.076,,0
+market-snow-20261216-123918-test,completed,0,3.584,134,128,0.075,132,2
+market-snow-20261216-124428-live,completed,0,5.324,277,217,0.08,130,2
+market-snow-20261216-124727-live,completed,0,5.324,277,217,0.08,130,0

@@ -1,0 +1,6 @@
+run,outcome,duration_s,positions_max_diff_m,min_gap_m,collisions,brake_reapplications_after_9s,min_speed_after_10s_kmh
+manual-west-20261216-121824-2,completed,28.3,0.0,3.584611688667696,0,10,0.0
+chain-20261216-122121-zig,timeout,4.95,0.0,10.03566311429785,0,0,
+chain-20261216-122229-zig,completed,13.65,0.0,3.584329667078946,0,0,9.39
+chain-20261216-122346-zig,completed,13.2,0.0,3.584289260267514,0,0,9.41
+chain-20261216-122403-zig,completed,13.25,0.0,3.584385981023413,0,0,9.41
