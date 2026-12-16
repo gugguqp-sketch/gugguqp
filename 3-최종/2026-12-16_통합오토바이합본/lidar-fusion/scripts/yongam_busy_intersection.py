@@ -936,9 +936,24 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                     print(f'{now:.2f}초 · Space · 우리 뒤 오토바이 출발(최고 {overtake_kmh or 62.:.0f} km/h)', flush=True)
                     if bike_status is not None:
                         bike_status('running', '우리 뒤 오토바이 출발')
-            if request_launch and truck_scene is not None and truck_scene.halt(now - dt):
-                request_launch = False                         # 출발 뒤 다시 누른 Space는 오토바이 정지로만 쓴다
-                result['motorcycle_halt_log'] = list(truck_scene.halt_log)
+            bike_was_braking = truck_scene is not None and truck_scene.halt_s is not None and truck_scene.v > 0.
+            if request_launch and truck_scene is not None:
+                previous_halt = truck_scene.halt_s
+                if truck_scene.halt(now - dt):
+                    request_launch = False
+                    result['motorcycle_halt_log'] = list(truck_scene.halt_log)
+                    if previous_halt != truck_scene.halt_s:
+                        braking = truck_scene.halt_s is not None
+                        if braking and truck_scene.v > 0.:
+                            state, message = 'braking', '오토바이 제동 중 · 완전히 멈출 때까지 대기'
+                        elif braking:
+                            state, message = 'stopped', '오토바이 정지 완료 · Space로 재출발'
+                        else:
+                            state, message = 'running', '오토바이 재출발'
+                        print(f'{now:.2f}초 · {message}', flush=True)
+                        if bike_status is not None:
+                            bike_status(state, message)
+                        bike_was_braking = braking and truck_scene.v > 0.
             if truck_scene is not None:
                 # 직전 칸의 우리 차·보행자 상태로 판단하고, 이번 칸 오토바이 위치를 정한 뒤 시뮬레이션을 한 칸 진행
                 was_hidden = truck_scene.reveal is None
@@ -957,7 +972,12 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                     result['planned_launch_s'] = release_s
                     if bike_status is not None:
                         bike_status('running', '오토바이 출발 · 아직 트럭 뒤에 있어요')
-                if was_hidden and truck_scene.reveal is not None and bike_status is not None:
+                if truck_scene.halt_s is not None:
+                    if bike_was_braking and truck_scene.v == 0.:
+                        print(f'{now:.2f}초 · 오토바이 완전 정지', flush=True)
+                        if bike_status is not None:
+                            bike_status('stopped', '오토바이 정지 완료 · Space로 재출발')
+                elif was_hidden and truck_scene.reveal is not None and bike_status is not None:
                     bike_status('running', '트럭 옆으로 나오는 중 · CARLA 화면 확인')
                 for message in st['messages']:
                     overtake_message = message

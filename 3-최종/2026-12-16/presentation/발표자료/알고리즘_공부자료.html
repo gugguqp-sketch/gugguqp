@@ -1,0 +1,47 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{font:16px/1.72 "Noto Sans CJK KR",sans-serif;color:#122c43;background:#f0f5f7}body{max-width:850px;margin:32px auto;padding:0 20px}header,section{background:#fff;border:1px solid #d7e4ec;border-radius:12px;padding:20px 25px;margin:0 0 14px}h1,h2,h3{line-height:1.35;margin:.2em 0 .6em}h1{font-size:2rem}h2{font-size:1.3rem}h3{font-size:1.05rem}p{margin:.4em 0 .7em}.tag{color:#00756c;font-weight:700}.tip{background:#e8f6f2;border-left:4px solid #00756c;padding:9px 13px}small{color:#405974}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 9px;border-bottom:1px solid #d7e4ec;vertical-align:top}th{color:#005e55}summary{font-weight:700;cursor:pointer}details{padding:.5em 0;border-bottom:1px solid #d7e4ec}a{color:#005f8d}@media print{body{background:white;margin:0;padding:0}header,section{break-inside:avoid;border-radius:0;padding:13px 16px}details>p{display:block!important}}
+</style><title>차선 인식·눈 필터링 공부 자료</title></head>
+<body>
+<header><p class="tag">발표 준비 · 최종 PPT 12~13쪽</p><h1>차선 인식·눈 필터링 공부 자료</h1><p>LiDAR의 입력부터 모니터 표시와 주행 판단까지 따라가 봅니다. 아래 예상 질문은 눌러 펼칠 수 있습니다.</p></header>
+
+<section><h2>먼저 알아둘 세 가지</h2><table><tr><th>용어</th><th>뜻</th></tr>
+<tr><td>점군</td><td>LiDAR가 스캔한 점의 모음. 한 점에 위치와 반사 강도가 들어갑니다. 위치는 어디서 반사됐는지, 강도는 돌아온 신호가 얼마나 강했는지 알려줍니다.</td></tr>
+<tr><td>프레임</td><td>한 시점에서 인식 알고리즘이 평가한 관측 묶음. 688프레임은 차선 평가 횟수이고, 주행 회차는 3회입니다.</td></tr>
+<tr><td>차선과 차로</td><td>차선은 바닥에 그어진 경계선입니다. 차로는 그 선 사이로 차가 달리는 공간입니다. 두 경계의 중간이 차로 중심입니다.</td></tr></table></section>
+
+<section><h2>12쪽 · 흰 점에서 주행 경로까지</h2>
+<ol><li><b>노면에서 도색 후보를 고릅니다.</b> 비슷한 거리에 있는 바닥 점끼리 비교해 반사 강도가 유난히 높은 점을 모읍니다. 거리가 멀어지면 보통 돌아오는 신호가 약해지므로 거리가 비슷한 점끼리 비교합니다.</li>
+<li><b>후보에 선을 맞춥니다.</b> 도색은 길게 이어지므로 점의 위치를 이용해 차선 경계를 찾습니다. 양쪽 경계가 보이면 그 중간을 차로 중심으로 삼습니다. 한쪽만 보이는 경우에도 검출로 기록할 수 있지만, 주행 경로를 보정하는 조건은 더 엄격합니다.</li>
+<li><b>확실할 때만 경로를 보정합니다.</b> 좌회전 뒤 마트 앞 직선에서 양쪽 경계 폭이 정상 범위이고 추정 결과가 3회 연속 안정적일 때 중심 쪽으로 경로를 조금 옮깁니다. 보정 상한은 12 cm입니다. 관측이 불확실하면 지도 경로를 기준으로 합니다.</li></ol>
+<p class="tip"><b>예를 들어</b> 왼쪽 경계가 차 기준 –1.5 m, 오른쪽이 +1.7 m면 그 중간은 +0.1 m입니다. 같은 결과가 안정적으로 이어지면 알고리즘이 이 차이를 기준으로 경로를 조금씩 조정합니다.</p>
+<table><tr><th>슬라이드 숫자</th><th>발표에서 뜻하는 것</th></tr><tr><td>562 / 688 = 81.7%</td><td>차선 평가 프레임 중 한쪽 이상을 찾은 비율. 완주율과 양쪽 차선 검출률은 따로 봐야 합니다.</td></tr><tr><td>7.5~8.0 cm</td><td>지도 기준과 비교한 차로 중심 오차의 회차별 중앙값 범위. 추정치의 오차이며 차량이 실제로 차로 중앙에서 얼마나 벗어났는지는 별도 지표입니다.</td></tr><tr><td>130~132프레임</td><td>마트 앞 직선에서 보정이 활성화된 프레임 수. 12 cm는 보정의 최대 허용값입니다.</td></tr></table>
+<p>도색의 반사 강도는 CARLA에서 모의했습니다. 센서 모델은 지도상의 도색 위치를 이용해 반사점을 만들어 주고, 차선 검출 단계는 점의 위치와 강도를 읽어 차선을 추정합니다. 최신 3회 중 두 회에는 같은 보행자 입력을 사용했습니다.</p></section>
+
+<section><h2>13쪽 · 눈과 물체의 점 분리</h2>
+<ol><li><b>약하게 반사된 점을 후보로 고릅니다.</b> 거리 때문에 약해진 정도를 고려합니다. 보행자 옷이나 차체 모서리에서도 약한 반사가 나올 수 있습니다.</li><li><b>후보 주변의 이웃 점을 확인합니다.</b> 실제 물체 표면이라면 가까운 위치에서 여러 점이 잡히는 경우가 많습니다. 약하고 주위에 이웃이 드문 점은 눈일 가능성이 높아 걸러 냅니다.</li><li><b>이웃을 세는 범위를 조절합니다.</b> 범위가 너무 넓으면 눈송이 점도 근처의 차체 점을 이웃으로 세어 살아남을 수 있습니다. 범위를 좁히면 눈 제거는 늘지만, 성기게 찍힌 사람과 차량의 점도 일부 줄어듭니다.</li></ol>
+<p class="tip"><b>예를 들어</b> 자동차 옆을 지나가는 눈송이 점이 하나 있다고 가정합니다. 이웃을 넓게 살피면 그 점이 차체 점과 한 덩어리처럼 보일 수 있습니다. 가까운 곳만 보면 눈송이 점이 혼자 떨어져 있다는 것을 확인할 수 있습니다.</p>
+<table><tr><th>실측 WADS 12프레임</th><th>기존 범위</th><th>좁힌 범위</th><th>차이</th></tr>
+<tr><td>눈 제거율</td><td>74.81%</td><td>92.20%</td><td>+17.39%p</td></tr>
+<tr><td>보행자 점 보존율</td><td>99.35%</td><td>98.93%</td><td>−0.42%p</td></tr>
+<tr><td>차량 점 보존율</td><td>99.44%</td><td>98.57%</td><td>−0.87%p</td></tr></table>
+<p>눈 제거율은 <b>실제 눈으로 분류된 점 중 걸러 낸 비율</b>입니다. 보존율은 <b>실제 보행자나 차량으로 분류된 점 중 남긴 비율</b>입니다. 사람을 몇 명 찾아냈는지와는 측정 단위가 다릅니다. %p는 두 비율을 그대로 뺀 값입니다.</p>
+<p>WADS 값은 실제 눈길에서 수집한 약 228만 점을 소프트웨어로 평가한 결과입니다. CARLA는 별도로 합성 눈을 넣고 필터와 주행 판단이 함께 작동하는 모습을 보여줍니다.</p></section>
+
+<section><h2>시연 화면에서 짚을 부분</h2><table><tr><th>표시</th><th>말할 내용</th></tr>
+<tr><td>흰 점 → 초록선 → 파란선</td><td>흰 점은 노면 도색 반사점, 초록선은 추정한 차선, 파란선은 차량의 예정 경로입니다.</td></tr>
+<tr><td>필터 전 → 필터 후</td><td>화면 고정 후 같은 시점의 점을 비교합니다. 주황색은 제거한 점 중 화면에 표시된 일부입니다. 필터 후에는 남은 점을 봅니다.</td></tr>
+<tr><td>분홍색 박스</td><td>예정 경로에서 위험 판단에 쓰인 물체입니다. 파란 예정 경로와 물체 위치를 함께 봅니다.</td></tr>
+<tr><td>실시간 복귀</td><td>화면 고정은 브라우저 표시만 고정합니다. 실제 주행 장면을 이어 보여줄 때 실시간 보기로 돌아갑니다.</td></tr></table>
+<p class="tip">차선 장면에서는 “이 흰 점에서 초록 차선을 찾고, 확실하면 파란 주행 경로를 보정합니다.” 눈 장면에서는 “같은 시점에서 전후를 바꾸면 지워진 점이 어디였는지 볼 수 있습니다.”</p></section>
+
+<section><h2>예상 질문과 답변</h2>
+<details open><summary>CARLA가 차선 반사 강도를 원래 계산하나요?</summary><p>“기본 센서로 노면 위치를 측정하고, 도색 재질에 따른 강도 차이는 저희가 모의했습니다. 그래서 차선 인식 수치는 CARLA의 모의 직선 구간 결과입니다.”</p></details>
+<details open><summary>한쪽만 찾아도 차가 그 방향으로 움직이나요?</summary><p>“한쪽을 찾으면 검출로 집계합니다. 실제 경로 보정에는 양쪽 차선이 연속해서 안정적으로 잡혀야 합니다.”</p></details>
+<details open><summary>왜 3회 연속 조건을 넣었나요?</summary><p>“스캔 한 번에서 반사점이 어긋날 수 있습니다. 모양이 안정적으로 이어질 때만 조향에 반영하면 잘못 잡힌 선 때문에 차가 흔들리는 일을 줄일 수 있습니다.”</p></details>
+<details open><summary>왜 반사 강도만으로 눈을 제거하지 않나요?</summary><p>“사람 옷처럼 약한 반사가 나는 실제 물체도 있기 때문입니다. 강도가 약한 점은 주변에 물체 표면을 뒷받침하는 점이 있는지 함께 봅니다.”</p></details>
+<details open><summary>98.93%면 보행자를 거의 모두 감지했다는 뜻인가요?</summary><p>“실측 데이터의 보행자 점 중 필터 통과 후 남은 비율입니다. 보행자 검출 성능은 물체 단위로 따로 평가해야 합니다.”</p></details>
+<details open><summary>필터 전을 누르면 차도 눈 필터를 끄나요?</summary><p>“버튼은 브라우저 표시만 바꿉니다. 시연 차량은 건물 입구에 도달할 때까지 필터를 거친 점으로 주행합니다.”</p></details>
+<details open><summary>LiDAR만으로 신호등 불빛 색을 보나요?</summary><p>“LiDAR로 신호등 위치를 찾고, RGB 카메라로 불빛 색을 확인합니다. 교차 차량이 있는지도 확인한 뒤 출발합니다.”</p></details>
+<details open><summary>상용 제품보다 성능이 높다는 뜻인가요?</summary><p>“표는 상용 제품이 제공하는 기능과 저희가 구현한 주행 판단 및 반복 시험 기능을 비교합니다. 같은 센서를 같은 조건에서 비교한 하드웨어 성능 실험은 별도로 필요합니다.”</p></details>
+</section>
+</body></html>

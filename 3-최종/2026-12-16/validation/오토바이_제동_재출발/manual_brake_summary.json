@@ -1,0 +1,25 @@
+{
+  "outcome": "timeout",
+  "collisions": [],
+  "input_source": "pedestrian_window",
+  "motorcycle_launch_s": 1.75,
+  "motorcycle_halt_log": [
+    {
+      "stop_s": 3.35
+    },
+    {
+      "go_s": 5.55
+    },
+    {
+      "stop_s": 7.25
+    }
+  ],
+  "motorcycle_pass_seed": 7,
+  "manual_brake_status": [
+    "3.40초 · 오토바이 제동 중 · 완전히 멈출 때까지 대기",
+    "5.25초 · 오토바이 완전 정지",
+    "5.60초 · 오토바이 재출발",
+    "7.30초 · 오토바이 제동 중 · 완전히 멈출 때까지 대기",
+    "9.00초 · 오토바이 완전 정지"
+  ]
+}

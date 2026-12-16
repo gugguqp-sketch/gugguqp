@@ -227,13 +227,13 @@ class TruckBikeScene:
         return reason
 
     def halt(self, now):
-        """출발한 뒤 누른 Space: 달리는 중이면 세우고, 서 있으면 다시 출발(누를 때마다 번갈아). 출발 전이면 아무것도 하지 않음."""
+        """출발 후 제동을 시작하고, 완전히 정지한 뒤에만 재출발을 받는다."""
         if self.release_s is None:
             return False
         if self.halt_s is None:
             self.halt_s = round(now, 3)
             self.halt_log.append(dict(stop_s=round(now, 3)))
-        else:
+        elif self.v == 0.:
             self.halt_s = None
             self.halt_log.append(dict(go_s=round(now, 3)))
         return True

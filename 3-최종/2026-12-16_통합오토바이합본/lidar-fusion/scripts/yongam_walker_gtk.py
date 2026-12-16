@@ -60,6 +60,7 @@ def main(fd, socket_fd, width, height, count, overtake=0):
     ready = False
     launch_count = 0
     launch_state = 'idle'
+    space_release_timer = None
     surface = None
     last = 0
 
@@ -81,8 +82,8 @@ def main(fd, socket_fd, width, height, count, overtake=0):
             launch_button.set_sensitive(False)
             status_label.set_text('출발 요청 보냄')
             send_input()
-        elif ready and launch_state == 'running':
-            launch_count += 1          # 출발 뒤 Space는 화면 표시 없이 그대로 전달
+        elif ready and launch_state in ('running', 'stopped'):
+            launch_count += 1
             send_input()
 
     def receive_status(_fd, condition):
@@ -97,11 +98,23 @@ def main(fd, socket_fd, width, height, count, overtake=0):
             state, _, message = data.partition('\n')
             launch_state = state
             status_label.set_text(message)
-            launch_button.set_sensitive(ready and state == 'blocked')
+            button_labels = {'running': '오토바이 제동 (Space)', 'braking': '오토바이 제동 중',
+                             'stopped': '오토바이 재출발 (Space)'}
+            if overtake in (2, 5):
+                launch_button.set_label(button_labels.get(state, '오토바이 출발 (Space)'))
+                launch_button.set_sensitive(ready and state in ('blocked', 'running', 'stopped'))
+            else:
+                launch_button.set_sensitive(ready and state == 'blocked')
         return True
 
+    def clear_space():
+        nonlocal space_release_timer
+        space_release_timer = None
+        keys.discard(Gdk.KEY_space)
+        return False
+
     def set_key(_, event, held):
-        nonlocal selected
+        nonlocal selected, space_release_timer
         key = event.keyval
         if held and key in (Gdk.KEY_Return, Gdk.KEY_KP_Enter):
             begin()
@@ -111,12 +124,16 @@ def main(fd, socket_fd, width, height, count, overtake=0):
             send_input()
             return True
         if overtake and key == Gdk.KEY_space:
-            if held and key not in keys:
-                request_launch()
+            if space_release_timer is not None:
+                GLib.source_remove(space_release_timer)
+                space_release_timer = None
             if held:
-                keys.add(key)
+                if key not in keys:
+                    keys.add(key)
+                    request_launch()
             else:
-                keys.discard(key)
+                # X11 키 반복은 release와 press를 연속으로 보낼 수 있다.
+                space_release_timer = GLib.timeout_add(90, clear_space)
             return True
         if key not in arrows + shifts:
             return False
