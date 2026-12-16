@@ -1,0 +1,232 @@
+{
+  "cpu_pinning": null,
+  "robust_tracking": false,
+  "outcome": "near",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 3.3666666666666667,
+      "stop": true,
+      "ids": [
+        49,
+        66
+      ]
+    }
+  ],
+  "min_body_gap_m": 0.4259828221132977,
+  "minimum_background_gap_m": 2.1976428584125967,
+  "cars": 11,
+  "moving_cars": 8,
+  "pedestrians": 4,
+  "west_traffic": 3,
+  "west_vehicle_risk": {},
+  "first_crosswalk_completed_s": 6.433333333333334,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": false,
+  "motorcycle_risk": null,
+  "motorcycle_observed": {
+    "sim_s": 0.03333333333333333,
+    "track_id": 12
+  },
+  "motorcycle_peak_kmh": 0.0,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": null,
+  "north_clear_s": null,
+  "lane_drive": {
+    "mode": "map",
+    "map_offset_m": 0.6,
+    "scope": "CARLA 지도 차로 중심과 비교(평가 전용) · 교차로 안·정지 중 제외 · 왼쪽 +",
+    "all": {
+      "frames": 69,
+      "median_m": 0.408,
+      "p90_m": 0.484,
+      "max_m": 0.504,
+      "mean_signed_m": 0.337
+    },
+    "lidar_active": null,
+    "map_only": {
+      "frames": 69,
+      "median_m": 0.408,
+      "p90_m": 0.484,
+      "max_m": 0.504,
+      "mean_signed_m": 0.337
+    },
+    "disagreements": null
+  },
+  "simulation_hz": 30,
+  "lidar": {
+    "channels": 32,
+    "points_per_second": 128000,
+    "rotation_hz": 10,
+    "range_m": 45,
+    "upper_fov_deg": 5,
+    "lower_fov_deg": -35,
+    "points_per_packet": 4267,
+    "horizontal_step_deg": 0.9,
+    "vertical_step_deg": 1.29
+  },
+  "paint_lanes": {
+    "sensor_model": "도색 반사율을 LiDAR 노면 점에 추가(CARLA 기본 LiDAR에 없음)",
+    "frames": 207,
+    "detected_frames": 207,
+    "center_error": {
+      "frames": 207,
+      "median_m": 1.26,
+      "p90_m": 1.29,
+      "max_m": 1.319,
+      "mean_signed_m": 1.051
+    },
+    "center_error_both": null
+  },
+  "tracker": {
+    "update_interval_s": 0.099,
+    "scan_window_s": 0.15,
+    "association_gate_m": 1.5,
+    "along_gate_speed_m_s": null,
+    "lidar_hz": 10
+  },
+  "blind_grid_enabled": false,
+  "fast_horizon": false,
+  "ego_free_speed_m_s": 3.5,
+  "ego_exit_speed_m_s": 3.5,
+  "flow_lanes_truth": {
+    "motorcycle_touch_center_s": null,
+    "motorcycle_center_left_s": null
+  },
+  "tick_spacing": {
+    "count": 206,
+    "median_ms": 33.43,
+    "p95_ms": 46.41,
+    "max_ms": 436.64,
+    "over_75_ms": 1
+  },
+  "gc": {
+    "idle_mode": true,
+    "auto": 2,
+    "auto_ms": 14.14,
+    "auto_max_ms": 7.37,
+    "idle": 93,
+    "idle_ms": 121.33,
+    "idle_max_ms": 3.62,
+    "idle_skipped": 114
+  },
+  "flow_lanes": {
+    "stats": {
+      "vehicles": 1,
+      "path_m": 15.1,
+      "roads": 1,
+      "lanes_observed": 1,
+      "lanes_inferred": 1,
+      "lanes_unobserved": 0,
+      "centers_certain": 0,
+      "centers_rule": 1,
+      "centers_candidate": 0,
+      "widths": [
+        3.25
+      ]
+    },
+    "counters": {
+      "updates": 69,
+      "candidates": 216,
+      "sized_moving": 38,
+      "steady": 27,
+      "deposits": 25,
+      "corrected": 9,
+      "merged": 1
+    },
+    "first_lane_s": 6.133333333333333,
+    "memory": null,
+    "lanes": [
+      {
+        "p": [
+          [
+            -1.65,
+            -5.419
+          ],
+          [
+            -1.554,
+            11.436
+          ]
+        ],
+        "deg": 90,
+        "kind": "observed",
+        "vehicles": 1,
+        "support_m": 15.1
+      },
+      {
+        "p": [
+          [
+            1.6,
+            -5.438
+          ],
+          [
+            1.696,
+            11.417
+          ]
+        ],
+        "deg": 270,
+        "kind": "inferred",
+        "vehicles": 0,
+        "support_m": 0.0
+      }
+    ],
+    "centers": [
+      {
+        "p": [
+          [
+            -0.025,
+            -5.429
+          ],
+          [
+            0.071,
+            11.426
+          ]
+        ],
+        "status": "rule"
+      }
+    ],
+    "conflicts": [],
+    "junctions": [],
+    "evaluation": {
+      "scope": "CARLA 지도 차로와 비교(평가 전용, 추론에는 미사용)",
+      "lane_center_error_m": 0.091,
+      "lane_center_error_p90_m": 0.091,
+      "center_line_error_m": 0.066,
+      "candidates": [],
+      "wrong_direction_lanes": 0,
+      "coverage": 0.005,
+      "map_lanes": 12,
+      "map_lanes_found": 0,
+      "lanes": [
+        {
+          "kind": "observed",
+          "vehicles": 1,
+          "points": 1,
+          "error_m": 0.091,
+          "wrong_direction": false
+        },
+        {
+          "kind": "inferred",
+          "vehicles": 0,
+          "points": 1,
+          "error_m": 0.041,
+          "wrong_direction": false
+        }
+      ],
+      "centers": [
+        {
+          "status": "rule",
+          "points": 1,
+          "error_m": 0.066
+        }
+      ]
+    },
+    "alerts": []
+  },
+  "actual_stop": true,
+  "duration_s": 6.8999999999999995,
+  "rolling_seconds": 2.066666666666669,
+  "stopped_seconds": 3.5333333333333306,
+  "driving_wall_s": 7.989
+}

@@ -1,0 +1,43 @@
+test_market (__main__.Questions) ... ok
+test_near_return_optical_only (__main__.Questions) ... ok
+test_paint_left_right_both_none (__main__.Questions) ... ok
+test_previous_sweeps (__main__.Questions) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.023s
+
+OK
+test_adaptive_paths_match (test_yongam_market_control.ControlTests) ... ok
+test_consistent_edges_only (test_yongam_market_control.ControlTests) ... ok
+test_cross_suppresses_release_even_after_green (test_yongam_market_control.ControlTests) ... 마트 앞 정지선까지 7.40 m · 신호 확인 중
+마트 앞 녹색 신호 3회 연속 확인 · 직진
+ok
+test_recent_cross (test_yongam_market_control.ControlTests) ... ok
+test_reverse_and_grade (test_yongam_market_control.ControlTests) ... ok
+test_weak_signal_adaptation (test_yongam_market_control.ControlTests) ... ok
+test_ablation_removes_one_function_and_preserves_scene (test_yongam_monitor_analysis.Tests) ... ok
+test_approaching_candidate_prevents_empty_entry_release (test_yongam_monitor_analysis.Tests) ... ok
+test_archive_rejects_traversal_and_only_opens_finished_records (test_yongam_monitor_analysis.Tests) ... ok
+test_baseline_uses_current_corridor_while_current_can_anticipate_entry (test_yongam_monitor_analysis.Tests) ... ok
+test_comparison_keeps_failed_attempts_and_unexecuted_count (test_yongam_monitor_analysis.Tests) ... ok
+test_distance_baseline_reacts_to_a_new_hazard_after_first_release (test_yongam_monitor_analysis.Tests) ... ok
+test_early_response_ablation_keeps_same_return_confirmation_time (test_yongam_monitor_analysis.Tests) ... ok
+test_empty_entry_needs_fresh_continuous_near_line_observations (test_yongam_monitor_analysis.Tests) ... ok
+test_experiment_configuration_does_not_change_shared_initial_conditions (test_yongam_monitor_analysis.Tests) ... ok
+test_finished_history_keeps_sensor_and_evaluation_separate (test_yongam_monitor_analysis.Tests) ... ok
+test_focus_uses_only_selected_tracker_and_marks_uncertain_velocity (test_yongam_monitor_analysis.Tests) ... ok
+test_initial_association_velocity_does_not_leak_into_unconfirmed_control (test_yongam_monitor_analysis.Tests) ... ok
+test_no_pedestrian_verification_skips_only_nonexistent_return_events (test_yongam_monitor_analysis.Tests) ... ok
+test_plan_accepts_relative_output_and_preserves_counterbalanced_order (test_yongam_monitor_analysis.Tests) ... 계획만 작성: DEMO_ROOT/results/tmpnqfke0au/plan 4
+ok
+test_reaction_times_follow_control_frames_not_display_clock (test_yongam_monitor_analysis.Tests) ... ok
+test_sensor_quality_trials_change_only_requested_sensor_and_record_seed (test_yongam_monitor_analysis.Tests) ... ok
+test_stopline_evaluation_is_retained_after_leaving_waiting_segment (test_yongam_monitor_analysis.Tests) ... ok
+test_unreached_pedestrian_segment_is_not_counted_as_no_false_stop (test_yongam_monitor_analysis.Tests) ... ok
+test_weak_track_origin_is_retained_without_backdating_confirmation (test_yongam_monitor_analysis.Tests) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.113s
+
+OK
+모니터 보강 검사 통과: 속도 상한 표시, 1초 간격 예상 위치, 초입 요약, 판단 변화 즉시 표시

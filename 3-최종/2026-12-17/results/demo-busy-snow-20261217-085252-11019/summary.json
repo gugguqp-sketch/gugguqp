@@ -1,0 +1,177 @@
+{
+  "cpu_pinning": null,
+  "robust_tracking": false,
+  "outcome": "completed",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 1.1333333333333333,
+      "stop": true,
+      "ids": [
+        39
+      ]
+    },
+    {
+      "sim_s": 4.933333333333334,
+      "stop": false,
+      "ids": []
+    },
+    {
+      "sim_s": 8.033333333333333,
+      "stop": true,
+      "ids": [
+        118
+      ]
+    },
+    {
+      "sim_s": 10.566666666666666,
+      "stop": false,
+      "ids": []
+    },
+    {
+      "sim_s": 14.133333333333333,
+      "stop": true,
+      "ids": [
+        236
+      ]
+    },
+    {
+      "sim_s": 20.833333333333332,
+      "stop": false,
+      "ids": []
+    },
+    {
+      "sim_s": 23.833333333333332,
+      "stop": true,
+      "ids": [
+        441
+      ]
+    },
+    {
+      "sim_s": 24.733333333333334,
+      "stop": false,
+      "ids": []
+    }
+  ],
+  "min_body_gap_m": 1.0114877056330225,
+  "minimum_background_gap_m": 1.429529478540644,
+  "cars": 11,
+  "moving_cars": 8,
+  "pedestrians": 4,
+  "west_traffic": 3,
+  "west_vehicle_risk": {
+    "WE1": {
+      "sim_s": 14.133333333333333,
+      "track_id": 236
+    },
+    "WE2": {
+      "sim_s": 15.333333333333334,
+      "track_id": 209
+    },
+    "WE3": {
+      "sim_s": 17.433333333333334,
+      "track_id": 320
+    }
+  },
+  "first_crosswalk_completed_s": 6.433333333333334,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": true,
+  "motorcycle_risk": null,
+  "motorcycle_observed": {
+    "sim_s": 0.03333333333333333,
+    "track_id": 9
+  },
+  "motorcycle_peak_kmh": 0.0,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": null,
+  "north_clear_s": 10.466666666666667,
+  "enter_s": null,
+  "launch_requests": [],
+  "planned_launch_s": null,
+  "input_source": "redirected",
+  "motorcycle_pass_seed": 7,
+  "motorcycle_target_gap_m": 1.1266829353832137,
+  "motorcycle_initial_kmh": 52.0,
+  "motorcycle_target_kmh": 62.0,
+  "motorcycle_target_gap_range_m": [
+    0.9,
+    1.6
+  ],
+  "motorcycle_observed_after_enter_s": null,
+  "motorcycle_risk_after_enter_s": null,
+  "motorcycle_brake_s": null,
+  "motorcycle_min_gap_after_enter_m": null,
+  "motorcycle_gap_at_pass_m": null,
+  "snow": {
+    "mode": "hybrid",
+    "initial_mode": "hybrid",
+    "seed": 72,
+    "optical_profile": null,
+    "fraction": 0.15,
+    "filter_request_id": null,
+    "filter_switches": [],
+    "packets": 1017,
+    "snow_points": 434949,
+    "removed_snow_points": 252627,
+    "removed_scene_points": 34252,
+    "processing_total_ms": 19633.48524900288,
+    "point_support": true,
+    "sweep_support": true,
+    "visible_snow_samples": 24957,
+    "filter_algorithm": "intensity",
+    "indexed_radius": false,
+    "discarded_without_sweep_support": 190442,
+    "crossing_observed_s": 0.13333333333333333,
+    "crossing_risk_s": 1.1333333333333333,
+    "crossing_risk_during_brake_s": 1.1333333333333333,
+    "resumed_after_crosswalk_s": 6.433333333333334,
+    "mean_packet_processing_ms": 19.305295230091325
+  },
+  "motorcycle_pass_center_x": -0.956864193107974,
+  "simulation_hz": 30,
+  "lidar": {
+    "channels": 32,
+    "points_per_second": 96000,
+    "rotation_hz": 10,
+    "range_m": 45,
+    "upper_fov_deg": 5,
+    "lower_fov_deg": -35,
+    "points_per_packet": 3200,
+    "horizontal_step_deg": 1.2,
+    "vertical_step_deg": 1.29
+  },
+  "tracker": {
+    "update_interval_s": 0.099,
+    "scan_window_s": 0.15,
+    "association_gate_m": 1.5,
+    "along_gate_speed_m_s": null,
+    "lidar_hz": 10
+  },
+  "blind_grid_enabled": false,
+  "fast_horizon": false,
+  "ego_free_speed_m_s": 2.6,
+  "ego_exit_speed_m_s": 2.6,
+  "tick_spacing": {
+    "count": 1016,
+    "median_ms": 33.4,
+    "p95_ms": 37.61,
+    "max_ms": 45.18,
+    "over_75_ms": 0
+  },
+  "gc": {
+    "idle_mode": true,
+    "auto": 1,
+    "auto_ms": 4.46,
+    "auto_max_ms": 4.46,
+    "idle": 617,
+    "idle_ms": 744.68,
+    "idle_max_ms": 5.62,
+    "idle_skipped": 400
+  },
+  "actual_stop": true,
+  "duration_s": 33.9,
+  "rolling_seconds": 0.0,
+  "stopped_seconds": 12.666666666666632,
+  "driving_wall_s": 34.573
+}

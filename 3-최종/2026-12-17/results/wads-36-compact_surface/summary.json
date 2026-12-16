@@ -1,0 +1,43 @@
+{
+  "archive": "seq36-holdout.zip",
+  "sha256": "86bb0b2a915062f653db7bc9a2226d60d9fa5feeeaef2f6023710d34776b9c37",
+  "method": "compact_surface",
+  "available_frames": 6,
+  "frames": 6,
+  "intensity_divisor": 255.0,
+  "range_m": "(2.5, 45]",
+  "counts": {
+    "total": 1263033,
+    "scored": 1128763,
+    "known_scene": 1065786,
+    "known_scene_kept": 1013428,
+    "snow": 56298,
+    "snow_kept": 5220,
+    "car": 28105,
+    "car_kept": 27579,
+    "pedestrian": 2142,
+    "pedestrian_kept": 2119
+  },
+  "rates": {
+    "snow": {
+      "correct": 51078,
+      "total": 56298,
+      "percent": 90.73
+    },
+    "known_scene": {
+      "correct": 1013428,
+      "total": 1065786,
+      "percent": 95.09
+    },
+    "car": {
+      "correct": 27579,
+      "total": 28105,
+      "percent": 98.13
+    },
+    "pedestrian": {
+      "correct": 2119,
+      "total": 2142,
+      "percent": 98.93
+    }
+  }
+}
