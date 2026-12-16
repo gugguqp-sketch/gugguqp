@@ -1,0 +1,62 @@
+[
+  {
+    "kind": "traffic",
+    "label": "교차로 위험",
+    "risk_at": 1.2333333333333334,
+    "brake_at": 1.2333333333333334,
+    "stopped_at": 2.6666666666666665,
+    "clear_at": 11.0,
+    "resumed_at": 11.9,
+    "source": null,
+    "candidate_ids": [
+      49
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 0.9000000000000004
+  },
+  {
+    "kind": "traffic",
+    "label": "교차로 위험",
+    "risk_at": 12.433333333333334,
+    "brake_at": 12.633333333333333,
+    "stopped_at": 12.7,
+    "clear_at": 14.933333333333334,
+    "resumed_at": 15.866666666666667,
+    "source": null,
+    "candidate_ids": [
+      12
+    ],
+    "brake_latency_s": 0.1999999999999993,
+    "resume_latency_s": 0.9333333333333336
+  },
+  {
+    "kind": "traffic",
+    "label": "교차로 위험",
+    "risk_at": 15.9,
+    "brake_at": 16.03333333333333,
+    "stopped_at": 16.066666666666666,
+    "clear_at": 16.53333333333333,
+    "resumed_at": 17.466666666666665,
+    "source": null,
+    "candidate_ids": [
+      142
+    ],
+    "brake_latency_s": 0.13333333333333108,
+    "resume_latency_s": 0.9333333333333336
+  },
+  {
+    "kind": "traffic",
+    "label": "교차로 위험",
+    "risk_at": 17.5,
+    "brake_at": 17.53333333333333,
+    "stopped_at": 17.566666666666666,
+    "clear_at": 18.03333333333333,
+    "resumed_at": 18.966666666666665,
+    "source": null,
+    "candidate_ids": [
+      180
+    ],
+    "brake_latency_s": 0.03333333333333144,
+    "resume_latency_s": 0.9333333333333336
+  }
+]

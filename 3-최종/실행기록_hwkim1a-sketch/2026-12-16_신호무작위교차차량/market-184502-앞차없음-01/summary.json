@@ -1,0 +1,16 @@
+{
+  "start": "마트 T자 교차로 신호 구간부터(교차로·보행자 구간 생략)",
+  "start_x": -40.16,
+  "start_speed_m_s": 5.1,
+  "real_time": false,
+  "simulation_hz": 20,
+  "deck_layout": "narrow",
+  "snow_mode": "hybrid",
+  "snow_seed": 72,
+  "snow_filter": "classic-fast",
+  "market_traffic_seed": "1",
+  "market_traffic_runner": "0",
+  "outcome": "error",
+  "collisions": [],
+  "wall_s": 47.7
+}

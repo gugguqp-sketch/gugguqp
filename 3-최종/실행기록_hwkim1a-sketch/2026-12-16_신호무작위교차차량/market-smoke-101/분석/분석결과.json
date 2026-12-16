@@ -1,0 +1,451 @@
+{
+  "aggregate": {
+    "runs": 1,
+    "random_runs": 1,
+    "completed": 1,
+    "collisions": 0,
+    "parking_verified": 1,
+    "cars": {
+      "n": 1,
+      "min": 12,
+      "median": 12,
+      "mean": 12.0,
+      "max": 12
+    },
+    "red_wait_s": {
+      "n": 1,
+      "min": 6.7,
+      "median": 6.7,
+      "mean": 6.7,
+      "max": 6.7
+    },
+    "cam_green_after_green_s": {
+      "n": 1,
+      "min": 0.2,
+      "median": 0.2,
+      "mean": 0.2,
+      "max": 0.2
+    },
+    "confirmed_after_green_s": {
+      "n": 1,
+      "min": 0.4,
+      "median": 0.4,
+      "mean": 0.4,
+      "max": 0.4
+    },
+    "release_after_green_s": {
+      "n": 1,
+      "min": 1.15,
+      "median": 1.15,
+      "mean": 1.15,
+      "max": 1.15
+    },
+    "crossed_after_green_s": {
+      "n": 1,
+      "min": 4.5,
+      "median": 4.5,
+      "mean": 4.5,
+      "max": 4.5
+    },
+    "first_red_gap_m": {
+      "n": 1,
+      "min": 24.78,
+      "median": 24.78,
+      "mean": 24.78,
+      "max": 24.78
+    },
+    "first_panel_gap_m": {
+      "n": 1,
+      "min": 24.78,
+      "median": 24.78,
+      "mean": 24.78,
+      "max": 24.78
+    },
+    "panel_err_median_m": {
+      "n": 1,
+      "min": 0.029,
+      "median": 0.029,
+      "mean": 0.029,
+      "max": 0.029
+    },
+    "panel_err_max_m": {
+      "n": 1,
+      "min": 0.194,
+      "median": 0.194,
+      "mean": 0.194,
+      "max": 0.194
+    },
+    "min_ego_gap_m": {
+      "n": 1,
+      "min": 4.341,
+      "median": 4.341,
+      "mean": 4.341,
+      "max": 4.341
+    },
+    "min_lead_gap_m": {
+      "n": 1,
+      "min": 1.385,
+      "median": 1.385,
+      "mean": 1.385,
+      "max": 1.385
+    },
+    "lidar_green_after_green_s": {
+      "n": 1,
+      "min": 2.35,
+      "median": 2.35,
+      "mean": 2.35,
+      "max": 2.35
+    },
+    "stop_gap_m": {
+      "n": 1,
+      "min": 7.424,
+      "median": 7.424,
+      "mean": 7.424,
+      "max": 7.424
+    },
+    "gate_confirm_after_raised_s": {
+      "n": 1,
+      "min": 0.3,
+      "median": 0.3,
+      "mean": 0.3,
+      "max": 0.3
+    },
+    "gate_wait_s": {
+      "n": 1,
+      "min": 3.05,
+      "median": 3.05,
+      "mean": 3.05,
+      "max": 3.05
+    },
+    "park_center_cm": {
+      "n": 1,
+      "min": 8.27,
+      "median": 8.27,
+      "mean": 8.27,
+      "max": 8.27
+    },
+    "park_depth_cm": {
+      "n": 1,
+      "min": 2.51,
+      "median": 2.51,
+      "mean": 2.51,
+      "max": 2.51
+    },
+    "park_yaw_deg": {
+      "n": 1,
+      "min": 1.72,
+      "median": 1.72,
+      "mean": 1.72,
+      "max": 1.72
+    },
+    "park_aisle_cm": {
+      "n": 1,
+      "min": 2.86,
+      "median": 2.86,
+      "mean": 2.86,
+      "max": 2.86
+    },
+    "park_back_cm": {
+      "n": 1,
+      "min": 3.67,
+      "median": 3.67,
+      "mean": 3.67,
+      "max": 3.67
+    },
+    "park_near_side_cm": {
+      "n": 1,
+      "min": 13.32,
+      "median": 13.32,
+      "mean": 13.32,
+      "max": 13.32
+    },
+    "park_far_side_cm": {
+      "n": 1,
+      "min": 30.03,
+      "median": 30.03,
+      "mean": 30.03,
+      "max": 30.03
+    },
+    "park_pillars": {
+      "n": 1,
+      "min": 10,
+      "median": 10,
+      "mean": 10.0,
+      "max": 10
+    },
+    "park_gap_m": {
+      "n": 1,
+      "min": 3.494,
+      "median": 3.494,
+      "mean": 3.494,
+      "max": 3.494
+    },
+    "park_radius_m": {
+      "n": 1,
+      "min": 4.75,
+      "median": 4.75,
+      "mean": 4.75,
+      "max": 4.75
+    },
+    "total_s": {
+      "n": 1,
+      "min": 84.55,
+      "median": 84.55,
+      "mean": 84.55,
+      "max": 84.55
+    },
+    "moto_min_gap_m": null,
+    "tick_median_ms": {
+      "n": 1,
+      "min": 31.32,
+      "median": 31.32,
+      "mean": 31.32,
+      "max": 31.32
+    },
+    "cross_green_s": {
+      "n": 1,
+      "min": 4.69,
+      "median": 4.69,
+      "mean": 4.69,
+      "max": 4.69
+    },
+    "cam_correct_total": 278,
+    "cam_lag_total": 4,
+    "cam_wrong_total": 0,
+    "cam_false_green_total": 0,
+    "cam_unknown_total": 36,
+    "cam_unknown_after_panel_total": 22,
+    "cam_frames_total": 318,
+    "panel_frames_total": 318,
+    "panel_seen_total": 294,
+    "frames_tp_total": 41,
+    "frames_fn_total": 33,
+    "frames_fp_total": 4,
+    "frames_tn_total": 221,
+    "frames_hold_after_pass_total": 19,
+    "unsafe_permit_ticks_total": 6,
+    "restops_after_release_total": 1,
+    "flow_samples_total": 106,
+    "flow_unknown_total": 82,
+    "flow_correct_total": 21,
+    "flow_false_green_total": 0,
+    "lidar_green_before_green_frames_total": 0,
+    "runs_with_unsafe_permit": 1,
+    "runs_with_restop": 1,
+    "passages_non_crossing": {
+      "n": 1,
+      "detected": 0
+    },
+    "passages_decision_window": 2,
+    "passages_detected": 2,
+    "passages_timely": 2,
+    "detect_by_group": {
+      "SUV·승합": {
+        "n": 1,
+        "detected": 1,
+        "timely": 1
+      },
+      "승용": {
+        "n": 1,
+        "detected": 1,
+        "timely": 1
+      }
+    },
+    "detect_by_move": {
+      "NB": {
+        "n": 1,
+        "detected": 1,
+        "timely": 1
+      },
+      "SB": {
+        "n": 1,
+        "detected": 1,
+        "timely": 1
+      }
+    },
+    "detect_by_length": {
+      "under_6_2m": {
+        "n": 1,
+        "detected": 1,
+        "timely": 1
+      },
+      "over_6_2m": {
+        "n": 1,
+        "detected": 1,
+        "timely": 1
+      }
+    },
+    "detect_by_concurrency": {
+      "alone": {
+        "n": 1,
+        "detected": 1,
+        "timely": 1
+      },
+      "with_other": {
+        "n": 1,
+        "detected": 1,
+        "timely": 1
+      }
+    },
+    "detect_before_ego_line_s": {
+      "n": 2,
+      "min": 0.5,
+      "median": 0.6,
+      "mean": 0.6,
+      "max": 0.7
+    },
+    "detect_after_zone_in_s": {
+      "n": 2,
+      "min": 0.65,
+      "median": 0.675,
+      "mean": 0.675,
+      "max": 0.7
+    },
+    "detect_by_stage": {
+      "CROSS_GREEN": {
+        "n": 1,
+        "detected": 1,
+        "timely": 1
+      },
+      "CROSS_YELLOW": {
+        "n": 0,
+        "detected": 0,
+        "timely": 0
+      },
+      "ALL_RED": {
+        "n": 1,
+        "detected": 1,
+        "timely": 1
+      },
+      "EGO_GREEN": {
+        "n": 0,
+        "detected": 0,
+        "timely": 0
+      }
+    },
+    "runner": {
+      "planned": 1,
+      "placed": 1,
+      "detected": 1,
+      "timely": 1,
+      "released_before_runner_passed": 0,
+      "line_after_green_s": {
+        "n": 1,
+        "min": 0.9,
+        "median": 0.9,
+        "mean": 0.9,
+        "max": 0.9
+      }
+    },
+    "baseline": null
+  },
+  "runs": [
+    {
+      "label": "dev",
+      "outcome": "completed",
+      "intersection": null,
+      "collisions": 0,
+      "parking_verified": true,
+      "total_s": 84.55,
+      "moto_min_gap_m": null,
+      "ego_stop_s": null,
+      "ego_resume_s": null,
+      "seed": 101,
+      "runner_planned": true,
+      "cross_green_s": 4.69,
+      "cars": 12,
+      "t_yellow": 15.15,
+      "t_green": 17.6,
+      "cam_red_s": 6.9,
+      "stopped_s": 10.9,
+      "stop_gap_m": 7.424,
+      "cam_green_s": 17.8,
+      "confirmed_s": 18.0,
+      "release_s": 18.75,
+      "crossed_s": 22.1,
+      "green_held_s": 18.0,
+      "veto_frames": 26,
+      "cross_observations": 13,
+      "signal_verified": true,
+      "cam_green_after_green_s": 0.2,
+      "confirmed_after_green_s": 0.4,
+      "release_after_green_s": 1.15,
+      "crossed_after_green_s": 4.5,
+      "red_wait_s": 6.7,
+      "flow_samples": 106,
+      "flow_unknown": 82,
+      "flow_correct": 21,
+      "flow_false_green": 0,
+      "cam_correct": 278,
+      "cam_lag": 4,
+      "cam_wrong": 0,
+      "cam_false_green": 0,
+      "cam_unknown": 36,
+      "cam_unknown_after_panel": 22,
+      "cam_frames": 318,
+      "panel_frames": 318,
+      "panel_seen": 294,
+      "first_panel_gap_m": 24.78,
+      "first_red_gap_m": 24.78,
+      "panel_err_median_m": 0.029,
+      "panel_err_max_m": 0.194,
+      "restops_after_release": 1,
+      "restop_reasons": "교차 차량 보류",
+      "frames_tp": 41,
+      "frames_fn": 33,
+      "frames_fp": 4,
+      "frames_tn": 221,
+      "frames_hold_after_pass": 19,
+      "unsafe_permit_ticks": 6,
+      "unsafe_permit_first": {
+        "time_s": 18.75,
+        "cars": [
+          [
+            "C13",
+            0.0
+          ]
+        ],
+        "ego_gap_to_stop_line_m": 7.398
+      },
+      "min_ego_gap_m": 4.341,
+      "min_lead_gap_m": 1.385,
+      "lidar_green_after_green_s": 2.35,
+      "lidar_green_before_green_frames": 0,
+      "runner_placed": true,
+      "runner_move": "SB",
+      "runner_group": "SUV·승합",
+      "runner_length_m": 6.27,
+      "runner_line_after_green_s": 0.9,
+      "runner_detected": true,
+      "runner_timely": true,
+      "release_before_runner_line": false,
+      "tick_median_ms": 31.32,
+      "tick_over75": 48,
+      "gate_closed_seen_s": 25.05,
+      "gate_stop_s": 29.25,
+      "gate_lift_s": 30.3,
+      "gate_raised_s": 32.0,
+      "gate_clear_s": 32.300000000000004,
+      "gate_crossed_s": 33.7,
+      "gate_confirm_after_raised_s": 0.3,
+      "gate_wait_s": 3.05,
+      "park_phase": "parked",
+      "park_slot": 5,
+      "park_center_cm": 8.27,
+      "park_depth_cm": 2.51,
+      "park_yaw_deg": 1.72,
+      "park_aisle_cm": 2.86,
+      "park_back_cm": 3.67,
+      "park_near_side_cm": 13.32,
+      "park_far_side_cm": 30.03,
+      "park_pillars": 10,
+      "park_gap_m": 3.494,
+      "park_radius_m": 4.75,
+      "park_selected_s": 60.650000000000006,
+      "park_reverse_s": 68.60000000000001,
+      "park_parked_s": 84.35000000000001,
+      "park_verified": true,
+      "wall_s": null
+    }
+  ]
+}

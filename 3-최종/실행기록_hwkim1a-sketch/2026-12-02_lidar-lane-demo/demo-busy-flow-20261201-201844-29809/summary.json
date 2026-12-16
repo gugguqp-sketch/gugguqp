@@ -1,0 +1,147 @@
+{
+  "outcome": "completed",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 2.6666666666666665,
+      "stop": true,
+      "ids": [
+        49,
+        65
+      ]
+    },
+    {
+      "sim_s": 3.0666666666666664,
+      "stop": false,
+      "ids": [
+        49,
+        65
+      ]
+    },
+    {
+      "sim_s": 4.133333333333333,
+      "stop": true,
+      "ids": [
+        97
+      ]
+    },
+    {
+      "sim_s": 4.866666666666666,
+      "stop": false,
+      "ids": [
+        107
+      ]
+    },
+    {
+      "sim_s": 5.133333333333333,
+      "stop": true,
+      "ids": [
+        97,
+        100,
+        107,
+        114
+      ]
+    },
+    {
+      "sim_s": 8.433333333333334,
+      "stop": false,
+      "ids": [
+        123
+      ]
+    },
+    {
+      "sim_s": 8.633333333333333,
+      "stop": true,
+      "ids": [
+        122,
+        123
+      ]
+    },
+    {
+      "sim_s": 9.766666666666666,
+      "stop": false,
+      "ids": []
+    },
+    {
+      "sim_s": 12.733333333333333,
+      "stop": true,
+      "ids": [
+        12,
+        134
+      ]
+    },
+    {
+      "sim_s": 13.333333333333334,
+      "stop": false,
+      "ids": [
+        134
+      ]
+    },
+    {
+      "sim_s": 14.533333333333333,
+      "stop": true,
+      "ids": [
+        134
+      ]
+    },
+    {
+      "sim_s": 15.033333333333333,
+      "stop": false,
+      "ids": [
+        221
+      ]
+    },
+    {
+      "sim_s": 19.233333333333334,
+      "stop": true,
+      "ids": [
+        242
+      ]
+    },
+    {
+      "sim_s": 20.066666666666666,
+      "stop": false,
+      "ids": []
+    }
+  ],
+  "min_body_gap_m": 1.1394601461565668,
+  "minimum_background_gap_m": 0.8769843683127241,
+  "cars": 11,
+  "moving_cars": 8,
+  "pedestrians": 4,
+  "west_traffic": 3,
+  "west_vehicle_risk": {
+    "WE1": {
+      "sim_s": 12.4,
+      "track_id": 134
+    },
+    "WE2": {
+      "sim_s": 14.733333333333333,
+      "track_id": 221
+    },
+    "WE3": {
+      "sim_s": 16.333333333333332,
+      "track_id": 242
+    }
+  },
+  "first_crosswalk_completed_s": 6.433333333333334,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": false,
+  "motorcycle_risk": {
+    "sim_s": 12.533333333333333,
+    "track_id": 12
+  },
+  "motorcycle_observed": {
+    "sim_s": 0.03333333333333333,
+    "track_id": 12
+  },
+  "motorcycle_peak_kmh": 56.41736125946045,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": 12.033333333333333,
+  "north_clear_s": 10.466666666666667,
+  "actual_stop": true,
+  "duration_s": 28.433333333333334,
+  "rolling_seconds": 6.833333333333319,
+  "stopped_seconds": 6.899999999999985
+}

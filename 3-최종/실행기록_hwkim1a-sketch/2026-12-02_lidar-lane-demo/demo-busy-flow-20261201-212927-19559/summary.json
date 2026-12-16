@@ -1,0 +1,123 @@
+{
+  "outcome": "completed",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 3.2333333333333334,
+      "stop": true,
+      "ids": [
+        49
+      ]
+    },
+    {
+      "sim_s": 4.866666666666666,
+      "stop": false,
+      "ids": [
+        105
+      ]
+    },
+    {
+      "sim_s": 5.533333333333333,
+      "stop": true,
+      "ids": [
+        64,
+        107
+      ]
+    },
+    {
+      "sim_s": 8.433333333333334,
+      "stop": false,
+      "ids": [
+        120
+      ]
+    },
+    {
+      "sim_s": 8.633333333333333,
+      "stop": true,
+      "ids": [
+        119,
+        120
+      ]
+    },
+    {
+      "sim_s": 13.666666666666666,
+      "stop": false,
+      "ids": [
+        76
+      ]
+    },
+    {
+      "sim_s": 14.533333333333333,
+      "stop": true,
+      "ids": [
+        76
+      ]
+    },
+    {
+      "sim_s": 15.333333333333334,
+      "stop": false,
+      "ids": [
+        141
+      ]
+    },
+    {
+      "sim_s": 15.833333333333334,
+      "stop": true,
+      "ids": [
+        141
+      ]
+    },
+    {
+      "sim_s": 16.666666666666668,
+      "stop": false,
+      "ids": []
+    }
+  ],
+  "min_body_gap_m": 0.6639410528051846,
+  "minimum_background_gap_m": 0.8769843683127241,
+  "cars": 11,
+  "moving_cars": 8,
+  "pedestrians": 4,
+  "west_traffic": 3,
+  "west_vehicle_risk": {
+    "WE1": {
+      "sim_s": 13.333333333333334,
+      "track_id": 76
+    },
+    "WE2": {
+      "sim_s": 15.133333333333333,
+      "track_id": 141
+    }
+  },
+  "first_crosswalk_completed_s": 6.466666666666667,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": false,
+  "motorcycle_risk": {
+    "sim_s": 12.533333333333333,
+    "track_id": 135
+  },
+  "motorcycle_observed": {
+    "sim_s": 0.03333333333333333,
+    "track_id": 12
+  },
+  "motorcycle_peak_kmh": 56.41736125946045,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": 12.033333333333333,
+  "north_clear_s": 10.466666666666667,
+  "lidar": {
+    "channels": 32,
+    "points_per_second": 128000,
+    "rotation_hz": 10,
+    "range_m": 45,
+    "upper_fov_deg": 5,
+    "lower_fov_deg": -35,
+    "points_per_packet": 4267,
+    "horizontal_step_deg": 0.9,
+    "vertical_step_deg": 1.29
+  },
+  "actual_stop": true,
+  "duration_s": 28.166666666666668,
+  "rolling_seconds": 2.500000000000001,
+  "stopped_seconds": 11.033333333333305
+}

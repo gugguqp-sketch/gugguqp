@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "traffic",
+    "label": "교차로 위험",
+    "risk_at": 4.8500000000000005,
+    "brake_at": 4.8500000000000005,
+    "stopped_at": 4.95,
+    "clear_at": 5.3500000000000005,
+    "resumed_at": 5.65,
+    "source": null,
+    "candidate_ids": [
+      178
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 0.2999999999999998
+  },
+  {
+    "kind": "traffic",
+    "label": "교차로 위험",
+    "risk_at": 17.75,
+    "brake_at": 17.75,
+    "stopped_at": 18.150000000000002,
+    "clear_at": 20.05,
+    "resumed_at": 20.35,
+    "source": null,
+    "candidate_ids": [
+      650
+    ],
+    "brake_latency_s": 0.0,
+    "resume_latency_s": 0.3000000000000007
+  }
+]

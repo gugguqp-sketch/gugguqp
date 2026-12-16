@@ -1,0 +1,4 @@
+﻿label,id,move,group,model,length_m,speed_m_s,runner,crosses_ego_path,in_decision_window,timely,stage_at_entry,zone_in_s,zone_out_s,ego_line_s,max_concurrent,detected,detected_s,detect_after_zone_in_s,detect_before_ego_line_s
+dev,C05,NB,승용,vehicle.lincoln.mkz_2020,4.89,7.08,False,True,True,True,CROSS_GREEN,13.75,16.4,15.1,1,True,14.4,0.65,0.7
+dev,C06,NB_R,SUV·승합,vehicle.ford.ambulance,6.37,9.71,False,False,True,False,ALL_RED,17.05,18.4,,2,False,,,
+dev,C13,SB,SUV·승합,vehicle.tesla.cybertruck,6.27,8.51,True,True,True,True,ALL_RED,17.3,19.65,18.5,2,True,18.0,0.7,0.5

@@ -1,0 +1,28 @@
+{
+  "purpose": "앞차 없음, 교차 차량 판단 물체별 추적(MARKET_CROSS_TRACK=1), 마트 T자 교차로 신호 구간~차단봉 통과까지(주차 생략), 시드 8,12",
+  "command": "MARKET_NO_LEAD=1 MARKET_CROSS_TRACK=1 MARKET_STOP_AFTER_GATE=1 MARKET_TRAFFIC_SEED=<시드> MARKET_TRAFFIC_RUNNER=<0/1> DECK_LAYOUT=narrow .venv-carla/bin/python -B -u scripts/market_signal_trial.py --output results/<폴더> --real-time",
+  "trials": [
+    {
+      "label": 8,
+      "seed": 8,
+      "runner": true,
+      "attempt": 1,
+      "exit_code": 1,
+      "wall_s": 77.7,
+      "result_dir": "gate-194833-08",
+      "outcome": "gate_passed",
+      "server_crashed": false
+    },
+    {
+      "label": 12,
+      "seed": 12,
+      "runner": false,
+      "attempt": 1,
+      "exit_code": 1,
+      "wall_s": 38.2,
+      "result_dir": "gate-194951-12",
+      "outcome": "gate_passed",
+      "server_crashed": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+Python: 3.10.12 CPU 구조: x86_64
+CARLA Python API: 0.9.15
+서버: 0.9.15 맵: Carla/Maps/OpenDriveMap
+검사 결과: 통과
+시연 프로세스를 성능 코어 [8, 9, 10, 11]에 묶음(최대 5.2 GHz · 끄려면 PIN_PCORES=0)
+Traceback (most recent call last):
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/yongam_busy_intersection.py", line 2060, in <module>
+    report = run(args.output, add_west_traffic=args.west_traffic, motorcycle=args.motorcycle,
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/yongam_busy_intersection.py", line 357, in run
+    world = load_garage(client, world, out)
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/yongam_parking_gate_scene.py", line 113, in load_garage
+    install_yongam(result_root / 'map-build', scene_cfg)
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/yongam_urban_scene.py", line 306, in run
+    result['pedestrian_environment']=install(w,c)
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/yongam_sidewalks.py", line 30, in install
+    for x in marks(3.45,7.95):line((sx*x,sy*13.7),(sx*x,sy*62.7))
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/yongam_sidewalks.py", line 17, in line
+    world.debug.draw_line(carla.Location(x=a[0],y=a[1],z=z),carla.Location(x=b[0],y=b[1],z=z),width,carla.Color(*color),0,True);draws+=1
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/yongam_scene_height.py", line 17, in draw_line
+    pts=[self.point(carla.Location(x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n,z=a.z+(b.z-a.z)*i/n)) for i in range(n+1)]
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/yongam_scene_height.py", line 17, in <listcomp>
+    pts=[self.point(carla.Location(x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n,z=a.z+(b.z-a.z)*i/n)) for i in range(n+1)]
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/yongam_scene_height.py", line 14, in point
+    def point(self,p):return carla.Location(x=p.x,y=p.y,z=p.z+surface(self.m,p.x,p.y))
+KeyboardInterrupt

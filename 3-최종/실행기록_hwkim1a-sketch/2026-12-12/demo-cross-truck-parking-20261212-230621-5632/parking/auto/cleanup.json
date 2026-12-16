@@ -1,0 +1,18 @@
+[
+  {
+    "stage": "정리 시작",
+    "wall_s": 667.582248091
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 667.582594282,
+    "name": "signal-lidar",
+    "actor_id": 1708
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 667.582829292,
+    "name": "signal-rgb",
+    "actor_id": 1709
+  }
+]

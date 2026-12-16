@@ -1,0 +1,4 @@
+시드 8: 서버 다시 켬 (포트 닫힘)
+{"label": 8, "seed": 8, "runner": true, "attempt": 1, "exit_code": 1, "wall_s": 77.7, "result_dir": "gate-194833-08", "outcome": "gate_passed", "server_crashed": false}
+{"label": 12, "seed": 12, "runner": false, "attempt": 1, "exit_code": 1, "wall_s": 38.2, "result_dir": "gate-194951-12", "outcome": "gate_passed", "server_crashed": false}
+끝

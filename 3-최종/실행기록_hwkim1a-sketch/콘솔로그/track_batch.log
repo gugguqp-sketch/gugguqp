@@ -1,0 +1,5 @@
+{"label": 1, "seed": 1, "runner": false, "attempt": 1, "exit_code": 1, "wall_s": 39.0, "result_dir": "track-190002-01", "outcome": "gate_passed", "server_crashed": false}
+{"label": 2, "seed": 2, "runner": true, "attempt": 1, "exit_code": 1, "wall_s": 44.3, "result_dir": "track-190041-02", "outcome": "gate_passed", "server_crashed": false}
+{"label": 3, "seed": 3, "runner": true, "attempt": 1, "exit_code": 1, "wall_s": 40.8, "result_dir": "track-190125-03", "outcome": "gate_passed", "server_crashed": false}
+{"label": 15, "seed": 15, "runner": false, "attempt": 1, "exit_code": 1, "wall_s": 40.1, "result_dir": "track-190206-15", "outcome": "gate_passed", "server_crashed": false}
+끝

@@ -1,0 +1,667 @@
+{
+  "outcome": "completed",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 2.6333333333333333,
+      "stop": true,
+      "ids": [
+        49,
+        60
+      ]
+    },
+    {
+      "sim_s": 3.0666666666666664,
+      "stop": false,
+      "ids": [
+        49,
+        60
+      ]
+    },
+    {
+      "sim_s": 4.333333333333333,
+      "stop": true,
+      "ids": [
+        60,
+        91
+      ]
+    },
+    {
+      "sim_s": 6.666666666666667,
+      "stop": false,
+      "ids": [
+        119
+      ]
+    },
+    {
+      "sim_s": 7.033333333333333,
+      "stop": true,
+      "ids": [
+        117,
+        119
+      ]
+    },
+    {
+      "sim_s": 7.433333333333334,
+      "stop": false,
+      "ids": [
+        117
+      ]
+    },
+    {
+      "sim_s": 7.633333333333333,
+      "stop": true,
+      "ids": [
+        117,
+        120
+      ]
+    },
+    {
+      "sim_s": 11.3,
+      "stop": false,
+      "ids": []
+    },
+    {
+      "sim_s": 12.633333333333333,
+      "stop": true,
+      "ids": [
+        12
+      ]
+    },
+    {
+      "sim_s": 13.833333333333334,
+      "stop": false,
+      "ids": [
+        72
+      ]
+    },
+    {
+      "sim_s": 14.433333333333334,
+      "stop": true,
+      "ids": [
+        72
+      ]
+    },
+    {
+      "sim_s": 15.266666666666666,
+      "stop": false,
+      "ids": [
+        142
+      ]
+    },
+    {
+      "sim_s": 16.03333333333333,
+      "stop": true,
+      "ids": [
+        142
+      ]
+    },
+    {
+      "sim_s": 16.833333333333332,
+      "stop": false,
+      "ids": [
+        180
+      ]
+    },
+    {
+      "sim_s": 17.53333333333333,
+      "stop": true,
+      "ids": [
+        180
+      ]
+    },
+    {
+      "sim_s": 18.333333333333332,
+      "stop": false,
+      "ids": []
+    }
+  ],
+  "min_body_gap_m": 1.064309641325426,
+  "minimum_background_gap_m": 0.8769843683127241,
+  "cars": 11,
+  "moving_cars": 8,
+  "pedestrians": 4,
+  "west_traffic": 3,
+  "west_vehicle_risk": {
+    "WE1": {
+      "sim_s": 13.533333333333333,
+      "track_id": 72
+    },
+    "WE2": {
+      "sim_s": 15.233333333333333,
+      "track_id": 142
+    },
+    "WE3": {
+      "sim_s": 16.733333333333334,
+      "track_id": 180
+    }
+  },
+  "first_crosswalk_completed_s": 6.466666666666667,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": false,
+  "motorcycle_risk": {
+    "sim_s": 12.433333333333334,
+    "track_id": 12
+  },
+  "motorcycle_observed": {
+    "sim_s": 0.03333333333333333,
+    "track_id": 12
+  },
+  "motorcycle_peak_kmh": 56.41736125946045,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": 12.033333333333333,
+  "north_clear_s": 10.466666666666667,
+  "lane_drive": {
+    "mode": "follow",
+    "map_offset_m": 0.6,
+    "first_active_s": 0.03333333333333333,
+    "scope": "CARLA 지도 차로 중심과 비교(평가 전용) · 교차로 안·정지 중 제외 · 왼쪽 +",
+    "all": {
+      "frames": 385,
+      "median_m": 0.098,
+      "p90_m": 0.159,
+      "max_m": 0.433,
+      "mean_signed_m": -0.023
+    },
+    "lidar_active": {
+      "frames": 385,
+      "median_m": 0.098,
+      "p90_m": 0.159,
+      "max_m": 0.433,
+      "mean_signed_m": -0.023
+    },
+    "map_only": null,
+    "disagreements": 0
+  },
+  "flow_lanes_memory": {
+    "source": "demo-lanes-20261201-200042-24676",
+    "samples": 1017,
+    "path_m": 353.9,
+    "objects": 11
+  },
+  "flow_lanes_truth": {
+    "motorcycle_touch_center_s": 12.733333333333333,
+    "motorcycle_center_left_s": 12.833333333333334
+  },
+  "flow_lanes": {
+    "stats": {
+      "vehicles": 26,
+      "path_m": 677.1,
+      "roads": 2,
+      "lanes_observed": 3,
+      "lanes_inferred": 1,
+      "lanes_unobserved": 1,
+      "centers_certain": 0,
+      "centers_rule": 1,
+      "centers_candidate": 2,
+      "widths": [
+        3.3,
+        3.25
+      ]
+    },
+    "counters": {
+      "updates": 339,
+      "candidates": 2393,
+      "sized_moving": 700,
+      "steady": 643,
+      "deposits": 612,
+      "corrected": 518,
+      "merged": 11
+    },
+    "first_lane_s": 0.03333333333333333,
+    "memory": {
+      "source": "demo-lanes-20261201-200042-24676",
+      "samples": 1017,
+      "path_m": 353.9,
+      "objects": 11
+    },
+    "lanes": [
+      {
+        "p": [
+          [
+            -32.029,
+            1.5
+          ],
+          [
+            -28.484,
+            1.517
+          ]
+        ],
+        "deg": 0,
+        "kind": "observed",
+        "vehicles": 9,
+        "support_m": 240.9
+      },
+      {
+        "p": [
+          [
+            -21.341,
+            1.552
+          ],
+          [
+            -3.244,
+            1.639
+          ]
+        ],
+        "deg": 0,
+        "kind": "observed",
+        "vehicles": 9,
+        "support_m": 240.9
+      },
+      {
+        "p": [
+          [
+            3.256,
+            1.671
+          ],
+          [
+            26.741,
+            1.785
+          ]
+        ],
+        "deg": 0,
+        "kind": "observed",
+        "vehicles": 9,
+        "support_m": 240.9
+      },
+      {
+        "p": [
+          [
+            -32.013,
+            -1.804
+          ],
+          [
+            -28.468,
+            -1.787
+          ]
+        ],
+        "deg": null,
+        "kind": "unobserved",
+        "vehicles": 0,
+        "support_m": 0.0
+      },
+      {
+        "p": [
+          [
+            -24.688,
+            -1.769
+          ],
+          [
+            -3.248,
+            -1.665
+          ]
+        ],
+        "deg": null,
+        "kind": "unobserved",
+        "vehicles": 0,
+        "support_m": 0.0
+      },
+      {
+        "p": [
+          [
+            3.252,
+            -1.633
+          ],
+          [
+            26.757,
+            -1.519
+          ]
+        ],
+        "deg": null,
+        "kind": "unobserved",
+        "vehicles": 0,
+        "support_m": 0.0
+      },
+      {
+        "p": [
+          [
+            -24.672,
+            -5.073
+          ],
+          [
+            -3.253,
+            -4.969
+          ]
+        ],
+        "deg": 180,
+        "kind": "observed",
+        "vehicles": 6,
+        "support_m": 158.0
+      },
+      {
+        "p": [
+          [
+            3.247,
+            -4.937
+          ],
+          [
+            21.122,
+            -4.851
+          ]
+        ],
+        "deg": 180,
+        "kind": "observed",
+        "vehicles": 6,
+        "support_m": 158.0
+      },
+      {
+        "p": [
+          [
+            -1.617,
+            3.299
+          ],
+          [
+            -1.561,
+            43.007
+          ]
+        ],
+        "deg": 90,
+        "kind": "observed",
+        "vehicles": 9,
+        "support_m": 231.4
+      },
+      {
+        "p": [
+          [
+            1.633,
+            3.315
+          ],
+          [
+            1.689,
+            43.002
+          ]
+        ],
+        "deg": 270,
+        "kind": "inferred",
+        "vehicles": 0,
+        "support_m": 0.0
+      }
+    ],
+    "centers": [
+      {
+        "p": [
+          [
+            -32.021,
+            -0.152
+          ],
+          [
+            -28.476,
+            -0.135
+          ]
+        ],
+        "status": "candidate"
+      },
+      {
+        "p": [
+          [
+            -24.696,
+            -0.117
+          ],
+          [
+            -3.246,
+            -0.013
+          ]
+        ],
+        "status": "candidate"
+      },
+      {
+        "p": [
+          [
+            3.254,
+            0.019
+          ],
+          [
+            26.749,
+            0.133
+          ]
+        ],
+        "status": "candidate"
+      },
+      {
+        "p": [
+          [
+            -32.005,
+            -3.456
+          ],
+          [
+            -28.459,
+            -3.439
+          ]
+        ],
+        "status": "candidate"
+      },
+      {
+        "p": [
+          [
+            -24.68,
+            -3.421
+          ],
+          [
+            -3.251,
+            -3.317
+          ]
+        ],
+        "status": "candidate"
+      },
+      {
+        "p": [
+          [
+            3.249,
+            -3.285
+          ],
+          [
+            26.765,
+            -3.171
+          ]
+        ],
+        "status": "candidate"
+      },
+      {
+        "p": [
+          [
+            0.008,
+            3.307
+          ],
+          [
+            0.064,
+            43.004
+          ]
+        ],
+        "status": "rule"
+      }
+    ],
+    "conflicts": [
+      {
+        "p": [
+          [
+            -1.591,
+            3.701
+          ],
+          [
+            -1.57,
+            18.525
+          ]
+        ],
+        "width": 3.25,
+        "vehicles": 2,
+        "deg": 270
+      }
+    ],
+    "junctions": [
+      [
+        [
+          -3.24,
+          3.29
+        ],
+        [
+          -3.26,
+          -6.62
+        ],
+        [
+          3.24,
+          -6.59
+        ],
+        [
+          3.26,
+          3.32
+        ]
+      ]
+    ],
+    "evaluation": {
+      "scope": "CARLA 지도 차로와 비교(평가 전용, 추론에는 미사용)",
+      "lane_center_error_m": 0.074,
+      "lane_center_error_p90_m": 0.113,
+      "center_line_error_m": 0.04,
+      "candidates": [
+        {
+          "status": "candidate",
+          "points": 4,
+          "error_m": 0.145
+        },
+        {
+          "status": "candidate",
+          "points": 16,
+          "error_m": 0.081
+        },
+        {
+          "status": "candidate",
+          "points": 17,
+          "error_m": 0.092
+        },
+        {
+          "status": "candidate",
+          "points": 4,
+          "error_m": 3.449
+        },
+        {
+          "status": "candidate",
+          "points": 16,
+          "error_m": 3.385
+        },
+        {
+          "status": "candidate",
+          "points": 17,
+          "error_m": 3.212
+        }
+      ],
+      "wrong_direction_lanes": 0,
+      "coverage": 0.254,
+      "map_lanes": 12,
+      "map_lanes_found": 5,
+      "lanes": [
+        {
+          "kind": "observed",
+          "vehicles": 9,
+          "points": 4,
+          "error_m": 0.143,
+          "wrong_direction": false
+        },
+        {
+          "kind": "observed",
+          "vehicles": 9,
+          "points": 12,
+          "error_m": 0.072,
+          "wrong_direction": false
+        },
+        {
+          "kind": "observed",
+          "vehicles": 9,
+          "points": 17,
+          "error_m": 0.094,
+          "wrong_direction": false
+        },
+        {
+          "kind": "observed",
+          "vehicles": 6,
+          "points": 16,
+          "error_m": 0.087,
+          "wrong_direction": false
+        },
+        {
+          "kind": "observed",
+          "vehicles": 6,
+          "points": 11,
+          "error_m": 0.071,
+          "wrong_direction": false
+        },
+        {
+          "kind": "observed",
+          "vehicles": 9,
+          "points": 33,
+          "error_m": 0.065,
+          "wrong_direction": false
+        },
+        {
+          "kind": "inferred",
+          "vehicles": 0,
+          "points": 33,
+          "error_m": 0.015,
+          "wrong_direction": false
+        }
+      ],
+      "centers": [
+        {
+          "status": "candidate",
+          "points": 4,
+          "error_m": 0.145
+        },
+        {
+          "status": "candidate",
+          "points": 16,
+          "error_m": 0.081
+        },
+        {
+          "status": "candidate",
+          "points": 17,
+          "error_m": 0.092
+        },
+        {
+          "status": "candidate",
+          "points": 4,
+          "error_m": 3.449
+        },
+        {
+          "status": "candidate",
+          "points": 16,
+          "error_m": 3.385
+        },
+        {
+          "status": "candidate",
+          "points": 17,
+          "error_m": 3.212
+        },
+        {
+          "status": "rule",
+          "points": 33,
+          "error_m": 0.04
+        }
+      ]
+    },
+    "alerts": [
+      {
+        "id": 12,
+        "kind": "center_line",
+        "x": 0.33,
+        "y": 20.54,
+        "text": "중앙선 위 주행",
+        "first_s": 12.833333333333334,
+        "matched_motorcycle": true
+      },
+      {
+        "id": 12,
+        "kind": "wrong_way",
+        "x": -0.42,
+        "y": 19.2,
+        "text": "역방향 차로 주행",
+        "lane_vehicles": 8,
+        "first_s": 12.933333333333334,
+        "matched_motorcycle": true
+      }
+    ]
+  },
+  "actual_stop": true,
+  "duration_s": 33.833333333333336,
+  "rolling_seconds": 2.8999999999999995,
+  "stopped_seconds": 10.133333333333308
+}

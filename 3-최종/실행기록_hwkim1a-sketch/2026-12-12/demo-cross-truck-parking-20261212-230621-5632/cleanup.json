@@ -1,0 +1,78 @@
+[
+  {
+    "stage": "정리 시작",
+    "wall_s": 682.689238665
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 682.689655315,
+    "name": "A_collision",
+    "actor_id": 1385
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 682.689886654,
+    "name": "T_collision",
+    "actor_id": 1386
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 682.691051935,
+    "name": "M_collision",
+    "actor_id": 1387
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 682.691237826,
+    "name": "P1_collision",
+    "actor_id": 1388
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 682.691405921,
+    "name": "P2_collision",
+    "actor_id": 1389
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 682.691575839,
+    "name": "V_collision",
+    "actor_id": 1390
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 682.691911419,
+    "name": "W1_collision",
+    "actor_id": 1391
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 682.692107445,
+    "name": "W2_collision",
+    "actor_id": 1392
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 682.692297082,
+    "name": "W3_collision",
+    "actor_id": 1393
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 682.692484577,
+    "name": "W4_collision",
+    "actor_id": 1394
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 682.692673546,
+    "name": "LiDAR",
+    "actor_id": 1395
+  },
+  {
+    "stage": "센서 수신 중지",
+    "wall_s": 682.692887603,
+    "name": "native_walker_camera",
+    "actor_id": 1686
+  }
+]

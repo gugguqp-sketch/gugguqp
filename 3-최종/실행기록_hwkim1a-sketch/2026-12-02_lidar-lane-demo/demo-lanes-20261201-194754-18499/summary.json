@@ -1,0 +1,258 @@
+{
+  "outcome": "completed",
+  "collisions": [],
+  "events": [
+    {
+      "sim_s": 1.1333333333333333,
+      "stop": true,
+      "ids": [
+        34
+      ]
+    },
+    {
+      "sim_s": 5.066666666666666,
+      "stop": false,
+      "ids": []
+    },
+    {
+      "sim_s": 7.433333333333334,
+      "stop": true,
+      "ids": [
+        84
+      ]
+    },
+    {
+      "sim_s": 10.433333333333334,
+      "stop": false,
+      "ids": []
+    },
+    {
+      "sim_s": 12.633333333333333,
+      "stop": true,
+      "ids": [
+        179
+      ]
+    },
+    {
+      "sim_s": 13.466666666666667,
+      "stop": false,
+      "ids": [
+        179
+      ]
+    },
+    {
+      "sim_s": 13.5,
+      "stop": true,
+      "ids": [
+        179
+      ]
+    },
+    {
+      "sim_s": 13.833333333333334,
+      "stop": false,
+      "ids": [
+        179
+      ]
+    },
+    {
+      "sim_s": 14.0,
+      "stop": true,
+      "ids": [
+        179
+      ]
+    },
+    {
+      "sim_s": 20.933333333333334,
+      "stop": false,
+      "ids": []
+    }
+  ],
+  "min_body_gap_m": 1.1318206056771734,
+  "minimum_background_gap_m": 0.8769843683127241,
+  "cars": 11,
+  "moving_cars": 8,
+  "pedestrians": 4,
+  "west_traffic": 3,
+  "west_vehicle_risk": {
+    "WE1": {
+      "sim_s": 14.733333333333333,
+      "track_id": 224
+    },
+    "WE2": {
+      "sim_s": 16.03333333333333,
+      "track_id": 236
+    },
+    "WE3": {
+      "sim_s": 17.53333333333333,
+      "track_id": 244
+    }
+  },
+  "first_crosswalk_completed_s": 6.466666666666667,
+  "motorcycle": 1,
+  "rolling_approach": true,
+  "enter_overtake": false,
+  "motorcycle_risk": {
+    "sim_s": 14.033333333333333,
+    "track_id": 199
+  },
+  "motorcycle_observed": {
+    "sim_s": 0.13333333333333333,
+    "track_id": 30
+  },
+  "motorcycle_peak_kmh": 56.41736125946045,
+  "motorcycle_outside_road_frames": 0,
+  "motorcycle_launch_s": 12.033333333333333,
+  "north_clear_s": 10.466666666666667,
+  "snow": {
+    "mode": "hybrid",
+    "initial_mode": "hybrid",
+    "seed": 72,
+    "fraction": 0.15,
+    "filter_request_id": null,
+    "filter_switches": [],
+    "packets": 1028,
+    "snow_points": 440641,
+    "removed_snow_points": 255689,
+    "removed_scene_points": 33234,
+    "processing_total_ms": 19158.877021982335,
+    "point_support": true,
+    "sweep_support": true,
+    "visible_snow_samples": 24158,
+    "discarded_without_sweep_support": 186329,
+    "crossing_observed_s": 0.13333333333333333,
+    "crossing_risk_s": 1.1333333333333333,
+    "crossing_risk_during_brake_s": 1.1333333333333333,
+    "resumed_after_crosswalk_s": 6.466666666666667,
+    "mean_packet_processing_ms": 18.637039904652077
+  },
+  "flow_lanes_truth": {
+    "motorcycle_touch_center_s": 12.733333333333333,
+    "motorcycle_center_left_s": 12.833333333333334
+  },
+  "flow_lanes": {
+    "stats": {
+      "vehicles": 3,
+      "path_m": 31.8,
+      "roads": 1,
+      "lanes_observed": 1,
+      "lanes_inferred": 1,
+      "lanes_unobserved": 0,
+      "centers_certain": 0,
+      "centers_rule": 1,
+      "centers_candidate": 0,
+      "widths": [
+        3.25
+      ]
+    },
+    "counters": {
+      "updates": 343,
+      "candidates": 9195,
+      "sized_moving": 104,
+      "steady": 80,
+      "deposits": 75,
+      "corrected": 29
+    },
+    "first_lane_s": 9.133333333333333,
+    "lanes": [
+      {
+        "p": [
+          [
+            -1.3,
+            12.93
+          ],
+          [
+            -1.45,
+            24.68
+          ]
+        ],
+        "deg": 91,
+        "kind": "observed",
+        "vehicles": 3,
+        "support_m": 30.7
+      },
+      {
+        "p": [
+          [
+            1.95,
+            12.98
+          ],
+          [
+            1.8,
+            24.72
+          ]
+        ],
+        "deg": 271,
+        "kind": "inferred",
+        "vehicles": 0,
+        "support_m": 0.0
+      }
+    ],
+    "centers": [
+      {
+        "p": [
+          [
+            0.33,
+            12.96
+          ],
+          [
+            0.17,
+            24.7
+          ]
+        ],
+        "status": "rule"
+      }
+    ],
+    "conflicts": [],
+    "junctions": [],
+    "evaluation": {
+      "scope": "CARLA 지도 차로와 비교(평가 전용, 추론에는 미사용)",
+      "lane_center_error_m": 0.28,
+      "lane_center_error_p90_m": 0.324,
+      "center_line_error_m": 0.255,
+      "candidates": [],
+      "wrong_direction_lanes": 0,
+      "coverage": 0.036,
+      "map_lanes": 12,
+      "map_lanes_found": 1,
+      "lanes": [
+        {
+          "kind": "observed",
+          "vehicles": 3,
+          "points": 12,
+          "error_m": 0.28,
+          "wrong_direction": false
+        },
+        {
+          "kind": "inferred",
+          "vehicles": 0,
+          "points": 12,
+          "error_m": 0.23,
+          "wrong_direction": false
+        }
+      ],
+      "centers": [
+        {
+          "status": "rule",
+          "points": 12,
+          "error_m": 0.255
+        }
+      ]
+    },
+    "alerts": [
+      {
+        "id": 199,
+        "kind": "wrong_way",
+        "x": -2.11,
+        "y": 13.94,
+        "text": "역방향 차로 주행",
+        "lane_vehicles": 3,
+        "first_s": 13.333333333333334,
+        "matched_motorcycle": true
+      }
+    ]
+  },
+  "actual_stop": true,
+  "duration_s": 34.266666666666666,
+  "rolling_seconds": 0.0,
+  "stopped_seconds": 14.066666666666627
+}

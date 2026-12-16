@@ -1,0 +1,7 @@
+서버 시작: 포트 닫힘
+{"seed": 1, "runner": false, "attempt": 1, "exit_code": 1, "wall_s": 84.5, "result_dir": "market-184502-앞차없음-01", "outcome": "error", "server_crashed": false}
+시드 2: 서버 다시 켬 (이전 판 잔류(동기 모드 False, 객체 11))
+{"seed": 2, "runner": true, "attempt": 1, "exit_code": 1, "wall_s": 69.0, "result_dir": "market-184724-앞차없음-02", "outcome": "gate_passed", "server_crashed": false}
+{"seed": 3, "runner": true, "attempt": 1, "exit_code": 1, "wall_s": 32.2, "result_dir": "market-184833-앞차없음-03", "outcome": "gate_passed", "server_crashed": false}
+{"seed": 15, "runner": false, "attempt": 1, "exit_code": 1, "wall_s": 31.0, "result_dir": "market-184906-앞차없음-15", "outcome": "gate_passed", "server_crashed": false}
+끝

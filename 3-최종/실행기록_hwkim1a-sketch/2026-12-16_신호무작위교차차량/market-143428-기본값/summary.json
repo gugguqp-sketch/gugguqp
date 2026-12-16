@@ -1,0 +1,170 @@
+{
+  "start": "마트 T자 교차로 신호 구간부터(교차로·보행자 구간 생략)",
+  "start_x": -40.16,
+  "start_speed_m_s": 5.1,
+  "real_time": false,
+  "simulation_hz": 20,
+  "deck_layout": "narrow",
+  "snow_mode": "hybrid",
+  "snow_seed": 72,
+  "snow_filter": "classic-fast",
+  "market_traffic_seed": null,
+  "market_traffic_runner": null,
+  "outcome": "completed",
+  "collisions": [],
+  "parking": {
+    "mode": "auto",
+    "expected": "entry",
+    "collisions": [],
+    "status": "entry",
+    "parked_cars": 11,
+    "handoff": {
+      "sim_s": 0.0,
+      "frame": 29096,
+      "x": -40.15999984741211,
+      "y": -1.649999976158142,
+      "speed_m_s": 1.528795014843871e-07
+    },
+    "background_cross_delay_s": 0.0,
+    "placed_height_m": 1.04,
+    "roof_height_m": 1.4794378852820955,
+    "min_expected_clearance_m": 0.18,
+    "control_speed_m_s": 2.0,
+    "lidar_rotation_hz": 10,
+    "ego_actor_id": 9273,
+    "lidar_actor_id": 9275,
+    "used_lidar_data": true,
+    "scene": "garage",
+    "traffic_flow_evaluation": {
+      "samples": 94,
+      "unknown": 68,
+      "correct": 26,
+      "false_green": 0
+    },
+    "tick_spacing": {
+      "count": 1677,
+      "median_ms": 30.26,
+      "p95_ms": 65.42,
+      "max_ms": 250.48,
+      "over_75_ms": 35
+    },
+    "gate_events": {
+      "closed_observed_s": 23.6,
+      "request_s": 27.700000000000003,
+      "vehicle_stopped_s": 27.700000000000003,
+      "lift_s": 28.75,
+      "fully_raised_s": 30.450000000000003,
+      "lidar_clear_s": 30.8,
+      "crossed_s": 32.25,
+      "deck_reached_s": 50.5
+    },
+    "gate_opening_verified": true,
+    "descended_m": 2.458,
+    "entry_preview_saved": false,
+    "frames": 1678,
+    "duration_s": 83.9,
+    "final_speed_m_s": 6.595260254924793e-06,
+    "bumper_to_beam_m": null,
+    "estimated_height_m": null,
+    "estimated_clearance_m": null,
+    "verified": true,
+    "turn_completed": true,
+    "max_measured_grade_pct": 10.0,
+    "parking": {
+      "phase": "parked",
+      "bay_s": 68.43068450849741,
+      "events": {
+        "selected_s": 59.1,
+        "reverse_s": 67.10000000000001,
+        "parked_s": 83.7
+      },
+      "error": {
+        "edge_m": {
+          "low_s": 0.1347593262870772,
+          "high_s": 0.29020014162419727,
+          "aisle": 0.024211537363658664,
+          "back": 0.037466343046595796
+        },
+        "center_m": 0.07678962188401783,
+        "depth_m": 0.02255503125166225,
+        "yaw_deg": 1.8260194063186646,
+        "line_margin_m": 0.024211537363658664,
+        "slot": 5
+      },
+      "mode": "pillar-lidar",
+      "gap_m": 3.4821775786104467,
+      "radius_m": 5.049999999999999,
+      "observed_pillars": 10,
+      "missing": 0,
+      "verified": true
+    },
+    "market_signal": {
+      "source": "상향 LiDAR 배경판 + RGB 점등 위치 + 지도 정지선",
+      "events": {
+        "red": 6.9,
+        "green": 17.5,
+        "confirmed_green": 17.7,
+        "stopped": 10.7,
+        "release": 17.7,
+        "crossed": 20.35
+      },
+      "veto_frames": 0,
+      "stop_gap_m": 7.515,
+      "verified": true,
+      "cross_observations": 15,
+      "cycle_for_evaluation": [
+        {
+          "event": "T910 신호 변경",
+          "sim_s": 0.0,
+          "stage": "CROSS_GREEN"
+        },
+        {
+          "event": "T910 신호 변경",
+          "sim_s": 14.9,
+          "stage": "CROSS_YELLOW"
+        },
+        {
+          "event": "T910 신호 변경",
+          "sim_s": 16.55,
+          "stage": "ALL_RED"
+        },
+        {
+          "event": "T910 신호 변경",
+          "sim_s": 17.35,
+          "stage": "EGO_GREEN"
+        }
+      ]
+    },
+    "lane_assist": {
+      "active_frames": 150,
+      "peak_m": 0.0027
+    },
+    "actors_restored": true,
+    "summary": "parking/auto/summary.json"
+  },
+  "total_duration_s": 83.9,
+  "snow": {
+    "mode": "hybrid",
+    "initial_mode": "hybrid",
+    "seed": 72,
+    "optical_profile": null,
+    "fraction": 0.15,
+    "filter_request_id": null,
+    "filter_switches": [],
+    "packets": 527,
+    "snow_points": 779180,
+    "removed_snow_points": 413164,
+    "removed_scene_points": 36807,
+    "processing_total_ms": 6675.22170799748,
+    "point_support": true,
+    "sweep_support": true,
+    "visible_snow_samples": 6312,
+    "filter_algorithm": "intensity",
+    "indexed_radius": true,
+    "discarded_without_sweep_support": 642604,
+    "weak_fraction": 0.19,
+    "radius_scale": 0.856,
+    "indoor_s": 26.4
+  },
+  "wall_s": 61.2
+}

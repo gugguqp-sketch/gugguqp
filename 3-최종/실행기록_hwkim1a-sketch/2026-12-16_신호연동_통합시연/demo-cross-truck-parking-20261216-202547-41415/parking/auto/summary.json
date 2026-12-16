@@ -1,0 +1,608 @@
+{
+  "mode": "auto",
+  "expected": "entry",
+  "collisions": [],
+  "status": "entry",
+  "parked_cars": 11,
+  "handoff": {
+    "sim_s": 22.650000000000002,
+    "frame": 21451,
+    "x": -40.17281723022461,
+    "y": -1.6497057676315308,
+    "speed_m_s": 5.135980199762304
+  },
+  "background_cross_delay_s": 0.0,
+  "placed_height_m": 1.04,
+  "roof_height_m": 1.4815665244823322,
+  "min_expected_clearance_m": 0.18,
+  "control_speed_m_s": 2.0,
+  "lidar_rotation_hz": 10,
+  "ego_actor_id": 2387,
+  "lidar_actor_id": 2407,
+  "used_lidar_data": true,
+  "scene": "garage",
+  "traffic_flow_evaluation": {
+    "samples": 125,
+    "unknown": 64,
+    "correct": 61,
+    "false_green": 0
+  },
+  "tick_spacing": {
+    "count": 1720,
+    "median_ms": 50.14,
+    "p95_ms": 59.22,
+    "max_ms": 205.13,
+    "over_75_ms": 8
+  },
+  "gate_events": {
+    "closed_observed_s": 27.55,
+    "request_s": 31.75,
+    "vehicle_stopped_s": 31.75,
+    "lift_s": 32.800000000000004,
+    "fully_raised_s": 34.5,
+    "lidar_clear_s": 34.7,
+    "crossed_s": 36.1,
+    "deck_reached_s": 54.35
+  },
+  "gate_opening_verified": true,
+  "descended_m": 2.459,
+  "entry_preview_saved": false,
+  "frames": 1721,
+  "duration_s": 86.05,
+  "final_speed_m_s": 2.1108132968844464e-05,
+  "bumper_to_beam_m": null,
+  "estimated_height_m": null,
+  "estimated_clearance_m": null,
+  "verified": true,
+  "turn_completed": true,
+  "max_measured_grade_pct": 10.0,
+  "parking": {
+    "phase": "parked",
+    "bay_s": 68.41857949871235,
+    "events": {
+      "selected_s": 62.7,
+      "reverse_s": 70.3,
+      "parked_s": 85.85000000000001
+    },
+    "error": {
+      "edge_m": {
+        "low_s": 0.15420665304659575,
+        "high_s": 0.2916726147923896,
+        "aisle": 0.02546275830210254,
+        "back": 0.04511099638787819
+      },
+      "center_m": 0.06793570949210448,
+      "depth_m": 0.01933542686505607,
+      "yaw_deg": 1.572265625,
+      "line_margin_m": 0.02546275830210254,
+      "slot": 5
+    },
+    "mode": "pillar-lidar",
+    "gap_m": 3.4306555583379907,
+    "radius_m": 4.449999999999999,
+    "observed_pillars": 10,
+    "missing": 0,
+    "verified": true
+  },
+  "market_signal": {
+    "source": "상향 LiDAR 배경판 + RGB 점등 위치 + 지도 정지선",
+    "events": {
+      "red": 6.25,
+      "green": 22.85,
+      "confirmed_green": 23.05,
+      "stopped": 10.65,
+      "release": 23.05,
+      "crossed": 24.3
+    },
+    "veto_frames": 0,
+    "stop_gap_m": 2.143,
+    "verified": true,
+    "cross_observations": 91,
+    "cross_tracker": {
+      "updates": 200,
+      "hold_updates": 91,
+      "max_objects": 7,
+      "max_moving": 2,
+      "yield_stops": 0,
+      "cleared_s": 25.5,
+      "method": "격자 분리 + 물체별 추적, 경로 띠 진입 3초 예측",
+      "yield_x": -116.0,
+      "band_y": [
+        -3.332,
+        0.032
+      ]
+    },
+    "cycle_for_evaluation": [
+      {
+        "event": "T910 신호 변경",
+        "sim_s": 0.0,
+        "stage": "CROSS_GREEN"
+      },
+      {
+        "event": "T910 신호 변경",
+        "sim_s": 12.65,
+        "stage": "CROSS_YELLOW"
+      },
+      {
+        "event": "T910 신호 변경",
+        "sim_s": 14.3,
+        "stage": "ALL_RED"
+      },
+      {
+        "event": "T910 신호 변경",
+        "sim_s": 22.650000000000002,
+        "stage": "EGO_GREEN"
+      }
+    ]
+  },
+  "lane_assist": {
+    "active_frames": 134,
+    "peak_m": 0.019
+  },
+  "market_traffic": {
+    "seed": 2,
+    "runner_planned": false,
+    "cross_green_s": 3.02,
+    "arrival_rate_per_s": {
+      "right": 0.099,
+      "left": 0.233
+    },
+    "events": {
+      "cross_green_s": 3.02,
+      "cross_yellow_s": 12.7,
+      "all_red_s": 14.35,
+      "ego_green_s": 22.7
+    },
+    "runner": null,
+    "runners": [],
+    "crossing_pair": null,
+    "moves": {
+      "SB": {
+        "stop_s": 70.95,
+        "junction_entry_s": 76.95,
+        "junction_exit_s": 103.95,
+        "ego_line_s": 88.9,
+        "length_m": 154.7,
+        "label": "오른쪽(북쪽)에서 직진",
+        "side": "right"
+      },
+      "SB_L": {
+        "stop_s": 70.95,
+        "junction_entry_s": 76.95,
+        "junction_exit_s": 98.47,
+        "ego_line_s": 89.93,
+        "length_m": 148.5,
+        "label": "오른쪽에서 와서 우리 도로로 좌회전",
+        "side": "right"
+      },
+      "NB": {
+        "stop_s": 66.41,
+        "junction_entry_s": 72.91,
+        "junction_exit_s": 99.41,
+        "ego_line_s": 87.66,
+        "length_m": 147.7,
+        "label": "왼쪽(남쪽)에서 직진",
+        "side": "left"
+      },
+      "NB_R": {
+        "stop_s": 66.41,
+        "junction_entry_s": 72.83,
+        "junction_exit_s": 85.84,
+        "ego_line_s": null,
+        "length_m": 135.8,
+        "label": "왼쪽에서 와서 우리 도로로 우회전",
+        "side": "left"
+      }
+    },
+    "cars": [
+      {
+        "id": "C01",
+        "move": "SB_L",
+        "group": "트럭·버스",
+        "model": "vehicle.mitsubishi.fusorosa",
+        "v_des": 11.66,
+        "t_arrive": -4.26,
+        "runner": false,
+        "model_used": "vehicle.mitsubishi.fusorosa",
+        "half_len": 5.136,
+        "half_wid": 1.972,
+        "spawned_s": 0.05,
+        "state": "done",
+        "decision": "go",
+        "events": {
+          "yielded_s": null,
+          "yellow_decision": {
+            "decision": "go",
+            "distance_m": -5.4,
+            "speed_m_s": 0.0
+          },
+          "junction_entry_s": 15.65,
+          "ego_line_s": 19.9,
+          "done_s": 26.6
+        },
+        "label": "오른쪽에서 와서 우리 도로로 좌회전",
+        "final_move": "SB_L"
+      },
+      {
+        "id": "C02",
+        "move": "SB_L",
+        "group": "승용",
+        "model": "vehicle.audi.etron",
+        "v_des": 7.35,
+        "t_arrive": -1.31,
+        "runner": false,
+        "model_used": "vehicle.audi.etron",
+        "half_len": 2.428,
+        "half_wid": 1.016,
+        "spawned_s": 0.05,
+        "state": "done",
+        "decision": "stop",
+        "events": {
+          "yielded_s": null,
+          "yellow_decision": {
+            "decision": "stop",
+            "distance_m": 7.35,
+            "speed_m_s": 0.02
+          },
+          "hidden_at_end": true
+        },
+        "label": "오른쪽에서 와서 우리 도로로 좌회전",
+        "final_move": "SB_L"
+      },
+      {
+        "id": "C03",
+        "move": "SB",
+        "group": "승용",
+        "model": "vehicle.ford.mustang",
+        "v_des": 8.32,
+        "t_arrive": 10.61,
+        "runner": false,
+        "model_used": "vehicle.ford.mustang",
+        "half_len": 2.359,
+        "half_wid": 0.947,
+        "spawned_s": 10.65,
+        "state": "done",
+        "decision": "stop",
+        "events": {
+          "yellow_decision": {
+            "decision": "stop",
+            "distance_m": 52.28,
+            "speed_m_s": 7.67
+          },
+          "hidden_at_end": true
+        },
+        "label": "오른쪽(북쪽)에서 직진",
+        "final_move": "SB"
+      },
+      {
+        "id": "C04",
+        "move": "SB_L",
+        "group": "승용",
+        "model": "vehicle.chevrolet.impala",
+        "v_des": 9.75,
+        "t_arrive": 18.53,
+        "runner": false,
+        "model_used": "vehicle.chevrolet.impala",
+        "half_len": 2.679,
+        "half_wid": 1.017,
+        "spawned_s": 18.55,
+        "state": "done",
+        "decision": "stop",
+        "events": {
+          "hidden_at_end": true
+        },
+        "label": "오른쪽에서 와서 우리 도로로 좌회전",
+        "final_move": "SB_L"
+      },
+      {
+        "id": "C05",
+        "move": "SB",
+        "group": "승용",
+        "model": "vehicle.dodge.charger_2020",
+        "v_des": 9.55,
+        "t_arrive": 27.37,
+        "runner": false,
+        "model_used": "vehicle.dodge.charger_2020",
+        "half_len": 2.504,
+        "half_wid": 0.941,
+        "spawned_s": 27.4,
+        "state": "done",
+        "decision": "stop",
+        "events": {
+          "hidden_at_end": true
+        },
+        "label": "오른쪽(북쪽)에서 직진",
+        "final_move": "SB"
+      },
+      {
+        "id": "C06",
+        "move": "NB",
+        "group": "승용",
+        "model": "vehicle.mercedes.coupe_2020",
+        "v_des": 9.45,
+        "t_arrive": -3.55,
+        "runner": false,
+        "model_used": "vehicle.mercedes.coupe_2020",
+        "half_len": 2.337,
+        "half_wid": 0.906,
+        "spawned_s": 0.05,
+        "state": "done",
+        "decision": null,
+        "events": {
+          "junction_entry_s": 3.95,
+          "ego_line_s": 5.75,
+          "done_s": 12.6
+        },
+        "label": "왼쪽(남쪽)에서 직진",
+        "final_move": "NB"
+      },
+      {
+        "id": "C07",
+        "move": "NB",
+        "group": "승용",
+        "model": "vehicle.chevrolet.impala",
+        "v_des": 12.38,
+        "t_arrive": -0.81,
+        "runner": false,
+        "model_used": "vehicle.chevrolet.impala",
+        "half_len": 2.679,
+        "half_wid": 1.017,
+        "spawned_s": 0.05,
+        "state": "done",
+        "decision": "go",
+        "events": {
+          "junction_entry_s": 8.55,
+          "ego_line_s": 10.15,
+          "yellow_decision": {
+            "decision": "go",
+            "distance_m": -50.71,
+            "speed_m_s": 9.81
+          },
+          "done_s": 16.55
+        },
+        "label": "왼쪽(남쪽)에서 직진",
+        "final_move": "NB"
+      },
+      {
+        "id": "C08",
+        "move": "NB",
+        "group": "승용",
+        "model": "vehicle.toyota.prius",
+        "v_des": 10.0,
+        "t_arrive": 1.0,
+        "runner": false,
+        "model_used": "vehicle.toyota.prius",
+        "half_len": 2.257,
+        "half_wid": 1.003,
+        "spawned_s": 1.0,
+        "state": "done",
+        "decision": "go",
+        "events": {
+          "junction_entry_s": 12.05,
+          "yellow_decision": {
+            "decision": "go",
+            "distance_m": -12.6,
+            "speed_m_s": 9.45
+          },
+          "ego_line_s": 13.85,
+          "done_s": 20.8
+        },
+        "label": "왼쪽(남쪽)에서 직진",
+        "final_move": "NB"
+      },
+      {
+        "id": "C09",
+        "move": "NB_R",
+        "group": "승용",
+        "model": "vehicle.nissan.micra",
+        "v_des": 11.42,
+        "t_arrive": 2.6,
+        "runner": false,
+        "model_used": "vehicle.nissan.micra",
+        "half_len": 1.817,
+        "half_wid": 0.923,
+        "spawned_s": 2.85,
+        "state": "done",
+        "decision": "stop",
+        "events": {
+          "yellow_decision": {
+            "decision": "stop",
+            "distance_m": 14.47,
+            "speed_m_s": 8.6
+          },
+          "hidden_at_end": true
+        },
+        "label": "왼쪽에서 와서 우리 도로로 우회전",
+        "final_move": "NB_R"
+      },
+      {
+        "id": "C10",
+        "move": "NB",
+        "group": "승용",
+        "model": "vehicle.mercedes.coupe_2020",
+        "v_des": 8.96,
+        "t_arrive": 5.22,
+        "runner": false,
+        "model_used": "vehicle.mercedes.coupe_2020",
+        "half_len": 2.337,
+        "half_wid": 0.906,
+        "spawned_s": 5.35,
+        "state": "done",
+        "decision": "stop",
+        "events": {
+          "yellow_decision": {
+            "decision": "stop",
+            "distance_m": 34.73,
+            "speed_m_s": 5.06
+          },
+          "hidden_at_end": true
+        },
+        "label": "왼쪽(남쪽)에서 직진",
+        "final_move": "NB"
+      },
+      {
+        "id": "C11",
+        "move": "NB",
+        "group": "승용",
+        "model": "vehicle.mini.cooper_s_2021",
+        "v_des": 8.76,
+        "t_arrive": 7.33,
+        "runner": false,
+        "model_used": "vehicle.mini.cooper_s_2021",
+        "half_len": 2.276,
+        "half_wid": 1.049,
+        "spawned_s": 8.3,
+        "state": "done",
+        "decision": "stop",
+        "events": {
+          "yellow_decision": {
+            "decision": "stop",
+            "distance_m": 47.86,
+            "speed_m_s": 3.68
+          },
+          "hidden_at_end": true
+        },
+        "label": "왼쪽(남쪽)에서 직진",
+        "final_move": "NB"
+      },
+      {
+        "id": "C12",
+        "move": "NB",
+        "group": "승용",
+        "model": "vehicle.ford.mustang",
+        "v_des": 11.75,
+        "t_arrive": 8.93,
+        "runner": false,
+        "model_used": "vehicle.ford.mustang",
+        "half_len": 2.359,
+        "half_wid": 0.947,
+        "spawned_s": 11.35,
+        "state": "done",
+        "decision": "stop",
+        "events": {
+          "yellow_decision": {
+            "decision": "stop",
+            "distance_m": 57.46,
+            "speed_m_s": 3.06
+          },
+          "hidden_at_end": true
+        },
+        "label": "왼쪽(남쪽)에서 직진",
+        "final_move": "NB"
+      },
+      {
+        "id": "C13",
+        "move": "NB_R",
+        "group": "승용",
+        "model": "vehicle.lincoln.mkz_2020",
+        "v_des": 8.67,
+        "t_arrive": 11.21,
+        "runner": false,
+        "model_used": "vehicle.lincoln.mkz_2020",
+        "half_len": 2.446,
+        "half_wid": 0.918,
+        "spawned_s": 14.4,
+        "state": "done",
+        "decision": "stop",
+        "events": {
+          "hidden_at_end": true
+        },
+        "label": "왼쪽에서 와서 우리 도로로 우회전",
+        "final_move": "NB_R"
+      }
+    ],
+    "ego_lane_y": -1.65,
+    "junction_box": [
+      -131.0,
+      -116.3,
+      -14.0,
+      14.0
+    ],
+    "lead_box": {
+      "half_len": 2.091,
+      "half_wid": 0.997
+    },
+    "files": {
+      "vehicles": "market_vehicles.csv",
+      "ticks": "market_ticks.csv"
+    },
+    "note": "시험 환경 정답. 우리 차 판단 코드에는 넘기지 않았다.",
+    "ego_box": {
+      "half_len": 2.396,
+      "half_wid": 1.082,
+      "offset_x": 0.029,
+      "offset_y": 0.0
+    },
+    "signal_backplate_truth": {
+      "x": -110.4,
+      "y": -2.0,
+      "z": 5.57,
+      "note": "install_backplate 와 같은 위치(등기구 x-0.27 m). 평가 전용"
+    }
+  },
+  "profile": {
+    "time_s": 85.95,
+    "frame": 23170,
+    "path_m": 40.362,
+    "speed_m_s": 0.0,
+    "clearance_m": null,
+    "detected_height_m": null,
+    "confirmed_height_m": null,
+    "beam_distance_m": null,
+    "return_points": 0,
+    "decision": "parked",
+    "brake": 0.8799999952316284,
+    "road_grade_pct": 0.0,
+    "turn_completed": true,
+    "ego_x": -159.859,
+    "ego_y": 52.716,
+    "ego_z": -2.409,
+    "yaw_deg": -1.57,
+    "steer": 0.0,
+    "camera_x": -151.2501,
+    "camera_y": 49.8729,
+    "camera_z": 0.745,
+    "gate_events": {
+      "closed_observed_s": 27.55,
+      "request_s": 31.75,
+      "vehicle_stopped_s": 31.75,
+      "lift_s": 32.800000000000004,
+      "fully_raised_s": 34.5,
+      "lidar_clear_s": 34.7,
+      "crossed_s": 36.1,
+      "deck_reached_s": 54.35
+    },
+    "gate_angle_deg": 90.0,
+    "gate_blocking_points": 0,
+    "gate_ray_groups": [
+      55,
+      41,
+      49,
+      37
+    ],
+    "gate_stage": "deck",
+    "target_m_s": 0.0,
+    "signal_gap_m": -51.984,
+    "signal_permitted": false,
+    "signal_color": null,
+    "signal_cross_hold": false,
+    "signal_frame": null,
+    "signal_points": 0,
+    "signal_rgb": [],
+    "signal_green_samples": 0,
+    "guide_segments": 0,
+    "lane_source": "map",
+    "lane_shift_m": 0.0,
+    "parking_phase": "parked",
+    "bay_s": 68.41857949871272,
+    "reverse": true,
+    "gate_gap_m": -19.984,
+    "roof_height_m": 1.482,
+    "margin_m": 0.18,
+    "placed_height_m": 1.04,
+    "points": [],
+    "mode": "auto",
+    "scene": "garage"
+  },
+  "actors_restored": true
+}
