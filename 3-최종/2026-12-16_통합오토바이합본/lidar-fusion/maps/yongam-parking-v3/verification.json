@@ -1,0 +1,22 @@
+{
+  "drop_m": 3.0,
+  "downhill_road": 8,
+  "travel_lane": 1,
+  "downhill_s_low": 132.25681221000002,
+  "downhill_s_high": 159.396680759,
+  "downhill_length_m": 27.13986854899997,
+  "peak_grade_percent": 16.58077301249793,
+  "diagonal_height_m": -3.0,
+  "other_sloped_roads": [
+    3,
+    7
+  ],
+  "junction_940_height_m": -3.0,
+  "checked_connector_endpoints": 88,
+  "horizontal_geometry_and_lanes_preserved": true,
+  "physical_drive_verified": true,
+  "source": "maps/yongam-parking-v2/yongam_map.xodr",
+  "sha256": "79965b9acf56e96014bf52e789ba8163abfc66d4d419e3546669f68b62db4f28",
+  "physical_trial": "results/complete-20261101-18/verified-parallel.json",
+  "measured_drop_m": 2.9809925272129476
+}

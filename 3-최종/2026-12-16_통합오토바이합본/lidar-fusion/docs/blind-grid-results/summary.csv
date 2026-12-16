@@ -1,0 +1,6 @@
+case,van,van_x_m,segment,collisions,limit_start_x_m,walker_gap_m,brake_s,return_s,resume_s,stop_frames_after_return,final_speed_m_s
+base,vehicle.mercedes.sprinter,-30.0,completed,0,,2.34,18.8,21.1,21.1,0,5.14
+walk,vehicle.mercedes.sprinter,-30.0,completed,0,-16.57,2.242,18.85,20.95,20.95,0,6.63
+moved,vehicle.mercedes.sprinter,-33.0,completed,0,-19.74,2.379,19.25,21.4,21.4,0,5.64
+empty,vehicle.mercedes.sprinter,-30.0,completed,0,-15.88,3.181,,,,0,6.9
+swap,vehicle.volkswagen.t2,-30.0,completed,0,-16.51,1.518,21.75,23.75,23.75,0,6.63
