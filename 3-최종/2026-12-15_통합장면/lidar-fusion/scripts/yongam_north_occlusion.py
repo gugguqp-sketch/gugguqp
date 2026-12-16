@@ -13,6 +13,55 @@ class NorthOcclusion:
         self.approach_blocked = False
         self.approach_box = None
         self.last_approach_s = -math.inf
+        self.edge_returns = []
+        self.fast_return = None
+        self.yield_until = -math.inf
+
+    def scan_approach(self, stamp, points):
+        """북쪽 진입로에서 두 스캔 사이에 함께 다가온 반사점을 찾는다."""
+        groups = []
+        for x, y, z in sorted((p[:3] for p in points
+                               if -3.4 < p[0] < 1.4 and -24 < p[1] < -3
+                               and (p[1] > -17.1 or p[0] > .15)),
+                              key=lambda p: p[1]):
+            if not groups or y - groups[-1][-1][1] > .85:
+                groups.append([])
+            groups[-1].append((x, y, z))
+        history = [row for row in self.edge_returns if stamp - row[0] <= .16]
+        current = []
+        for group in groups:
+            if len(group) < 3:
+                continue
+            lo = list(map(min, zip(*group)))
+            hi = list(map(max, zip(*group)))
+            if hi[0]-lo[0] > 1.5 or hi[1]-lo[1] > 2.6 or hi[2]-lo[2] < .35:
+                continue
+            current.append((stamp, lo, hi))
+            for previous, start, end in history:
+                dt = stamp - previous
+                if not .045 <= dt <= .16:
+                    continue
+                front = (hi[1]-end[1])/dt
+                rear = (lo[1]-start[1])/dt
+                if (8 <= front <= 26 and 8 <= rear <= 26 and abs(front-rear) <= 6
+                        and abs(lo[0]+hi[0]-start[0]-end[0]) <= 2*(.25+5*dt)):
+                    self.fast_return = (stamp, lo, hi, (front+rear)/2)
+        self.edge_returns = history + current
+
+    def imminent_return(self, stamp, window, ego_speed):
+        if not self.fast_return:
+            return None
+        seen, lo, hi, speed = self.fast_return
+        age = stamp - seen
+        if not 0 <= age <= .35:
+            return None
+        arrival = (window['y_min'] - hi[1])/speed - age
+        entry = window['t_in']/max(ego_speed, 1.)
+        if -.4 <= arrival <= 1.8 and entry <= arrival + .85:
+            # 감속으로 자차 도착 예상 시각이 늦어져도 접근 물체가 지나갈 때까지 대기한다.
+            self.yield_until = max(self.yield_until, seen + min(1.8, (window['y_max'] - lo[1])/speed))
+            return dict(id=None, lo=lo, hi=hi, speed_m_s=speed)
+        return None
 
     def ingest(self, timestamp, origin, points):
         evidence = []
@@ -141,3 +190,23 @@ class NorthOcclusion:
         room = max(0., distance - .7)
         cap = math.sqrt((2.5 * .20)**2 + 2 * 2.5 * room) - 2.5 * .20
         return min(speed, cap)
+
+
+def delayed_turn(route):
+    """용암 남→서 연결로 양 끝의 차로 중앙과 접선을 유지하는 3차 베지어 곡선."""
+    indices = [i for i, point in enumerate(route) if point.get('road_id') == 102]
+    if not indices or indices[0] == 0 or indices[-1] + 1 >= len(route):
+        return route
+    start, end = route[indices[0]-1], route[indices[-1]+1]
+    result = route.copy()
+    def blend(t):
+        return 3 * (1-t) * t*t * .19 + t**3
+    for k, i in enumerate(indices, 1):
+        t = k / (len(indices)+1)
+        x = start['x'] + (end['x'] - start['x']) * blend(t)
+        y = end['y'] + (start['y'] - end['y']) * blend(1-t)
+        result[i] = dict(route[i], x=x, y=y)
+    for i in indices:
+        a, b = result[i-1], result[i+1]
+        result[i]['yaw'] = math.degrees(math.atan2(b['y']-a['y'], b['x']-a['x']))
+    return result

@@ -385,6 +385,10 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
         settings.fixed_delta_seconds = dt
         world.apply_settings(settings)
         route = build_route(road_map, 'A', 9.)
+        if truck_occlusion and bike_now and not rear_bike and presentation_tuning:
+            # 용암 북쪽 트럭 장면에서 진입 직선을 더 유지하는 좌회전 경로.
+            from yongam_north_occlusion import delayed_turn
+            route = delayed_turn(route)
         if map_offset:
             # 시험 조건: 지도·위치 오차를 일부러 넣는다. 차량은 정답 위치에서 출발하고 경로만 옆으로 어긋난다.
             route = offset_route(route, map_offset)
@@ -687,7 +691,11 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
             crosswalk_center = road_map.get_waypoint_xodr(1, 1, 3.)
             crosswalk = CrosswalkApproach(pose(crosswalk_center.transform), crosswalk_center.lane_width)
         quick_restart = truck_occlusion and presentation_tuning
-        blind_edge = BlindEdge()
+        import os as _os
+        from yongam_blind_grid import BlindGrid
+        use_blind_grid = continue_to_parking and _os.getenv('BLIND_GRID', '0') == '1'
+        result['blind_grid_enabled'] = use_blind_grid
+        blind_edge = BlindGrid() if use_blind_grid else BlindEdge()
         guard = RouteObstacleGuard(point_support=point_support, crosswalk=crosswalk, rear_follow_filter=rear_follow_filter)
         if rear_follow_filter:
             result['rear_follow_events'] = guard.rear_events
@@ -793,7 +801,6 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
         paint_stride = 2 if simulation_hz == 20 else 1
         timing_rows = []
         pacer = FramePacer(dt)
-        import os as _os
         input_profile = [] if _os.environ.get('PROFILE_INPUT') == '1' else None
         for i in range(1, last_frame + 1):
             tm_start = time.perf_counter()
@@ -803,6 +810,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
             measure_paint = detector is not None and (update_paint or paint_stride > 1)
             if snow_lidar is not None and (i - 1) % preview_period == 0 and snow_lidar.poll(now):
                 # 처리 방식이 다른 점을 합치지 않도록 관측 창만 다시 시작한다.
+                if use_blind_grid:
+                    blind_edge = BlindGrid()
                 cloud.clear()
                 tracking.window.clear()
                 tracking.last_update = -math.inf
@@ -948,6 +957,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                     road_view.measure(timestamp, sensor_pose.location, points)
                 if north_sight is not None and sensor_pose.location.x > -6. and sensor_pose.location.y < 19.:
                     north_sight.ingest(timestamp, sensor_pose.location, [p for p in points if p[2] > 1.5])
+                if use_blind_grid:
+                    blind_edge.measure(timestamp, sensor_pose.location, points)
                 cloud.append(points)
                 if measure_paint:
                     location = sensor_pose.location
@@ -955,6 +966,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                     # 20 Hz에서는 연속 두 패킷이 한 바퀴다. 둘 다 읽어야 좌우 도색을 표시할 수 있다.
                     paint_points.extend(paint_model.measure(points[::paint_stride] if paint_stride > 1 else points, sensor_xyz))
                 tracked_points = [p for p in points if (.55 if point_support else .3) < p[2] < 2.3]
+                if north_sight and not rear_bike and sensor_pose.location.x > -6.:
+                    north_sight.scan_approach(timestamp, tracked_points)
                 if recorder is not None:
                     recorder.scan(timestamp, tracked_points)
                 if presentation_tuning and truck_scene is not None:
@@ -1032,8 +1045,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                 west_straight = True
                 turn_limit = free_speed + (abs(state['yaw']) - 135.) * .12
                 speed_limit = min(exit_speed, turn_limit)
-                van_x = ww.VAN_CENTER_X
-                if state['x'] > van_x - 6.:
+                if not use_blind_grid and state['x'] > ww.VAN_CENTER_X - 6.:
+                    van_x = ww.VAN_CENTER_X
                     braking_room = max(0., state['x'] - (van_x + 6.))
                     speed_limit = min(speed_limit, math.sqrt(5.2**2 + 2*1.9*braking_room))
             early_ids = set()
@@ -1077,19 +1090,30 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                 if window:
                     north_sight.watch_crossing(now, window, tracking.tracks)
                     approach_box = north_sight.approach_box
+                    fast_box = north_sight.imminent_return(
+                        snapshot.timestamp.elapsed_seconds, window, state['speed'])
+                    if (fast_box or snapshot.timestamp.elapsed_seconds < north_sight.yield_until) and not decision['stop']:
+                        approach_box = fast_box or approach_box
+                        decision = dict(decision, stop=True, reason='맞은편 반사점 빠른 접근 · 선제 제동')
+                        desired = 0.
+                        turn_stage = 'braking'
+                        result.setdefault('north_alert_s', now)
                     if decision['ids'] and decision['stop']:
                         turn_stage = 'braking'
-                    elif approach_box is not None:
+                    elif approach_box is not None and not decision['stop']:
                         turn_stage = 'approaching'
                 if (window and desired > 0. and not decision['stop']
                         and north_sight.blocked_approach(snapshot.timestamp.elapsed_seconds)):
+                    # 좁아진 회전 반경에 맞춰 진입 전에만 서서히 속도를 조절한다.
+                    if bike_now and not rear_bike and state['x'] > 0. and not north_sight.passage_confirmed:
+                        approach_cap = max(2.10, last_target - .45*dt)
+                        desired = min(desired, approach_cap)
                     if north_sight.passage_confirmed:
                         north_recovery = True
                         turn_stage = 'passed'
                         decision['reason'] = '맞은편 물체 통과 확인 · 좌회전 속도 회복'
                         result.setdefault('north_passage_recovery_s', now)
-                    # 수동 시연은 트럭의 가림만으로 서행하지 않는다. 출발 키와 무관하게
-                    # LiDAR가 접근 움직임을 확인한 경우에만 추가 감속한다.
+                    # 강한 감속은 실제 접근 움직임이 확인된 경우에만 적용한다.
                     elif north_sight.needs_caution(now, require_motion=bike_now):
                         room = window['t_in']   # 1 m/s로 계산한 접근 거리
                         cap = north_sight.crossing_limit(speed_limit, room)
@@ -1350,6 +1374,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                     continue
                 result['collisions'].append(hit)
             measurement = dict(current_gap_m=ego_gap, min_body_gap_m=minimum, gap_threshold_m=.5)
+            if use_blind_grid:
+                measurement['blind_grid'] = blind_edge.latest
             if road_view is not None:
                 measurement['road_occupancy'] = road_view.latest
             if observation is not None:
@@ -1511,7 +1537,8 @@ def run(out, *, add_west_traffic=False, motorcycle=False, rolling=False, enter_o
                 parking_output = out / 'parking'
                 parking_output.mkdir()
                 print('교차로와 보행자 구간 통과 · 같은 차량으로 주차 차단봉에 접근합니다.', flush=True)
-                handoff = ParkingHandoff(ego, lidar.id, scans, hits, rotation_hz, now, exit_speed, geometry, parked_cars, paint_model)
+                handoff = ParkingHandoff(ego, lidar.id, scans, hits, rotation_hz, now, exit_speed, geometry, parked_cars, paint_model,
+                                         snow_lidar=snow_lidar, falling_snow=falling_snow)
                 parking = run_case(client, world, parking_output, 'auto', True, lambda **_: None,
                                    True, handoff=handoff, monitor=monitor)
                 result['parking'] = {k: v for k, v in parking.items() if k != 'profile'}

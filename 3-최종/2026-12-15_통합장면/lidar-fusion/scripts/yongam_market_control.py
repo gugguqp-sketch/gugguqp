@@ -55,7 +55,11 @@ class LaneAssist:
         valid = gap>19 and abs(abs(pose.rotation.yaw)-180)<5 and packet is not None
         if valid:
             p = pose.location
-            raw = self.convert(packet.transform,packet.raw_data,(p.x-19,p.x+4,p.y-4,p.y+4),0.,(-.09,.09))
+            if hasattr(packet, 'snow_world'):
+                raw = [(x,y,z) for x,y,z in packet.snow_world
+                       if p.x-19 < x < p.x+4 and p.y-4 < y < p.y+4 and abs(z) < .09]
+            else:
+                raw = self.convert(packet.transform,packet.raw_data,(p.x-19,p.x+4,p.y-4,p.y+4),0.,(-.09,.09))
             self.pending.extend(raw[::2])
             self.calls += 1
             if self.calls%2==0:

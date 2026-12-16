@@ -150,4 +150,95 @@ class Tests(unittest.TestCase):
         self.assertTrue(step(.7, [dict(person, lo=[6.,-.2,.58], hi=[6.3,.2,1.69],
                                        support_cells=[(6.15,0.,7,1.,.6)])])['stop'])
 
+    def test_split_track_exit_and_return(self):
+        # 밴 앞에서 방향을 바꿔 마지막 속도가 0에 가까웠던 기록
+        ego = dict(x=-27., y=-1.65, z=0., yaw=180., speed=0.)
+        route = [dict(x=-27.-i*.25, y=-1.65, yaw=180.) for i in range(81)]
+        samples = [(23.05,-38.,.01,-38.24,-.312,-37.743,.332),
+                   (23.15,-38.07,.545,-38.24,.113,-37.894,.978),
+                   (23.25,-38.15,.866,-38.225,.754,-38.072,.978)]
+        old = dict(id=772, lo=[-37.944,-.557,.596], hi=[-37.306,-.113,1.493],
+                   vx=0.,vy=0.,observed=True,age_s=0.,hits=4,
+                   support_cells=[(-37.6,-.335,7,1.,.6)])
+        new = dict(old,id=769,lo=[-38.225,.754,.561],hi=[-38.072,.978,1.81],
+                   support_cells=[(-38.15,.866,7,1.,.6)])
+        for name, tracks, history, release in [
+                ('exit', [new], samples, True),
+                ('missing', [], samples, False),
+                ('short', [new], samples[1:], False),
+                ('ambiguous', [new, dict(new,id=790)], samples, False),
+                ('reversal', [new], [samples[0], (23.15,-38.,1.,-38.2,.8,-37.8,1.2), samples[2]], False)]:
+            with self.subTest(name=name):
+                guard = RouteObstacleGuard(point_support=True)
+                guard.blocked = True
+                guard.last_ids = {772}
+                guard.last_boxes = {772:(22.95,old)}
+                def step(now, obs):
+                    return guard.update(now,ego,obs,route,0,4.,
+                                        straight_history={769:history,790:history})
+                self.assertTrue(step(23.25,tracks)['stop'])
+                self.assertEqual(step(23.8,[])['stop'], not release)
+                back = dict(old,lo=[-37.9,-1.8,.6],hi=[-37.3,-1.5,1.5],
+                            support_cells=[(-37.6,-1.65,7,1.,.6)])
+                self.assertTrue(step(23.9,[back])['stop'])
+
+    def test_repeated_id_changes_during_diagonal_exit(self):
+        # 수동 2회차의 마지막 차도 진입 직후, 225 → 240 → 241
+        ego = dict(x=-23.33, y=-1.65, z=0., yaw=180., speed=0.)
+        route = [dict(x=-23.33-i*.25, y=-1.65, yaw=180.) for i in range(81)]
+        def box(i, x, y, a, b, observed):
+            return dict(id=i,lo=[x,y,.7],hi=[a,b,1.6],hits=2,age_s=0.,
+                        observed=observed,vx=0.,vy=0.,support_cells=[(x,y,7,1.,.6)])
+        old = box(225,-36.291,-.706,-36.199,-.461,False)
+        mid = box(240,-35.998,-.069,-35.614,.216,False)
+        end = box(241,-35.684,.807,-35.385,2.022,True)
+        history = {240:[(7.95,-35.806,.073,-35.998,-.069,-35.614,.216),
+                        (8.05,-35.806,.073,-35.998,-.069,-35.614,.216)],
+                   241:[(8.05,-35.535,1.074,-35.684,.807,-35.385,1.342),
+                        (8.15,-35.535,1.415,-35.684,.807,-35.385,2.022)]}
+        guard = RouteObstacleGuard(point_support=True)
+        guard.blocked = True
+        guard.last_ids = {225}
+        guard.last_boxes = {225:(7.95,old)}
+        self.assertTrue(guard.update(8.15,ego,[old,mid,end],route,0,4.,
+                                     straight_history=history)['stop'])
+        self.assertFalse(guard.update(8.7,ego,[],route,0,4.,straight_history={})['stop'])
+
+    def test_same_id_retreat_behind_van_requires_outward_scans(self):
+        route = [dict(x=i*.25,y=0.,yaw=0.) for i in range(81)]
+        ego = dict(x=0.,y=0.,z=0.,yaw=0.,speed=0.)
+        person = dict(id=1,lo=[6.,-.2,.55],hi=[6.4,.2,1.7],hits=6,observed=True,
+                      vx=0.,vy=0.,support_cells=[(6.2,0.,7,1.,.6)])
+        outside = dict(person,lo=[6.,2.3,.55],hi=[6.4,2.7,1.7],vy=2.6,
+                       support_cells=[(6.2,2.5,7,1.,.6)])
+        for positions, release in [([1.1,1.8,2.5],True),([2.7,2.6,2.5],False)]:
+            guard = RouteObstacleGuard(point_support=True)
+            history = {1:[(.1*i,6.2,y,6.,y-.2,6.4,y+.2) for i,y in enumerate(positions)]}
+            def step(now, tracks):
+                return guard.update(now,ego,tracks,route,0,4.,straight_history=history)
+            self.assertTrue(step(0.,[person])['stop'])
+            self.assertTrue(step(.2,[outside])['stop'])
+            self.assertTrue(step(.3,[])['stop'])
+            self.assertEqual(step(.75,[])['stop'],not release)
+            self.assertTrue(step(.8,[person])['stop'])
+
+    def test_inspection_continues_when_clear_rays_flicker_but_stops_on_reentry(self):
+        route = [dict(x=i*.25,y=0.,yaw=0.) for i in range(81)]
+        ego = dict(x=0.,y=0.,z=0.,yaw=0.,speed=.6)
+        person = dict(id=1,lo=[5.,-.4,.5],hi=[6.,.4,1.5],hits=6,observed=True,
+                      vx=0.,vy=0.,support_cells=[(5.5,0.,7,1.,.6)])
+        near = [(x,y,0.) for x in (3.,4.) for y in (-.5,.5)]
+        clear = near+[(10.,y,-.2) for y in (-.3,0.,.3)]
+        guard = RouteObstacleGuard(point_support=True)
+        def step(now, tracks, points):
+            return guard.update(now,ego,tracks,route,0,4.,straight_history={},visibility_points=points)
+        self.assertTrue(step(0.,[person],[])['stop'])
+        for t, points in [(.5,near),(.6,clear),(.7,near),(.8,clear)]:
+            self.assertEqual(step(t,[],points)['inspection_m_s'],.9)
+        self.assertEqual(step(.9,[],[])['inspection_m_s'],0.)
+        self.assertEqual(step(1.,[],near)['inspection_m_s'],.9)
+        brake = step(1.1,[person],clear)
+        self.assertTrue(brake['stop'])
+        self.assertEqual(brake['inspection_m_s'],0.)
+
 if __name__=='__main__':unittest.main()

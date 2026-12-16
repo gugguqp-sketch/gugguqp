@@ -231,6 +231,60 @@ def continues_departure(old, new, now, origin):
             and min(math.dist(before[:2], current[:2]), math.dist(predicted, current[:2])) <= .85)
 
 
+def split_departure(last, current, history, origin, tracks):
+    """추적 번호가 연달아 바뀌어도 최근 세 스캔의 위치로 이탈을 확인한다."""
+    if not compact_track(last):
+        return None
+    previous = [(a+b)/2 for a,b in zip(last['lo'], last['hi'])]
+    frames = {}
+    for track in tracks:
+        if track['id'] == last['id'] or not compact_track(track):
+            continue
+        if abs(previous[2] - (track['lo'][2]+track['hi'][2])/2) > .55:
+            continue
+        for sample in history.get(track['id'], ())[-3:]:
+            if max(sample[5]-sample[3], sample[6]-sample[4]) <= 1.25:
+                frames.setdefault(sample[0], []).append((track, sample))
+    times = sorted(frames)[-3:]
+    if len(times) != 3:
+        return None
+    # 마지막 점유 위치에서 시작해 한 방향으로 이어지는 경로만 채택한다.
+    paths = [[item] for item in frames[times[0]]
+             if math.dist(previous[:2], item[1][1:3]) <= .9]
+    if len(paths) != 1:
+        return None
+    for before, after in zip(times, times[1:]):
+        dt = after - before
+        if not .04 <= dt <= .16:
+            return None
+        extended = []
+        for path in paths:
+            nearby = [item for item in frames[after]
+                      if math.dist(path[-1][1][1:3], item[1][1:3]) <= 11*dt+.15]
+            # 같은 번호가 계속 움직이면 옆에 새로 생긴 점군으로 갈아타지 않는다.
+            same = [item for item in nearby if item[0]['id'] == path[-1][0]['id']
+                    and math.dist(path[-1][1][1:3], item[1][1:3]) >= dt]
+            extended.extend(path+[item] for item in (same or nearby))
+        paths = extended
+    matches = []
+    for path in paths:
+        track = path[-1][0]
+        if track not in current:
+            continue
+        side = departing_side(track, origin)
+        if not side:
+            continue
+        bounds = [lateral_bounds(dict(lo=s[3:5], hi=s[5:7]), origin) for _,s in path]
+        for i in (1, 2):
+            # 점군이 겹치면 한쪽 끝이 직전 위치에 남을 수 있다.
+            shifts = [side*(b-a) for a,b in zip(bounds[i-1], bounds[i])]
+            if min(shifts) < -.03 or sum(shifts)/2 < times[i]-times[i-1]:
+                break
+        else:
+            matches.append((track, side))
+    return matches[0] if len(matches) == 1 else None
+
+
 def rear_follower(ego, track, point, rear_margin_m=2.1, align_deg=30., lateral_m=2.6):
     """우리 차 뒤에서 같은 방향으로 따라오는 후보인지(뒤차 접근). 가로지르는 겹침은 해당 안 됨.
 
@@ -268,8 +322,10 @@ class RouteObstacleGuard:
         self.departures = {}
         self.departure_seen_at = {}
         self.crosswalk_entry_seen = {}
+        self.inspecting = False
 
     def update(self,now,ego,tracks,route,index,free_speed,fresh=True,visibility_points=(),early_ids=(),straight_history=None):
+        was_inspecting, self.inspecting = self.inspecting, False
         if not fresh:
             self.departures.clear()
             self.departure_seen_at.clear()
@@ -398,6 +454,13 @@ class RouteObstacleGuard:
                         if side:
                             stamp = now - same.get('age_s',0.)
                             self.departures[track_id] = (stamp, side, same)
+                            # 같은 번호로 경로 밖까지 이동한 뒤 밴에 가려지는 경우도
+                            # 실제 이탈을 본 시각부터만 짧게 기억한다.
+                            if (not self.crosswalk_hold and outward_motion(same, origin) == side
+                                    and recent_lateral_motion(same, origin, straight_history)):
+                                self.departure_seen_at[track_id] = stamp
+                            elif side*lateral_velocity(same, origin) < 0:
+                                self.departure_seen_at.pop(track_id, None)
                         else:
                             self.departures.pop(track_id, None)
                             self.departure_seen_at.pop(track_id, None)
@@ -408,6 +471,16 @@ class RouteObstacleGuard:
                         side = outward_motion(last, origin)
                         if side:
                             outward = (stamp, side, last)
+                    if (track_id in self.last_boxes and not prior and now-stamp <= .4
+                            and len(self.last_ids) == 1 and not self.crosswalk_hold):
+                        split = split_departure(last, current, straight_history, origin, tracks)
+                        if split:
+                            replacement, side = split
+                            observed_at = now - replacement.get('age_s', 0.)
+                            self.departures[track_id] = (observed_at, side, replacement)
+                            self.departure_seen_at[track_id] = observed_at
+                            resolved.add(track_id)
+                            continue
                     reference = prior or outward
                     if reference:
                         matches = [t for t in current if t['id'] not in self.last_ids
@@ -439,6 +512,11 @@ class RouteObstacleGuard:
                         ray_clear = True
                     else:
                         inspection_m_s = .9
+            # 저속 확인 중 빈 공간의 증거가 추가된 것만으로 급제동하지 않는다.
+            # 점유 재발, 센서 지연, 가까운 노면 미관측은 이 경로를 쓰지 않는다.
+            if (was_inspecting and lost and ray_clear and not self.crosswalk_hold
+                    and straight and road_preview_visible(ego, visibility_points, ((2.6, 3.6), (3.6, 4.8)))):
+                inspection_m_s = .9
             if lost and not ray_clear:
                 self.clear_since=None
                 reason = ('짧은 노면을 확인하며 천천히 접근' if inspection_m_s else
@@ -453,6 +531,9 @@ class RouteObstacleGuard:
                 self.departure_seen_at.clear()
             else:
                 reason = '경로 해소 확인 중'
+        if not self.blocked:
+            inspection_m_s = 0.
+        self.inspecting = bool(inspection_m_s)
         return dict(stop=self.blocked,ids=sorted(ids or self.last_ids),reason=reason,rear_follow_ids=sorted(rear_ids),
                     first_conflict_m=first_conflict_m, inspection_m_s=inspection_m_s,
                     crosswalk_caution=crosswalk_caution)

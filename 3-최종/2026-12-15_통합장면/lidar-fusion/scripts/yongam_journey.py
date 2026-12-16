@@ -55,6 +55,10 @@ class TrafficFlow:
 def returns(packet, ground):
     if packet is None:
         return []
+    if hasattr(packet, 'snow_world'):
+        loc = packet.transform.location
+        return [(round(x,2),round(y,2),round(z-ground,2)) for x,y,z in packet.snow_world
+                if .14 < z-ground < 2.6 and (x-loc.x)**2+(y-loc.y)**2 < 40**2]
     (a,b,c,d),(e,f,g,h),(i,j,k,l),_ = packet.transform.get_matrix()
     l -= ground
     output = []
@@ -73,15 +77,20 @@ class Journey:
         self.route = [dict(x=x,y=y) for x,y in route]
         self.stop = [stop.x,stop.y]
         self.gate = [gate.x, gate.y]
+        self.last_mode = None
         self.score = dict(samples=0, unknown=0, correct=0, false_green=0)
 
-    def send(self, row, packet, parking, idx, control, reference):
+    def send(self, row, packet, parking, idx, control, reference, *, snow=None):
+        mode = snow.stats['mode'] if snow else None
+        if mode != self.last_mode:
+            self.scans.clear()
+            self.last_mode = mode
         now = row['time_s']
         self.scans.append(returns(packet,row['ego_z']))
         cloud = [p for scan in self.scans for p in scan] if packet is not None else []
         stage = ('deck' if row['parking_phase'] else 'ramp' if row['turn_completed'] else
                  'gate' if row['signal_gap_m']<=0 else 'signal')
-        info = dict(stage=stage, stop=self.stop, gate=self.gate)
+        info = dict(stage=stage, outdoor_snow=bool(snow), stop=self.stop, gate=self.gate)
         if stage=='signal':
             flow = self.flow.update(now,cloud)
             info.update(flow, cross_hold=row.get('signal_cross_hold',False), permitted=row['signal_permitted'],
@@ -138,6 +147,6 @@ class Journey:
                    throttle=control.throttle,steer=row['steer'],state=message,sensor_reason=message,
                    target_speed_m_s=row['target_m_s'] if stage!='deck' else None)
         self.monitor.publish(state,cloud,[],self.route if stage!='deck' else [],idx,
-              decision=dict(kind=stage,mode=message,active=False), evaluation={},
-              extra=dict(journey=info,sources=dict(points='기본 LiDAR',signal='교통 흐름 추정과 상향 LiDAR·RGB 판독 분리',
+              decision=dict(kind=stage,mode=message,active=False), evaluation=snow.monitor_fields() if snow else {},
+              extra=dict(journey=info,sources=dict(points='합성 눈 적용 LiDAR' if snow else '기본 LiDAR',signal='교통 흐름 추정과 상향 LiDAR·RGB 판독 분리',
                            camera='신호 색상',ego='자기 차량 위치',bays='LiDAR 기둥과 차량 사이 공간' if info.get('sensor_parking') else '지도 주차선과 LiDAR 반사점')))

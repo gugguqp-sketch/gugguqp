@@ -66,6 +66,8 @@ class ParkingHandoff:
     geometry: dict | None = None
     parked_cars: int | None = None
     paint_model: object = None
+    snow_lidar: object = None
+    falling_snow: object = None
 
 
 def prepare_garage(world, owned, road):
@@ -401,6 +403,9 @@ def run_case(client, world, root, case, wall_pace, publish, garage, hold_final=0
         ground_loss = 0.0
         closed_photo = False
         last_gate_profile = []
+        outdoor_snow = getattr(handoff, 'snow_lidar', None)
+        flakes = getattr(handoff, 'falling_snow', None)
+        snow_period = max(1, round(.1/dt))
         end_stop_frames = 0
         finish_s = garage_scene.DECK_STOP_S - garage_scene.RAMP_S if automatic else 20.0
         arrived = False
@@ -417,6 +422,23 @@ def run_case(client, world, root, case, wall_pace, publish, garage, hold_final=0
             transform = vehicle.get_transform()
             location = transform.location
             path_s = (location.x - origin.x) * forward[0] + (location.y - origin.y) * forward[1]
+            if outdoor_snow is not None:
+                # 입구 s=0, 차단봉 s=5.4. 앞범퍼가 입구에 닿으면 실내로 한 번만 전환.
+                entrance_gap = gate_x - location.x*gate_forward[0] - location.y*gate_forward[1] - nose_m
+                if entrance_gap <= garage_scene.ENTRANCE_GATE_S:
+                    outdoor_snow.stats['indoor_s'] = round(handoff.sim_s+now, 3)
+                    outdoor_snow = None
+                    if monitor:
+                        monitor.metadata['scenario']['snow_switch'] = False
+                else:
+                    if step % snow_period == 0 and outdoor_snow.poll(handoff.sim_s+now):
+                        cross_check.scans.clear()
+                        if assist is not None:
+                            assist.pending.clear()
+                    if packet is not None:
+                        x,y = location.x,location.y
+                        packet.snow_world = outdoor_snow.process(
+                            frame, packet.transform, packet.raw_data, (x-45,x+45,y-45,y+45), location.z)
             steering = 0.0
             custom = None
             if assist is not None and not approach.passed:
@@ -456,6 +478,10 @@ def run_case(client, world, root, case, wall_pace, publish, garage, hold_final=0
                 view_pose = camera.update(transform, station)
             else:
                 view_pose = fixed_follow(spectator, transform)
+            if outdoor_snow and flakes and step % snow_period == 0:
+                outdoor_snow.stats['visible_snow_samples'] += flakes.draw(
+                    world.debug, view_pose, handoff.sim_s+now, (step//snow_period)%2,
+                    lifetime=(2*snow_period+1)*dt)
             if parking and parking.bay:
                 parking.draw(world, camera, transform)
                 view_pose = camera.pose
@@ -656,7 +682,8 @@ def run_case(client, world, root, case, wall_pace, publish, garage, hold_final=0
                 record['gate_gap_m'] = round(nose_distance,3)
             if journey and (step%3==0 or step==1 or (parking and parking.phase=='parked')):
                 journey.send(record, packet, parking, route_index, control,
-                             'green' if signal_cycle.stage=='EGO_GREEN' else 'red')
+                             'green' if signal_cycle.stage=='EGO_GREEN' else 'red',
+                             snow=outdoor_snow)
             report_rows.append(record)
             if step % 3 == 0 or not latest:
                 profile = last_gate_profile if automatic and not turn_completed else observation.profile

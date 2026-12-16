@@ -6,6 +6,27 @@ from yongam_north_occlusion import NorthOcclusion
 class TurnPassageTest(unittest.TestCase):
     window = {'y_min': -3., 'y_max': 6.}
 
+    def test_fast_returns_before_track_confirmation(self):
+        sight = NorthOcclusion([])
+        window = dict(self.window, t_in=0.)
+        def cloud(y):
+            return [(.55, y + i*.18, .62 + i*.19) for i in range(5)]
+
+        sight.scan_approach(0., cloud(-19.4))
+        sight.scan_approach(.1, cloud(-19.4))
+        self.assertIsNone(sight.imminent_return(.1, window, 2.))
+        sight.scan_approach(.2, cloud(-17.8))
+        self.assertAlmostEqual(sight.imminent_return(.2, window, 2.)['speed_m_s'], 16.)
+        self.assertIsNone(sight.imminent_return(.2, dict(window, t_in=10.), 2.))
+        self.assertIsNone(sight.imminent_return(.6, window, 2.))
+
+    def test_truck_face_and_isolated_points_do_not_trigger(self):
+        sight = NorthOcclusion([])
+        for i in range(3):
+            points = [(-1., -21.+1.5*i, z) for z in (.6, .9, 1.2, 1.5)]
+            sight.scan_approach(i*.1, points + [(.4, -18.+1.5*i, 1.)])
+        self.assertIsNone(sight.fast_return)
+
     @staticmethod
     def track(track_id, y, observed=True):
         return dict(id=track_id, hits=5, observed=observed, velocity_confirmed=True,

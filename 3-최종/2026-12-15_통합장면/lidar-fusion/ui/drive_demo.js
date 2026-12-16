@@ -9,7 +9,6 @@ const replay = params.get('run');
 const embeddedReplay = Boolean(replay) && params.get('embed') === '1' && window.parent !== window;
 if (embeddedReplay) document.documentElement.classList.add('embedded');
 let last, latest, run, samples = [], pinned = false, snowBefore = params.get('view') === 'before';
-let filterPending, filterError = '';
 let showLanes = params.get('lanes') !== 'off', showHeat = params.get('heat') !== 'off', showTruth = params.get('truth') === 'on';
 // 도색 차선 시연에서는 흐름 차선(보조) 층을 기본으로 숨겨 화면을 단순하게 한다.
 let showFlow = params.get('flow') === 'on';
@@ -325,7 +324,6 @@ function journeyView(data) {
   const nav = byId('journey');
   nav.hidden = !data.metadata?.scenario?.journey && !j;
   document.body.classList.toggle('late', !!j);
-  document.querySelector('.reason').hidden=!!j;
   if (!nav.children.length) {
     stageNames.forEach((name, i) => {
       const btn = document.createElement('button');
@@ -353,9 +351,8 @@ function journeyView(data) {
   };
   unit(1,'목표 속도',null,'km/h'); unit(2,'브레이크 명령',null,'%');
   if (!j) {text('headline','');text('why','');return;}
-  text('scenario','용암 교차로  →  용암마트 지하 주차장');
-  text('reason',data.finished?data.phase:data.reason);
-  text('evidence','');
+  text('scenario','용암 교차로  →  용암마트 지하 주차장' + (j.outdoor_snow ?
+    ' · 합성 눈 · 필터 ' + (data.evaluation?.snow?.mode === 'hybrid' ? '켬' : '끔') : ''));
 
   const show = (headline,why,key) => {
     text('headline',headline); text('why',why); text('map-key',key);
@@ -547,7 +544,7 @@ function drawDriver(data) {
     c.fillText(Math.round(it.a - 1.2) + ' m', leftX, topY - 5);
   }
   // 눈 시연이면 눈송이
-  if (data.metadata?.scenario?.snow_mode) {
+  if (data.metadata?.scenario?.snow_mode && (!data.journey || data.journey.outdoor_snow)) {
     const tt = Date.now() / 1000; c.fillStyle = '#ffffffb0';
     for (const [u, v, s] of snowFlakes) { const x = ((u + Math.sin(tt * .3 + v * 9) * .01) % 1) * w, y = ((v + tt * .08 * s) % 1) * h; c.fillRect(x, y, s * 1.6, s * 1.6); }
   }
@@ -672,117 +669,6 @@ function drawMap(data) {
   c.restore();
 }
 
-function markers(data) {
-  const evaluation = data.evaluation || {};
-  const scenario = data.metadata?.scenario;
-  if (data.paint) return [['차선 추종 시작', data.lanes?.drive?.first_active_s], ['정지', data.timeline?.at(-1)?.stopped_at]];
-  if (scenario?.flow_lanes) {
-    const events = data.lanes?.events || {};
-    if (scenario.lane_follow) {
-      return [['첫 차로 추론', data.lanes?.first_lane_s], ['흐름 차선 추종 시작', data.lanes?.drive?.first_active_s],
-              ['역방향 경고', events.wrong_way_s], ['정지', data.timeline?.at(-1)?.stopped_at]];
-    }
-    return [['첫 차로 추론', data.lanes?.first_lane_s], ['중앙선 위 경고', events.center_line_s],
-            ['역방향 경고', events.wrong_way_s], ['정지', data.timeline?.at(-1)?.stopped_at]];
-  }
-  if (scenario?.manual_crosswalk) {
-    return [['보행자 관련 제동', evaluation.walker_brake_s], ['횡단 완료', evaluation.first_crosswalk_completed_s],
-            ['오토바이 출발', evaluation.motorcycle_launch_s], ['오토바이 관련 제동', evaluation.motorcycle_brake_s]];
-  }
-  if (scenario?.snow_mode && scenario.demo === 'walker') {
-    return [['보행 시작 입력', evaluation.first_input_s], ['보행자 관련 제동', evaluation.walker_brake_s],
-            [scenario.walker_section === 'west' ? '밴 뒤 복귀' : '횡단 완료', evaluation.walker_clear_s],
-            ['재출발', evaluation.walker_resume_s]];
-  }
-  if (scenario?.snow_mode && !finite(evaluation.motorcycle_launch_s)) {
-    const snow = evaluation.snow || {};
-    return [['보행자 관측', snow.crossing_observed_s], ['보행자 관련 제동', snow.crossing_risk_during_brake_s],
-            ['보행자 횡단 완료', evaluation.first_crosswalk_completed_s], ['횡단 후 출발', snow.resumed_after_crosswalk_s]];
-  }
-  const episode = data.timeline?.at(-1) || {};
-  if (data.metadata?.scenario?.enter_overtake) {
-    return [['Enter 입력', evaluation.enter_s], ['실제 출발', evaluation.motorcycle_launch_s],
-            ['출발 후 관측', evaluation.motorcycle_observed_after_enter_s], ['오토바이 관련 제동', evaluation.motorcycle_brake_s]];
-  }
-  if (['traffic', 'truck'].includes(data.metadata?.scenario?.demo)) {
-    return [['제동', episode.brake_at], ['정지', episode.stopped_at],
-            ['경로 확인', episode.clear_at], ['재출발', episode.resumed_at]];
-  }
-  return data.metadata?.scenario?.demo === 'motorcycle'
-    ? [['감속 결정', evaluation.first_precaution_s], ['제동 10% 초과', evaluation.first_brake_s],
-       ['첫 반사점', evaluation.first_return_s], ['정지', episode.stopped_at]]
-    : [['보행 시작 입력', evaluation.first_input_s], ['제동', episode.brake_at], ['정지', episode.stopped_at], ['재출발', episode.resumed_at]];
-}
-
-function drawChart(data) {
-  const {c, w, h} = surface('history');
-  const end = Math.max(5, data.sim_s || 0), start = Math.max(0, end - 24);
-  const subset = samples.filter(s => s.sim_s >= start && s.sim_s <= data.sim_s);
-  const occupancy = data.evaluation?.road_occupancy;
-  const showOccupancy = Boolean(data.metadata?.scenario?.road_occupancy || occupancy);
-  byId('occupancy-chart-head').hidden = !showOccupancy;
-  byId('speed-chart-legend').hidden = showOccupancy;
-  byId('history').setAttribute('aria-label', showOccupancy
-    ? '시간에 따른 LiDAR 미관측 경로 비율'
-    : '시간에 따른 실제 속도, 목표 속도와 브레이크 명령');
-  if (showOccupancy) text('occupancy-count', occupancy?.cells > 0
-    ? `현재 ${Math.round(100 * occupancy.unknown / occupancy.cells)}% · 앞 2.6~12 m에서 ${occupancy.cells}칸 중 ${occupancy.unknown}칸`
-    : '관측 대기 중');
-  const peak = showOccupancy ? 100 : Math.ceil(Math.max(10, ...subset.flatMap(s => [kmh(s.ego.speed_m_s) || 0, kmh(s.ego.target_speed_m_s) || 0])) / 5) * 5;
-  const left = 36, right = w - (showOccupancy ? 19 : 41), top = showOccupancy ? 26 : 15, bottom = h - 22;
-  const x = value => left + (value - start) / (end - start) * (right - left);
-  const y = frac => bottom - frac * (bottom - top);
-  c.fillStyle = colors.muted;
-  for (const frac of [0, .5, 1]) {
-    path(c, [[left,y(frac)], [right,y(frac)]], '#253747');
-    c.fillText(showOccupancy ? Math.round(frac * 100) + '%' : String(peak * frac), 3, y(frac) + 4);
-    if (!showOccupancy) c.fillText(Math.round(frac * 100) + '%', right + 5, y(frac) + 4);
-  }
-  c.fillText(fixed(start, 0) + ' s', left, h - 6);
-  c.fillText(fixed(end, 0) + ' s', right - 23, h - 6);
-  if (showOccupancy) {
-    c.fillText('미관측 칸 비율 (%)', left, 13);
-    c.fillText('시뮬레이션 시간 (초)', (left + right) / 2 - 43, h - 6);
-    let segment = [], previous = -Infinity;
-    for (const row of subset) {
-      const counts = row.evaluation?.road_occupancy;
-      if (!(counts?.cells > 0) || row.sim_s - previous > .60) {
-        path(c, segment, colors.point, 2.3);
-        segment = [];
-      }
-      if (counts?.cells > 0) {
-        segment.push([x(row.sim_s), y(counts.unknown / counts.cells)]);
-        previous = row.sim_s;
-      }
-    }
-    path(c, segment, colors.point, 2.3);
-    return;
-  }
-  for (const [, t] of markers(data)) {
-    if (finite(t) && t >= start && t <= end) path(c, [[x(t), top], [x(t), bottom]], '#73899b', 1, [3, 4]);
-  }
-  path(c, subset.filter(s => finite(s.ego.speed_m_s)).map(s => [x(s.sim_s), y(kmh(s.ego.speed_m_s) / peak)]), colors.point, 2.2);
-  path(c, subset.filter(s => finite(s.ego.target_speed_m_s)).map(s => [x(s.sim_s), y(kmh(s.ego.target_speed_m_s) / peak)]), colors.path, 1.6, [4, 3]);
-  path(c, subset.filter(s => finite(s.ego.brake)).map(s => [x(s.sim_s), y(s.ego.brake)]), colors.warning, 1.8);
-}
-
-const plainReasons = new Map([
-  ['관측 후보와 자기 경로의 미래 점유 겹침', '물체가 주행 경로와 겹칠 것으로 보여 정지'],
-  ['관측된 경로 점유 해소', '주행 경로에서 위험이 보이지 않음'],
-  ['이전 위험 후보가 LiDAR 관측에서 사라짐 · 통과 공간 관측 대기', '물체가 시야에서 사라져, 지나갈 길을 다시 확인 중'],
-  ['이전 위험 후보가 화면에서 사라짐 · 통과 공간 관측 대기', '물체가 시야에서 사라져, 지나갈 길을 다시 확인 중'],
-  ['경로 해소 확인 중', '지나갈 길이 비었는지 확인 중'],
-  ['라이다 갱신 지연으로 진행 보류', '새 LiDAR 값이 늦어 잠시 대기'],
-  ['북쪽 접근로 가림 · 교차 구간 전 감속', '북쪽 시야가 가려져 좌회전 전에 감속'],
-  ['회전 위험 관측 없음', '좌회전 경로에서 위험을 발견하지 못함'],
-  ['좌회전 교차 구간 진입 전 후방 접근 후보 관측 대기', '뒤에서 오는 물체를 확인하며 대기'],
-  ['위험 해소(빠져나감 확인) · 회전 속도 복귀', '물체가 지나가 좌회전 속도로 복귀'],
-  ['시간 제한 · 좌회전 미완료', '제한 시간 안에 좌회전하지 못함'],
-  ['최소 간격 기준 중단', '시험 중단 · 간격 기준보다 가까워짐'],
-  ['주행 완료 · 평가 기준 미통과', '주행은 끝났지만 시험 기준 미달'],
-  ['주행 완료 · 정차 차량 대조에서 제동', '보행자가 없는 시험에서도 제동'],
-]);
-
 const turnMessages = {
   occluded: ['북쪽 시야 가림 · 미리 감속', '맞은편 접근로가 가려져 교차로에 들어가기 전에 속도를 줄이는 중'],
   approaching: ['LiDAR가 접근 물체 확인', '노란 박스 · 물체의 이동 방향을 확인하는 중'],
@@ -790,29 +676,17 @@ const turnMessages = {
   passed: ['물체 통과 확인 · 좌회전 속도 회복', 'LiDAR에서 접근 물체가 교차 구간을 빠져나간 것을 확인'],
 };
 
-function readableReason(value) {
-  if (plainReasons.has(value)) return plainReasons.get(value);
-  if (value.startsWith('급정거:')) return '위험 물체가 가까워 급제동';
-  if (value.startsWith('예정 경로가 다른 관측 후보')) return '예정 경로와 겹치는 물체가 있어 정지';
-  if (value.startsWith('뒤 같은 차로 후보')) return '뒤에서 같은 차로로 접근 중 · 주행 유지';
-  if (value.startsWith('왼쪽 뒤 후보와 겹침 예상')) return value.endsWith('정지')
-    ? '왼쪽 뒤에서 오는 물체 때문에 진입 전 정지' : '왼쪽 뒤에서 오는 물체와 간격을 두려고 감속';
-  if (value.startsWith('뒤·옆 후보와 간격이 남는 속도')) return '뒤·옆 물체와 간격을 두려고 감속';
-  if (value.startsWith('옆 후보가 이미 가까움')) return '옆 물체가 가까워 정지';
-  return value;
-}
-
 function render(data) {
   if (run !== data.run_id && !replay) {
     samples = liveRows;
-    filterPending = null;
-    filterError = '';
   }
   run = data.run_id;
   last = data;
   const ego = data.ego || {}, evaluation = data.evaluation || {};
   const scenario = data.journey ? {} : data.metadata?.scenario;
-  const snow = data.journey ? null : evaluation.snow;
+  const indoor = data.journey && !data.journey.outdoor_snow;
+  const snow = indoor ? null : evaluation.snow;
+  if (indoor) snowBefore = false;
   const filterMode = snow?.mode || scenario?.snow_mode;
   const command = evaluation.motorcycle_command_kmh;
   const label = scenario?.title || '시연 준비 중';
@@ -838,26 +712,8 @@ function render(data) {
   text('scenario', [label, ...details].join(' · '));
   const preview = evaluation.snow_preview;
   const filtered = filterMode === 'hybrid';
-  const liveSwitch = !replay && scenario?.snow_switch && data.mode === 'live' && !data.finished;
   const stale = finite(data.wall_epoch_s) && Date.now() / 1000 - data.wall_epoch_s > 2;
-  if (filterPending && (data.finished || (filterPending.id && snow?.filter_request_id === filterPending.id))) {
-    filterPending = null;
-    snowBefore = false;
-  }
-  if (filterPending && Date.now() > filterPending.deadline) {
-    filterPending = null;
-    filterError = '아직 적용을 확인하지 못했어요. 실시간 연결을 확인해 주세요.';
-  }
   byId('snow-compare').hidden = !preview;
-  byId('snow-switch').disabled = !liveSwitch || pinned || stale || Boolean(filterPending);
-  text('snow-switch', filterPending ? '필터 적용 중…' :
-    liveSwitch ? (filtered ? '눈 필터 끄기' : '눈 필터 켜기') : '눈 필터 켜기/끄기');
-  text('snow-switch-hint', replay ? '저장된 기록이에요. 눈 시연을 시작하면 조작할 수 있어요.' :
-    pinned ? '실시간 보기를 누르면 현재 주행으로 돌아가요.' :
-    !liveSwitch ? '눈 시연 주행 중에 조작할 수 있어요.' :
-    stale ? 'CARLA에서 새 관측을 기다리는 중이에요.' : filtered ? '현재 필터 켬' : '현재 필터 끔');
-  text('snow-error', filterError);
-  byId('snow-error').hidden = !filterError;
   byId('snow-before').hidden = !filtered || !preview;
   byId('snow-after').hidden = !filtered || !preview;
   byId('snow-pin').hidden = Boolean(replay) || !preview;
@@ -878,8 +734,6 @@ function render(data) {
   text('speed', fixed(kmh(ego.speed_m_s)));
   text('target', fixed(kmh(ego.target_speed_m_s)));
   text('brake', fixed(finite(ego.brake) ? ego.brake * 100 : null, 0));
-  const reason = (data.finished ? data.phase : data.reason || data.phase) || '시험 시작을 기다리는 중';
-  text('reason', readableReason(reason));
   const turnStage = data.decision?.turn_stage;
   const turnMessage = data.finished ? null : turnMessages[turnStage];
   const turnStatus = byId('turn-status');
@@ -891,28 +745,6 @@ function render(data) {
   }
   const probes = data.decision?.probes || [];
   byId('probe-legend').hidden = !probes.length;
-  text('evidence', snow?.snow_points ? '합성 눈 ' + snow.snow_points + '점 · 제거 ' + snow.removed_snow_points + '점 누적' : probes.length ? '북쪽 ' + probes.length + '곳 중 ' + probes.filter(p => p[2] === 'blocked').length + '곳 가려짐' :
-    finite(data.focus?.center_distance_m) ? '물체 #' + data.focus.id + ' 중심까지 ' + fixed(data.focus.center_distance_m, 1) + ' m' : '');
-  const motorcycleGap = scenario?.enter_overtake;
-  text('gap-label', motorcycleGap ? '출발 후 오토바이와 최소 간격' : '시험 기록 · 가장 가까웠던 간격');
-  const targetGap = evaluation.motorcycle_target_gap_m;
-  byId('gap-target').hidden = !motorcycleGap || !finite(targetGap);
-  text('gap-target', finite(targetGap) ? '목표 옆 간격 ' + fixed(targetGap, 2) + ' m' : '');
-  const gap = motorcycleGap ? evaluation.motorcycle_min_gap_after_enter_m : evaluation.min_body_gap_m;
-  const threshold = evaluation.gap_threshold_m;
-  text('gap', finite(gap) ? fixed(gap, 2) + ' m' : '—');
-  const failed = finite(gap) && finite(threshold) && gap < threshold;
-  byId('gap').dataset.failed = String(failed);
-  text('outcome', failed ? '기준 미달 · ' + fixed(threshold, 2) + ' m' :
-    data.finished && evaluation.response_verified === false ? '보행자 때문에 제동했는지 확인 못함' :
-    finite(threshold) ? '간격 기준 ' + fixed(threshold, 2) + ' m' : '');
-  byId('moments').replaceChildren(...markers(data).map(([label, t]) => {
-    const item = document.createElement('div'), name = document.createElement('small'), value = document.createElement('b');
-    name.textContent = label;
-    value.textContent = finite(t) ? fixed(t, 2) + ' s' : '—';
-    item.append(name, value);
-    return item;
-  }));
   const lanes = data.lanes, paint = data.paint;
   const paintEnabled = Boolean(paint || scenario?.paint_lanes);
   const simple = paintEnabled && !scenario?.manual_crosswalk;
@@ -970,7 +802,6 @@ function render(data) {
   showObservation(data);
   drawDriver(data);
   drawMap(data);
-  drawChart(data);
 }
 
 // 시뮬레이터에는 입력을 보내지 않고 브라우저가 받은 관측만 되감는다.
@@ -1020,8 +851,6 @@ async function live() {
       pinned = false;
       liveRows.length = 0;
       samples = [];
-      filterError = '';
-      filterPending = null;
     }
     if (latest.ego && finite(latest.sim_s) && latest.sim_s !== liveRows.at(-1)?.sim_s) {
       liveRows.push(latest);
@@ -1129,31 +958,6 @@ async function archive() {
   }
 }
 
-byId('snow-switch').addEventListener('click', async () => {
-  if (!last || pinned || replay || filterPending || last.finished) return;
-  const pending = {id: null, deadline: Date.now() + 4500};
-  const runId = last.run_id;
-  const enabled = last.evaluation?.snow?.mode !== 'hybrid';
-  filterPending = pending;
-  filterError = '';
-  render(last);
-  try {
-    const response = await fetch('/api/snow-filter', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({run_id: runId, enabled}),
-    });
-    const value = await response.json();
-    if (!response.ok) throw new Error(value.error || '필터 요청이 실패했어요.');
-    pending.id = value.request_id;
-  } catch (error) {
-    if (filterPending === pending) {
-      filterPending = null;
-      filterError = error.message || '필터 요청이 실패했어요.';
-    }
-  }
-  if (last && last.run_id === runId) render(last);
-});
 byId('snow-before').addEventListener('click', () => { snowBefore = true; if (last) render(last); });
 byId('snow-after').addEventListener('click', () => { snowBefore = false; if (last) render(last); });
 byId('snow-pin').addEventListener('click', () => {
