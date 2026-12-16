@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/market_signal_trial.py", line 155, in <module>
+    sys.exit(main())
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/market_signal_trial.py", line 60, in main
+    world = client.get_world()
+RuntimeError: time-out of 20000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000

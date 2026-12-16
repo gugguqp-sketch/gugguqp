@@ -1,0 +1,21 @@
+도시형 배경 구성 완료 객체 349 차도 중첩 [] 결과 /home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/results/market-184502-앞차없음-01/map-build
+마트 T자 교차로 신호 구간부터 시작합니다.
+0.0초: T910 CROSS_GREEN
+교차 도로 무작위 차량 · 시드 1 · 10대 · 교차 녹색 잔여 5.83초 · 신호 위반 차량 없음
+마트 앞 정지선까지 2.02 m · 신호 확인 중
+15.9초: T910 CROSS_YELLOW
+17.6초: T910 ALL_RED
+18.4초: T910 EGO_GREEN
+마트 앞 녹색 신호 3회 연속 확인 · 직진
+WARNING: attempting to unsubscribe from stream but sensor wasn't listening: Actor 1220 (sensor.lidar.ray_cast) 
+WARNING: attempting to unsubscribe from stream but sensor wasn't listening: Actor 1221 (sensor.camera.rgb) 
+Traceback (most recent call last):
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/market_signal_trial.py", line 159, in <module>
+    sys.exit(main())
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/market_signal_trial.py", line 133, in main
+    parking = run_case(client, world, out / 'parking', 'auto', args.real_time, lambda **_: None, True,
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/yongam_height_clearance_trial.py", line 847, in run_case
+    cleanup_owned(client, world, owned, original, output / 'cleanup.json')
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/carla_trial_cleanup.py", line 27, in cleanup_owned
+    responses=client.apply_batch_sync([carla.command.DestroyActor(a.id) for _,a in group],sync)
+RuntimeError: time-out of 20000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000

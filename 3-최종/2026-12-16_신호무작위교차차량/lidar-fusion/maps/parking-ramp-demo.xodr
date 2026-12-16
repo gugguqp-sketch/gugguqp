@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenDRIVE>
+  <header revMajor="1" revMinor="4" name="Parking ramp and deck demo" version="1.1" north="74" south="-4" east="30" west="-4"/>
+  <road name="Garage approach, ramp and parking deck" length="85" id="80" junction="-1">
+    <type s="0" type="town"><speed max="12" unit="km/h"/></type>
+    <planView>
+      <geometry s="0" x="0" y="0" hdg="0" length="10"><line/></geometry>
+      <geometry s="10" x="10" y="0" hdg="0" length="10.995574287564"><arc curvature="0.142857142857143"/></geometry>
+      <geometry s="20.995574287564" x="17" y="7" hdg="1.570796326794897" length="64.004425712436"><line/></geometry>
+    </planView>
+    <elevationProfile>
+      <elevation s="0" a="0" b="0" c="0" d="0"/>
+      <elevation s="23" a="0" b="0" c="-0.01" d="0"/>
+      <elevation s="28" a="-0.25" b="-0.1" c="0" d="0"/>
+      <elevation s="48" a="-2.25" b="-0.1" c="0.01" d="0"/>
+      <elevation s="53" a="-2.5" b="0" c="0" d="0"/>
+    </elevationProfile>
+    <lanes>
+      <laneOffset s="0" a="1.9" b="0" c="0" d="0"/>
+      <laneSection s="0">
+        <left><lane id="1" type="sidewalk" level="false">
+          <width sOffset="0" a="1" b="0" c="0" d="0"/>
+          <height sOffset="0" inner="0.10" outer="0.10"/>
+        </lane></left>
+        <center><lane id="0" type="none" level="false">
+          <roadMark sOffset="0" type="none" weight="standard" color="white" width="0.12" laneChange="none"/>
+        </lane></center>
+        <right>
+          <lane id="-1" type="driving" level="false">
+            <width sOffset="0" a="3.8" b="0" c="0" d="0"/>
+            <roadMark sOffset="0" type="solid" weight="standard" color="white" width="0.12" laneChange="none"/>
+          </lane>
+          <lane id="-2" type="sidewalk" level="false">
+            <width sOffset="0" a="1" b="0" c="0" d="0"/>
+            <height sOffset="0" inner="0.10" outer="0.10"/>
+          </lane>
+        </right>
+      </laneSection>
+      <laneSection s="53">
+        <center><lane id="0" type="none" level="false">
+          <roadMark sOffset="0" type="none" weight="standard" color="white" width="0.12" laneChange="none"/>
+        </lane></center>
+        <right><lane id="-1" type="driving" level="false">
+          <link><predecessor id="-1"/></link>
+          <width sOffset="0" a="3.8" b="0" c="0" d="0"/>
+          <roadMark sOffset="0" type="none" weight="standard" color="white" width="0.12" laneChange="none"/>
+        </lane></right>
+      </laneSection>
+    </lanes>
+  </road>
+</OpenDRIVE>

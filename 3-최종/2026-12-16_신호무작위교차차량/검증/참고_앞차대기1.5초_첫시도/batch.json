@@ -1,0 +1,107 @@
+{
+  "purpose": "마트 신호 대기~주차 구간 반복 검증: 교차 도로 양쪽 무작위 차량(시드 1~15) + 기본값 회귀 1회",
+  "command": "AUTO_SPACE_S=5.5 DECK_LAYOUT=narrow MARKET_TRAFFIC_SEED=<시드> MARKET_TRAFFIC_RUNNER=<0/1> bash run_deck.sh demo-cross-truck-parking hybrid 72 7",
+  "runner_trials": [
+    2,
+    3,
+    5,
+    8,
+    11,
+    14
+  ],
+  "trials": [
+    {
+      "label": 1,
+      "seed": 1,
+      "runner": false,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 120.5,
+      "result_dir": "demo-cross-truck-parking-20261216-135613-26845",
+      "outcome": "completed",
+      "finished": "13:58:13",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 2,
+      "seed": 2,
+      "runner": true,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 126.9,
+      "result_dir": "demo-cross-truck-parking-20261216-135813-27560",
+      "outcome": "completed",
+      "finished": "14:00:20",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 3,
+      "seed": 3,
+      "runner": true,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 123.2,
+      "result_dir": "demo-cross-truck-parking-20261216-140020-29828",
+      "outcome": "completed",
+      "finished": "14:02:24",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 4,
+      "seed": 4,
+      "runner": false,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 122.8,
+      "result_dir": "demo-cross-truck-parking-20261216-140224-30583",
+      "outcome": "completed",
+      "finished": "14:04:27",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 1,
+      "seed": 1,
+      "runner": false,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 65.6,
+      "result_dir": "market-141020-01",
+      "outcome": "completed",
+      "finished": "14:11:26",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 2,
+      "seed": 2,
+      "runner": true,
+      "attempt": 1,
+      "exit_code": 1,
+      "wall_s": 25.0,
+      "result_dir": "market-141126-02",
+      "outcome": "collision",
+      "finished": "14:11:51",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 3,
+      "seed": 3,
+      "runner": true,
+      "attempt": 1,
+      "exit_code": 1,
+      "wall_s": 23.2,
+      "result_dir": "market-141151-03",
+      "outcome": "collision",
+      "finished": "14:12:15",
+      "server_crashed_during_run": false
+    }
+  ],
+  "server_restarts": [
+    {
+      "before": 5,
+      "attempt": 1,
+      "reason": "응답 없음: time-out of 8000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000",
+      "ok": true,
+      "time": "14:05:33"
+    }
+  ]
+}

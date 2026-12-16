@@ -1,0 +1,10 @@
+마트 T자 교차로 신호 구간부터 시작합니다.
+0.0초: T910 CROSS_GREEN
+마트 앞 정지선까지 7.52 m · 신호 확인 중
+14.9초: T910 CROSS_YELLOW
+16.6초: T910 ALL_RED
+17.4초: T910 EGO_GREEN
+마트 앞 녹색 신호 3회 연속 확인 · 직진
+WARNING: attempting to unsubscribe from stream but sensor wasn't listening: Actor 9589 (sensor.lidar.ray_cast) 
+WARNING: attempting to unsubscribe from stream but sensor wasn't listening: Actor 9590 (sensor.camera.rgb) 
+{"outcome": "completed", "total_duration_s": 83.9, "wall_s": 61.2}

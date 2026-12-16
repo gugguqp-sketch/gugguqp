@@ -1,0 +1,11 @@
+마트 T자 교차로 신호 구간부터 시작합니다.
+0.0초: T910 CROSS_GREEN
+교차 도로 무작위 차량 · 시드 11 · 11대 · 교차 녹색 잔여 4.87초 · 신호 위반 차량 있음
+마트 앞 정지선까지 7.42 m · 신호 확인 중
+15.4초: T910 CROSS_YELLOW
+17.0초: T910 ALL_RED
+17.8초: T910 EGO_GREEN
+마트 앞 녹색 신호 3회 연속 확인 · 직진
+WARNING: attempting to unsubscribe from stream but sensor wasn't listening: Actor 6598 (sensor.lidar.ray_cast) 
+WARNING: attempting to unsubscribe from stream but sensor wasn't listening: Actor 6599 (sensor.camera.rgb) 
+{"outcome": "completed", "total_duration_s": 84.15, "wall_s": 63.0}

@@ -1,0 +1,5 @@
+# 검증된 Python 3.10 / Linux x86_64 환경
+carla==0.9.15
+# 눈 필터 고속 경로(classic-fast). 없으면 run_demo.sh가 경고 후 느린 순수 Python 경로로 동작(교차로 구간 틱 약 95 ms)
+numpy==1.26.4
+scipy==1.15.3

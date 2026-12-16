@@ -1,0 +1,228 @@
+{
+  "purpose": "마트 신호 대기~지하 주차 구간 반복 검증(마트 T자 교차로부터 시작): 교차 도로 양쪽 무작위 차량 15회 + 기본값 1회",
+  "code": "3-최종/2026-12-15_통합장면/lidar-fusion(12/16 13:38 커밋 9d590ad) + 교차 도로 무작위 차량 선택 옵션",
+  "command": "MARKET_TRAFFIC_SEED=<시드> MARKET_TRAFFIC_RUNNER=<0/1> DECK_LAYOUT=narrow .venv-carla/bin/python -B -u scripts/market_signal_trial.py --output results/<폴더>",
+  "runner_trials": [
+    2,
+    3,
+    5,
+    8,
+    11,
+    14
+  ],
+  "trials": [
+    {
+      "label": 1,
+      "seed": 1,
+      "runner": false,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 66.5,
+      "result_dir": "market-141531-01",
+      "outcome": "completed",
+      "finished": "14:16:37",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 2,
+      "seed": 2,
+      "runner": true,
+      "attempt": 1,
+      "exit_code": 1,
+      "wall_s": 73.8,
+      "result_dir": "market-141637-02",
+      "outcome": null,
+      "finished": "14:17:51",
+      "server_crashed_during_run": true
+    },
+    {
+      "label": 2,
+      "seed": 2,
+      "runner": true,
+      "attempt": 2,
+      "exit_code": 0,
+      "wall_s": 102.9,
+      "result_dir": "market-141852-02",
+      "outcome": "completed",
+      "finished": "14:20:35",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 3,
+      "seed": 3,
+      "runner": true,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 63.6,
+      "result_dir": "market-142035-03",
+      "outcome": "completed",
+      "finished": "14:21:39",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 4,
+      "seed": 4,
+      "runner": false,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 65.3,
+      "result_dir": "market-142139-04",
+      "outcome": "completed",
+      "finished": "14:22:45",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 5,
+      "seed": 5,
+      "runner": true,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 61.8,
+      "result_dir": "market-142245-05",
+      "outcome": "completed",
+      "finished": "14:23:47",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 6,
+      "seed": 6,
+      "runner": false,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 65.8,
+      "result_dir": "market-142347-06",
+      "outcome": "completed",
+      "finished": "14:24:53",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 7,
+      "seed": 7,
+      "runner": false,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 62.8,
+      "result_dir": "market-142453-07",
+      "outcome": "completed",
+      "finished": "14:25:56",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 8,
+      "seed": 8,
+      "runner": true,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 66.4,
+      "result_dir": "market-142556-08",
+      "outcome": "completed",
+      "finished": "14:27:02",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 9,
+      "seed": 9,
+      "runner": false,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 64.1,
+      "result_dir": "market-142703-09",
+      "outcome": "completed",
+      "finished": "14:28:07",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 10,
+      "seed": 10,
+      "runner": false,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 63.7,
+      "result_dir": "market-142807-10",
+      "outcome": "completed",
+      "finished": "14:29:10",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 11,
+      "seed": 11,
+      "runner": true,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 64.0,
+      "result_dir": "market-142911-11",
+      "outcome": "completed",
+      "finished": "14:30:15",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 12,
+      "seed": 12,
+      "runner": false,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 62.5,
+      "result_dir": "market-143015-12",
+      "outcome": "completed",
+      "finished": "14:31:17",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 13,
+      "seed": 13,
+      "runner": false,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 63.3,
+      "result_dir": "market-143118-13",
+      "outcome": "completed",
+      "finished": "14:32:21",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 14,
+      "seed": 14,
+      "runner": true,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 60.7,
+      "result_dir": "market-143221-14",
+      "outcome": "completed",
+      "finished": "14:33:22",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": 15,
+      "seed": 15,
+      "runner": false,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 65.8,
+      "result_dir": "market-143322-15",
+      "outcome": "completed",
+      "finished": "14:34:28",
+      "server_crashed_during_run": false
+    },
+    {
+      "label": "기본값",
+      "seed": null,
+      "runner": false,
+      "attempt": 1,
+      "exit_code": 0,
+      "wall_s": 62.1,
+      "result_dir": "market-143428-기본값",
+      "outcome": "completed",
+      "finished": "14:35:30",
+      "server_crashed_during_run": false
+    }
+  ],
+  "server_restarts": [
+    {
+      "before": 2,
+      "attempt": 2,
+      "reason": "포트 닫힘",
+      "ok": true,
+      "time": "14:18:52"
+    }
+  ]
+}

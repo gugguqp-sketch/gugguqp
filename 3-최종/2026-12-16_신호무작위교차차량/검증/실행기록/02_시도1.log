@@ -1,0 +1,29 @@
+마트 T자 교차로 신호 구간부터 시작합니다.
+0.0초: T910 CROSS_GREEN
+교차 도로 무작위 차량 · 시드 2 · 6대 · 교차 녹색 잔여 8.88초 · 신호 위반 차량 있음
+Traceback (most recent call last):
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/yongam_height_clearance_trial.py", line 424, in run_case
+    frame = world.tick(8)
+RuntimeError: time-out of 20000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/market_signal_trial.py", line 133, in main
+    parking = run_case(client, world, out / 'parking', 'auto', args.real_time, lambda **_: None, True,
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/yongam_height_clearance_trial.py", line 835, in run_case
+    cleanup_owned(client, world, owned, original, output / 'cleanup.json')
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/carla_trial_cleanup.py", line 19, in cleanup_owned
+    sync=world.get_settings().synchronous_mode
+RuntimeError: time-out of 20000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/market_signal_trial.py", line 155, in <module>
+    sys.exit(main())
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/market_signal_trial.py", line 146, in main
+    cleanup_owned(client, world, owned, original, out / 'cleanup.json')
+  File "/home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/scripts/carla_trial_cleanup.py", line 19, in cleanup_owned
+    sync=world.get_settings().synchronous_mode
+RuntimeError: time-out of 20000ms while waiting for the simulator, make sure the simulator is ready and connected to 127.0.0.1:2000

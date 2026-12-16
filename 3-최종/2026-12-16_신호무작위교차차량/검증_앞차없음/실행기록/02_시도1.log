@@ -1,0 +1,12 @@
+도시형 배경 구성 완료 객체 349 차도 중첩 [] 결과 /home/tee/gugguqp/3-최종/2026-12-16_신호무작위교차차량/lidar-fusion/results/market-184724-앞차없음-02/map-build
+마트 T자 교차로 신호 구간부터 시작합니다.
+0.0초: T910 CROSS_GREEN
+교차 도로 무작위 차량 · 시드 2 · 6대 · 교차 녹색 잔여 8.88초 · 신호 위반 차량 있음
+마트 앞 정지선까지 2.02 m · 신호 확인 중
+19.0초: T910 CROSS_YELLOW
+20.6초: T910 ALL_RED
+21.4초: T910 EGO_GREEN
+마트 앞 녹색 신호 3회 연속 확인 · 직진
+WARNING: attempting to unsubscribe from stream but sensor wasn't listening: Actor 1216 (sensor.lidar.ray_cast) 
+WARNING: attempting to unsubscribe from stream but sensor wasn't listening: Actor 1217 (sensor.camera.rgb) 
+{"outcome": "gate_passed", "total_duration_s": 36.2, "wall_s": 32.1}
