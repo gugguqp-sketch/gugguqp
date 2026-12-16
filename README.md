@@ -2,9 +2,11 @@
 
 충북대학교 지능로봇공학과 멜론머스크 팀의 CARLA 0.9.15 자율주행 시뮬레이션입니다. LiDAR 점군에서 얻은 물체의 위치와 이동을 자기 차의 예정 경로와 비교해 감속·정지·재출발을 판단합니다. 무대는 용암동 교차로를 본뜬 지도이고, 좌회전 중 오토바이, 가려진 곳에서 나오는 보행자, 눈 속 LiDAR를 다룹니다.
 
-> **[12월 13일 통합 주행과 검증](3-최종/2026-12-13/README.md)** · [최신 발표 PPT](3-최종/2026-12-13/presentation/LiDAR_최종발표_1213_검증반영.pptx) · [F4·F7 검증](3-최종/2026-12-13/검증/F4-F7) · [보행자 제동 비교](3-최종/2026-12-13/검증/comparison.svg) · [실행 코드](3-최종/2026-12-13/lidar-fusion)
+> **12월 17일 발표 시연(12월 16일 기준 최신)** · [실행 묶음: 2026-12-16/신호연동_통합시연](3-최종/2026-12-16/신호연동_통합시연/README.md) · [발표 자료·검증](3-최종/2026-12-16/README.md) · [폴더 상태와 날짜별 목록](3-최종/README.md#폴더-상태)
 
-> **12월 1일 최종발표** (12월 2일 추적 강화 추가) · [최종 시연 실행본](3-최종/2026-12-01/lidar-final-demo/README.md) · [발표 PPT](3-최종/2026-12-01/lidar-final-demo/presentation/용암_LiDAR_최종발표_그래프통계수정본.pptx) · [아직 남은 이슈](ISSUES.md#아직-남은-이슈-12월-1일-기준)
+> `2026-12-15_오토바이늦은출발` 코드부터(12/16 합본과 신호 연동 시연 포함) 0.5 m 근접은 기록만 하고 충돌일 때만 중단합니다. 그 전 코드 기록의 "근접 중단"과 기준이 다릅니다([자세히](3-최종/README.md#결과를-읽을-때-주의)).
+
+> **12월 1일 최종발표** (12월 2일 추적 강화 추가) · [그때 시연 실행본](3-최종/2026-12-01/lidar-final-demo/README.md) · [발표 PPT](3-최종/2026-12-01/lidar-final-demo/presentation/용암_LiDAR_최종발표_그래프통계수정본.pptx) · [그때 남은 이슈](ISSUES.md#아직-남은-이슈-12월-4일-기준)
 
 ## 한눈에 보기
 
@@ -12,10 +14,11 @@
 |---|---|---|---|---|---|
 | [**1-초기**](1-초기/README.md) | 9월 ~ 10월 8일 | 기본 맵 주행·정지선 → T자·십자 교차로 → 비신호 교차로 두 차량 양보 | [코드](CODE.md#초기) | [실행 기록](RUN_LOGS.md#초기) | [이슈](ISSUES.md#초기) |
 | [**2-중간**](2-중간/README.md) | 10월 8일 ~ 11월 12일 | 실제 LiDAR 판단·용암동 맵 → 전체 구간 연결 → 11/5 중간발표 준비본 → v29·flow, 사람이 모는 오토바이, 무단횡단, 카메라 차선 → 11/12 발표 시연 | [코드](CODE.md#중간) | [실행 기록](RUN_LOGS.md#중간) | [이슈](ISSUES.md#중간) |
-| [**3-최종**](3-최종/README.md) | 11월 12일 이후 | 구간 검증 → 트럭 가림 시험 ①~⑬ → LiDAR 시연 화면·합성 눈 필터 → 최종발표(12/1) → 추적 강화(12/2) | [코드](CODE.md#최종) | [실행 기록](RUN_LOGS.md#최종) | [이슈](ISSUES.md#최종) |
+| [**3-최종**](3-최종/README.md) | 11월 12일 이후 | 구간 검증 → 트럭 가림 시험 ①~⑬ → LiDAR 시연 화면·합성 눈 필터 → 최종발표(12/1) → 차선 인식·밴 앞 보행자(12/2~4) → 통합 시연·지하 후진주차(12/5~15) → 신호 연동 통합 시연(12/16) | [코드](CODE.md#최종) | [실행 기록](RUN_LOGS.md#최종) | [이슈](ISSUES.md#최종) |
 
 - **단계 폴더** [1-초기](1-초기/README.md) · [2-중간](2-중간/README.md) · [3-최종](3-최종/README.md): 날짜 폴더가 들어 있고, 각 README에 날짜별 파일 목록이 있습니다.
 - **코드** [CODE.md](CODE.md): 단계별 코드 위치, 내용, 대표 실행 명령
+- CODE.md·RUN_LOGS.md는 12월 2일까지, ISSUES.md·CHANGELOG.md는 12월 4일까지 기준입니다. 그 뒤 자료는 [3-최종/README.md](3-최종/README.md)의 폴더 상태 표와 날짜별 목록을 봅니다.
 - **실행 기록** [RUN_LOGS.md](RUN_LOGS.md): 실제로 돌린 회차의 요약·CSV·영상 위치와 결과, 실제 CARLA인지 코드 검사인지 구분
 - **이슈** [ISSUES.md](ISSUES.md): 생긴 문제와 해결 상태(✅ ⚠️ ❌ 🔎), 맨 위에 남은 이슈 표
 - 발표 자료: [초기 T자 계획 초안](2-중간/2026-11-05/simulation/docs/t-junction-presentation-20260929/t-junction-plan-draft.pptx) · [11/5 중간발표 준비 영상·그래프](2-중간/2026-11-05/simulation/presentation/2026-11-05/README.md) · [11/12 발표 시연](2-중간/2026-11-12/DEMO_20261112.md) · [최종발표 PPT](3-최종/2026-12-01/lidar-final-demo/presentation/용암_LiDAR_최종발표_그래프통계수정본.pptx)
@@ -23,28 +26,35 @@
 
 ## 최종 시연 실행
 
-Ubuntu 22.04, Python 3.10, CARLA 0.9.15 기준입니다. 환경 준비는 [TEAM_UBUNTU_SETUP.md](3-최종/2026-12-01/lidar-final-demo/docs/TEAM_UBUNTU_SETUP.md)를 보세요.
+Ubuntu 22.04, Python 3.10, CARLA 0.9.15 기준입니다. 처음 준비하는 PC는 [TEAM_UBUNTU_SETUP.md](3-최종/2026-12-01/lidar-final-demo/docs/TEAM_UBUNTU_SETUP.md)를 보세요. 12월 14일 코드부터 눈 필터 고속 경로에 `scipy`를 씁니다(없으면 느린 경로로 돌고 경고가 나옵니다).
+
+12월 17일 발표 시연은 [2026-12-16/신호연동_통합시연](3-최종/2026-12-16/신호연동_통합시연/README.md)으로 실행 폴더를 만들어 돌립니다.
 
 ```bash
-cd 3-최종/2026-12-01/lidar-final-demo
-bash run_demo.sh check-server
-bash run_demo.sh prepare-signal
+cd 3-최종/2026-12-16/신호연동_통합시연
+bash prepare_bundle.sh /tmp/yongam-signal-integration
+cd /tmp/yongam-signal-integration
+export CARLA_ROOT=/path/to/CARLA_0.9.15 DEMO_PYTHON=/path/to/.venv-carla/bin/python
+bash run_deck.sh server            # 터미널 1
+bash run_deck.sh prepare-signal    # 터미널 2
+bash run_deck.sh monitor           # 터미널 3, http://127.0.0.1:8765/demo
+bash run_integrated.sh manual      # 보행자 창: Enter 출발, 방향키 보행자, Space 오토바이
 ```
 
-새 터미널에서 `bash run_demo.sh monitor`를 켜고 http://127.0.0.1:8765/demo 를 연 뒤, 장면 명령(예: `bash run_demo.sh demo-cross-bike`)을 실행합니다. 장면 목록은 [CODE.md](CODE.md#최종-시연본-장면)에 있습니다.
+GPU 설정, 재현 시험, 주의 사항은 [3-최종/README.md](3-최종/README.md#지금-실행할-것-12월-16일-기준)에 있습니다. 12월 1일 시연본은 [lidar-final-demo](3-최종/2026-12-01/lidar-final-demo/README.md)에서 실행합니다.
 
 ## 폴더 구조
 
 ```
 1-초기/   9월 ~ 10월 8일     2026-10-04 (교차로 양보 시험 공유본), 2026-10-07
 2-중간/   10월 8일 ~ 11월 12일  2026-10-30 … 2026-11-05 (simulation 포함) … 2026-11-12 (demo-20261112)
-3-최종/   11월 12일 이후      2026-11-24 … 2026-12-01 (lidar-final-demo)
+3-최종/   11월 12일 이후      2026-11-24 … 2026-12-16 (2026-12-16/신호연동_통합시연이 최신)
 docs/     개발 과정과 반복 시험 (최종발표 PPT에 링크가 걸려 있어 그대로 둠)
 README.md · CODE.md · RUN_LOGS.md · ISSUES.md · CHANGELOG.md · AGENTS.md
 ```
 
 - 실행 묶음은 폴더째 옮겨서 안의 구조는 그대로입니다. 각 묶음 폴더로 들어가 전과 같은 명령으로 실행합니다.
-- 새 자료는 `3-최종/날짜/` 폴더에 올리고, CODE.md·RUN_LOGS.md·ISSUES.md 최종 칸에 한 줄씩 적습니다.
+- 새 자료는 `3-최종/날짜/`(같은 날 따로 만든 실험은 `3-최종/날짜_이름/`)에 올리고, [3-최종/README.md](3-최종/README.md)의 폴더 상태 표와 날짜별 목록에 한 줄씩 적습니다.
 
 **12월 2일에 옮긴 경로**
 
