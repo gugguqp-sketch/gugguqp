@@ -1,0 +1,105 @@
+[
+  {
+    "run": "demo-cross-truck-parking-20261216-191941-40469",
+    "outcome": "collision",
+    "collision_count": 1,
+    "intersection_outcome": "completed",
+    "market_traffic_seed": 2,
+    "all_red_s": 14.25,
+    "ego_green_s": 15.1,
+    "all_red_duration_s": 0.85,
+    "post_green_junction_entries": [
+      [
+        "C01",
+        15.65,
+        "SB_L"
+      ]
+    ],
+    "pre_green_junction_entries": [
+      [
+        "C06",
+        3.95,
+        "NB"
+      ],
+      [
+        "C07",
+        8.55,
+        "NB"
+      ],
+      [
+        "C08",
+        12.05,
+        "NB"
+      ]
+    ],
+    "max_tracked_objects": 7,
+    "gate_opening_verified": false,
+    "parking": {
+      "phase": "scan",
+      "bay_s": null,
+      "events": {},
+      "error": null,
+      "mode": "pillar-lidar",
+      "gap_m": null,
+      "radius_m": null,
+      "observed_pillars": 0,
+      "missing": 0,
+      "verified": false
+    },
+    "replay_available": true
+  },
+  {
+    "run": "demo-cross-truck-parking-20261216-192456-46024",
+    "outcome": "completed",
+    "collision_count": 0,
+    "intersection_outcome": "completed",
+    "market_traffic_seed": 2,
+    "all_red_s": 20.0,
+    "ego_green_s": 20.85,
+    "all_red_duration_s": 0.85,
+    "post_green_junction_entries": [],
+    "pre_green_junction_entries": [
+      [
+        "C01",
+        1.85,
+        "NB_R"
+      ],
+      [
+        "C02",
+        9.9,
+        "NB_R"
+      ]
+    ],
+    "max_tracked_objects": 4,
+    "gate_opening_verified": true,
+    "parking": {
+      "phase": "parked",
+      "bay_s": 68.42111611086861,
+      "events": {
+        "selected_s": 60.800000000000004,
+        "reverse_s": 68.55,
+        "parked_s": 85.10000000000001
+      },
+      "error": {
+        "edge_m": {
+          "low_s": 0.15782298602365596,
+          "high_s": 0.29013529183637843,
+          "aisle": 0.028987538618983066,
+          "back": 0.042532261018301654
+        },
+        "center_m": 0.06536841826908812,
+        "depth_m": 0.02241770228629658,
+        "yaw_deg": 1.54718017578125,
+        "line_margin_m": 0.028987538618983066,
+        "slot": 5
+      },
+      "mode": "pillar-lidar",
+      "gap_m": 3.4214989038502015,
+      "radius_m": 4.449999999999999,
+      "observed_pillars": 10,
+      "missing": 0,
+      "verified": true
+    },
+    "replay_available": true
+  }
+]
